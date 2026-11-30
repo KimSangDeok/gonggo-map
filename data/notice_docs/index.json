@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-11-30 08:07 KST",
+ "updated": "2026-11-30 09:07 KST",
  "items": {
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
@@ -63,6 +63,36 @@
     }
    ],
    "chars": 24996,
+   "tries": 1,
+   "err": ""
+  },
+  "sh:313943": {
+   "file": "data/notice_docs/sh-313943.txt",
+   "title": "[청년형] 특화형 매입임대주택(구로구) 입주자 모집 공고(운영기관 : 사단법인 길가온복지회)",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=313943",
+   "fetched": "2026-11-30 09:07 KST",
+   "pdfs": [
+    {
+     "name": "[사단법인 길가온복지회]SH특화형 매입임대주택(청년) 입주자 모집 공고문_20261130.pdf",
+     "pages": 14
+    }
+   ],
+   "chars": 22192,
+   "tries": 1,
+   "err": ""
+  },
+  "sh:313947": {
+   "file": "data/notice_docs/sh-313947.txt",
+   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=313947",
+   "fetched": "2026-11-30 09:07 KST",
+   "pdfs": [
+    {
+     "name": "[한지붕협동조합]SH특화형 매입임대주택(청년) 입주자 모집 공고문_20261130.pdf",
+     "pages": 23
+    }
+   ],
+   "chars": 25259,
    "tries": 1,
    "err": ""
   },
