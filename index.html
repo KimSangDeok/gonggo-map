@@ -1823,7 +1823,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '35a8354153f4';
+var SITE_BUILD = '3ed20545c63a';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2925,6 +2925,7 @@ function nrYaApply(n){
   return [a0, a1];
 }
 function nrAlertId(k){ var m = String(k || '').match(/^(sh|ya|lh):(.+)$/); if (!m) return ''; return m[1] === 'ya' ? 'YA:' + m[2] : (m[1] === 'lh' ? 'LH:' + m[2] : (NREG_KNOWN[m[2]] || 'S' + m[2])); }
+function nrKeyOf(id){ var s = String(id || ''), m = s.match(/^(YA|LH):(.+)$/); if (m) return m[1].toLowerCase() + ':' + m[2]; if ((m = s.match(/^S(\d+)$/))) return 'sh:' + m[1]; for (var q in NREG_KNOWN) if (NREG_KNOWN[q] === s) return 'sh:' + q; return ''; }   // nrAlertId 의 반대 — 알림이 안 간 공고도 Claude 확인(claude_notes) 줄을 찾게(2026-12-03 이수역 브릭스 방배)
 // 매입임대: 주택형 단위로 신청하고 호실은 무작위 배정(공고문 32·38쪽) → 주택형 안 호실이 전부 기준 이상이어야 '내 것'(공고 화면 표와 같은 규칙)
 function miOkOf(p){ if (p.units) return p.units.filter(function(u){ return inSel(u.m2); }); return (p.groups || []).filter(function(g){ return (g.m2s || [g.m2_min]).every(inSel) && !(NO_DUP && isDup(g.struct)); }); }
 // ===== 체크 상태를 PREF → 화면 (처음 열 때 + 다른 기기에서 바뀐 값이 들어왔을 때) =====
@@ -4058,7 +4059,7 @@ function noticeListHtml(){
     return rs; };
   var nfSplit = function(arr){ var a = [], h = []; arr.forEach(function(o){ o.nfr = nfWhy(o); o.nfx = o.nfr.map(function(x){ return x.ev; }).join(' · '); (o.nfr.length ? h : a).push(o); }); return [a, h]; };
   // Claude 확인: 매일 17:30 Claude가 그날 알림 간 공고의 공고문을 열어 본 것(접수 기간·대상·면적·금액 → 한 줄 판단) — 알림 key로 맞춤
-  var CN = (window.CNOTES && window.CNOTES.items) || {}, cnOf = function(o){ var c = o && o.key ? CN[o.key] : null; if (!c) return ''; return [c.chk, c.verdict].filter(Boolean).join(' → ') + (c.at ? ' (' + String(c.at).replace(/^\d{4}-(\d\d)-(\d\d)\s+(\d\d:\d\d).*$/, '$1.$2 $3') + ')' : ''); };
+  var CN = (window.CNOTES && window.CNOTES.items) || {}, cnOf = function(o){ var c = o && (o.ck || o.key) ? CN[o.ck || o.key] : null; if (!c) return ''; return [c.chk, c.verdict].filter(Boolean).join(' → ') + (c.at ? ' (' + String(c.at).replace(/^\d{4}-(\d\d)-(\d\d)\s+(\d\d:\d\d).*$/, '$1.$2 $3') + ')' : ''); };
   var go = function(n, t){ return n ? '<span class="n2-go">' + (t || '지도에서 ' + n + '곳 보기') + ' →</span>' : ''; };
   var srcHtml = function(src){ src = src.filter(function(s){ return s && s[0]; }); return src.length ? '<details class="n2-src"><summary>근거</summary><ul>' + src.map(function(s){ return '<li>' + hesc(s[0]) + (s[1] ? ' <a href="' + s[1] + '" target="_blank" rel="noopener">↗</a>' : '') + '</li>'; }).join('') + '</ul></details>' : ''; };
   // 카드 한 장: [언제] 제목 → 판단 한 줄 → 근거 3줄(내 순위 · 지난 결과 · 내 필터) → 먼저 볼 곳 → [지도에서 n곳] · 근거(출처)
@@ -4078,7 +4079,7 @@ function noticeListHtml(){
       '<div class="n2-hd"><span class="n2-w">' + hesc(o.when) + '</span>' + (o.nw ? '<span class="n2c new">새 알림</span>' : '') + (o.url ? '<a class="nc-link n2-doc" href="' + o.url + '" target="_blank" rel="noopener">' + (o.urlTxt || '공고문') + ' ↗</a>' : '') + '</div>' +
       '<b class="n2-t">' + hesc(o.title) + '</b>' + (o.sub ? '<p class="n2-s">' + o.sub + '</p>' : '') + '</div>'; };
   var nOf = function(r){ var al = r.alert || aBy[r.id], ms = r.alert ? [] : nrMarkers(r.id), st = nrState(r);
-    return { st: st, id: r.id, key: al ? al.key : '', nw: !!(al && !seen[al.key]), when: whenOf(r, st), title: r.name, url: r.url, prog: nwProgOf(r), r: r, all: ms, mine: okMs(ms), ms: nfMs(ms) }; };
+    return { st: st, id: r.id, key: al ? al.key : '', ck: al ? al.key : nrKeyOf(r.id), nw: !!(al && !seen[al.key]), when: whenOf(r, st), title: r.name, url: r.url, prog: nwProgOf(r), r: r, all: ms, mine: okMs(ms), ms: nfMs(ms) }; };
   var withW = function(o){ o.w = nwWhy(o.prog, o.ms, o.r); return o; };
   var t1 = nfSplit(by.open.map(nOf).map(withW)), t2 = nfSplit(by.soon.map(nOf).map(withW)), oIn = t1[0], oHid = t1[1], sIn = t2[0], sHid = t2[1];
   // 다음 공고(예상): 지난해 같은 공고 날짜로 짐작 — 기관 발표 아님
@@ -4125,7 +4126,7 @@ function noticeListHtml(){
     '</div></div>';
   // 맨 위 '지금 할 일': 지금 신청할 것 → 다음 볼 것(볼 만함 먼저) — 판단 한 줄 그대로
   // Claude가 공고문을 보고 '조건 밖'이라 한 공고는 맨 위 '지금 할 일'에서 뺌(카드는 판단과 같이 그대로) · 판단 줄도 Claude 판단을 먼저 (2026-11-05)
-  var cnV = function(o){ var c = o && o.key ? CN[o.key] : null; return c && c.verdict ? String(c.verdict) : ''; }, cnOut = function(o){ return /^조건 밖/.test(cnV(o)); };
+  var cnV = function(o){ var c = o && (o.ck || o.key) ? CN[o.ck || o.key] : null; return c && c.verdict ? String(c.verdict) : ''; }, cnOut = function(o){ return /^조건 밖/.test(cnV(o)); };
   // 조건 밖(2026-11-26 '곧 접수시작도 조건 아니면 더 접어') = Claude가 공고문을 보고 '조건 밖'이라 한 것 + 공고 단지가 모두 지도 필터 밖인 것 → 칸 맨 아래 '조건 밖 n건' 한 줄로 접음
   var mapWhy = function(p){ var r = []; if (!guOk(p)) r.push('구 ' + guShort(guOf(p) || '?')); if (!rmOk(p)) r.push('방 ' + rmKinds(p).map(function(k){ return RM_SHORT[k] || k; }).join('·'));
     if (!btOk(p)) r.push('건물 ' + btLabel(p)); if (!pkLvOk(p)) { var pr = pkOf(p); r.push('세대당 주차 ' + (pr ? pkNum(pr.per) + '대' : '모름')); } if (!pkmOk(p)) r.push('주차 ' + PKM_SHORT[pkmLevel(p)]);
