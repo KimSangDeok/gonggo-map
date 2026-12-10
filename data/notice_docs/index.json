@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-10 15:33 KST",
+ "updated": "2026-12-10 16:06 KST",
  "items": {
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
@@ -640,6 +640,66 @@
     }
    ],
    "chars": 9909,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6932": {
+   "file": "data/notice_docs/ya-6932.txt",
+   "title": "[민간임대] 대흥역 리마크빌 마포 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6932&menuNo=400008",
+   "fetched": "2026-12-10 16:06 KST",
+   "pdfs": [
+    {
+     "name": "민간_261210_대흥역_리마크빌 마포_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 11779,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6933": {
+   "file": "data/notice_docs/ya-6933.txt",
+   "title": "[민간임대] 홍대입구역 맹그로브창천 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6933&menuNo=400008",
+   "fetched": "2026-12-10 16:06 KST",
+   "pdfs": [
+    {
+     "name": "민간_261210_홍대입구역_맹그로브창천_청년안심주택 추가모집공고문.pdf",
+     "pages": 5
+    }
+   ],
+   "chars": 13752,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6934": {
+   "file": "data/notice_docs/ya-6934.txt",
+   "title": "[민간임대] 청량리역 퀸즈W 청량리역 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6934&menuNo=400008",
+   "fetched": "2026-12-10 16:06 KST",
+   "pdfs": [
+    {
+     "name": "민간_261210_청량리역_퀸즈W청량리역_청년안심주택 추가모집공고문.pdf",
+     "pages": 5
+    }
+   ],
+   "chars": 14318,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6935": {
+   "file": "data/notice_docs/ya-6935.txt",
+   "title": "[민간임대] 태릉입구역 와이엔타워 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6935&menuNo=400008",
+   "fetched": "2026-12-10 16:06 KST",
+   "pdfs": [
+    {
+     "name": "민간_261210_태릉입구역_와이엔타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 8776,
    "tries": 1,
    "err": ""
   }
