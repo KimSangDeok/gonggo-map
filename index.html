@@ -817,6 +817,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .nf-line.dim{opacity:.45;text-decoration:line-through}
 .nf-li{white-space:nowrap}
 .iw-r td small.k{font-weight:500}
+.iw-r td small.up{color:#5f6b7a;font-weight:500;font-size:11.5px}
 .nf-offnote .nf-off{margin-left:6px;min-height:30px}
 details.n2-off{margin:14px 0 4px}
 details.n2-off > summary{cursor:pointer;padding:10px 2px;font-weight:700;color:var(--muted);list-style-position:inside;word-break:keep-all}
@@ -1839,7 +1840,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '549d7d3b34d6';
+var SITE_BUILD = '1155a4c8d670';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -3587,7 +3588,7 @@ function genCell(gn, yb, pr, mine){
   var lose = gn && pr && pr.n != null && pr.sum != null ? Math.max(0, pr.sum - pr.n) : 0;
   if (!lose || !r.n || r.sum == null) return rateCell(r, null, mine, gn ? '' : (yb ? '예비자' : ''));
   var v = Math.round((r.sum + lose) / r.n * 10) / 10, sh = r.rate != null ? r.rate : null;
-  return '<td' + (mine ? ' class="me"' : '') + '>' + r.n + '호 · ' + r.sum.toLocaleString() + '명<br><small class="k">+ 우선 탈락 ' + lose.toLocaleString() + '명</small><br><span class="calc">' + v + ':1</span>' + (sh != null ? ' <small class="k">(SH 표기 ' + sh + ':1)</small>' : '') + '</td>';
+  return '<td' + (mine ? ' class="me"' : '') + '>' + r.n + '호 · ' + r.sum.toLocaleString() + '명<br><small class="up">+ 우선 탈락 ' + lose.toLocaleString() + '명</small><br><span class="calc">' + v + ':1</span>' + (sh != null ? ' <small class="k">(SH 표기 ' + sh + ':1)</small>' : '') + '</td>';
 }
 function postTotal(p){ var t = p.body_total || p.total || p.calc || {}; return t.rate != null ? t.rate : (p.calc && p.calc.rate); }
 function postHead(p){ return '<a href="' + p.url + '" target="_blank" rel="noopener" title="' + p.title + '">' + p.label.replace(/\s*(행복|국민임대)$/, '') + '</a><br><small class="k">전체 ' + postTotal(p) + ':1</small>'; }
