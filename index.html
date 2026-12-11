@@ -816,6 +816,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .nf-line{flex:1 1 160px;min-width:0;font-size:13.5px;font-weight:700;color:var(--fg);line-height:1.5;word-break:keep-all}
 .nf-line.dim{opacity:.45;text-decoration:line-through}
 .nf-li{white-space:nowrap}
+.iw-r td small.k{font-weight:500}
 .nf-offnote .nf-off{margin-left:6px;min-height:30px}
 details.n2-off{margin:14px 0 4px}
 details.n2-off > summary{cursor:pointer;padding:10px 2px;font-weight:700;color:var(--muted);list-style-position:inside;word-break:keep-all}
@@ -1838,7 +1839,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '75f85893be49';
+var SITE_BUILD = '549d7d3b34d6';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -3578,6 +3579,16 @@ function rateCell(r, pdfKey, mine, label){
   var x = rateOf(r, pdfKey);
   return '<td' + (mine ? ' class="me"' : '') + '>' + (label ? '<span class="k">' + label + '</span> ' : '') + (r.n == null ? '?' : r.n) + '호 · ' + (r.sum == null ? '?' : r.sum.toLocaleString()) + '명<br>' + (x ? (x.pdf ? '<b>' + x.v + ':1</b>' : '<span class="calc">' + x.v + ':1</span>') : '<span class="k">경쟁률 미기재</span>') + '</td>';
 }
+// 일반공급 칸: 우선공급에서 떨어진 사람도 일반공급 추첨에 들어감 — 공고문 "우선공급에서 탈락한 신청자는 별도의 신청절차 없이 일반공급 신청자로 전환됩니다"
+// (2026년 1차 공고문 18쪽·2차 17쪽) → 실제 경쟁률 = (일반 신청자 + 우선 탈락자) ÷ 일반 호수. 일반 신청자 ÷ 호수(SH PDF 2023년까지의 일반 경쟁률도 같은 셈)는
+// 이 탈락자를 빼고 셈해 실제보다 낮음 — 2026-12-11 사용자 "경쟁률이 되게 낮은것같은데"(왕십리자이 2026 2차 39.5:1 → 약 135.7:1)
+function genCell(gn, yb, pr, mine){
+  var r = gn || yb; if (!r) return rateCell(null, null, mine);
+  var lose = gn && pr && pr.n != null && pr.sum != null ? Math.max(0, pr.sum - pr.n) : 0;
+  if (!lose || !r.n || r.sum == null) return rateCell(r, null, mine, gn ? '' : (yb ? '예비자' : ''));
+  var v = Math.round((r.sum + lose) / r.n * 10) / 10, sh = r.rate != null ? r.rate : null;
+  return '<td' + (mine ? ' class="me"' : '') + '>' + r.n + '호 · ' + r.sum.toLocaleString() + '명<br><small class="k">+ 우선 탈락 ' + lose.toLocaleString() + '명</small><br><span class="calc">' + v + ':1</span>' + (sh != null ? ' <small class="k">(SH 표기 ' + sh + ':1)</small>' : '') + '</td>';
+}
 function postTotal(p){ var t = p.body_total || p.total || p.calc || {}; return t.rate != null ? t.rate : (p.calc && p.calc.rate); }
 function postHead(p){ return '<a href="' + p.url + '" target="_blank" rel="noopener" title="' + p.title + '">' + p.label.replace(/\s*(행복|국민임대)$/, '') + '</a><br><small class="k">전체 ' + postTotal(p) + ':1</small>'; }
 function happyRates(p){
@@ -3600,16 +3611,16 @@ function happyRates(p){
       var g = hit[nm], all = null, dj = (g['우선'] || g['일반'] || g['예비자'] || {}).danji_rate;
       if (dj != null) all = { v: dj, pdf: true }; else { var n = 0, sm = 0; Object.keys(g).forEach(function(k){ n += g[k].n || 0; sm += g[k].sum || 0; }); if (n) all = { v: Math.round(sm / n * 10) / 10, pdf: false }; }
       trs.push('<tr><th>' + (i ? '<small class="k">' + nm + '</small>' : postHead(po) + (names.length > 1 ? '<br><small class="k">' + nm + '</small>' : '')) + '</th>' +
-        rateCell(g['우선'], 'pri_rate', mine === '우선') + rateCell(g['일반'] || g['예비자'], null, mine !== '우선', g['일반'] ? '' : (g['예비자'] ? '예비자' : '')) +
+        rateCell(g['우선'], 'pri_rate', mine === '우선') + genCell(g['일반'], g['예비자'], g['우선'], mine !== '우선') +
         '<td' + (!all ? ' class="k"' : '') + '>' + (all ? (all.pdf ? '<b>' + all.v + ':1</b>' : '<span class="calc">' + all.v + ':1</span>') : '<small>단지 경쟁률 미기재</small>') + '</td></tr>');
     });
   });
   if (!trs.length) return '<div class="iw-sec"><div class="iw-sh">지난 공고 경쟁률 <small class="k">SH 결과 PDF ' + posts.length + '건 검색</small></div><small class="k">' + posts[0].label.slice(0, 4) + '~' + posts[posts.length - 1].label.slice(0, 4) + '년 SH 행복주택 결과 PDF에 이 단지가 안 나옴(첫 공급이거나 단지명 표기가 다름).</small></div>';
   var sx = (window.mySup && mySup(p)) || { c: 'info', t: p.rank || '' }, tg = '<br><span class="me-tag">내 공급</span>';
   return '<div class="iw-sec"><div class="iw-sh">지난 공고 경쟁률 <small class="k">청년 계층 · ' + base + '형(전용 ' + p.m2 + '㎡ · ' + py(p.m2) + ') · 호수 → 신청자 → 경쟁률</small></div>' +
-    '<p class="rate-lg sup-' + sx.c + '"><span class="me-sw"></span>색칠한 열 = <b>내 공급(' + hesc(sx.t) + ')</b>에 해당하는 구분 · 굵은 숫자 = SH 결과 PDF에 적힌 경쟁률, 회색 숫자 = PDF에 없어 신청자 ÷ 호수로 계산</p>' +
+    '<p class="rate-lg sup-' + sx.c + '"><span class="me-sw"></span>색칠한 열 = <b>내 공급(' + hesc(sx.t) + ')</b>에 해당하는 구분 · 굵은 숫자 = SH 결과 PDF에 적힌 경쟁률, 회색 숫자 = 계산 — 일반공급은 우선공급에서 떨어진 사람까지 더함(우선 탈락자는 일반공급으로 자동 전환)</p>' +
     '<table class="iw-t iw-k iw-r sup-' + sx.c + '"><tr><th>공고</th><th' + (mine === '우선' ? ' class="me"' : '') + '>우선공급' + (mine === '우선' ? tg : '') + '</th><th' + (mine !== '우선' ? ' class="me"' : '') + '>일반공급' + (mine !== '우선' ? tg : '') + '</th><th>청년 전체</th></tr>' + trs.join('') + '</table>' +
-    '<small class="k">경쟁률 = 신청자 ÷ 호수. <b>굵은 값</b>은 SH PDF에 적힌 숫자, 가는 값은 PDF에 없어 나눠서 계산(2024년부터 일반공급 경쟁률은 PDF에 없음). "청년 전체"는 이 형·청년의 우선+일반 합(PDF의 단지 경쟁률). 색칠한 열 = 내 공급(' + p.rank + ')에 해당하는 구분. 공고 이름을 누르면 SH 결과 게시물(첨부 PDF)' + (window.RATES.updated ? ' · 수집 ' + window.RATES.updated.slice(0, 10) : '') + '</small></div>';
+    '<small class="k">경쟁률 = 신청자 ÷ 호수. <b>굵은 값</b>은 SH PDF에 적힌 숫자, 가는 값은 계산한 값. <b>일반공급</b> = (일반 신청자 + 우선 탈락자) ÷ 일반 호수 — 공고문 "우선공급에서 탈락한 신청자는 별도의 신청절차 없이 일반공급 신청자로 전환됩니다"(2026년 1차 18쪽·2차 17쪽). 일반 신청자만 나눈 값(SH PDF의 일반 경쟁률은 2023년까지 표기, \'SH 표기\')은 이 탈락자를 빼고 셈해 실제보다 낮음. "청년 전체"는 이 형·청년의 우선+일반 합(PDF의 단지 경쟁률). 색칠한 열 = 내 공급(' + p.rank + ')에 해당하는 구분. 공고 이름을 누르면 SH 결과 게시물(첨부 PDF)' + (window.RATES.updated ? ' · 수집 ' + window.RATES.updated.slice(0, 10) : '') + '</small></div>';
 }
 function kookRates(p){
   var posts = ratePosts('kook'); if (!posts.length) return '';
@@ -3980,16 +3991,28 @@ function nwWhy(prog, ms, r){
 // 공고는 '내 조건'(청년·8평↑·복층 빼기 — 알림 tools/notify_new.py 와 같은 기준)으로 판정 — 지도 필터(평형 9·10평·월부담·구·건물 종류·주차·준공·종류)와 따로 (2026-11-05)
 function nwReclass(){ try { classifyPlaces(); } catch(e) {} (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; if (p && p.__classify) { try { p.__classify(); } catch(e) {} } }); }
 function withMyCond(fn, sel){ sel = sel || PY_ALL; var sv = { 8: PY_SEL[8], 9: PY_SEL[9], 10: PY_SEL[10] }, nd = NO_DUP; if (selSame(sv, sel) && nd) return fn(); setSel(sel); NO_DUP = true; nwReclass(); try { return fn(); } finally { setSel(sv); NO_DUP = nd; nwReclass(); } }
-// ===== 공고 필터 (2026-11-05) — 지도 필터와 따로 · PREF 'nf'(기기 동기화) · 기본 = 내 조건(청년·8평↑) 공고 전부 =====
+// ===== 공고 필터 (2026-11-05 지도 필터와 따로 → 2026-12-11 지도 필터 하나로) — 평형·월부담·구는 지도 필터 값, PREF 'nf'(기기 동기화)엔 공고에만 있는 '기대 낮음 뺌'·'종류'만 =====
 var NF_CATS = [['happy', '행복주택'], ['kook', '국민임대'], ['yapub', '청년안심 공공'], ['yapriv', '청년안심 민간'], ['mi', '매입임대'], ['lh', 'LH']];
 var NF_BURD = [0, 50, 60, 70, 80, 90, 100, 120];
 function nfDef(){ return { pys: [8, 9, 10], burd: 0, unk: true, gu: [], cats: { happy: true, kook: true, yapub: true, yapriv: true, mi: true, lh: true }, low: false }; }
 function nfGet(){ var d = nfDef(), v = PREF.get('nf', null);
-  if (v && typeof v === 'object') { if (Array.isArray(v.pys)) { var pa = v.pys.map(Number).filter(function(k){ return [8, 9, 10].indexOf(k) >= 0; }); if (pa.length) d.pys = pa.sort(function(a, b){ return a - b; }); } else if ([9, 10].indexOf(+v.py) >= 0) d.pys = +v.py === 9 ? [9, 10] : [10];   // 예전 '최소 N평' → 같은 뜻의 구간
-    if (+v.burd > 0) d.burd = +v.burd; if (v.unk === false) d.unk = false;
-    if (Array.isArray(v.gu)) d.gu = v.gu[0] === '-' ? ['-'] : v.gu.filter(function(g){ return GU25.indexOf(g) >= 0; });
-    if (v.cats) Object.keys(d.cats).forEach(function(k){ if (v.cats[k] === false) d.cats[k] = false; }); if (v.low === true) d.low = true; }
+  // 2026-12-11 사용자 '고쳐'("지도필터랑 공고필터랑 다른근거. 근데도 지도필터 가져오기가 있는 근거"): 11.05에 따로 둔 이유(지도 필터가 공고를 숨김)는 11.26 '조건 밖' 접기로 사라졌고,
+  // 공고는 두 필터를 다 통과해야 보여 공고 필터 값(월부담 90만 등)이 안 먹었음 → 평형·월부담·구 = 지도 필터 값 그대로(잠깐 끄기 중엔 기본값)
+  if (!FOFF) { var pa = selArr(PY_SEL); if (pa.length) d.pys = pa; if (BURD.max) d.burd = BURD.max; d.unk = !!BURD.unk; d.gu = !GU_ON.length ? [] : (GU_ON[0] === '-' ? ['-'] : GU_ON.filter(function(g){ return GU25.indexOf(g) >= 0; })); }
+  if (v && typeof v === 'object') { if (v.cats) Object.keys(d.cats).forEach(function(k){ if (v.cats[k] === false) d.cats[k] = false; }); if (v.low === true) d.low = true; }
   return d; }
+// 지도 필터 요약 — 공고 탭 필터 줄(기본값과 다른 것만: 평형·월부담·구·방·건물·세대당 주차·주차 방식·준공·단지 종류)
+function mapFilterTxt(){ if (FOFF) return []; var t = [], on = function(K, O){ return K.filter(function(k){ return O[k.k]; }); };
+  if (!selAll()) t.push(pyChipTxt(PY_SEL));
+  if (BURD.min || BURD.max) t.push('월부담 ' + burdTxt(BURD.min, BURD.max) + (BURD.unk ? '(모름 포함)' : ''));
+  if (GU_ON.length) t.push(guDesc(4));
+  var rm = on(RM_KINDS, RM_ON); if (rm.length < RM_KINDS.length) t.push('방 ' + (rm.length ? rm.map(function(k){ return RM_SHORT[k.k]; }).join('·') + '만' : '전부 뺌'));
+  var bt = on(BT_KINDS, BT_ON); if (bt.length < BT_KINDS.length) t.push('건물 ' + (bt.length ? bt.map(function(k){ return k.name; }).join('·') + '만' : '전부 뺌'));
+  var pk = on(PK_KINDS, PK_ON); if (pk.length < PK_KINDS.length) t.push('세대당 주차 ' + (pk.length ? pk.map(function(k){ return PK_SHORT[k.k]; }).join('·') + '만' : '전부 뺌'));
+  var pm = on(PKM_KINDS, PKM_ON); if (pm.length < PKM_KINDS.length) t.push('주차 방식 ' + (pm.length ? pm.map(function(k){ return PKM_SHORT[k.k]; }).join('·') : '전부 뺌'));
+  if (BUILT.max) t.push('준공 ' + BUILT.max + '년차 이내');
+  var cOff = Array.prototype.filter.call(document.querySelectorAll('.nmbar input[data-cat]'), function(c){ return !c.checked && c.dataset.cat !== 'na'; }).length; if (cOff) t.push('단지 종류 ' + cOff + '개 뺌');
+  return t; }
 function nfSet(o){ delete o.py; PREF.set('nf', o); if (window.renderNoticePanel) window.renderNoticePanel(); }
 function nfPyAll(nf){ return nf.pys.length >= 3; }
 function nfCatOf(prog){ return prog === 'misp' ? 'mi' : (NF_CATS.some(function(x){ return x[0] === prog; }) ? prog : ''); }
@@ -4111,7 +4134,9 @@ function noticeListHtml(){
   var pOf = function(x){ var st = x.st || {}, pd = (st.pd && st.pd.txt) || '', mk = planMarker(x.id), sub = hesc(x.src + ' 공급계획' + (x.hh ? ' · ' + x.hh + '호' : ''));
     if (x.prog === 'yapub') { var w = nwWhy('yapub', [], null); if (w.tone) sub += ' · <span class="n2-vl sm t-' + w.tone + '">' + w.lab + '</span>' + hesc(w.why); }
     return { st: 'plan', id: mk ? x.id : '', when: '공고 전 · 계획 ' + pd.replace(/^\d{4}년 /, '') + (st.od ? '(늦어짐)' : ''), title: planTitle(x), url: x.url, urlTxt: '공급계획', sub: sub }; };
-  var pNf = function(x){ var rs = [], c = nfCatOf(x.prog), mk = planMarker(x.id); if (c && NF.cats[c] === false) rs.push({ k: 'cats', ev: '이 공고 종류 = ' + nfCatName(c) }); if (ready && mk && mk.__p.cat !== 'na' && !nfMsOk(mk, NF)) nfMsFails(mk, NF).forEach(function(f){ rs.push({ k: f.k, ev: mk.__p.name + ': ' + f.ev }); }); return rs; };
+  var pNf = function(x){ var rs = [], c = nfCatOf(x.prog), mk = planMarker(x.id); if (c && NF.cats[c] === false) rs.push({ k: 'cats', ev: '이 공고 종류 = ' + nfCatName(c) }); if (ready && mk && mk.__p.cat !== 'na' && !nfMsOk(mk, NF)) nfMsFails(mk, NF).forEach(function(f){ rs.push({ k: f.k, ev: mk.__p.name + ': ' + f.ev }); });
+    if (ready && !FOFF && mk && mk.__p.cat !== 'na' && mk.__ok === false && !rs.length) rs.push({ k: 'map', ev: mk.__p.name + ': ' + ((mk.__mw || []).join(' · ') || '지도 필터 밖') });   // 필터 하나(2026-12-11)
+    return rs; };
   var pIn = [], pHid = []; ps.filter(planOk).forEach(function(x){ var o = pOf(x), r = pNf(x); if (r.length) { o.nfr = r; o.nfx = r.map(function(y){ return y.ev; }).join(' · '); pHid.push(o); } else pIn.push(o); }); var pOut = ps.filter(function(x){ return !planOk(x); }).map(pOf);
   // 카드 → 지도 '공고 보기'에 쓸 단지 묶음(카드의 '지도에서 n곳'과 같은 단지 · 공고 필터에 다 걸린 공고는 내 조건 단지 전부)
   var SETS = {}, rec = function(o){ if (!o || !o.id) return; var src = (o.ms && o.ms.length) ? o.ms : (o.mine || []), ids = {}; src.forEach(function(m){ if (m.__p && m.__p.__mkid) ids[m.__p.__mkid] = 1; }); SETS[o.id] = { title: o.title, ids: ids }; };
@@ -4131,28 +4156,26 @@ function noticeListHtml(){
   var mapWhyAll = function(o){ if (!ready || FOFF) return ''; var mks = (o.ms && o.ms.length) ? o.ms : ((o.mine && o.mine.length) ? o.mine : (o.all || [])), best = null;
     mks.forEach(function(m){ var y = m.__mw || []; if (!best || y.length < best.y.length) best = { m: m, y: y }; });   // __mw = 지도 실제 필터로 걸린 항목(renderNoticePanel 이 '내 조건' 계산 전에 적음)
     return best ? (best.y.length ? (mks.length > 1 ? '단지 ' + mks.length + '곳 중 가장 덜 걸린 ' + best.m.__p.name + ': ' : '') + best.y.join(' · ') : '통과') : ''; };
-  var offCard = function(o){ var ks = []; (o.nfr || []).forEach(function(x){ if (ks.indexOf(x.k) < 0) ks.push(x.k); });
-    var li = (o.nfr || []).map(function(x){ return '<li><span class="nf-hk">공고 필터 · ' + hesc(chipLab[x.k] || x.k) + '</span>' + hesc(x.ev) + (x.url ? ' <a href="' + x.url + '" target="_blank" rel="noopener">출처 ↗</a>' : '') + '</li>'; }).join('');
-    var mw = mapWhyAll(o); if (mw) li += '<li><span class="nf-hk nf-hk-m">지도 필터</span>' + hesc(mw) + '</li>';
+  var NFK = { low: '기대 낮음 뺌', cats: '종류', map: '필터' };   // 평형·월부담·구 까닭은 '필터' 줄(지도 필터 기준)에 같이 나오므로 따로 안 씀(2026-12-11 하나로)
+  var offCard = function(o){
+    var li = (o.nfr || []).filter(function(x){ return NFK[x.k]; }).map(function(x){ return '<li><span class="nf-hk">' + hesc(NFK[x.k])  + '</span>' + hesc(x.ev) + (x.url ? ' <a href="' + x.url + '" target="_blank" rel="noopener">출처 ↗</a>' : '') + '</li>'; }).join('');
+    var mw = mapWhyAll(o); if (mw) li += '<li><span class="nf-hk nf-hk-m">필터</span>' + hesc(mw) + '</li>';
     var cv = cnV(o); if (cv) li += '<li><span class="nf-hk nf-hk-c">Claude 확인</span>' + hesc(cv) + '</li>';
-    var per = o.nfL && o.nfL.length > 1 ? '<details class="nf-hm"><summary>단지 ' + o.nfL.length + '곳 모두 공고 필터에 걸림 — 단지별</summary><ul>' + o.nfL.map(function(y){ return '<li><b>' + hesc(y.m.__p.name) + '</b> ' + y.f.map(function(f){ return hesc((chipLab[f.k] || f.k) + ': ' + f.ev); }).join(' · ') + '</li>'; }).join('') + '</ul></details>' : '';
+    var per = o.nfL && o.nfL.length > 1 ? '<details class="nf-hm"><summary>단지 ' + o.nfL.length + '곳 모두 필터에 걸림 — 단지별</summary><ul>' + o.nfL.map(function(y){ return '<li><b>' + hesc(y.m.__p.name) + '</b> ' + y.f.map(function(f){ return hesc((chipLab[f.k] || f.k) + ': ' + f.ev); }).join(' · ') + '</li>'; }).join('') + '</ul></details>' : '';
     return '<div class="nc n2 v2 c nf-h ' + o.st + (o.nw ? ' unseen' : '') + '"' + (o.id ? ' data-id="' + hesc(o.id) + '" role="button" tabindex="0"' : '') + (o.key ? ' data-key="' + hesc(o.key) + '"' : '') + '>' +
       '<div class="n2-hd"><span class="n2-w">' + hesc(o.when) + '</span>' + (o.nw ? '<span class="n2c new">새 알림</span>' : '') + (o.url ? '<a class="nc-link n2-doc" href="' + o.url + '" target="_blank" rel="noopener">' + (o.urlTxt || '공고문') + ' ↗</a>' : '') + '</div>' +
-      '<b class="n2-t">' + hesc(o.title) + '</b><ul class="nf-why">' + li + '</ul>' + (ks.length > 1 ? '<p class="nf-need">보려면 공고 필터 ' + ks.map(function(k){ return '\'' + hesc(chipLab[k] || k) + '\''; }).join(' · ') + ' 다 꺼야 함</p>' : '') + per + '</div>'; };
+      '<b class="n2-t">' + hesc(o.title) + '</b><ul class="nf-why">' + li + '</ul>' + per + '</div>'; };
   var offFold = function(){ var L = oHid.concat(offBy.open, sHid, offBy.soon, eHid, offBy.exp, pHid); if (!L.length) return '';
     return '<details class="n2-off"' + (window.__nfHidOpen ? ' open' : '') + '><summary>내 조건 밖 <b>' + L.length + '건</b> <small>— 공고마다 걸린 필터 항목·값</small></summary>' + L.map(offCard).join('') + '</details>'; };
+  var OFF = NFOFF || FOFF, fl = OFF ? [] : (window.__mapFT || mapFilterTxt()).concat(chips.filter(function(c){ return c[0] === 'low' || c[0] === 'cats'; }).map(function(c){ return c[1]; }));   // 필터 = 지도 필터 + 공고에만 있는 것(2026-12-11 하나로)
   var nfHtml = '<div class="nf"><div class="nf-row"><span class="nf-k">필터</span>' +
-      '<span class="nf-line' + (NFOFF ? ' dim' : '') + '">' + (chips.length ? chips.map(function(c){ return '<span class="nf-li">' + hesc(c[1]) + '</span>'; }).join(' · ') : '없음 · 내 조건 공고 전부') + '</span>' +   // 칩·숨김 수·× 대신 한 줄 글(2026-12-10 '어지럽다') — 고치는 건 '바꾸기'에서
+      '<span class="nf-line' + (OFF ? ' dim' : '') + '">' + (fl.length ? fl.map(function(t){ return '<span class="nf-li">' + hesc(t) + '</span>'; }).join(' · ') : '없음 · 내 조건 공고 전부') + '</span>' +
       '<button type="button" class="nf-tg" aria-expanded="' + (nfOpen ? 'true' : 'false') + '">' + (nfOpen ? '접기 ▴' : '바꾸기 ▾') + '</button></div>' +
-    (NFOFF ? '<p class="nf-hid nf-offnote">공고 필터 잠깐 꺼짐 — 전부 보는 중 · 저장된 필터는 그대로 <button type="button" class="nf-off" aria-pressed="true">필터 다시 켜기</button></p>' : '') +
+    (OFF ? '<p class="nf-hid nf-offnote">필터 잠깐 꺼짐(지도·공고 같이) — 전부 보는 중 · 저장된 필터는 그대로 <button type="button" class="nf-off" aria-pressed="true">필터 다시 켜기</button></p>' : '') +
     '<div class="nf-pan"' + (nfOpen ? '' : ' hidden') + '>' +
-      '<p class="nf-note">지도 필터와 따로 · 기본은 내 조건(청년·8평↑·복층 빼기, 알림과 같은 기준) 공고 전부 · 바꾸면 바로 적용</p>' +
-      '<div class="nf-s"><b>평형</b> <small class="k">구간마다 켜고 끔 · 단지 하나라도 켠 구간 형이 있으면 남김</small><div class="nf-opts">' + PY_BANDS.map(function(b){ return '<button type="button" class="nf-pyb" data-v="' + b.k + '" aria-pressed="' + (NF.pys.indexOf(b.k) >= 0 ? 'true' : 'false') + '" title="전용 ' + m2ofPy(b.lo) + '㎡ 이상' + (b.hi ? ' ' + m2ofPy(b.hi) + '㎡ 미만' : '') + '">' + b.name + '</button>'; }).join('') + '</div></div>' +
-      '<div class="nf-s"><b>종류</b><div class="nf-opts">' + NF_CATS.map(function(x){ return '<label><input type="checkbox" data-nfcat="' + x[0] + '"' + ck(NF.cats[x[0]] !== false) + '> ' + x[1] + '</label>'; }).join('') + '</div></div>' +
-      '<div class="nf-s"><b>월부담</b> <small class="k">= 월세 + 대출 이자(청년 버팀목: 보증금의 80%·연 2.5%, 공고 상관없이 같음) · 단지 하나라도 맞으면 남김</small> <button type="button" class="bt-i" data-bt="sec-burd" aria-label="월부담 설명">ⓘ</button><div class="nf-opts"><select data-nf="burd" aria-label="월부담">' + NF_BURD.map(function(v){ return '<option value="' + v + '"' + (NF.burd === v ? ' selected' : '') + '>' + (v ? v + '만 이하' : '전체') + '</option>'; }).join('') + '</select><label><input type="checkbox" data-nf="unk"' + ck(NF.unk) + '> 월부담 모름도 남김</label></div></div>' +
-      '<div class="nf-s"><b>구</b> <small class="k">단지 하나라도 고른 구에 있으면 남김</small><div class="nf-opts nf-gu">' + GU25.map(function(g){ return '<label><input type="checkbox" data-nfgu="' + g + '"' + ck(!NF.gu.length || NF.gu.indexOf(g) >= 0) + '> ' + guShort(g) + '</label>'; }).join('') + '</div><div class="nf-ft nf-ft2"><button type="button" class="nf-gu-all">구 전체</button><button type="button" class="nf-gu-none">구 전체 해제</button></div></div>' +
-      '<div class="nf-s"><b>그 밖</b><div class="nf-opts"><label><input type="checkbox" data-nf="low"' + ck(NF.low) + '> 기대 낮음 빼기 <small class="k">(지난 회차 내 순위 0호 · 예비자만)</small></label></div></div>' +
-      '<div class="nf-ft">' + (chips.length && !NFOFF ? '<button type="button" class="nf-off" aria-pressed="false">잠깐 끄기</button>' : '') + '<button type="button" class="nf-map">지도 필터 그대로 가져오기</button><button type="button" class="nf-reset">초기화</button></div>' +
+      '<p class="nf-note">공고 탭은 <b>지도 필터를 그대로</b> 씀(2026-12-11 공고 필터를 합침) — 평형·월부담·구·방·건물·주차는 지도 필터에서 바꾸면 여기도 바뀜. 걸린 공고는 목록 아래 \'내 조건 밖\'에 걸린 항목·값과 함께.</p>' +
+      '<div class="nf-s"><b>공고에만</b><div class="nf-opts"><label><input type="checkbox" data-nf="low"' + ck(nfGet().low) + '> 기대 낮음 빼기 <small class="k">(지난 회차 내 순위 0호 · 예비자만)</small></label></div></div>' +
+      '<div class="nf-ft"><button type="button" class="n2-flt">지도 필터 바꾸기 →</button>' + (fl.length && !OFF ? '<button type="button" class="nf-off" aria-pressed="false">잠깐 끄기</button>' : '') + '</div>' +
     '</div></div>';
   // 맨 위 '지금 할 일': 지금 신청할 것 → 다음 볼 것(볼 만함 먼저) — 판단 한 줄 그대로
   // Claude가 공고문을 보고 '조건 밖'이라 한 공고는 맨 위 '지금 할 일'에서 뺌(카드는 판단과 같이 그대로) · 판단 줄도 Claude 판단을 먼저 (2026-11-05)
@@ -4191,24 +4214,24 @@ function noticeListHtml(){
     (restN ? '<details class="n2-more"><summary>그 밖 ' + restN + '건 <small>' + restParts.map(function(x){ return x[1]; }).join(' · ') + '</small></summary>' + restParts.map(function(x){ return '<div class="n2-sub">' + x[0] + ' <span>' + x[2].length + '</span></div>' + x[2].join(''); }).join('') + '</details>' : '') +
     (visNewN ? '<p class="nl-foot"><button type="button" class="al-all">🔔 새 알림 공고 모두 확인</button></p>' : '') +
     '<details class="n2-help"><summary>ⓘ 판단은 어떻게?</summary><p class="src">카드 굵은 한 줄 = 지난 회차의 실제 숫자(SH 경쟁률 PDF). 행복주택·국민임대는 내 조건 단지 중 <b>지난 경쟁률이 가장 낮은 곳</b>과 내가 1순위인 곳 수, \'먼저 볼 곳\' = 지난 경쟁률 낮은 순. <b>기대 낮음</b> = 지난 회차를 순위 순으로 나눠 보면 내 순위(3순위)까지 내려온 집이 0호(청년안심 공공·청년 매입임대), 또는 전부 예비자 모집. 지난 결과가 없는 새 공고·민간임대·LH는 \'자료 없음\'. 내 순위는 본인 소득·자산만 봄(부모를 보는 순위는 뺌). 카드의 \'근거\'를 누르면 공고문 쪽수·PDF 출처. <b>조건 밖</b> = Claude가 공고문을 보고 조건 밖이라 한 공고 + 단지가 모두 지도 필터(구·방 구조·건물 종류·주차·월부담) 밖인 공고 — 공고 필터에 걸린 공고와 함께 목록 아래 \'내 조건 밖 n건\' 한 곳에 모음(공고마다 걸린 필터 항목·값과 Claude 확인 한 줄).</p>' +
-    '<p class="src">목록은 SH(행복·국민·매입임대)·서울시 청년안심·LH 공고를 접수 상태로 묶고, <b>지도 필터와 따로</b> — 내 조건(청년·8평↑·복층 빼기, 알림과 같은 기준)에 맞는 공고를 전부 보이고, 단지 수·월부담·먼저 볼 곳도 내 조건 단지로 셈. 지도 필터(평형 9·10평·월부담·구·건물 종류·주차·준공)는 지도 화면에만. 대신 <b>공고 필터</b>(평형 구간·종류·월부담·구·기대 낮음)가 따로 있고, 목록 아래 <b>내 조건 밖</b>을 열면 공고마다 걸린 필터와 근거(단지 월부담 = 월세 + 버팀목 대출 이자 셈 · 단지 구 · 평형 분류 까닭 · 기대 낮음은 지난 회차 숫자와 출처 PDF) — 단지가 여럿이면 가장 적게 걸린 단지 기준(그 칩만 끄면 보임), 단지별 전부는 \'단지별\'. <b>Claude가 정리한 공고만 보임</b> — 게시판에서 자동으로 잡힌 공고는 매일 17:30 Claude가 공고문을 확인한 뒤에야 여기·지도에 나옴(알림도 그 정리 요약 하나만). <b>Claude 확인</b> 줄 = 매일 17:30 Claude가 그날 알림 간 공고의 공고문을 열어 본 것(접수 기간·대상·면적·금액 → 한 줄 판단, 개인 정보는 안 올림). 공고·먼저 볼 곳을 누르면 지도가 <b>\'공고 보기\'</b>로 바뀌어 그 공고 단지 중 지도 필터 안인 곳만 보여 줌(전부 밖이면 위치만 검은 \'필터 밖\'으로 · 위 띠의 \'보기\'로 밖인 곳도 켬 · \'× 끝\'로 끝내면 지도 필터·보던 자리로). 다음 공고(예상·공급계획) 중 내 조건 단지가 지도에 없는 것은 \'그 밖\'. \'다음 공고\'의 예상 = 지난해 같은 공고 날짜로 짐작(기관 발표 아님), 공고 전 = SH·LH가 미리 발표한 공급계획. 🔔 새 알림 = 알림을 켠 뒤 새로 올라와 알림을 보낸 공고(카드를 누르면 확인). 카드를 누르면 지도에서 그 공고 단지만(목록 위 ✕로 해제), \'먼저 볼 곳\'을 누르면 그 단지 상세.</p>' +
+    '<p class="src">목록은 SH(행복·국민·매입임대)·서울시 청년안심·LH 공고를 접수 상태로 묶고, <b>필터는 지도 필터 하나</b>(평형·월부담·구·방·건물·주차·준공 — 2026-12-11 공고 필터를 합침, 공고에만 \'기대 낮음 뺌\'), 내 조건(청년·8평↑·복층 빼기, 알림과 같은 기준) 공고 중 필터에 걸린 것은 목록 아래 <b>내 조건 밖</b> — 열면 공고마다 걸린 항목·값·기준과 근거(단지 월부담 = 월세 + 버팀목 대출 이자 셈 · 단지 구 · 평형 분류 까닭 · 기대 낮음은 지난 회차 숫자와 출처 PDF) — 단지가 여럿이면 가장 적게 걸린 단지 기준(그 필터만 풀면 보임), 단지별 전부는 \'단지별\'. <b>Claude가 정리한 공고만 보임</b> — 게시판에서 자동으로 잡힌 공고는 매일 17:30 Claude가 공고문을 확인한 뒤에야 여기·지도에 나옴(알림도 그 정리 요약 하나만). <b>Claude 확인</b> 줄 = 매일 17:30 Claude가 그날 알림 간 공고의 공고문을 열어 본 것(접수 기간·대상·면적·금액 → 한 줄 판단, 개인 정보는 안 올림). 공고·먼저 볼 곳을 누르면 지도가 <b>\'공고 보기\'</b>로 바뀌어 그 공고 단지 중 지도 필터 안인 곳만 보여 줌(전부 밖이면 위치만 검은 \'필터 밖\'으로 · 위 띠의 \'보기\'로 밖인 곳도 켬 · \'× 끝\'로 끝내면 지도 필터·보던 자리로). 다음 공고(예상·공급계획) 중 내 조건 단지가 지도에 없는 것은 \'그 밖\'. \'다음 공고\'의 예상 = 지난해 같은 공고 날짜로 짐작(기관 발표 아님), 공고 전 = SH·LH가 미리 발표한 공급계획. 🔔 새 알림 = 알림을 켠 뒤 새로 올라와 알림을 보낸 공고(카드를 누르면 확인). 카드를 누르면 지도에서 그 공고 단지만(목록 위 ✕로 해제), \'먼저 볼 곳\'을 누르면 그 단지 상세.</p>' +
     (outN ? '<p class="src">내 조건 밖 공고 ' + outN + '건은 뺌 — 지도에 올라간 단지가 전부 \'해당 없음\'(청년 자격 형이 ' + belowTxt() + '뿐 등)인 공고</p>' : '') + '</details>';
 }
 // 지도 필터에 걸린 항목 — 지도 화면의 실제 필터(평형 구간 포함) 기준. 공고 목록은 '내 조건(8평↑)'으로 다시 셈하므로 그리기 전에 단지마다 적어 둠(2026-12-10 '내 조건 밖' 카드)
-function mapWhyOf(p){ var r = [];
-  if (p.cat === 'na') { var m = String(p.na || '').match(/\(([^()]*㎡[^()]*평)\)뿐/); r.push('평형 ' + (m ? m[1].replace(/^.*·\s*/, '') : '기준 미만') + '(' + selLabel() + ' 아님)'); }
-  if (!guOk(p)) r.push('구 ' + guShort(guOf(p) || '?'));
-  if (!rmOk(p)) r.push('방 ' + rmKinds(p).map(function(k){ return RM_SHORT[k] || k; }).join('·'));
-  if (!btOk(p)) r.push('건물 ' + btLabel(p));
-  if (!pkLvOk(p)) { var pr = pkOf(p); r.push('세대당 주차 ' + (pr ? pkNum(pr.per) + '대' : '모름')); }
-  if (!pkmOk(p)) r.push('주차 ' + PKM_SHORT[pkmLevel(p)]);
-  if (!burdOk(p)) { var bv = burdOf(p); r.push('월부담 ' + (bv == null ? '모름' : bv + '만')); }
-  if (!builtOk(p)) r.push('준공 연도');
+function mapWhyOf(p){ var r = [], on = function(K, O){ return K.filter(function(k){ return O[k.k]; }); };
+  if (p.cat === 'na') { var m = String(p.na || '').match(/\(([^()]*㎡[^()]*평)\)뿐/); r.push('평형 ' + (m ? m[1].replace(/^.*·\s*/, '') : '기준 미만') + '(' + selLabel() + '만)'); }
+  if (!guOk(p)) r.push('구 ' + guShort(guOf(p) || '?') + '(' + (GU_ON[0] === '-' ? '고른 구 없음' : '고른 ' + GU_ON.length + '개 밖') + ')');
+  if (!rmOk(p)) r.push('방 ' + rmKinds(p).map(function(k){ return RM_SHORT[k] || k; }).join('·') + '(' + on(RM_KINDS, RM_ON).map(function(k){ return RM_SHORT[k.k]; }).join('·') + '만)');
+  if (!btOk(p)) r.push('건물 ' + btLabel(p) + '(' + on(BT_KINDS, BT_ON).map(function(k){ return k.name; }).join('·') + '만)');
+  if (!pkLvOk(p)) { var pr = pkOf(p); r.push('세대당 주차 ' + (pr ? pkNum(pr.per) + '대' : '모름') + '(' + on(PK_KINDS, PK_ON).map(function(k){ return PK_SHORT[k.k]; }).join('·') + '만)'); }
+  if (!pkmOk(p)) r.push('주차 ' + PKM_SHORT[pkmLevel(p)] + '(' + on(PKM_KINDS, PKM_ON).map(function(k){ return PKM_SHORT[k.k]; }).join('·') + ')');
+  if (!burdOk(p)) { var bv = burdOf(p); r.push('월부담 ' + (bv == null ? '모름(모름 뺌)' : bv + '만(' + burdTxt(BURD.min, BURD.max) + ')')); }
+  if (!builtOk(p)) r.push('준공 연도(' + BUILT.max + '년차 이내)');
   return r; }
 window.renderNoticePanel = function(){
   var html = null;   // 한 번만 계산해 두 상자(지도 사이드바 '공고' 탭 · 공고 화면)에 — '먼저 볼 곳' 번호(__nwPicks)도 둘이 같게
   ['nm-notices', 'alerts-list'].forEach(function(bid){ var box = document.getElementById(bid); if (!box) return; var cal = bid === 'alerts-list';
-    if (html === null) { (window.nmMarkers || []).forEach(function(mk){ try { mk.__mw = mapWhyOf(mk.__p); } catch (e) { mk.__mw = null; } }); var nf0 = NFOFF ? nfDef() : nfGet(); (window.nmMarkers || []).forEach(function(mk){ mk.__nfPy = true; mk.__nfPyWhy = ''; }); if (!nfPyAll(nf0)) withMyCond(function(){ (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; mk.__nfPy = p.cat !== 'na'; mk.__nfPyWhy = mk.__nfPy ? '' : String(p.na || ''); }); }, selOfArr(nf0.pys)); html = withMyCond(noticeListHtml); }
+    if (html === null) { (window.nmMarkers || []).forEach(function(mk){ try { mk.__mw = mapWhyOf(mk.__p); } catch (e) { mk.__mw = null; } }); try { window.__mapFT = mapFilterTxt(); } catch (e) { window.__mapFT = null; }   /* 지도 필터 요약도 '내 조건' 계산(평형 선택을 잠깐 바꿈) 밖에서 */ var nf0 = NFOFF ? nfDef() : nfGet(); (window.nmMarkers || []).forEach(function(mk){ mk.__nfPy = true; mk.__nfPyWhy = ''; }); if (!nfPyAll(nf0)) withMyCond(function(){ (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; mk.__nfPy = p.cat !== 'na'; mk.__nfPyWhy = mk.__nfPy ? '' : String(p.na || ''); }); }, selOfArr(nf0.pys)); html = withMyCond(noticeListHtml); }
     box.innerHTML = html;
     if (bid === 'nm-notices' && window.__nbScr && box.clientHeight) box.scrollTop = window.__nbScr;   // 다시 그려도 옆 칸 공고 탭 보던 자리
     box.querySelectorAll('.n2-tg').forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); var c = b.closest('.nc'); if (c) ncToggle(c); }); });
@@ -4216,19 +4239,12 @@ window.renderNoticePanel = function(){
     var nfB = box.querySelector('.nf'); if (nfB) {
       var stop = function(e){ e.stopPropagation(); };
       var tg = nfB.querySelector('.nf-tg'); if (tg) tg.onclick = function(e){ stop(e); window.__nfOpen = !window.__nfOpen; window.renderNoticePanel(); };
-      var nfo = nfB.querySelector('.nf-off'); if (nfo) nfo.onclick = function(e){ stop(e); NFOFF = !NFOFF; window.renderNoticePanel(); };   // 공고 필터 잠깐 끄기(저장 안 함)
+      var nfo = nfB.querySelector('.nf-off'); if (nfo) nfo.onclick = function(e){ stop(e); var off = !(NFOFF || FOFF); NFOFF = off; if (window.mapFoff) window.mapFoff(off); window.renderNoticePanel(); };   // 잠깐 끄기 = 지도·공고 같이(필터 하나, 2026-12-11)   // 공고 필터 잠깐 끄기(저장 안 함)
       ['click', 'change'].forEach(function(ev){ nfB.addEventListener(ev, function(e){ if (NFOFF && e.target.closest('.nf-x,.nf-tg,.nf-pan input,.nf-pan select,.nf-pan button')) NFOFF = false; }, true); });   // 꺼 둔 채 필터를 바꾸면 먼저 원래대로
       nfB.querySelectorAll('.nf-x').forEach(function(b){ b.onclick = function(e){ stop(e); var o = nfGet(), d = nfDef(), k = b.dataset.nfx; o[k] = d[k]; if (k === 'burd') o.unk = true; nfSet(o); }; });
       nfB.querySelectorAll('.nf-pyb').forEach(function(b){ b.onclick = function(e){ stop(e); var o = nfGet(), v = +b.dataset.v, i = o.pys.indexOf(v); if (i >= 0) { if (o.pys.length === 1) return; o.pys.splice(i, 1); } else o.pys.push(v); o.pys.sort(function(a, c){ return a - c; }); nfSet(o); }; });   // 구간마다 켜고 끔 · 마지막 하나는 못 끔
       var hl = nfB.querySelector('.nf-hl'); if (hl) hl.addEventListener('toggle', function(){ window.__nfHidOpen = hl.open; });
-      var nfRd = function(){ var o = nfGet();
-        nfB.querySelectorAll('input[data-nfcat]').forEach(function(c){ o.cats[c.dataset.nfcat] = c.checked; });
-        var gs = Array.prototype.filter.call(nfB.querySelectorAll('input[data-nfgu]'), function(c){ return c.checked; }).map(function(c){ return c.dataset.nfgu; });
-        o.gu = gs.length === GU25.length ? [] : (gs.length ? gs : ['-']);
-        var bs = nfB.querySelector('select[data-nf="burd"]'); if (bs) o.burd = +bs.value || 0;
-        var un = nfB.querySelector('input[data-nf="unk"]'); if (un) o.unk = un.checked;
-        var lw = nfB.querySelector('input[data-nf="low"]'); if (lw) o.low = lw.checked;
-        return o; };
+      var nfRd = function(){ var o = nfGet(), lw = nfB.querySelector('input[data-nf="low"]'); if (lw) o.low = lw.checked; return { cats: o.cats, low: o.low }; };   // 2026-12-11: 공고에만 있는 것만 저장(평형·월부담·구는 지도 필터)
       nfB.querySelectorAll('.nf-pan input, .nf-pan select').forEach(function(c){ c.addEventListener('click', stop); c.addEventListener('change', function(e){ stop(e); nfSet(nfRd()); }); });
       var ga = nfB.querySelector('.nf-gu-all'); if (ga) ga.onclick = function(e){ stop(e); var o = nfGet(); o.gu = []; nfSet(o); };
       var gn = nfB.querySelector('.nf-gu-none'); if (gn) gn.onclick = function(e){ stop(e); var o = nfGet(); o.gu = ['-']; nfSet(o); };
