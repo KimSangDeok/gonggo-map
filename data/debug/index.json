@@ -2,16 +2,37 @@
  {
   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListAptBrndAhfInf.do",
   "post": "aptBrndCd=P114400011&sbdLgoNo=P11440",
-  "error": "NameError(\"name 'hdr' is not defined\")"
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "text/plain",
+  "bytes": 961,
+  "head": "7b226c697374223a5b7b2263",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListAptBrndAhfInf_do_2d7569.html",
+  "resp_headers": {}
  },
  {
   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListLatLtd.do",
   "post": "aptBrndCd=P114400011&sbdLgoNo=P11440",
-  "error": "NameError(\"name 'hdr' is not defined\")"
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "text/plain",
+  "bytes": 188,
+  "head": "5b7b22646e67487341646d4e",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListLatLtd_do_307709.html",
+  "resp_headers": {}
  },
  {
   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListAptBrndAhfInf.do",
   "post": "aptBrndCd=P112300019&sbdLgoNo=P11230",
-  "error": "NameError(\"name 'hdr' is not defined\")"
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "text/plain",
+  "bytes": 869,
+  "head": "7b226c697374223a5b7b2263",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListAptBrndAhfInf_do_c667c8.html",
+  "resp_headers": {}
  }
 ]
