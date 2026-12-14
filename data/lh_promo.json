@@ -1141,8 +1141,146 @@
      "h": 1556
     }
    ]
+  },
+  "63444246": {
+   "kind": "평면도",
+   "name": "평면도_트리지움.pdf",
+   "n": 8,
+   "pages": [
+    {
+     "u": "data/lh_promo/63444246_1.jpg",
+     "th": "data/lh_promo/63444246_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/63444246_2.jpg",
+     "th": "data/lh_promo/63444246_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/63444246_3.jpg",
+     "th": "data/lh_promo/63444246_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "69666604": {
+   "kind": "기타",
+   "name": "주택사진_트리지움.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/69666604_1.jpg",
+     "th": "data/lh_promo/69666604_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/69666604_2.jpg",
+     "th": "data/lh_promo/69666604_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "55572371": {
+   "kind": "호실사진",
+   "name": "중랑구망우동위성힐하우스_주택사진.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/55572371_1.jpg",
+     "th": "data/lh_promo/55572371_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/55572371_2.jpg",
+     "th": "data/lh_promo/55572371_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "43564313": {
+   "kind": "기타",
+   "name": "중랑위성힐하우스B동(청년)_평면도.pdf",
+   "n": 5,
+   "pages": [
+    {
+     "u": "data/lh_promo/43564313_1.jpg",
+     "th": "data/lh_promo/43564313_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/43564313_2.jpg",
+     "th": "data/lh_promo/43564313_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/43564313_3.jpg",
+     "th": "data/lh_promo/43564313_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/43564313_4.jpg",
+     "th": "data/lh_promo/43564313_4_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "52378864": {
+   "kind": "평면도",
+   "name": "중랑구위성힐하우스_평면도.pdf",
+   "n": 5,
+   "pages": [
+    {
+     "u": "data/lh_promo/52378864_1.jpg",
+     "th": "data/lh_promo/52378864_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/52378864_2.jpg",
+     "th": "data/lh_promo/52378864_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/52378864_3.jpg",
+     "th": "data/lh_promo/52378864_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "52386825": {
+   "kind": "기타",
+   "name": "중랑구위성힐하우스A동.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/52386825_1.jpg",
+     "th": "data/lh_promo/52386825_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/52386825_2.jpg",
+     "th": "data/lh_promo/52386825_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
   }
  },
- "updated": "2026-12-14 23:17 KST",
+ "updated": "2026-12-14 23:24 KST",
  "note": "LH 매입임대 공고 홍보물(호실사진·평면도 PDF)을 쪽마다 JPG 로 — tools/lh_promo.py"
 }
