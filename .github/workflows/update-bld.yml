@@ -26,7 +26,7 @@ jobs:
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
-          git add -A data/debug; [ -f data/parking.json ] && git add data/parking.json; [ -f data/bldtype.json ] && git add data/bldtype.json
+          git add -A data/debug; for f in data/parking.json data/bldtype.json data/bld_geo.json data/bjd_seoul.json; do [ -f $f ] && git add $f; done
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: 건축물대장 수집 $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null; sleep 15; done

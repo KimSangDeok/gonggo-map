@@ -43,10 +43,27 @@ def kw_of(addr):
     return a, '?', ''
 
 
+GEO_F = os.path.join(DATA, 'bld_geo.json')   # 주소 검색 결과 캐시(같은 주소를 매번 다시 묻지 않게)
+GEO = json.load(open(GEO_F, encoding='utf-8')) if os.path.exists(GEO_F) else {}
+
+
 def juso(s, kw):
+    if kw in GEO: return GEO[kw]
+    last = None
+    for wait in (0, 8, 25):
+        time.sleep(wait)
+        try:
+            res = _juso(s, kw)
+            GEO[kw] = [{k: x.get(k) for k in ('admCd', 'lndnMaSn', 'lndnSbSn', 'mtYn', 'bdMaSn', 'bdSbSn', 'schKorJibunNm', 'schKorRoadNm', 'bdNm')} for x in res]
+            return GEO[kw]
+        except Exception as e: last = e
+    raise last
+
+
+def _juso(s, kw):
     body = {'keyword': kw, 'strSearchType': 'HSTRY', 'strFirstSort': 'none', 'strAblYn': 'N', 'strAotYn': 'N', 'strSynnYn': None, 'strHstryYn': 'Y',
             'reqFrom': 'RN_SEARCH_KOR_MAP', 'checkMoblieYn': 'N', 'strFunctionName': 'Y', 'pageTotal': None, 'pageable': {'page': 0, 'size': 10}}
-    r = s.post(JUSO, json=body, timeout=30, headers={'Referer': 'https://www.juso.go.kr/map', 'Origin': 'https://www.juso.go.kr', 'Accept': 'application/json, text/plain, */*'})
+    r = s.post(JUSO, json=body, timeout=(12, 30), headers={'Referer': 'https://www.juso.go.kr/map', 'Origin': 'https://www.juso.go.kr', 'Accept': 'application/json, text/plain, */*'})
     r.raise_for_status()
     return ((r.json() or {}).get('results') or {}).get('content') or []
 
@@ -65,6 +82,35 @@ def pnu_of(x):
     if not x or not x.get('admCd') or x.get('lndnMaSn') is None: return None
     mt = '2' if str(x.get('mtYn') or '') in ('1', '산', 'Y') else '1'
     return f"{x['admCd']}{mt}{int(x['lndnMaSn']):04d}{int(x.get('lndnSbSn') or 0):04d}"
+
+
+BJD_F = os.path.join(DATA, 'bjd_seoul.json')   # 서울 법정동코드(구·동 이름 → 10자리) — kras 지번 검색 화면의 구·동 목록에서 한 번 받아 둠
+
+
+def bjd_table(s):
+    if os.path.exists(BJD_F):
+        j = json.load(open(BJD_F, encoding='utf-8'))
+        if j.get('dong'): return j['dong']
+    url = 'https://kras.seoul.go.kr/land_info/common/landCode.do?service=selectLandCodeComboBox&searchKey={}&code={}'
+    opts = lambda h: [(v, re.sub(r'\s+', '', html.unescape(n))) for v, n in re.findall(r'<option[^>]*value="?(\d+)"?[^>]*>([^<]+)</option>', h)]
+    r = s.post(url.format('11', '0'), timeout=30, headers={'Referer': KRAS}); r.encoding = 'euc-kr'
+    gus = opts(r.text); dong = {}
+    for gv, gn in gus:
+        time.sleep(0.5); r = s.post(url.format(gv, '1'), timeout=30, headers={'Referer': KRAS}); r.encoding = 'euc-kr'
+        for dv, dn in opts(r.text):
+            code = dv if len(dv) == 10 else (gv + dv)[-10:] if len(gv + dv) >= 10 else (gv.ljust(5, '0')[:5] + dv.rjust(5, '0'))
+            dong[gn + ' ' + dn] = code
+    json.dump({'updated': today(), 'source': 'kras.seoul.go.kr 지번 검색 화면 구·동 목록(landCode.do)', 'gu': gus, 'dong': dong}, open(BJD_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return dong
+
+
+def jibun_of(addr):
+    """주소에 든 지번: '(성내동 404-10)' 또는 '서울 성동구 마장동 783-5' → (구, 동, 산여부, 본번, 부번)"""
+    a = re.sub(r'\s+', ' ', str(addr or ''))
+    g = re.search(r'(\S+구)\s', a); g = g.group(1) if g else ''
+    m = re.search(r'\((\S+?(?:동\d*가?|가))\s*(산\s*)?(\d+)(?:-(\d+))?\s*(?:번지)?\)', a) or re.search(r'\S+구\s+(\S+?(?:동\d*가?|가))\s*(산\s*)?(\d+)(?:-(\d+))?(?:\s|$)', a)
+    if not (g and m): return None
+    return g, m.group(1), bool(m.group(2)), int(m.group(3)), int(m.group(4) or 0)
 
 
 # ---------- 서울시 부동산 통합열람(kras) ----------
@@ -107,6 +153,9 @@ def kras_title(s, pnu, row):
     r = s.post(url, timeout=40, headers={'Referer': KRAS, 'X-Requested-With': 'XMLHttpRequest'}); r.encoding = 'euc-kr'; return r.text
 
 
+HOUSING = re.compile(r'주택|아파트|오피스텔|기숙사|도시형')
+
+
 def flat(h):
     h = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', h, flags=re.S)
     t = html.unescape(re.sub(r'<[^>]+>', ' | ', h)); t = re.sub(r'\s*\|\s*(?:\|\s*)+', ' | ', t); return re.sub(r'\s+', ' ', t)
@@ -127,13 +176,11 @@ def parse_title(h):
     m = re.search(r'주용도 \| (.*?) \| 주구조', t); o['use'] = m.group(1).strip() if m else ''
     m = re.search(r'명칭 및 번호 \| (.*?) \| 건축면적', t); o['nm'] = m.group(1).strip() if m and '|' not in m.group(1) else ''
     m = re.search(r'사용승인일자 \| ([\d.]+)', t); o['appr'] = m.group(1).strip('.') if m else ''
-    o['floors'] = [u.strip() for u in re.findall(r'지상\(주\) \| [^|]+ \| [^|]+ \| ([^|]+) \| [\d.,]+', t)]
+    o['floors'] = [u.strip() for u in re.findall(r'(?:지상|지하|옥탑)\([^)]*\) \| [^|]+ \| [^|]+ \| ([^|]+) \| [\d.,]+', t)]
+    o['units_fl'] = sum(int(x) for f in o['floors'] if HOUSING.search(f) for x in re.findall(r'(\d+)\s*(?:실|세대|호|가구)\s*\)', f)[-1:])
     m = re.search(r'승강기 \| 승용 \| ([\d,]*) \| 대 \| 비상용 \| ([\d,]*) \| 대', t)
     if m: o['lift'] = (num(m.group(1)) or 0) + (num(m.group(2)) or 0)
     return o
-
-
-HOUSING = re.compile(r'주택|아파트|오피스텔|기숙사|도시형')
 
 
 def bt_from_text(s):
@@ -145,12 +192,18 @@ def bt_from_text(s):
     return t
 
 
-def lookup(s, csrf, addr):
-    kw, how, n = kw_of(addr)
-    if how == '?': return None, f'주소 모양을 못 읽음: {addr}'
-    res = juso(s, kw); time.sleep(0.6)
-    x = pick(res, how, n); pnu = pnu_of(x)
-    if not pnu: return None, f'주소정보누리집에서 "{kw}"를 못 찾음(결과 {len(res)}건)'
+def lookup(s, csrf, addr, bjd=None):
+    pnu, x = None, {}
+    jb = jibun_of(addr)
+    if jb and bjd:
+        code = bjd.get(jb[0] + ' ' + jb[1])
+        if code: pnu = f"{code}{'2' if jb[2] else '1'}{jb[3]:04d}{jb[4]:04d}"; x = {'schKorJibunNm': f'서울특별시 {jb[0]} {jb[1]} {"산 " if jb[2] else ""}{jb[3]}' + (f'-{jb[4]}' if jb[4] else '')}
+    if not pnu:
+        kw, how, n = kw_of(addr)
+        if how == '?': return None, f'주소 모양을 못 읽음: {addr}'
+        res = juso(s, kw); time.sleep(0.6)
+        x = pick(res, how, n) or {}; pnu = pnu_of(x)
+        if not pnu: return None, f'주소정보누리집에서 "{kw}"를 못 찾음(결과 {len(res)}건)'
     rows = parse_list(kras_list(s, csrf, pnu)); time.sleep(1.0)
     if not rows: return None, f'건축물대장 목록 없음(PNU {pnu}, {x.get("schKorJibunNm", "").strip()})'
     recap = [r for r in rows if r['kind'] == '1']; titles = [r for r in rows if r['kind'] != '1']
@@ -166,6 +219,7 @@ def lookup(s, csrf, addr):
     tot = {'in_m': 0, 'in_s': 0, 'out_m': 0, 'out_s': 0, 'ho': 0, 'ga': 0}
     for t in T:
         for k in tot: tot[k] += t.get(k) or 0
+        if not (t.get('ho') or t.get('ga')) and t.get('units_fl'): tot['ho'] += t['units_fl']   # 총호수 0 = 집합건물(호수는 전유부) → 층별 용도의 (N실)
     uses = [t.get('use') for t in T if t.get('use')] or [r['use'] for r in use_rows if r['use']]
     use = ' / '.join(dict.fromkeys(uses))
     t_all = tot['in_m'] + tot['in_s'] + tot['out_m'] + tot['out_s']; mech = tot['in_m'] + tot['out_m']; hh = tot['ho'] + tot['ga']
@@ -216,9 +270,12 @@ def main():
         if need_p or need_b: todo.append((k, v, need_p, need_b))
     log(f'건축물대장: 대상 {len(T)}곳 · 찾을 곳 {len(todo)}곳(한 번에 {MAX_NEW}곳까지)')
     s = sess(); csrf = kras_open(s); ok = fail = 0; d = today()
+    try: bjd = bjd_table(s)
+    except Exception as e: bjd = {}; log('법정동표 실패', repr(e)[:120])
+    log(f'법정동표 {len(bjd)}개')
     for i, (k, v, need_p, need_b) in enumerate(todo[:MAX_NEW]):
         try:
-            r, why = lookup(s, csrf, v['addr'])
+            r, why = lookup(s, csrf, v['addr'], bjd)
         except Exception as e:
             r, why = None, repr(e)[:160]
             try: csrf = kras_open(s)   # 세션이 끊겼을 수 있음
@@ -254,23 +311,25 @@ def main():
     P['auto_source'] = B['auto_source'] = '자동(tools/bld_reg.py): 주소정보누리집 검색으로 지번·법정동코드 → 서울시 부동산 통합열람(kras.seoul.go.kr) 건축물정보 총괄표제부·표제부 — auto 가 붙은 항목'
     json.dump(P, open(PJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(B, open(BJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(GEO, open(GEO_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - MAX_NEW)}')
 
 
 def probe():
+    """손으로 넣은 값(auto 없음)과 자동 값을 몇 곳 맞춰 봄 → data/debug/bld_probe.json (저장소 값은 안 바꿈)"""
     os.makedirs(DBG, exist_ok=True)
     for f in os.listdir(DBG): os.remove(os.path.join(DBG, f))
-    s = sess(); csrf = kras_open(s); out = {}
-    for pnu in ['1144010200100010013']:   # 에이크로아이트 마포(오피스텔 집합건물) — 세대·호수가 0으로 읽혀 원문을 봄
-        h = kras_list(s, csrf, pnu); open(os.path.join(DBG, f'list_{pnu}.html'), 'w', encoding='utf-8').write(h)
-        for i, r in enumerate(parse_list(h)[:3]):
-            open(os.path.join(DBG, f'title_{pnu}_{i}_{r["kind"]}.html'), 'w', encoding='utf-8').write(kras_title(s, pnu, r)); time.sleep(1)
+    s = sess(); csrf = kras_open(s); bjd = bjd_table(s); out = {'bjd_n': len(bjd), 'bjd_sample': list(bjd.items())[:5]}
     P = json.load(open(os.path.join(DATA, 'parking.json'), encoding='utf-8'))['items']; T = targets()
-    man = [k for k in T if k in P and not P[k].get('auto')][:0] + [k for k in ['ya:20000566', 'mi:서울특별시 강남구 개포로24길 13 (개포동 1216-7)', 'mi:서울특별시 강동구 고덕로 46 (암사동 462-22)'] if k in T]
-    for a in [T[k]['addr'] for k in man]:
-        try: out[a] = lookup(s, csrf, a)
-        except Exception as e: out[a] = repr(e)
+    man = [k for k in T if k in P and not P[k].get('auto')]
+    pick_ = [k for k in man if k.startswith('mi:')][:6] + [k for k in man if k.startswith('ya:')][:6] + [k for k in T if k.startswith('lhmi:')][:3]
+    for k in pick_:
+        try: r, why = lookup(s, csrf, T[k]['addr'], bjd)
+        except Exception as e: r, why = None, repr(e)[:200]
+        m = P.get(k) or {}
+        out[k] = {'hand': {x: m.get(x) for x in ('t', 'mech', 'hh', 'per', 'pnu', 'src')}, 'auto': r and {x: r.get(x) for x in ('t', 'mech', 'hh', 'pnu', 'src', 'use', 'appr')}, 'why': why}
     json.dump(out, open(os.path.join(DBG, 'bld_probe.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(GEO, open(GEO_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
