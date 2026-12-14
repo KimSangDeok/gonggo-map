@@ -185,6 +185,40 @@ def lh_detail(url):
             except Exception as e:
                 log('LH 주택목록 fail', nm, repr(e))
             break
+        if out.get('houses'):   # 2026-12-14 "공고에 홍보물 있는데 왜 사진 안 해놨어" — 모집단위마다 좌표·홍보물(호실사진·평면도 PDF)·신청건수
+            units = lh_units(html, url); out['units'] = units
+            norm = lambda a: re.sub(r'\s+', '', a or '')
+            pt, fl = {}, {}
+            for u in units:
+                for x in u['pts']: pt.setdefault(norm(x['adr']), (x, u['code']))
+                for f in u['files']: fl.setdefault(norm(f['adr']), []).append(f['sn'])
+            for h in out['houses']:
+                k = norm(h['addr'])
+                if k in pt: h['lat'], h['lng'], h['unit'] = pt[k][0]['lat'], pt[k][0]['lng'], pt[k][1]
+                if k in fl: h['promo'] = fl[k]
+    return out
+
+LH_W = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/'
+def lh_units(html, url):
+    """매입임대 공고 '공급정보' 표 → 모집단위(주택군)마다 {name, code(aptBrndCd), sgg, recruit 모집인원, applied 신청건수(수집 시각 기준),
+    pts 동호별 좌표(selectListLatLtd.do — 페이지의 '지도'), files 홍보물(selectListAptBrndAhfInf.do — 페이지의 '홍보물': 평면도·호실사진 PDF)}"""
+    rows = re.findall(r"<td>(매입[^<]*)</td>.*?ahflPop\('([^']*)','([^']*)','[^']*','([^']*)'\).*?data-th-code=\"4\">(\d*)</td>\s*<td data-th-code=\"5\">([\d,]*)</td>", html, re.S)
+    hdr = {'X-Requested-With': 'XMLHttpRequest', 'Referer': url}
+    out = []
+    for name, cnt, sgg, code, rec, app in rows:
+        u = {'name': name, 'code': code, 'sgg': sgg, 'recruit': int(rec or 0), 'applied': int((app or '0').replace(',', '') or 0), 'pts': [], 'files': []}
+        try:
+            r = S.post(LH_W + 'selectListLatLtd.do', data={'aptBrndCd': code, 'sbdLgoNo': sgg}, timeout=40, headers=hdr); r.raise_for_status()
+            for x in (r.json() or []):
+                if x.get('coaCodtXxs') and x.get('coaCodtYxs'): u['pts'].append({'adr': x.get('dngHsAdr') or '', 'lat': float(x['coaCodtXxs']), 'lng': float(x['coaCodtYxs'])})
+        except Exception as e: log('LH 단지 좌표 fail', code, repr(e))
+        if cnt and cnt != '0':
+            try:
+                r = S.post(LH_W + 'selectListAptBrndAhfInf.do', data={'aptBrndCd': code, 'sbdLgoNo': sgg}, timeout=40, headers=hdr); r.raise_for_status()
+                for x in ((r.json() or {}).get('list') or []):
+                    u['files'].append({'sn': str(x.get('cmnAhflSn') or ''), 'kind': x.get('lsSplInfUplFlDsCdNm') or '', 'name': x.get('cmnAhflNm') or '', 'adr': x.get('dngHsAdr') or ''})
+            except Exception as e: log('LH 홍보물 fail', code, repr(e))
+        out.append(u); time.sleep(0.25)
     return out
 
 LH_FILE = 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid='
@@ -331,6 +365,7 @@ def lh_notices(regions=(('11', '서울특별시'),), days=150):   # 목록 + 공
         try:
             d = lh_detail(x['url']); x['complexes'] = d['complexes']; x['sched'] = d['sched']; nc += len(d['complexes'])
             if d.get('houses'): x['houses'] = d['houses']; x['houses_src'] = d.get('houses_src', '')
+            if d.get('units'): x['units'] = d['units']
         except Exception as e:
             log('LH detail fail', x['panId'], repr(e))
         time.sleep(0.7)

@@ -34,11 +34,15 @@ jobs:
       - name: notice docs (알림 대상 공고의 공고문 사본 → data/notice_docs — Claude 요약이 공고 사이트를 안 열고 확인, 사용자 '웹사이트 허용' 창 없음)
         run: python tools/notice_docs.py
         continue-on-error: true
+      - name: LH 매입임대 홍보물 사진(호실사진·평면도 PDF → 쪽마다 JPG, data/lh_promo — 2026-12-14 '홍보물 있는데 왜 사진 안 해놨어')
+        run: python tools/lh_promo.py
+        continue-on-error: true
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
           git add data/notices.json data/lh.json data/ya.json data/rates.json data/sh_files data/alerts.json data/plans.json
           git add -A data/push; [ -d data/notice_docs ] && git add -A data/notice_docs
+          [ -d data/lh_promo ] && git add -A data/lh_promo; [ -f data/lh_promo.json ] && git add data/lh_promo.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: 공고 갱신 $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null; sleep 15; done
