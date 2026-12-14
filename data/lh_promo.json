@@ -6,24 +6,40 @@
    "n": 3,
    "pages": [
     {
-     "u": "data/lh_promo/60952932_1.jpg",
-     "th": "data/lh_promo/60952932_1_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
      "u": "data/lh_promo/60952932_2.jpg",
      "th": "data/lh_promo/60952932_2_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 2,
+     "lab": "2~5층",
+     "hit": true
     },
     {
      "u": "data/lh_promo/60952932_3.jpg",
      "th": "data/lh_promo/60952932_3_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
+    },
+    {
+     "u": "data/lh_promo/60952932_1.jpg",
+     "th": "data/lh_promo/60952932_1_t.jpg",
+     "w": 1100,
+     "h": 778,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "402"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "63428672": {
    "kind": "평면도",
@@ -31,18 +47,34 @@
    "n": 2,
    "pages": [
     {
-     "u": "data/lh_promo/63428672_1.jpg",
-     "th": "data/lh_promo/63428672_1_t.jpg",
-     "w": 1100,
-     "h": 846
-    },
-    {
      "u": "data/lh_promo/63428672_2.jpg",
      "th": "data/lh_promo/63428672_2_t.jpg",
      "w": 1100,
-     "h": 851
+     "h": 851,
+     "p": 2,
+     "lab": "4~15층",
+     "hit": true
+    },
+    {
+     "u": "data/lh_promo/63428672_1.jpg",
+     "th": "data/lh_promo/63428672_1_t.jpg",
+     "w": 1100,
+     "h": 846,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1010",
+    "807",
+    "810",
+    "901"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "63427202": {
    "kind": "호실사진",
@@ -53,21 +85,40 @@
      "u": "data/lh_promo/63427202_1.jpg",
      "th": "data/lh_promo/63427202_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/63427202_2.jpg",
      "th": "data/lh_promo/63427202_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/63427202_3.jpg",
      "th": "data/lh_promo/63427202_3_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1010",
+    "807",
+    "810",
+    "901"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "39558982": {
    "kind": "평면도",
@@ -78,21 +129,29 @@
      "u": "data/lh_promo/39558982_1.jpg",
      "th": "data/lh_promo/39558982_1_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/39558982_2.jpg",
-     "th": "data/lh_promo/39558982_2_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 1,
+     "lab": "2층",
+     "hit": true
     },
     {
      "u": "data/lh_promo/39558982_3.jpg",
      "th": "data/lh_promo/39558982_3_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 3,
+     "lab": "4층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202",
+    "402"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "38952643": {
    "kind": "호실사진",
@@ -103,9 +162,20 @@
      "u": "data/lh_promo/38952643_1.jpg",
      "th": "data/lh_promo/38952643_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202",
+    "402"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "68658318": {
    "kind": "평면도",
@@ -116,21 +186,29 @@
      "u": "data/lh_promo/68658318_1.jpg",
      "th": "data/lh_promo/68658318_1_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/68658318_2.jpg",
-     "th": "data/lh_promo/68658318_2_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 1,
+     "lab": "2층",
+     "hit": true
     },
     {
      "u": "data/lh_promo/68658318_3.jpg",
      "th": "data/lh_promo/68658318_3_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 3,
+     "lab": "4층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202",
+    "402"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "69666078": {
    "kind": "기타",
@@ -141,9 +219,20 @@
      "u": "data/lh_promo/69666078_1.jpg",
      "th": "data/lh_promo/69666078_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202",
+    "402"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "60753951": {
    "kind": "평면도",
@@ -154,21 +243,22 @@
      "u": "data/lh_promo/60753951_1.jpg",
      "th": "data/lh_promo/60753951_1_t.jpg",
      "w": 1100,
-     "h": 1556
-    },
-    {
-     "u": "data/lh_promo/60753951_2.jpg",
-     "th": "data/lh_promo/60753951_2_t.jpg",
-     "w": 1100,
-     "h": 1556
-    },
-    {
-     "u": "data/lh_promo/60753951_3.jpg",
-     "th": "data/lh_promo/60753951_3_t.jpg",
-     "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 1,
+     "lab": "1004호·1207호·1307호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1004",
+    "1207",
+    "1307",
+    "1405"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "60972242": {
    "kind": "호실사진",
@@ -179,15 +269,31 @@
      "u": "data/lh_promo/60972242_1.jpg",
      "th": "data/lh_promo/60972242_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/60972242_2.jpg",
      "th": "data/lh_promo/60972242_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1004",
+    "1207",
+    "1307",
+    "1405"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "38925924": {
    "kind": "평면도",
@@ -195,18 +301,22 @@
    "n": 2,
    "pages": [
     {
-     "u": "data/lh_promo/38925924_1.jpg",
-     "th": "data/lh_promo/38925924_1_t.jpg",
-     "w": 1100,
-     "h": 1555
-    },
-    {
      "u": "data/lh_promo/38925924_2.jpg",
      "th": "data/lh_promo/38925924_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "5층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "501"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "69678026": {
    "kind": "기타",
@@ -217,21 +327,37 @@
      "u": "data/lh_promo/69678026_1.jpg",
      "th": "data/lh_promo/69678026_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/69678026_2.jpg",
      "th": "data/lh_promo/69678026_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/69678026_3.jpg",
      "th": "data/lh_promo/69678026_3_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "501"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "58694503": {
    "kind": "평면도",
@@ -239,24 +365,22 @@
    "n": 15,
    "pages": [
     {
-     "u": "data/lh_promo/58694503_1.jpg",
-     "th": "data/lh_promo/58694503_1_t.jpg",
+     "u": "data/lh_promo/58694503_11.jpg",
+     "th": "data/lh_promo/58694503_11_t.jpg",
      "w": 1100,
-     "h": 778
-    },
-    {
-     "u": "data/lh_promo/58694503_2.jpg",
-     "th": "data/lh_promo/58694503_2_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
-     "u": "data/lh_promo/58694503_3.jpg",
-     "th": "data/lh_promo/58694503_3_t.jpg",
-     "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 11,
+     "lab": "401호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "401"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "58766015": {
    "kind": "호실사진",
@@ -267,15 +391,28 @@
      "u": "data/lh_promo/58766015_1.jpg",
      "th": "data/lh_promo/58766015_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/58766015_2.jpg",
      "th": "data/lh_promo/58766015_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "401"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "62309563": {
    "kind": "카다로그",
@@ -283,30 +420,32 @@
    "n": 4,
    "pages": [
     {
-     "u": "data/lh_promo/62309563_1.jpg",
-     "th": "data/lh_promo/62309563_1_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
      "u": "data/lh_promo/62309563_2.jpg",
      "th": "data/lh_promo/62309563_2_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 2,
+     "lab": "209호",
+     "hit": true
     },
     {
      "u": "data/lh_promo/62309563_3.jpg",
      "th": "data/lh_promo/62309563_3_t.jpg",
      "w": 1100,
-     "h": 778
-    },
-    {
-     "u": "data/lh_promo/62309563_4.jpg",
-     "th": "data/lh_promo/62309563_4_t.jpg",
-     "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 3,
+     "lab": "509호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "209",
+    "509"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "50055180": {
    "kind": "카다로그",
@@ -314,30 +453,31 @@
    "n": 6,
    "pages": [
     {
-     "u": "data/lh_promo/50055180_1.jpg",
-     "th": "data/lh_promo/50055180_1_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
-     "u": "data/lh_promo/50055180_2.jpg",
-     "th": "data/lh_promo/50055180_2_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
      "u": "data/lh_promo/50055180_3.jpg",
      "th": "data/lh_promo/50055180_3_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 3,
+     "lab": "502호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/50055180_4.jpg",
-     "th": "data/lh_promo/50055180_4_t.jpg",
+     "u": "data/lh_promo/50055180_5.jpg",
+     "th": "data/lh_promo/50055180_5_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 5,
+     "lab": "502호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "502"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "69666879": {
    "kind": "평면도",
@@ -345,24 +485,66 @@
    "n": 4,
    "pages": [
     {
+     "u": "data/lh_promo/69666879_3.jpg",
+     "th": "data/lh_promo/69666879_3_t.jpg",
+     "w": 1100,
+     "h": 1556,
+     "p": 3,
+     "lab": "402호·403호",
+     "hit": true
+    },
+    {
+     "u": "data/lh_promo/69666879_4.jpg",
+     "th": "data/lh_promo/69666879_4_t.jpg",
+     "w": 1100,
+     "h": 1556,
+     "p": 4,
+     "lab": "501호",
+     "hit": true
+    },
+    {
      "u": "data/lh_promo/69666879_1.jpg",
      "th": "data/lh_promo/69666879_1_t.jpg",
      "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 1,
+     "lab": "2층",
+     "hit": true
     },
     {
      "u": "data/lh_promo/69666879_2.jpg",
      "th": "data/lh_promo/69666879_2_t.jpg",
      "w": 1100,
-     "h": 1556
-    },
-    {
-     "u": "data/lh_promo/69666879_3.jpg",
-     "th": "data/lh_promo/69666879_3_t.jpg",
-     "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 2,
+     "lab": "3층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "401",
+    "402",
+    "403",
+    "404",
+    "501",
+    "502",
+    "503",
+    "504"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "69667312": {
    "kind": "기타",
@@ -373,15 +555,45 @@
      "u": "data/lh_promo/69667312_1.jpg",
      "th": "data/lh_promo/69667312_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/69667312_2.jpg",
      "th": "data/lh_promo/69667312_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "401",
+    "402",
+    "403",
+    "404",
+    "501",
+    "502",
+    "503",
+    "504"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "64655727": {
    "kind": "평면도",
@@ -389,24 +601,31 @@
    "n": 3,
    "pages": [
     {
-     "u": "data/lh_promo/64655727_1.jpg",
-     "th": "data/lh_promo/64655727_1_t.jpg",
-     "w": 1100,
-     "h": 1556
-    },
-    {
      "u": "data/lh_promo/64655727_2.jpg",
      "th": "data/lh_promo/64655727_2_t.jpg",
      "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 2,
+     "lab": "4~8층",
+     "hit": true
     },
     {
      "u": "data/lh_promo/64655727_3.jpg",
      "th": "data/lh_promo/64655727_3_t.jpg",
      "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "804"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "64655654": {
    "kind": "호실사진",
@@ -417,15 +636,28 @@
      "u": "data/lh_promo/64655654_1.jpg",
      "th": "data/lh_promo/64655654_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/64655654_2.jpg",
      "th": "data/lh_promo/64655654_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "804"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "61011756": {
    "kind": "평면도",
@@ -433,24 +665,22 @@
    "n": 23,
    "pages": [
     {
-     "u": "data/lh_promo/61011756_1.jpg",
-     "th": "data/lh_promo/61011756_1_t.jpg",
+     "u": "data/lh_promo/61011756_12.jpg",
+     "th": "data/lh_promo/61011756_12_t.jpg",
      "w": 1100,
-     "h": 1555
-    },
-    {
-     "u": "data/lh_promo/61011756_2.jpg",
-     "th": "data/lh_promo/61011756_2_t.jpg",
-     "w": 1100,
-     "h": 1555
-    },
-    {
-     "u": "data/lh_promo/61011756_3.jpg",
-     "th": "data/lh_promo/61011756_3_t.jpg",
-     "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 12,
+     "lab": "1202호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1202"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "60972013": {
    "kind": "호실사진",
@@ -458,24 +688,31 @@
    "n": 3,
    "pages": [
     {
-     "u": "data/lh_promo/60972013_1.jpg",
-     "th": "data/lh_promo/60972013_1_t.jpg",
-     "w": 1100,
-     "h": 1555
-    },
-    {
-     "u": "data/lh_promo/60972013_2.jpg",
-     "th": "data/lh_promo/60972013_2_t.jpg",
-     "w": 1100,
-     "h": 1555
-    },
-    {
      "u": "data/lh_promo/60972013_3.jpg",
      "th": "data/lh_promo/60972013_3_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 3,
+     "lab": "11~17층",
+     "hit": true
+    },
+    {
+     "u": "data/lh_promo/60972013_1.jpg",
+     "th": "data/lh_promo/60972013_1_t.jpg",
+     "w": 1100,
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1202"
+   ],
+   "miss": false,
+   "rep": true,
+   "how": "txt"
   },
   "66129838": {
    "kind": "평면도",
@@ -483,24 +720,22 @@
    "n": 6,
    "pages": [
     {
-     "u": "data/lh_promo/66129838_1.jpg",
-     "th": "data/lh_promo/66129838_1_t.jpg",
+     "u": "data/lh_promo/66129838_5.jpg",
+     "th": "data/lh_promo/66129838_5_t.jpg",
      "w": 1100,
-     "h": 1556
-    },
-    {
-     "u": "data/lh_promo/66129838_2.jpg",
-     "th": "data/lh_promo/66129838_2_t.jpg",
-     "w": 1100,
-     "h": 1556
-    },
-    {
-     "u": "data/lh_promo/66129838_3.jpg",
-     "th": "data/lh_promo/66129838_3_t.jpg",
-     "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 5,
+     "lab": "501호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "501"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "66164848": {
    "kind": "호실사진",
@@ -511,15 +746,28 @@
      "u": "data/lh_promo/66164848_1.jpg",
      "th": "data/lh_promo/66164848_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/66164848_2.jpg",
      "th": "data/lh_promo/66164848_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "501"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "64859889": {
    "kind": "평면도",
@@ -527,24 +775,42 @@
    "n": 9,
    "pages": [
     {
-     "u": "data/lh_promo/64859889_1.jpg",
-     "th": "data/lh_promo/64859889_1_t.jpg",
-     "w": 1100,
-     "h": 1555
-    },
-    {
      "u": "data/lh_promo/64859889_2.jpg",
      "th": "data/lh_promo/64859889_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "301호·302호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/64859889_3.jpg",
-     "th": "data/lh_promo/64859889_3_t.jpg",
+     "u": "data/lh_promo/64859889_6.jpg",
+     "th": "data/lh_promo/64859889_6_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 6,
+     "lab": "701호",
+     "hit": true
+    },
+    {
+     "u": "data/lh_promo/64859889_9.jpg",
+     "th": "data/lh_promo/64859889_9_t.jpg",
+     "w": 1100,
+     "h": 1555,
+     "p": 9,
+     "lab": "301호·302호·701호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "301",
+    "302",
+    "701"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr+txt"
   },
   "60966256": {
    "kind": "호실사진",
@@ -555,15 +821,30 @@
      "u": "data/lh_promo/60966256_1.jpg",
      "th": "data/lh_promo/60966256_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/60966256_2.jpg",
      "th": "data/lh_promo/60966256_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "301",
+    "302",
+    "701"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "47217062": {
    "kind": "카다로그",
@@ -571,30 +852,40 @@
    "n": 6,
    "pages": [
     {
-     "u": "data/lh_promo/47217062_1.jpg",
-     "th": "data/lh_promo/47217062_1_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
      "u": "data/lh_promo/47217062_2.jpg",
      "th": "data/lh_promo/47217062_2_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 2,
+     "lab": "2~3층",
+     "hit": true
     },
     {
      "u": "data/lh_promo/47217062_3.jpg",
      "th": "data/lh_promo/47217062_3_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 3,
+     "lab": "2~3층",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/47217062_4.jpg",
-     "th": "data/lh_promo/47217062_4_t.jpg",
+     "u": "data/lh_promo/47217062_5.jpg",
+     "th": "data/lh_promo/47217062_5_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 5,
+     "lab": "2~3층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "201"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "64571944": {
    "kind": "평면도",
@@ -605,21 +896,28 @@
      "u": "data/lh_promo/64571944_1.jpg",
      "th": "data/lh_promo/64571944_1_t.jpg",
      "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 1,
+     "lab": "202호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/64571944_2.jpg",
-     "th": "data/lh_promo/64571944_2_t.jpg",
+     "u": "data/lh_promo/64571944_7.jpg",
+     "th": "data/lh_promo/64571944_7_t.jpg",
      "w": 1100,
-     "h": 1556
-    },
-    {
-     "u": "data/lh_promo/64571944_3.jpg",
-     "th": "data/lh_promo/64571944_3_t.jpg",
-     "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 7,
+     "lab": "202호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr+txt"
   },
   "64571560": {
    "kind": "호실사진",
@@ -630,21 +928,37 @@
      "u": "data/lh_promo/64571560_1.jpg",
      "th": "data/lh_promo/64571560_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/64571560_2.jpg",
      "th": "data/lh_promo/64571560_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/64571560_3.jpg",
      "th": "data/lh_promo/64571560_3_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "64573622": {
    "kind": "평면도",
@@ -652,24 +966,31 @@
    "n": 7,
    "pages": [
     {
-     "u": "data/lh_promo/64573622_1.jpg",
-     "th": "data/lh_promo/64573622_1_t.jpg",
-     "w": 1100,
-     "h": 1556
-    },
-    {
-     "u": "data/lh_promo/64573622_2.jpg",
-     "th": "data/lh_promo/64573622_2_t.jpg",
-     "w": 1100,
-     "h": 1556
-    },
-    {
      "u": "data/lh_promo/64573622_3.jpg",
      "th": "data/lh_promo/64573622_3_t.jpg",
      "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 3,
+     "lab": "401호",
+     "hit": true
+    },
+    {
+     "u": "data/lh_promo/64573622_7.jpg",
+     "th": "data/lh_promo/64573622_7_t.jpg",
+     "w": 1100,
+     "h": 1556,
+     "p": 7,
+     "lab": "401호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "401"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr+txt"
   },
   "64573621": {
    "kind": "호실사진",
@@ -680,21 +1001,37 @@
      "u": "data/lh_promo/64573621_1.jpg",
      "th": "data/lh_promo/64573621_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/64573621_2.jpg",
      "th": "data/lh_promo/64573621_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/64573621_3.jpg",
      "th": "data/lh_promo/64573621_3_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "401"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "64436880": {
    "kind": "평면도",
@@ -702,24 +1039,41 @@
    "n": 17,
    "pages": [
     {
-     "u": "data/lh_promo/64436880_1.jpg",
-     "th": "data/lh_promo/64436880_1_t.jpg",
+     "u": "data/lh_promo/64436880_14.jpg",
+     "th": "data/lh_promo/64436880_14_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 14,
+     "lab": "401호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/64436880_2.jpg",
-     "th": "data/lh_promo/64436880_2_t.jpg",
+     "u": "data/lh_promo/64436880_15.jpg",
+     "th": "data/lh_promo/64436880_15_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 15,
+     "lab": "402호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/64436880_3.jpg",
-     "th": "data/lh_promo/64436880_3_t.jpg",
+     "u": "data/lh_promo/64436880_5.jpg",
+     "th": "data/lh_promo/64436880_5_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 5,
+     "lab": "4층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "401",
+    "402"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr+txt"
   },
   "56658229": {
    "kind": "기타",
@@ -730,15 +1084,29 @@
      "u": "data/lh_promo/56658229_1.jpg",
      "th": "data/lh_promo/56658229_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/56658229_2.jpg",
      "th": "data/lh_promo/56658229_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "401",
+    "402"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "57649174": {
    "kind": "평면도",
@@ -749,21 +1117,37 @@
      "u": "data/lh_promo/57649174_1.jpg",
      "th": "data/lh_promo/57649174_1_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/57649174_2.jpg",
      "th": "data/lh_promo/57649174_2_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/57649174_3.jpg",
      "th": "data/lh_promo/57649174_3_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "302"
+   ],
+   "miss": true,
+   "rep": false,
+   "how": "ocr"
   },
   "60207733": {
    "kind": "호실사진",
@@ -774,15 +1158,28 @@
      "u": "data/lh_promo/60207733_1.jpg",
      "th": "data/lh_promo/60207733_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/60207733_2.jpg",
      "th": "data/lh_promo/60207733_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "302"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "48949664": {
    "kind": "평면도",
@@ -793,21 +1190,19 @@
      "u": "data/lh_promo/48949664_1.jpg",
      "th": "data/lh_promo/48949664_1_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/48949664_2.jpg",
-     "th": "data/lh_promo/48949664_2_t.jpg",
-     "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/48949664_3.jpg",
-     "th": "data/lh_promo/48949664_3_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 1,
+     "lab": "202호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "48812960": {
    "kind": "기타",
@@ -818,15 +1213,28 @@
      "u": "data/lh_promo/48812960_1.jpg",
      "th": "data/lh_promo/48812960_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/48812960_2.jpg",
      "th": "data/lh_promo/48812960_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "48949674": {
    "kind": "평면도",
@@ -837,21 +1245,38 @@
      "u": "data/lh_promo/48949674_1.jpg",
      "th": "data/lh_promo/48949674_1_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/48949674_2.jpg",
      "th": "data/lh_promo/48949674_2_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/48949674_3.jpg",
      "th": "data/lh_promo/48949674_3_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 3,
+     "lab": "3쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202",
+    "401"
+   ],
+   "miss": true,
+   "rep": false,
+   "how": "txt"
   },
   "48812977": {
    "kind": "기타",
@@ -862,15 +1287,29 @@
      "u": "data/lh_promo/48812977_1.jpg",
      "th": "data/lh_promo/48812977_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/48812977_2.jpg",
      "th": "data/lh_promo/48812977_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "202",
+    "401"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "46632616": {
    "kind": "카다로그",
@@ -878,24 +1317,22 @@
    "n": 3,
    "pages": [
     {
-     "u": "data/lh_promo/46632616_1.jpg",
-     "th": "data/lh_promo/46632616_1_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
      "u": "data/lh_promo/46632616_2.jpg",
      "th": "data/lh_promo/46632616_2_t.jpg",
      "w": 1100,
-     "h": 778
-    },
-    {
-     "u": "data/lh_promo/46632616_3.jpg",
-     "th": "data/lh_promo/46632616_3_t.jpg",
-     "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 2,
+     "lab": "303호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "303"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "47948457": {
    "kind": "카다로그",
@@ -903,24 +1340,32 @@
    "n": 3,
    "pages": [
     {
-     "u": "data/lh_promo/47948457_1.jpg",
-     "th": "data/lh_promo/47948457_1_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
      "u": "data/lh_promo/47948457_2.jpg",
      "th": "data/lh_promo/47948457_2_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 2,
+     "lab": "302호·402호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/47948457_3.jpg",
-     "th": "data/lh_promo/47948457_3_t.jpg",
+     "u": "data/lh_promo/47948457_1.jpg",
+     "th": "data/lh_promo/47948457_1_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "302",
+    "402"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "47746070": {
    "kind": "카다로그",
@@ -928,30 +1373,31 @@
    "n": 5,
    "pages": [
     {
-     "u": "data/lh_promo/47746070_1.jpg",
-     "th": "data/lh_promo/47746070_1_t.jpg",
-     "w": 1100,
-     "h": 778
-    },
-    {
      "u": "data/lh_promo/47746070_2.jpg",
      "th": "data/lh_promo/47746070_2_t.jpg",
      "w": 1100,
-     "h": 778
-    },
-    {
-     "u": "data/lh_promo/47746070_3.jpg",
-     "th": "data/lh_promo/47746070_3_t.jpg",
-     "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 2,
+     "lab": "302호",
+     "hit": true
     },
     {
      "u": "data/lh_promo/47746070_4.jpg",
      "th": "data/lh_promo/47746070_4_t.jpg",
      "w": 1100,
-     "h": 778
+     "h": 778,
+     "p": 4,
+     "lab": "302호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "302"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "67311361": {
    "kind": "평면도",
@@ -962,21 +1408,29 @@
      "u": "data/lh_promo/67311361_1.jpg",
      "th": "data/lh_promo/67311361_1_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 1,
+     "lab": "405호",
+     "hit": true
     },
     {
      "u": "data/lh_promo/67311361_2.jpg",
      "th": "data/lh_promo/67311361_2_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/67311361_3.jpg",
-     "th": "data/lh_promo/67311361_3_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 2,
+     "lab": "503호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "405",
+    "503"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "67311534": {
    "kind": "호실사진",
@@ -987,15 +1441,29 @@
      "u": "data/lh_promo/67311534_1.jpg",
      "th": "data/lh_promo/67311534_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/67311534_2.jpg",
      "th": "data/lh_promo/67311534_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "405",
+    "503"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "69656648": {
    "kind": "평면도",
@@ -1003,24 +1471,32 @@
    "n": 10,
    "pages": [
     {
-     "u": "data/lh_promo/69656648_1.jpg",
-     "th": "data/lh_promo/69656648_1_t.jpg",
+     "u": "data/lh_promo/69656648_6.jpg",
+     "th": "data/lh_promo/69656648_6_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 6,
+     "lab": "1101호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/69656648_2.jpg",
-     "th": "data/lh_promo/69656648_2_t.jpg",
+     "u": "data/lh_promo/69656648_9.jpg",
+     "th": "data/lh_promo/69656648_9_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/69656648_3.jpg",
-     "th": "data/lh_promo/69656648_3_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 9,
+     "lab": "1404호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1101",
+    "1404"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "66292427": {
    "kind": "호실사진",
@@ -1031,15 +1507,29 @@
      "u": "data/lh_promo/66292427_1.jpg",
      "th": "data/lh_promo/66292427_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/66292427_2.jpg",
      "th": "data/lh_promo/66292427_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1101",
+    "1404"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "67307510": {
    "kind": "평면도",
@@ -1047,24 +1537,23 @@
    "n": 9,
    "pages": [
     {
-     "u": "data/lh_promo/67307510_1.jpg",
-     "th": "data/lh_promo/67307510_1_t.jpg",
+     "u": "data/lh_promo/67307510_5.jpg",
+     "th": "data/lh_promo/67307510_5_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/67307510_2.jpg",
-     "th": "data/lh_promo/67307510_2_t.jpg",
-     "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/67307510_3.jpg",
-     "th": "data/lh_promo/67307510_3_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 5,
+     "lab": "1205호·1206호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1205",
+    "1206"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "67307982": {
    "kind": "호실사진",
@@ -1075,15 +1564,29 @@
      "u": "data/lh_promo/67307982_1.jpg",
      "th": "data/lh_promo/67307982_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/67307982_2.jpg",
      "th": "data/lh_promo/67307982_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "1205",
+    "1206"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "66123056": {
    "kind": "평면도",
@@ -1091,24 +1594,22 @@
    "n": 5,
    "pages": [
     {
-     "u": "data/lh_promo/66123056_1.jpg",
-     "th": "data/lh_promo/66123056_1_t.jpg",
+     "u": "data/lh_promo/66123056_4.jpg",
+     "th": "data/lh_promo/66123056_4_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/66123056_2.jpg",
-     "th": "data/lh_promo/66123056_2_t.jpg",
-     "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/66123056_3.jpg",
-     "th": "data/lh_promo/66123056_3_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 4,
+     "lab": "502호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "502"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "48775810": {
    "kind": "기타",
@@ -1119,15 +1620,28 @@
      "u": "data/lh_promo/48775810_1.jpg",
      "th": "data/lh_promo/48775810_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "1쪽",
+     "hit": false
     },
     {
      "u": "data/lh_promo/48775810_2.jpg",
      "th": "data/lh_promo/48775810_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "502"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "48806886": {
    "kind": "카다로그",
@@ -1138,9 +1652,19 @@
      "u": "data/lh_promo/48806886_1.jpg",
      "th": "data/lh_promo/48806886_1_t.jpg",
      "w": 1100,
-     "h": 1556
+     "h": 1556,
+     "p": 1,
+     "lab": "2~3층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "201"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "63444246": {
    "kind": "평면도",
@@ -1148,24 +1672,22 @@
    "n": 8,
    "pages": [
     {
-     "u": "data/lh_promo/63444246_1.jpg",
-     "th": "data/lh_promo/63444246_1_t.jpg",
+     "u": "data/lh_promo/63444246_5.jpg",
+     "th": "data/lh_promo/63444246_5_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/63444246_2.jpg",
-     "th": "data/lh_promo/63444246_2_t.jpg",
-     "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/63444246_3.jpg",
-     "th": "data/lh_promo/63444246_3_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 5,
+     "lab": "2층",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "203"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "ocr"
   },
   "69666604": {
    "kind": "기타",
@@ -1176,15 +1698,28 @@
      "u": "data/lh_promo/69666604_1.jpg",
      "th": "data/lh_promo/69666604_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/69666604_2.jpg",
      "th": "data/lh_promo/69666604_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "203"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "55572371": {
    "kind": "호실사진",
@@ -1195,15 +1730,29 @@
      "u": "data/lh_promo/55572371_1.jpg",
      "th": "data/lh_promo/55572371_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/55572371_2.jpg",
      "th": "data/lh_promo/55572371_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "302",
+    "602"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   },
   "43564313": {
    "kind": "기타",
@@ -1211,30 +1760,32 @@
    "n": 5,
    "pages": [
     {
-     "u": "data/lh_promo/43564313_1.jpg",
-     "th": "data/lh_promo/43564313_1_t.jpg",
-     "w": 1100,
-     "h": 1557
-    },
-    {
      "u": "data/lh_promo/43564313_2.jpg",
      "th": "data/lh_promo/43564313_2_t.jpg",
      "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 2,
+     "lab": "302호",
+     "hit": true
     },
     {
-     "u": "data/lh_promo/43564313_3.jpg",
-     "th": "data/lh_promo/43564313_3_t.jpg",
+     "u": "data/lh_promo/43564313_5.jpg",
+     "th": "data/lh_promo/43564313_5_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/43564313_4.jpg",
-     "th": "data/lh_promo/43564313_4_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 5,
+     "lab": "602호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "302",
+    "602"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "52378864": {
    "kind": "평면도",
@@ -1242,24 +1793,22 @@
    "n": 5,
    "pages": [
     {
-     "u": "data/lh_promo/52378864_1.jpg",
-     "th": "data/lh_promo/52378864_1_t.jpg",
+     "u": "data/lh_promo/52378864_5.jpg",
+     "th": "data/lh_promo/52378864_5_t.jpg",
      "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/52378864_2.jpg",
-     "th": "data/lh_promo/52378864_2_t.jpg",
-     "w": 1100,
-     "h": 1557
-    },
-    {
-     "u": "data/lh_promo/52378864_3.jpg",
-     "th": "data/lh_promo/52378864_3_t.jpg",
-     "w": 1100,
-     "h": 1557
+     "h": 1557,
+     "p": 5,
+     "lab": "603호",
+     "hit": true
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "603"
+   ],
+   "miss": false,
+   "rep": false,
+   "how": "txt"
   },
   "52386825": {
    "kind": "기타",
@@ -1270,17 +1819,30 @@
      "u": "data/lh_promo/52386825_1.jpg",
      "th": "data/lh_promo/52386825_1_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
+     "hit": false
     },
     {
      "u": "data/lh_promo/52386825_2.jpg",
      "th": "data/lh_promo/52386825_2_t.jpg",
      "w": 1100,
-     "h": 1555
+     "h": 1555,
+     "p": 2,
+     "lab": "2쪽",
+     "hit": false
     }
-   ]
+   ],
+   "v": 2,
+   "tg": [
+    "603"
+   ],
+   "miss": true,
+   "rep": true,
+   "how": "txt"
   }
  },
- "updated": "2026-12-14 23:36 KST",
- "note": "LH 매입임대 공고 홍보물(호실사진·평면도 PDF)을 쪽마다 JPG 로 — tools/lh_promo.py"
+ "updated": "2026-12-15 00:16 KST",
+ "note": "LH 매입임대 공고 홍보물(호실사진·평면도 PDF)에서 그 공고 집의 호수·층이 나온 쪽만 JPG 로(글자 없으면 OCR) — tools/lh_promo.py · pages[].lab = 맞은 호수/층, hit = 맞음, miss = 못 찾아 앞쪽만, rep = PDF 에 \"대표 1호를 촬영\" 표시"
 }
