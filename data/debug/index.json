@@ -1,50 +1,14 @@
 [
  {
-  "url": "https://kras.seoul.go.kr/land_info/common/jusoPopup.jsp",
+  "url": "https://www.juso.go.kr/assets/index-7d491d1a.js",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 3008,
-  "head": "0d0a3c21444f435459504520",
+  "type": "application/javascript",
+  "bytes": 296178,
+  "head": "2866756e6374696f6e28297b",
   "image": false,
-  "file": "kras_seoul_go_kr_land_info_common_jusoPopup_jsp_c0cd35.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://kras.seoul.go.kr/land_info/js/ajaxComboBoxCommon.js",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/plain",
-  "bytes": 17106,
-  "head": "2f2a2a0d0a202a202a2a2a2a",
-  "image": false,
-  "file": "kras_seoul_go_kr_land_info_js_ajaxComboBoxCommon_js_4cfa2b.js",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.juso.go.kr/support/AddressMainSearch.do?searchKeyword=%EB%A7%8C%EB%A6%AC%EC%9E%AC%EB%A1%9C+125",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 1803,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "www_juso_go_kr_support_AddressMainSearch_do_searchKeyword_EB_A7_8C_EB_A6_AC_EC_9_49ab90.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do?service=baseInfo&landcode=1150010100103130000&gblDivName=bldInfo&scale=0&gyujae=0&label_type=false",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html;charset=EUC-KR",
-  "bytes": 41472,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "kras_seoul_go_kr_land_info_info_baseInfo_baseInfo_do_service_baseInfo_landcode_1_43f483.html",
+  "file": "www_juso_go_kr_assets_index_7d491d1a_js_15e526.js",
   "resp_headers": {}
  }
 ]
