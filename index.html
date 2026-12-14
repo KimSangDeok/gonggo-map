@@ -459,6 +459,7 @@ html.lb-open,html.lb-open body{overflow:hidden!important;overscroll-behavior:non
   #lb .lb-thumbs{gap:6px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))} #lb .lb-thumbs .lb-t{width:58px;height:44px;border-radius:7px}}
 .iw-strip a{flex:0 0 auto;width:128px;height:96px;border-radius:8px;overflow:hidden;background:#eef1f5;position:relative;display:block;scroll-snap-align:start}
 .iw-strip a.pl{background:#fff;border:1px solid #e5e9ef}
+.iw-strip a.hit::after{content:'';position:absolute;inset:0;border:3px solid #1a7f5a;border-radius:8px;pointer-events:none}
 .iw-strip img{width:100%;height:100%;object-fit:cover;display:block}
 .iw-strip a.pl img{object-fit:cover;object-position:top}
 .iw-strip a span{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1840,7 +1841,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'e5a0e6470122';
+var SITE_BUILD = 'daf6bcddb985';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -3837,6 +3838,17 @@ function yaHtml(p){
 }
 // ===== 매입임대 상세: 특화형(공고문을 직접 읽은 집) / SH 청년 매입임대 2026 1차(주택목록 + 최종 경쟁률) =====
 var RANK_LHMI = '<b>3순위</b> — 본인 월소득이 도시근로자 1인 가구 100% 이하 + 총자산 2억 5,100만·자동차 4,542만 이하(부모를 보는 2순위는 뺌) · 1순위는 수급자·한부모·차상위 · 같은 순위는 배점(부모 무주택 2·소득 50% 이하 3·청약 24회↑ 3 등) <small class="k">근거: LH 26년 4차 청년 매입임대 공고문 3·4쪽</small>';
+function lhGuOf(nm){ var m = String(nm || '').match(/\(서울(.+?)\)/); return m ? m[1] : ''; }
+function lhGuSum(it, gu){ var R = 0, A = 0; ((it && it.units) || []).forEach(function(u){ if (lhGuOf(u.name) === gu) { R += +u.recruit || 0; A += +u.applied || 0; } }); return R ? { R: R, A: A, v: A / R } : null; }
+function lhItemOf(r){ var id = String((r && r.id) || '').replace(/^LH:/, ''); return ((window.LH_DATA || {}).items || []).filter(function(x){ return String(x.panId) === id; })[0] || null; }
+function lhComp(it){   // LH 매입임대 경쟁률 = 신청건수 ÷ 모집인원(예비) — 공고 페이지 '공급정보'. 지난 회차 = 같은 종류(청년/기숙사형)의 마감 공고 (2026-12-15 '경쟁률 왜 없냐')
+  if (!it || !it.units || !it.units.length) return null;
+  var J = window.LH_DATA || {}, d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var shut = function(x){ return /마감|종료|완료/.test(x.status || '') || (x.deadline && x.deadline < today); }, kd = function(x){ return /기숙사/.test(x.title || '') ? 'g' : 'y'; };
+  var sum = function(x){ var R = 0, A = 0; x.units.forEach(function(u){ R += +u.recruit || 0; A += +u.applied || 0; }); return [R, A]; };
+  var s = sum(it), prev = (J.items || []).filter(function(x){ return String(x.panId) !== String(it.panId) && x.units && x.units.length && kd(x) === kd(it) && shut(x); }).sort(function(a, b){ return String(b.posted || '').localeCompare(String(a.posted || '')); })[0] || null, ps = prev ? sum(prev) : [0, 0];
+  return { R: s[0], A: s[1], v: s[0] ? s[1] / s[0] : null, open: !shut(it), upd: String(J.updated || '').replace(/^\d{4}-(\d\d)-(\d\d)\s+(\d\d:\d\d).*$/, '$1.$2 $3'), prev: prev, pR: ps[0], pA: ps[1], pv: ps[0] ? ps[1] / ps[0] : null, plab: prev ? ((String(prev.title).match(/\d+년\s*\d+차/) || ['지난 회차'])[0]) : '' };
+}
 function lhmiHtml(p){   // LH 매입임대 집(공급주택목록 엑셀) 상세 — 2026-12-14
   var ok = miOkOf(p), r = NREG[p.nid] || {}, won = yaWon, rentT = function(v){ return v == null ? '<small class="k">미기재</small>' : (Math.round(v / 1000) / 10) + '만'; };
   var head = '<div class="iw-h"><b>' + hesc(p.name) + '</b><span class="pill info">' + hesc(p.kind) + '</span>' + (p.na ? '<span class="pill warn">내 조건 밖</span>' : '') + '<button type="button" class="iw-x" onclick="nmInfo.close()" aria-label="닫기">×</button></div>';
@@ -3846,12 +3858,19 @@ function lhmiHtml(p){   // LH 매입임대 집(공급주택목록 엑셀) 상세
     '<tr><th>내 순위</th><td>' + RANK_LHMI + '</td></tr>' +
     '<tr><th>건물 종류</th><td>' + btHtml(p) + '</td></tr><tr><th>방 구조</th><td>' + rmHtml(p) + '</td></tr><tr><th>주차</th><td>' + pkHtml(p) + '</td></tr></table>';
   var sns = []; p.units.forEach(function(x){ (x.promo || []).forEach(function(sn){ if (sns.indexOf(sn) < 0) sns.push(sn); }); });
-  var PR = window.LH_PROMO || {}, tiles = [], kinds = {};
-  sns.map(function(sn){ return PR[sn] ? { sn: sn, d: PR[sn] } : null; }).filter(Boolean).sort(function(a, b){ return (/사진/.test(b.d.kind) ? 1 : 0) - (/사진/.test(a.d.kind) ? 1 : 0); })
-    .forEach(function(x){ var k = x.d.kind || '홍보물'; (x.d.pages || []).forEach(function(pg, i){ kinds[k] = (kinds[k] || 0) + 1; var lab = k + ((x.d.pages || []).length > 1 ? ' ' + (i + 1) : ''); tiles.push('<a href="' + pg.u + '" target="_blank" rel="noopener" class="rm" title="' + hesc(lab + ' — ' + (x.d.name || '')) + '"><img src="' + pg.th + '" alt="' + hesc(lab) + '" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'"><span>' + hesc(lab) + '</span></a>'); }); });
+  var PR = window.LH_PROMO || {}, tiles = [], kinds = {}, its = sns.map(function(sn){ return PR[sn] ? { sn: sn, d: PR[sn] } : null; }).filter(Boolean).sort(function(a, b){ return (/사진/.test(b.d.kind) ? 1 : 0) - (/사진/.test(a.d.kind) ? 1 : 0); });
+  its.forEach(function(x){ var k = x.d.kind || '홍보물'; (x.d.pages || []).forEach(function(pg, i){ kinds[k] = (kinds[k] || 0) + 1; var lab = k + (pg.lab ? ' · ' + pg.lab : ((x.d.pages || []).length > 1 ? ' ' + (i + 1) : ''));
+    tiles.push('<a href="' + pg.u + '" target="_blank" rel="noopener" class="rm' + (pg.hit ? ' hit' : '') + '" title="' + hesc(lab + ' — ' + (x.d.name || '') + (pg.p ? ' (' + pg.p + '/' + x.d.n + '쪽)' : '')) + '"><img src="' + pg.th + '" alt="' + hesc(lab) + '" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'"><span>' + hesc(lab) + '</span></a>'); }); });
+  var hoT = p.units.map(function(u){ return u.ho; }).join('·'), pn = [], v2 = its.filter(function(x){ return x.d.v >= 2; });   // 2026-12-15 '사진 내 순위에 해당하는 사진 맞아?' — 앞 몇 쪽(다른 층)이 섞였었음 → 그 집 호수·층이 나온 쪽만(tools/lh_promo.py)
+  if (v2.some(function(x){ return !x.d.miss && (x.d.pages || []).some(function(pg){ return pg.hit; }); })) pn.push(hoT + '가 나온 쪽만 골라 넣음(PDF 글자로 호수·층을 찾음 — 테두리 칸)');
+  v2.filter(function(x){ return x.d.miss; }).forEach(function(x){ pn.push((x.d.kind || '홍보물') + ' ' + x.d.n + '쪽에서 ' + hoT + ' 쪽을 못 찾아 앞 ' + (x.d.pages || []).length + '쪽만 — 전체는 LH 공고 \'홍보물\''); });
+  if (its.some(function(x){ return x.d.rep; })) pn.push('내부 사진은 LH 표시대로 \'대표 1호를 찍은 것 · 호실마다 차이\'');
   body += '<div class="iw-sec"><div class="iw-sh">사진 <small class="k">LH 공고 \'홍보물\'(' + (Object.keys(kinds).map(function(k){ return k + ' ' + kinds[k] + '쪽'; }).join(' · ') || '없음') + ') — PDF 쪽을 그림으로</small></div>' +
-    (tiles.length ? '<div class="iw-strip" data-lb="1">' + tiles.join('') + '</div>' : '<div class="iw-nophoto">' + (sns.length ? '홍보물 그림을 만드는 중 — 공고 갱신(하루 두 번) 때 생김' : 'LH 공고에 이 집 홍보물이 없음') + ' · <a href="' + p.sp.url + '" target="_blank" rel="noopener">LH 공고 ↗</a></div>') + '</div>';
-  var un = p.lhUnit; if (un) body += '<div class="iw-sec"><div class="iw-sh">이 모집단위 신청 <small class="k">LH 공고 페이지 \'공급정보\'' + (p.lhUpd ? ' · ' + hesc(p.lhUpd) + ' 수집' : '') + '</small></div><p style="margin:4px 0 0;font-size:13.5px;line-height:1.55">예비 모집 <b>' + un.recruit + '명</b> · 신청 <b>' + (un.applied || 0).toLocaleString() + '명</b>' + (un.recruit ? ' (' + Math.round(un.applied / un.recruit * 10) / 10 + ':1)' : '') + ' <small class="k">— 모집단위 하나만 신청 · 예비 순번대로 집을 골라 계약(공고문 1쪽)</small></p></div>';
+    (tiles.length ? '<div class="iw-strip" data-lb="1">' + tiles.join('') + '</div>' + (pn.length ? '<p style="margin:2px 0 0;font-size:12px;line-height:1.5;color:#5f6b7a">' + pn.map(hesc).join('<br>') + '</p>' : '') : '<div class="iw-nophoto">' + (sns.length ? '홍보물 그림을 만드는 중 — 공고 갱신(하루 두 번) 때 생김' : 'LH 공고에 이 집 홍보물이 없음') + ' · <a href="' + p.sp.url + '" target="_blank" rel="noopener">LH 공고 ↗</a></div>') + '</div>';
+  var un = p.lhUnit; if (un) { var C = lhComp(p.it), gu = lhGuOf(un.name), pg = C && C.prev ? lhGuSum(C.prev, gu) : null, nH = ((p.it && p.it.houses) || []).filter(function(h){ return h.unit === un.code; }).length;   // 2026-12-15 '경쟁률 왜 없냐' — 숫자는 있었는데 '경쟁률'이라고 안 써 있었음
+    body += '<div class="iw-sec"><div class="iw-sh">경쟁률 <small class="k">LH 공고 페이지 \'공급정보\'(모집단위마다 모집인원·신청건수)' + (p.lhUpd ? ' · ' + hesc(p.lhUpd) + ' 수집' : '') + '</small></div><p style="margin:4px 0 0;font-size:13.5px;line-height:1.55"><b>' + (un.recruit ? nwR1(un.applied / un.recruit) + ':1' : '모름') + '</b> — 예비 ' + un.recruit + '명 뽑는데 ' + (un.applied || 0).toLocaleString() + '명 신청' + (C && C.open ? '(접수 중 — 마감까지 늘어남)' : '') + ' · 이 모집단위 집 ' + nH + '호' +
+      (C && C.v != null ? '<br><small>공고 전체 ' + nwR1(C.v) + ':1(예비 ' + C.R.toLocaleString() + '명 · 신청 ' + C.A.toLocaleString() + '명)' + (C.prev && C.pv != null ? ' · 지난 ' + hesc(C.plab) + '(마감) 전체 ' + nwR1(C.pv) + ':1' + (gu ? (pg ? ', ' + hesc(gu) + ' ' + nwR1(pg.v) + ':1' : ', ' + hesc(gu) + ' 모집 없었음') : '') : '') + '</small>' : '') +
+      '<br><small>3순위만의 경쟁률은 모름 — LH가 순위별 신청자 수를 안 내놓음 · 1→2→3순위 차례로 뽑고 같은 순위는 배점(공고문 3·4쪽)</small> <small class="k">— 모집단위 하나만 신청 · 예비 순번대로 집을 골라 계약(공고문 1쪽)</small></p></div>'; }
   body += '<div class="iw-sec"><div class="iw-sh">호실 <small class="k">LH 공급주택목록(공고 첨부 엑셀) · 2·3순위 금액</small></div><table class="iw-t">' + p.units.map(function(x){
     return '<tr><th>' + hesc(x.ho) + '</th><td>전용 <b>' + x.m2 + '㎡(' + py(x.m2) + ')</b> · ' + hesc(x.room || '방 수 모름') + ' · ' + hesc(x.bld || '') + (inSel(x.m2) ? '' : ' <span class="pill warn" style="font-size:11px;padding:0 6px">기준 밖</span>') +
       '<br><small class="k">' + [x.floor, x.lift === 'Y' ? '승강기 있음' : (x.lift === 'N' ? '승강기 없음' : ''), x.sex, x.kind].filter(Boolean).map(hesc).join(' · ') + '</small>' +
@@ -4012,7 +4031,16 @@ function nwWhy(prog, ms, r){
     if (/매입/.test(String((r && r.src) || '')) && /청년/.test(String((r && r.name) || ''))) {   // LH 청년 매입임대(2026-12-14) — 공고문 3·4쪽
       o.rank = '3순위 (본인 월소득 1인 가구 100% 이하 · 총자산 2억 5,100만 이하 — 부모를 보는 2순위는 뺌 · 같은 순위는 배점)';
       o.src.push(['내 순위: LH 26년 4차 청년 매입임대 공고문 3쪽(순위) · 4쪽(배점)', r && r.url]);
-      o.past = '지난 결과 자료 없음'; o.why = '3순위 · 지난 결과 자료 없음';
+      var C = lhComp(lhItemOf(r)), mu = [];   // 2026-12-15 '경쟁률 왜 없냐'
+      L.forEach(function(x){ var u = x.p.lhUnit; if (u && u.recruit && !mu.some(function(y){ return y.u.code === u.code; })) mu.push({ u: u, nm: x.p.name, v: u.applied / u.recruit }); });
+      mu.sort(function(a, b){ return a.v - b.v; });
+      if (C && C.v != null) {
+        o.pastLab = '경쟁률';
+        o.past = nwR1(C.v) + ':1 — 예비 ' + C.R.toLocaleString() + '명에 ' + C.A.toLocaleString() + '명 신청' + (C.open ? '(접수 중' + (C.upd ? ', ' + C.upd + ' 수집' : '') + ')' : '') + (C.prev && C.pv != null ? ' · 지난 ' + C.plab + ' ' + nwR1(C.pv) + ':1' : '') + (mu.length ? ' · 내 조건 집 ' + mu.map(function(y){ return y.nm + ' ' + nwR1(y.v) + ':1'; }).join(', ') : '') + ' · 3순위만의 경쟁률은 LH가 안 내놓음';
+        o.why = J(['3순위', '경쟁률 ' + nwR1(C.v) + ':1', mu.length ? '내 조건 집 ' + mu.slice(0, 2).map(function(y){ return nwR1(y.v) + ':1'; }).join(', ') : '']);
+        o.fit = J([o.fit, mu.length ? '경쟁률 ' + mu.slice(0, 2).map(function(y){ return nwR1(y.v) + ':1'; }).join(', ') + (C.open ? '(접수 중)' : '') : '공고 전체 경쟁률 ' + nwR1(C.v) + ':1']);
+        o.src.push(['경쟁률: LH 공고 페이지 \'공급정보\' — 모집단위(구 안 주택군)마다 모집인원(예비)·신청건수 · 순위별 신청자 수는 안 나옴 · 지난 회차 = 마감된 같은 종류 공고의 같은 표', r && r.url]);
+      } else { o.past = '지난 결과 자료 없음'; o.why = '3순위 · 지난 결과 자료 없음'; }
     } else {
     o.rank = 'LH 공고 페이지에 순위 자료 없음 — 공고문 확인';
     o.past = '지난 결과 자료 없음';
@@ -4137,7 +4165,7 @@ function noticeListHtml(){
   var srcHtml = function(src){ src = src.filter(function(s){ return s && s[0]; }); return src.length ? '<details class="n2-src"><summary>근거</summary><ul>' + src.map(function(s){ return '<li>' + hesc(s[0]) + (s[1] ? ' <a href="' + s[1] + '" target="_blank" rel="noopener">↗</a>' : '') + '</li>'; }).join('') + '</ul></details>' : ''; };
   // 카드 한 장: [언제] 제목 → 판단 한 줄 → 근거 3줄(내 순위 · 지난 결과 · 내 필터) → 먼저 볼 곳 → [지도에서 n곳] · 근거(출처)
   var full = function(o){ var w = o.w, n = o.ms.filter(function(m){ return m.__ok; }).length || o.ms.length, op = ncOpen(o.id), cv = cnV(o);   // op = 펼침 · cv = Claude 판단(공고문 확인) — 접힌 카드의 판단 한 줄은 이것 먼저
-    var rows = [['내 순위', w.rank], ['지난 결과', w.past], [w.fitLab, w.fit], ['월부담 계산', w.calc], ['Claude 확인', cnOf(o)]].filter(function(x){ return x[1]; });
+    var rows = [['내 순위', w.rank], [w.pastLab || '지난 결과', w.past], [w.fitLab, w.fit], ['월부담 계산', w.calc], ['Claude 확인', cnOf(o)]].filter(function(x){ return x[1]; });
     return '<div class="nc n2 v2 ' + o.st + (w.tone ? ' t-' + w.tone : '') + (o.nw ? ' unseen' : '') + (o.fout ? ' f-out' : '') + (op ? ' op' : ' fold') + (cv ? ' has-cv' : '') + '" data-id="' + hesc(o.id) + '"' + (o.key ? ' data-key="' + hesc(o.key) + '"' : '') + ' role="button" tabindex="0">' +
       '<div class="n2-hd"><span class="n2-w">' + hesc(o.when) + '</span>' + (o.nw ? '<span class="n2c new">새 알림</span>' : '') + (o.url ? '<a class="nc-link n2-doc" href="' + o.url + '" target="_blank" rel="noopener">' + (o.urlTxt || '공고문') + ' ↗</a>' : '') + '</div>' +
       '<b class="n2-t">' + hesc(o.title) + '</b>' + (o.fout ? '<p class="n2-fo">지도 필터 밖 — ' + hesc(o.fout) + '</p>' : '') +
@@ -4153,7 +4181,7 @@ function noticeListHtml(){
       '<b class="n2-t">' + hesc(o.title) + '</b>' + (o.sub ? '<p class="n2-s">' + o.sub + '</p>' : '') + '</div>'; };
   var nOf = function(r){ var al = r.alert || aBy[r.id], ms = r.alert ? [] : nrMarkers(r.id), st = nrState(r);
     return { st: st, id: r.id, key: al ? al.key : '', ck: al ? al.key : nrKeyOf(r.id), nw: !!(al && !seen[al.key]), when: whenOf(r, st), title: r.name, url: r.url, prog: nwProgOf(r), r: r, all: ms, mine: okMs(ms), ms: nfMs(ms) }; };
-  var withW = function(o){ o.w = nwWhy(o.prog, o.ms, o.r); return o; };
+  var withW = function(o){ var ok = o.ms.filter(function(m){ return m.__ok; }); o.w = nwWhy(o.prog, ok.length ? ok : o.ms, o.r); return o; };   // 2026-12-15: 카드 '단지 4곳' ↔ 지도 1곳 → 지도 필터를 통과한 단지가 있으면 그것만으로
   var t1 = nfSplit(by.open.map(nOf).map(withW)), t2 = nfSplit(by.soon.map(nOf).map(withW)), oIn = t1[0], oHid = t1[1], sIn = t2[0], sHid = t2[1];
   // 다음 공고(예상): 지난해 같은 공고 날짜로 짐작 — 기관 발표 아님
   var now = new Date(), act = expActive(), later = EXPECT.filter(function(e){ var f = nrDate(e.from); return f && f - now > 90 * 864e5; });

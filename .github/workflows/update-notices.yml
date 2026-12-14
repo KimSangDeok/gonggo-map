@@ -5,7 +5,7 @@ on:
     - cron: '23 6 * * *'       # 매일 15:23 KST 한 번 더(누락 대비)
   workflow_dispatch:
   push:
-    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', '.github/workflows/update-notices.yml']
+    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', 'tools/lh_promo.py', '.github/workflows/update-notices.yml']
 permissions:
   contents: write
 concurrency:
@@ -34,7 +34,10 @@ jobs:
       - name: notice docs (알림 대상 공고의 공고문 사본 → data/notice_docs — Claude 요약이 공고 사이트를 안 열고 확인, 사용자 '웹사이트 허용' 창 없음)
         run: python tools/notice_docs.py
         continue-on-error: true
-      - name: LH 매입임대 홍보물 사진(호실사진·평면도 PDF → 쪽마다 JPG, data/lh_promo — 2026-12-14 '홍보물 있는데 왜 사진 안 해놨어')
+      - name: OCR 도구(스캔한 LH 평면도 PDF에서 그 집 호수·층이 나온 쪽 고르기 — 2026-12-15 '사진 내 순위에 해당하는 사진 맞아?')
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor > /dev/null
+        continue-on-error: true
+      - name: LH 매입임대 홍보물 사진(호실사진·평면도 PDF → 그 집이 나온 쪽만 JPG, data/lh_promo — 2026-12-14 '홍보물 있는데 왜 사진 안 해놨어')
         run: python tools/lh_promo.py
         continue-on-error: true
       - name: commit
