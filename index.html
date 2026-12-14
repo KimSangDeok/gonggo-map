@@ -1559,7 +1559,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
     <p>공고(306214) 첨부 '주택목록(홈페이지 공개용)' 849호의 <b>호별 전용면적·보증금·월세</b>와 최종 청약 경쟁률 PDF(307073)의 주택군별 순위별 신청자 수를 읽어 묶었습니다. 주택형 코드(25B·31C…)는 전용면적이 아니라서(31C가 27.32㎡ = 8.3평) 전용면적 열로 판정. 1순위 = 수급자·차상위·한부모, 2순위 = 본인+부모 소득 100%·자산 3억 4,500만, 3순위 = 본인 소득 100%·자산 2억 5,100만(공고문 2쪽). 서류심사대상자는 주택별 신청순위 상위자부터 뽑으므로 <b>1순위 신청자 ≥ 공급호수면 2·3순위엔 안 내려옴</b>(경쟁률 게시물 본문).</p>
     <div id="mi-live"><p class="src">불러오는 중…</p></div></details>
     <details class="cal-more"><summary><h3 id="lh-head">서울 LH 공고 <small>(Claude가 정리한 것만)</small></h3></summary>
-    <p>LH 청약플러스 공고 목록(서울특별시, 행복주택·국민임대·통합공공임대)을 5분마다 확인하고, 하루 2번 + 새 공고가 잡힐 때 상세까지 읽어 옵니다. 공고 상세 페이지에 있는 단지 좌표·주택형 표·일정도 같이 읽어 지도에 LH 마커로 찍습니다.</p>
+    <p>LH 청약플러스 공고 목록(서울특별시, 행복주택·국민임대·통합공공임대 + 청년 매입임대·전세임대)을 5분마다 확인하고, 하루 2번 + 새 공고가 잡힐 때 상세까지 읽어 옵니다. 공고 상세 페이지에 있는 단지 좌표·주택형 표·일정도 같이 읽어 지도에 LH 마커로 찍습니다.</p>
     <div id="lh-live"><p class="src">불러오는 중…</p></div></details>
     </details>
   </div></section>
@@ -1840,7 +1840,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '1155a4c8d670';
+var SITE_BUILD = '2a678a570def';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -5347,7 +5347,7 @@ function applyLive(){
     if (!j || !j.items) { box.innerHTML = '<p class="src">LH 자동 수집 데이터 없음 (첫 실행 전이거나 실패)</p>'; return; }
     var items = j.items.filter(function(x){ return !/경기/.test(x.region || ''); }).sort(function(a, b){ return (b.posted || '').localeCompare(a.posted || ''); });   // 서울만 (경기 제외)
     j = { updated: j.updated, items: items }; window.LH_DATA = j;
-    if (!items.length) { box.innerHTML = '<p class="src">최근 150일 안에 서울 LH 행복주택·국민임대·통합공공임대 공고 없음 (갱신 ' + j.updated + ')</p>'; return; }
+    if (!items.length) { box.innerHTML = '<p class="src">최근 150일 안에 서울 LH 행복주택·국민임대·통합공공임대·청년 매입임대 공고 없음 (갱신 ' + j.updated + ')</p>'; return; }
     if (window.nmAddLH && window.nmMap) { try { window.nmAddLH(j); } catch(e) { console.error(e); } } else window.__lhPending = j;
     renderLhLive(j);
   });

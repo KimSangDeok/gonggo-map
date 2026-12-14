@@ -130,6 +130,13 @@ def sh_notices(known_seqs):
 LH_LIST = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do'
 LH_INFO = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do'
 LH_TYPES = ('행복주택', '국민임대', '통합공공임대')
+def lh_keep(x):   # 사이트·알림이 다루는 LH 공고
+    # 2026-12-13 사용자 "4차 lh 서울청년 매입임대 공고 왜 없어?" — 10-26부터 위 세 유형만 받아서 LH 매입임대(uppAisTpCd=13)는 목록에서 버려졌음
+    # → 매입임대·전세임대 중 제목에 '청년'이 든 공고(청년 매입임대·기숙사형 청년주택·청년 전세임대)도 받음. 신혼·다자녀 등 청년 아닌 계층 전용은 그대로 뺌
+    ty, ti, u = x.get('type') or '', x.get('title') or '', x.get('url') or ''
+    if '신혼희망' in ty: return False
+    if any(t in ty for t in LH_TYPES): return True
+    return ('매입' in ty or '전세임대' in ty or 'uppAisTpCd=13' in u) and '청년' in ti
 def lh_detail(url):
     """LH 공고 상세 페이지: 단지별 소재지·좌표(var lat_N/lng_N)·세대수·주택형 표·공급일정."""
     r = S.get(url, timeout=60, headers={'Referer': LH_LIST + '?mi=1026'}); r.raise_for_status()
@@ -271,7 +278,7 @@ def lh_notices(regions=(('11', '서울특별시'),), days=150):   # 목록 + 공
         k = x['panId'] + x['title']
         if k in seen: continue
         seen.add(k)
-        if any(t in x['type'] for t in LH_TYPES) and '신혼희망' not in x['type']: res.append(x)
+        if lh_keep(x): res.append(x)
     nc = 0
     for x in res:
         try:

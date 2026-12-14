@@ -7,7 +7,8 @@ data/notices.json(SH 게시판)·lh.json(LH 청약플러스 서울)·ya.json(서
 보내는 것
 - SH: 모집공고(제목에 모집·공급 공고) 중 행복주택·국민임대·통합공공임대·청년안심·매입임대·전세임대. 장기전세·재개발·영구임대 빼고,
       신혼·고령자 등 청년이 아닌 계층만 대상인 공고도 뺌(제목 기준)
-- LH 서울: 새 공고 전부(정정공고·영구임대·청년 아닌 계층 전용 제외)
+- LH 서울: 새 공고 전부(정정공고·영구임대·청년 아닌 계층 전용 제외) — 행복주택·국민임대·통합공공임대 + 2026-12-13부터 청년 매입임대·전세임대(sources.lh_keep).
+      마감일이 이미 지난 공고는 기록만 하고 안 보냄(받는 유형을 늘린 날 지난 공고가 한꺼번에 '새 공고'로 가지 않게)
 - 청년안심(민간): 지도와 같은 규칙(build_site.py yaSplit·fitArea·yaNoticesFor)으로 청년 자격 형이 전용 8평(26.45㎡) 이상이거나
       26㎡대(경계)인 단지, 또는 단지 매칭이 안 돼 판정 못 한 공고. 원룸(8평 미만)뿐이면 기록만 하고 안 보냄.
       청년안심 공공임대 공고는 SH 게시판에도 올라오므로 SH 쪽으로 보냄(중복 방지)
@@ -174,7 +175,7 @@ def collect():
     for it in (load(D('lh.json'), {}).get('items') or []):
         title = it.get('title') or ''
         if not it.get('panId'): continue
-        send = not re.search(r'정정', title) and youth_ok(title) and (it.get('type') or '') != '영구임대'
+        send = not re.search(r'정정', title) and youth_ok(title) and (it.get('type') or '') != '영구임대' and not ((it.get('deadline') or '') and it['deadline'] < NOW.strftime('%Y-%m-%d'))
         out.append({'key': 'lh:' + str(it['panId']), 'src': 'LH 서울 ' + (it.get('type') or ''), 'title': title, 'url': it.get('url') or 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026',
                     'posted': it.get('posted') or '', 'apply': ('~' + it['deadline']) if it.get('deadline') else '', 'fit': '', 'why': '', 'send': send, 'prio': 4, 'judge': judge_lh(it)})
     ya = apply_ya_fix(load(D('ya.json'), {}))   # 형 이름 ≠ 전용면적인 단지는 평면도의 전용면적으로
