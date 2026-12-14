@@ -187,11 +187,14 @@ def lh_detail(url):
             break
         if out.get('houses'):   # 2026-12-14 "공고에 홍보물 있는데 왜 사진 안 해놨어" — 모집단위마다 좌표·홍보물(호실사진·평면도 PDF)·신청건수
             units = lh_units(html, url); out['units'] = units
-            norm = lambda a: re.sub(r'\s+', '', a or '')
+            # 주소 뒤에 붙는 꼬리(건물명·지번·'B동')가 목록과 모집단위 쪽이 서로 달라서 '(' 앞 도로명+건물번호로 맞춤 (2026-12-14: 193호 중 70호가 안 맞았음)
+            norm = lambda a: re.sub(r'\s+', '', (a or '').split('(')[0])
             pt, fl = {}, {}
             for u in units:
                 for x in u['pts']: pt.setdefault(norm(x['adr']), (x, u['code']))
-                for f in u['files']: fl.setdefault(norm(f['adr']), []).append(f['sn'])
+                for f in u['files']:
+                    k = norm(f['adr'])
+                    if f['sn'] not in fl.setdefault(k, []): fl[k].append(f['sn'])
             for h in out['houses']:
                 k = norm(h['addr'])
                 if k in pt: h['lat'], h['lng'], h['unit'] = pt[k][0]['lat'], pt[k][0]['lng'], pt[k][1]
