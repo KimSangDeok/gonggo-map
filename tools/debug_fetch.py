@@ -11,9 +11,10 @@ index = []
 for spec in os.environ.get('URLS', '').split():
     url, _, post = spec.partition('|')
     url, _, ref = url.partition('^')   # 'url^https://참조 페이지' = 그 Referer 를 붙여 받음(사이트가 다른 사이트에서 건 그림을 막는지 확인용)
+    hdr = {}
     try:
-        if post:
-            r = S.post(url, data=dict(p.split('=', 1) for p in post.split('&') if '=' in p), timeout=60, headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': url})
+        if post:   # 'url^참조|a=1' 처럼 참조 페이지를 주면 그걸 Referer 로(LH 팝업 API 등)
+            r = S.post(url, data=dict(p.split('=', 1) for p in post.split('&') if '=' in p), timeout=60, headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': ref or url})
         else:
             hdr = {}
             m = re.search(r'innoFD\.do.*[?&]seq=(\d+)', url)   # SH 첨부 다운로드는 게시물 Referer 가 있어야 500 이 안 남
