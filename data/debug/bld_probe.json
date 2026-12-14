@@ -1,5 +1,325 @@
 {
- "서울 성동구 마장동 783-5 한영스테이": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.juso.go.kr', port=443): Max retries exceeded with url: /api/solr/solrKeywordSearch (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.juso.go.kr', port=443) at 0x7526f5d4cd10>, 'Connection to www.juso.go.kr timed out. (connect timeout=30)'))\"))",
- "서울특별시 강남구 개포로24길 13 (개포동 1216-7)": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.juso.go.kr', port=443): Max retries exceeded with url: /api/solr/solrKeywordSearch (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.juso.go.kr', port=443) at 0x7526f5d4caa0>, 'Connection to www.juso.go.kr timed out. (connect timeout=30)'))\"))",
- "서울특별시 강동구 고덕로 46 (암사동 462-22)": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.juso.go.kr', port=443): Max retries exceeded with url: /api/solr/solrKeywordSearch (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.juso.go.kr', port=443) at 0x7526f5d4f920>, 'Connection to www.juso.go.kr timed out. (connect timeout=30)'))\"))"
+ "bjd_n": 467,
+ "bjd_sample": [
+  [
+   "강남구 개포동",
+   "1168010300"
+  ],
+  [
+   "강남구 논현동",
+   "1168010800"
+  ],
+  [
+   "강남구 대치동",
+   "1168010600"
+  ],
+  [
+   "강남구 도곡동",
+   "1168011800"
+  ],
+  [
+   "강남구 삼성동",
+   "1168010500"
+  ]
+ ],
+ "mi:서울특별시 강동구 양재대로95길 36-9 (성내동 404-10)": {
+  "hand": {
+   "t": 5,
+   "mech": 0,
+   "hh": 13,
+   "per": 0.385,
+   "pnu": "1174010800104040010",
+   "src": "title"
+  },
+  "auto": {
+   "t": 5,
+   "mech": 0,
+   "hh": 13,
+   "pnu": "1174010800104040010",
+   "src": "title",
+   "use": "다세대주택-도시형생활주택(소형주택)",
+   "appr": "2025.9.29"
+  },
+  "why": ""
+ },
+ "mi:서울특별시 강동구 천중로35나길 16-9 (천호동 86-36)": {
+  "hand": {
+   "t": 8,
+   "mech": 0,
+   "hh": 18,
+   "per": 0.444,
+   "pnu": "1174010900100860036",
+   "src": "title"
+  },
+  "auto": {
+   "t": 8,
+   "mech": 0,
+   "hh": 18,
+   "pnu": "1174010900100860036",
+   "src": "title",
+   "use": "공동주택(도시형생활주택)",
+   "appr": "2026.3.23"
+  },
+  "why": ""
+ },
+ "mi:서울특별시 강북구 도봉로57길 11-8 (미아동 214-70)": {
+  "hand": {
+   "t": 7,
+   "mech": 0,
+   "hh": 16,
+   "per": 0.438,
+   "pnu": "1130510100102140070",
+   "src": "title"
+  },
+  "auto": {
+   "t": 7,
+   "mech": 0,
+   "hh": 16,
+   "pnu": "1130510100102140070",
+   "src": "title",
+   "use": "공동주택(도시형생활주택-단지형다세대)",
+   "appr": "2025.11.10"
+  },
+  "why": ""
+ },
+ "mi:서울특별시 강북구 인수봉로64길 15 (수유동 391-26)": {
+  "hand": {
+   "t": 8,
+   "mech": 0,
+   "hh": 19,
+   "per": 0.421,
+   "pnu": "1130510300103910026",
+   "src": "title"
+  },
+  "auto": {
+   "t": 8,
+   "mech": 0,
+   "hh": 19,
+   "pnu": "1130510300103910026",
+   "src": "title",
+   "use": "단지형다세대주택",
+   "appr": "2025.12.16"
+  },
+  "why": ""
+ },
+ "mi:서울특별시 강북구 노해로27길 39-6 (수유동 252-22)": {
+  "hand": {
+   "t": 3,
+   "mech": 0,
+   "hh": 10,
+   "per": 0.3,
+   "pnu": "1130510300102520022",
+   "src": "title"
+  },
+  "auto": {
+   "t": 3,
+   "mech": 0,
+   "hh": 10,
+   "pnu": "1130510300102520022",
+   "src": "title",
+   "use": "다세대주택",
+   "appr": "2026.1.8"
+  },
+  "why": ""
+ },
+ "mi:서울특별시 강서구 강서로18바길 8-18 (화곡동 155-22)": {
+  "hand": {
+   "t": 12,
+   "mech": 0,
+   "hh": 15,
+   "per": 0.8,
+   "pnu": "1150010300101550022",
+   "src": "title"
+  },
+  "auto": {
+   "t": 12,
+   "mech": 0,
+   "hh": 15,
+   "pnu": "1150010300101550022",
+   "src": "title",
+   "use": "도시형생활주택-단지형연립",
+   "appr": "2026.1.7"
+  },
+  "why": ""
+ },
+ "ya:20000566": {
+  "hand": {
+   "t": 58,
+   "mech": 56,
+   "hh": 130,
+   "per": 0.446,
+   "pnu": "1120010500107830005",
+   "src": "title"
+  },
+  "auto": {
+   "t": 58,
+   "mech": 56,
+   "hh": 130,
+   "pnu": "1120010500107830005",
+   "src": "title",
+   "use": "공동주택(아파트-도시형생활주택), 근린생활시설",
+   "appr": "2025.4.10"
+  },
+  "why": ""
+ },
+ "ya:20000600": {
+  "hand": {
+   "t": 60,
+   "mech": 40,
+   "hh": 206,
+   "per": 0.291,
+   "pnu": "1123010400101270359",
+   "src": "title"
+  },
+  "auto": {
+   "t": 60,
+   "mech": 40,
+   "hh": 206,
+   "pnu": "1123010400101270359",
+   "src": "title",
+   "use": "공동주택(도시형생활주택),근린생활시설",
+   "appr": "2025.12.3"
+  },
+  "why": ""
+ },
+ "ya:20000417": {
+  "hand": {
+   "t": 109,
+   "mech": 91,
+   "hh": 270,
+   "per": 0.404,
+   "pnu": "1135010300106170003",
+   "src": "title"
+  },
+  "auto": {
+   "t": 109,
+   "mech": 91,
+   "hh": 270,
+   "pnu": "1135010300106170003",
+   "src": "title",
+   "use": "공동주택(청년주택),근린생활시설",
+   "appr": "2021.12.2"
+  },
+  "why": ""
+ },
+ "ya:20000612": {
+  "hand": {
+   "t": 223,
+   "mech": 0,
+   "hh": 499,
+   "per": 0.447,
+   "pnu": "1144010900105340000",
+   "src": "title"
+  },
+  "auto": {
+   "t": 223,
+   "mech": 0,
+   "hh": 499,
+   "pnu": "1144010900105340000",
+   "src": "title",
+   "use": "공동주택(아파트),공동주택(도시형생활주택),근린생활시설,공공기여시설",
+   "appr": "2026.7.29"
+  },
+  "why": ""
+ },
+ "ya:20000607": {
+  "hand": {
+   "t": 103,
+   "mech": 0,
+   "hh": 254,
+   "per": 0.406,
+   "pnu": "1129013600100800055",
+   "src": "title"
+  },
+  "auto": {
+   "t": 103,
+   "mech": 0,
+   "hh": 254,
+   "pnu": "1129013600100800055",
+   "src": "title",
+   "use": "공동주택(아파트, 근린생활시설)",
+   "appr": "2026.8.24"
+  },
+  "why": ""
+ },
+ "ya:20000611": {
+  "hand": {
+   "t": 92,
+   "mech": 60,
+   "hh": 299,
+   "per": 0.308,
+   "pnu": "1144010900101720010",
+   "src": "title"
+  },
+  "auto": {
+   "t": 92,
+   "mech": 60,
+   "hh": 299,
+   "pnu": "1144010900101720010",
+   "src": "title",
+   "use": "공동주택(아파트),근린생활시설",
+   "appr": "2026.3.25"
+  },
+  "why": ""
+ },
+ "lhmi:서울특별시 강남구 논현로64길 30(역삼동,비엔트)": {
+  "hand": {
+   "t": null,
+   "mech": null,
+   "hh": null,
+   "per": null,
+   "pnu": null,
+   "src": null
+  },
+  "auto": {
+   "t": 10,
+   "mech": 0,
+   "hh": 20,
+   "pnu": "1168010100107870005",
+   "src": "title",
+   "use": "도시형생활주택(단지형다세대)",
+   "appr": "2022.4.14"
+  },
+  "why": ""
+ },
+ "lhmi:서울특별시 강동구 진황도로 23(천호동,강동리버스시티)": {
+  "hand": {
+   "t": null,
+   "mech": null,
+   "hh": null,
+   "per": null,
+   "pnu": null,
+   "src": null
+  },
+  "auto": {
+   "t": 120,
+   "mech": 116,
+   "hh": 222,
+   "pnu": "1174010900105570000",
+   "src": "title",
+   "use": "업무시설,공동주택,제1,2종근린생활시설",
+   "appr": "2024.5.22"
+  },
+  "why": ""
+ },
+ "lhmi:서울특별시 강북구 덕릉로30길 49(미아동,청운美家) 102동": {
+  "hand": {
+   "t": null,
+   "mech": null,
+   "hh": null,
+   "per": null,
+   "pnu": null,
+   "src": null
+  },
+  "auto": {
+   "t": 27,
+   "mech": 0,
+   "hh": 36,
+   "pnu": "1130510100101640002",
+   "src": "recap",
+   "use": "단지형다세대주택",
+   "appr": "2019.8.14"
+  },
+  "why": ""
+ }
 }

@@ -1,0 +1,109 @@
+{
+ "서울특별시 노원구 동일로 1000": [
+  {
+   "admCd": "1135010300",
+   "lndnMaSn": 617,
+   "lndnSbSn": 3,
+   "mtYn": "",
+   "bdMaSn": 1000,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 노원구 공릉동  617-3 ",
+   "schKorRoadNm": "서울특별시 노원구 동일로 1000 (공릉동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 강남구 논현로64길 30": [
+  {
+   "admCd": "1168010100",
+   "lndnMaSn": 787,
+   "lndnSbSn": 5,
+   "mtYn": "",
+   "bdMaSn": 30,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강남구 역삼동  787-5 비엔트",
+   "schKorRoadNm": "서울특별시 강남구 논현로64길 30 (역삼동, 비엔트)",
+   "bdNm": "비엔트"
+  },
+  {
+   "admCd": "1168010100",
+   "lndnMaSn": 787,
+   "lndnSbSn": 6,
+   "mtYn": "",
+   "bdMaSn": 30,
+   "bdSbSn": 1,
+   "schKorJibunNm": "서울특별시 강남구 역삼동  787-6 엔스빌",
+   "schKorRoadNm": "서울특별시 강남구 논현로64길 30-1 (역삼동, 엔스빌)",
+   "bdNm": "엔스빌"
+  }
+ ],
+ "서울특별시 강동구 진황도로 23": [
+  {
+   "admCd": "1174010900",
+   "lndnMaSn": 557,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 23,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 천호동  557 강동리버스시티",
+   "schKorRoadNm": "서울특별시 강동구 진황도로 23 (천호동, 강동리버스시티)",
+   "bdNm": "강동리버스시티"
+  },
+  {
+   "admCd": "1174010900",
+   "lndnMaSn": 167,
+   "lndnSbSn": 73,
+   "mtYn": "",
+   "bdMaSn": 23,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 천호동  167-73 에스아이팰리스",
+   "schKorRoadNm": "서울특별시 강동구 진황도로27길 23 (천호동)",
+   "bdNm": "에스아이팰리스"
+  },
+  {
+   "admCd": "1174010900",
+   "lndnMaSn": 192,
+   "lndnSbSn": 47,
+   "mtYn": "",
+   "bdMaSn": 23,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 천호동  192-47 ",
+   "schKorRoadNm": "서울특별시 강동구 진황도로27다길 23 (천호동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1174010900",
+   "lndnMaSn": 195,
+   "lndnSbSn": 10,
+   "mtYn": "",
+   "bdMaSn": 23,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 천호동  195-10 ",
+   "schKorRoadNm": "서울특별시 강동구 진황도로27라길 23 (천호동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1174010900",
+   "lndnMaSn": 167,
+   "lndnSbSn": 157,
+   "mtYn": "",
+   "bdMaSn": 23,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 천호동  167-157 예건네스빌",
+   "schKorRoadNm": "서울특별시 강동구 진황도로29길 23 (천호동)",
+   "bdNm": "예건네스빌"
+  }
+ ],
+ "서울특별시 강북구 덕릉로30길 49": [
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 164,
+   "lndnSbSn": 2,
+   "mtYn": "",
+   "bdMaSn": 49,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  164-2 청운美家",
+   "schKorRoadNm": "서울특별시 강북구 덕릉로30길 49 (미아동, 청운美家)",
+   "bdNm": "청운美家"
+  }
+ ]
+}
