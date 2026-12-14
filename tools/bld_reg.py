@@ -200,13 +200,17 @@ def lookup(s, csrf, addr, bjd=None):
     if jb and bjd:
         code = bjd.get(jb[0] + ' ' + jb[1])
         if code: pnu = f"{code}{'2' if jb[2] else '1'}{jb[3]:04d}{jb[4]:04d}"; x = {'schKorJibunNm': f'서울특별시 {jb[0]} {jb[1]} {"산 " if jb[2] else ""}{jb[3]}' + (f'-{jb[4]}' if jb[4] else '')}
-    if not pnu:
+    rows = []
+    if pnu:
+        rows = parse_list(kras_list(s, csrf, pnu)); time.sleep(1.0)
+    if not rows:   # 지번이 없거나, 공고 지번으로 대장이 안 나옴(여러 필지를 합친 건물은 대표 지번이 다름) → 주소정보누리집의 대표 지번
         kw, how, n = kw_of(addr)
         if how == '?': return None, f'주소 모양을 못 읽음: {addr}'
         res = juso(s, kw); time.sleep(0.6)
-        x = pick(res, how, n) or {}; pnu = pnu_of(x)
-        if not pnu: return None, f'주소정보누리집에서 "{kw}"를 못 찾음(결과 {len(res)}건)'
-    rows = parse_list(kras_list(s, csrf, pnu)); time.sleep(1.0)
+        x2 = pick(res, how, n) or {}; p2 = pnu_of(x2)
+        if not p2: return None, (f'공고 지번(PNU {pnu})으로 대장이 안 나오고 ' if pnu else '') + f'주소정보누리집에서 "{kw}"를 못 찾음(결과 {len(res)}건)'
+        if p2 != pnu:
+            pnu, x = p2, x2; rows = parse_list(kras_list(s, csrf, pnu)); time.sleep(1.0)
     if not rows: return None, f'건축물대장 목록 없음(PNU {pnu}, {x.get("schKorJibunNm", "").strip()})'
     recap = [r for r in rows if r['kind'] == '1']; titles = [r for r in rows if r['kind'] != '1']
     use_rows = recap[:1] if recap else titles[:12]
@@ -266,11 +270,16 @@ def main():
     PJ = os.path.join(DATA, 'parking.json'); BJ = os.path.join(DATA, 'bldtype.json')
     P = json.load(open(PJ, encoding='utf-8')); B = json.load(open(BJ, encoding='utf-8'))
     PI, BI, PW = P.setdefault('items', {}), B.setdefault('items', {}), P.setdefault('why', {})
-    T = targets(); todo = []
+    T = targets(); todo = []; TR = P.setdefault('auto_tried', {})
+    def due(k):
+        a = TR.get(k)
+        try: return not a or (datetime.date.fromisoformat(today()) - datetime.date.fromisoformat(a)).days >= REDO_DAYS
+        except Exception: return True
     for k, v in T.items():
         p, b = PI.get(k), BI.get(k)
-        need_p = (p is None and k not in PW) or stale(p) or (PW.get(k, '').startswith('[자동]') and k not in PI)
-        need_b = b is None or stale(b) or (b.get('auto') and not b.get('t'))
+        need_p = p is None or stale(p) or (p.get('per') is None and not p.get('auto') and due(k))
+        if p is None and k in PW and not PW[k].startswith('[자동]') and not due(k): need_p = False
+        need_b = b is None or stale(b) or (not b.get('t') and due(k))
         if need_p or need_b: todo.append((k, v, need_p, need_b))
     log(f'건축물대장: 대상 {len(T)}곳 · 찾을 곳 {len(todo)}곳(한 번에 {MAX_NEW}곳까지)')
     t0 = time.time()
@@ -296,6 +305,7 @@ def main():
             r, why = None, repr(e)[:160]
             try: csrf = kras_open(s)   # 세션이 끊겼을 수 있음
             except Exception: pass
+        TR[k] = d
         if not r:
             fail += 1; log('  못 찾음', k, '—', why)
             if need_p and k not in PI: PW[k] = '[자동] ' + why + f' ({d})'
@@ -309,6 +319,7 @@ def main():
             if r['mixed']: e['mixed'] = r['mixed']
             if r['appr']: e['appr'] = r['appr']
             if r['lift'] is not None: e['lift'] = r['lift']
+            if k in PW and not PW[k].startswith('[자동]'): e['was'] = PW[k][:120]   # 손으로 '모름'이라 적었던 까닭(그때 대장을 못 찾음)
             PI[k] = e; PW.pop(k, None)
             if per is None:
                 PW[k] = '[자동] ' + ('건축물대장 주차 대수가 0으로 적혀 있음(' + str(r['hh']) + '세대·호) — 기재 누락일 수 있어 모름으로 둠' if r['t'] == 0 else '건축물대장에 세대·호수가 비어 있음 (주차 ' + str(r['t']) + '면)') + f' ({d})'
@@ -322,7 +333,11 @@ def main():
                         if x not in t: t.append(x)
                 e['t'] = t; e['flo'] = ', '.join(r['floors'])
             if not e['t']: e['s'] = 'none'; e['why'] = '건축물대장 주용도 "' + r['use'] + '"에 세부 종류가 없음'
-            BI[k] = e
+            old = BI.get(k)
+            if old and not old.get('auto') and old.get('t'): pass   # 손으로 넣은 종류가 있으면 그대로
+            else:
+                if old and old.get('why') and not old.get('auto'): e['was'] = old['why'][:120]
+                if e['t'] or not old: BI[k] = e
         log(f"  {k[:60]} → 주차 {r['t']}(기계식 {r['mech']}) / {r['hh']}세대·호 · {r['use'][:30]} · {r['pnu']}")
     save()
     log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - done)}')
