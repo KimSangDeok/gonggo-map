@@ -1,38 +1,114 @@
 [
  {
-  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListAptBrndAhfInf.do",
-  "post": "aptBrndCd=P114400011&sbdLgoNo=P11440",
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=61011756",
+  "post": "",
   "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
   "status": 200,
-  "type": "text/plain",
-  "bytes": 961,
-  "head": "7b226c697374223a5b7b2263",
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 2091919,
+  "head": "255044462d312e370d25e2e3",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListAptBrndAhfInf_do_2d7569.html",
-  "resp_headers": {}
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_61011756_680ccf.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"ë§í¬êµ¬ê³µëëìì´í¬ë¡ìì´í¸ë§í¬_íë©´ë_1.pdf\""
+  }
  },
  {
-  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListLatLtd.do",
-  "post": "aptBrndCd=P114400011&sbdLgoNo=P11440",
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=60972013",
+  "post": "",
   "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
   "status": 200,
-  "type": "text/plain",
-  "bytes": 188,
-  "head": "5b7b22646e67487341646d4e",
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 1465167,
+  "head": "255044462d312e360d25ffff",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListLatLtd_do_307709.html",
-  "resp_headers": {}
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_60972013_e5959b.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"ë§í¬êµ¬ê³µëëìì´í¬ë¡ìì´í¸ë§í¬_ì£¼íì¬ì§.pdf\""
+  }
  },
  {
-  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListAptBrndAhfInf.do",
-  "post": "aptBrndCd=P112300019&sbdLgoNo=P11230",
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=58694503",
+  "post": "",
   "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
   "status": 200,
-  "type": "text/plain",
-  "bytes": 869,
-  "head": "7b226c697374223a5b7b2263",
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 6992279,
+  "head": "255044462d312e360d25e2e3",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListAptBrndAhfInf_do_c667c8.html",
-  "resp_headers": {}
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_58694503_0c2723.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"ê´ì§êµ¬ì¤ê³¡ëì ì´ì¤ë¹_íë©´ë.pdf\""
+  }
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67311361",
+  "post": "",
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 1913154,
+  "head": "255044462d312e360d25e2e3",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_67311361_f74ea2.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"íí©ë_ìë±í¬êµ¬ê²½ì¸ë¡889(ìë±í¬ë3ê°)íì´ìëí¼ì¤í¸.pdf\""
+  }
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66129838",
+  "post": "",
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 3197331,
+  "head": "255044462d312e360d25e2e3",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_66129838_dd52f6.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"íí©ë_ë§í¬êµ¬_ì±ì°ëëí¸ë¦¬ëí°.pdf\""
+  }
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=60952932",
+  "post": "",
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 5030713,
+  "head": "255044462d312e360d25e2e3",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_60952932_d16c5a.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"íë³´íì¼(ì­ì¼ë787-5_ë¹ìí¸)_ìµì¢ë³¸.pdf\""
+  }
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64436880",
+  "post": "",
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 7332945,
+  "head": "255044462d312e360d25e2e3",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_64436880_5aff79.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"ì±ë¶êµ¬ì¥ìëìë¦¼ì£¼í_ê±´ì¶ë¬¼íí©ë.pdf\""
+  }
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69666879",
+  "post": "",
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 407993,
+  "head": "255044462d312e360d25e2e3",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_69666879_813f09.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"íë©´ë_ê´ì§êµ¬ì¤ê³¡ëì¸íë¹.pdf\""
+  }
  }
 ]
