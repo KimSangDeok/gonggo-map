@@ -2,8 +2,9 @@
 제목: [서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고
 주소: https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26
 출처: LH 서울 매입임대 · 게시 2026-12-03 · 접수 ~2026-12-16
-받은 시각: 2026-12-14 17:39 KST (GitHub 러너가 공고 사이트에서 받음 — tools/notice_docs.py)
-받지 않은 첨부(이름만): 26년_4차_기숙사형_청년주택_예비입주자_모집공고문(서울지역본부).hwpx / 26년_4차_기숙사형청년주택_QnA(서울지역본부).hwpx / 26년_4차_기숙사형청년주택_공급주택목록(서울지역본부).xlsx
+받은 시각: 2026-12-14 17:41 KST (GitHub 러너가 공고 사이트에서 받음 — tools/notice_docs.py)
+받지 않은 첨부(이름만): 26년_4차_기숙사형_청년주택_예비입주자_모집공고문(서울지역본부).hwpx / 26년_4차_기숙사형청년주택_QnA(서울지역본부).hwpx
+받기 실패: 26년_4차_기숙사형청년주택_공급주택목록(서울지역본부).xlsx: unsupported operand type(s) for |: 'str' and 'str'
 (가구원수별 월평균소득 표의 금액은 ○,○○○,○○○ 로 가림 — 공고문 원문 참고)
 
 == 게시글 본문 ==
