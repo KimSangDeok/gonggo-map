@@ -1,6 +1,8 @@
 name: update-bld
 # 건축물대장(주차·세대·주용도) 자동 수집 — tools/bld_reg.py (2026-12-15 사용자 '크롤링해서 사진이나 주차 등등 프로그램 못만들어?')
 on:
+  schedule:
+    - cron: '13 1 * * *'       # 매일 10:13 KST — update-notices(09:23)가 새 공고 집을 lh.json 에 넣은 뒤
   workflow_dispatch:
     inputs:
       mode:

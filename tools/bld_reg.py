@@ -22,6 +22,7 @@ JUSO = 'https://www.juso.go.kr/api/solr/solrKeywordSearch'
 REDO_DAYS = 90
 VER = 2                # 자동 값 형식 — 다르면 다시 찾음(2 = 층별 호수 floor·가구 fm 표시)
 MAX_NEW = 150          # 한 번에 새로 찾는 곳 상한(사이트에 부담 안 주게)
+BUDGET = 22 * 60       # 한 번 돌 때 쓰는 시간 상한(초) — 워크플로 30분 안에 저장까지 끝나게, 남은 곳은 다음 번에
 
 
 def log(*a): print(*a, flush=True)
@@ -272,11 +273,23 @@ def main():
         need_b = b is None or stale(b) or (b.get('auto') and not b.get('t'))
         if need_p or need_b: todo.append((k, v, need_p, need_b))
     log(f'건축물대장: 대상 {len(T)}곳 · 찾을 곳 {len(todo)}곳(한 번에 {MAX_NEW}곳까지)')
+    t0 = time.time()
+    def save():
+        now = datetime.datetime.now(KST).strftime('%Y-%m-%d %H:%M KST')
+        P['auto_updated'] = now; B['auto_updated'] = now
+        P['auto_source'] = B['auto_source'] = '자동(tools/bld_reg.py): 주소정보누리집 검색으로 지번·법정동코드 → 서울시 부동산 통합열람(kras.seoul.go.kr) 건축물정보 총괄표제부·표제부 — auto 가 붙은 항목'
+        json.dump(P, open(PJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump(B, open(BJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump(GEO, open(GEO_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     s = sess(); csrf = kras_open(s); ok = fail = 0; d = today()
     try: bjd = bjd_table(s)
     except Exception as e: bjd = {}; log('법정동표 실패', repr(e)[:120])
     log(f'법정동표 {len(bjd)}개')
+    done = 0
     for i, (k, v, need_p, need_b) in enumerate(todo[:MAX_NEW]):
+        if time.time() - t0 > BUDGET: log(f'  시간 상한({BUDGET // 60}분) — 남은 {len(todo[:MAX_NEW]) - i}곳은 다음 번에'); break
+        if i and i % 15 == 0: save()   # 중간 저장(끊겨도 찾은 건 남게)
+        done = i + 1
         try:
             r, why = lookup(s, csrf, v['addr'], bjd)
         except Exception as e:
@@ -311,13 +324,8 @@ def main():
             if not e['t']: e['s'] = 'none'; e['why'] = '건축물대장 주용도 "' + r['use'] + '"에 세부 종류가 없음'
             BI[k] = e
         log(f"  {k[:60]} → 주차 {r['t']}(기계식 {r['mech']}) / {r['hh']}세대·호 · {r['use'][:30]} · {r['pnu']}")
-    now = datetime.datetime.now(KST).strftime('%Y-%m-%d %H:%M KST')
-    P['auto_updated'] = now; B['auto_updated'] = now
-    P['auto_source'] = B['auto_source'] = '자동(tools/bld_reg.py): 주소정보누리집 검색으로 지번·법정동코드 → 서울시 부동산 통합열람(kras.seoul.go.kr) 건축물정보 총괄표제부·표제부 — auto 가 붙은 항목'
-    json.dump(P, open(PJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump(B, open(BJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump(GEO, open(GEO_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - MAX_NEW)}')
+    save()
+    log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - done)}')
 
 
 def probe():

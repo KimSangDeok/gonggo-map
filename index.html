@@ -1841,7 +1841,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'cdc5fe1dbd4a';
+var SITE_BUILD = 'd9e4e380b167';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2213,6 +2213,7 @@ function builtYear(p){
   var t = (p.ya || p.lh) ? ((p.comp && p.comp.movein) || '') : (((factOf(p) || {}).k || {}).built || '');
   var ys = (String(t).match(/(?:19|20)\d{2}/g) || []).map(Number);
   if (!ys.length && BUILT_FIX[p.name]) ys = [+BUILT_FIX[p.name].d.slice(0, 4)];
+  if (!ys.length) { var pa = (PARK.items || {})[pkKey(p)]; if (pa && /^(?:19|20)\d{2}/.test(pa.appr || '')) ys = [+pa.appr.slice(0, 4)]; }   // 건축물대장 사용승인일(tools/bld_reg.py 자동 수집, 2026-12-15) — 매입임대 집도 준공 연도가 생김
   if (!ys.length && HH_EXTRA[p.name]) { var mx = String(HH_EXTRA[p.name].src || '').match(/(20\d{2})\.\d{1,2}\s*입주/); if (mx) ys = [+mx[1]]; }   // 아직 안 지은 단지: 기사 속 입주 예정 연도
   return (p.__by = ys.length ? Math.min.apply(null, ys) : null);
 }
