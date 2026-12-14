@@ -15,7 +15,7 @@
 <title>	부동산정보 통합 열람</title>
 
 <link rel="icon" href="https://kras.seoul.go.kr/land_info/favicon.ico" type="image/x-icon">
-<link rel="stylesheet" type="text/css" href="/land_info/css/default.css;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"/>
+<link rel="stylesheet" type="text/css" href="/land_info/css/default.css"/>
 <style type="text/css">
 /*일사편리 팝업 안내*/
 .kras_pop_head {width:960px;height:67px;border-bottom:3px solid #0e328a;position:relative;background:#000; opacity:0.8;}
@@ -25,16 +25,16 @@
 .kras_pop_inbox {line-height:300%;color:#fff;padding:20px 30px;}
 .krasPop{position:absolute;left:50%;top:160px;margin-left:-480px;z-index:99999;}
 </style>
-<script type="text/javascript" src="/land_info/js/jquery-3.7.0.min.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/imgmap.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/popup.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/jquery.easing.1.3.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/slides.min.jquery.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/common.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/function.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/validate.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/domevent.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
-<script type="text/javascript" src="/land_info/js/caf/rp.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
+<script type="text/javascript" src="/land_info/js/jquery-3.7.0.min.js"></script>
+<script type="text/javascript" src="/land_info/js/imgmap.js"></script>
+<script type="text/javascript" src="/land_info/js/popup.js"></script>
+<script type="text/javascript" src="/land_info/js/jquery.easing.1.3.js"></script>
+<script type="text/javascript" src="/land_info/js/slides.min.jquery.js"></script>
+<script type="text/javascript" src="/land_info/js/common.js"></script>
+<script type="text/javascript" src="/land_info/js/function.js"></script>
+<script type="text/javascript" src="/land_info/js/validate.js"></script>
+<script type="text/javascript" src="/land_info/js/domevent.js"></script>
+<script type="text/javascript" src="/land_info/js/caf/rp.js"></script>
 
 <script type="text/javascript"><!-- document.getElementById("krasNotice").style.display="none"; //--></script>
 
@@ -51,7 +51,7 @@
 	  
 	
 	function quickFindLandCode() {
-		window.open("/land_info/common/landCode.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE", '', 'width=350,height=400,scrollbars=yes,resizable=yes');
+		window.open("/land_info/common/landCode.do", '', 'width=350,height=400,scrollbars=yes,resizable=yes');
 	}
 
 	function fnGoMain(a){
@@ -73,7 +73,7 @@ html body {
 <script charset="euc-kr" type="text/javascript" src="../../js/Comn.js"></script>
 <script type="text/javascript">
 	//         
-	var sumcodeurl = "/land_info/info/baseInfo/baseInfo.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE?service=baseInfo";
+	var sumcodeurl = "/land_info/info/baseInfo/baseInfo.do?service=baseInfo";
 
 	var nScaleValue = 0;
 	function chScale(valScale) {
@@ -83,7 +83,7 @@ html body {
 	function wordDesc() {
 		var win = window
 				.open(
-						"/land_info/userService/html/html.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE?url=/common/desc",
+						"/land_info/userService/html/html.do?url=/common/desc",
 						"test",
 						"status=no, height=560,width=700, left=100, top=100, scrollbars=yes, resizable=yes");
 	}
@@ -127,23 +127,23 @@ $("#searchType5").on("keydown", function(e) {
 	var searchTimer;
 	function timeOver() {
 		alert("연결시간을 초과했습니다. 잠시후에 이용해 주세요");
-		//window.location="/land_info/info/baseInfo/baseInfo.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE";
+		//window.location="/land_info/info/baseInfo/baseInfo.do";
 		window.location = window.location;
 		activateLink();
 	}
 	 
 	function activateLink() {
 
-		document.getElementById("searching").innerHTML='<img src="/land_info/images/sub/btn_search02.png;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" onclick="javascript:getSearch()" class="vertical-m" alt="검색"/>';
-		document.getElementById("print").innerHTML='<img src="/land_info/images/sub/btn_print.png;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" onclick="javascript:printPage()" class="vertical-m" alt="인쇄" />';
+		document.getElementById("searching").innerHTML='<img src="/land_info/images/sub/btn_search02.png" onclick="javascript:getSearch()" class="vertical-m" alt="검색"/>';
+		document.getElementById("print").innerHTML='<img src="/land_info/images/sub/btn_print.png" onclick="javascript:printPage()" class="vertical-m" alt="인쇄" />';
 		
 		document.getElementById("upLoad").style.visibility = "hidden";
 	}
 	 
 	function deactivateLink() {
 
-		document.getElementById("searching").innerHTML='<img src="/land_info/images/sub/btn_search02.png;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" class="vertical-m" alt="검색" />';
-		document.getElementById("print").innerHTML='<img src="/land_info/images/sub/btn_print.png;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" class="vertical-m" alt="인쇄" />';
+		document.getElementById("searching").innerHTML='<img src="/land_info/images/sub/btn_search02.png" class="vertical-m" alt="검색" />';
+		document.getElementById("print").innerHTML='<img src="/land_info/images/sub/btn_print.png" class="vertical-m" alt="인쇄" />';
 
 		document.getElementById("upLoad").style.visibility = "visible";
 	}
@@ -204,7 +204,7 @@ $("#searchType5").on("keydown", function(e) {
 				return;
 			}
 
-			var url = "/land_info/info/baseInfo/baseInfo.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE?service=baseInfo";
+			var url = "/land_info/info/baseInfo/baseInfo.do?service=baseInfo";
 			url += "&landcode=" + landCode;
 			url += "&gblDivName=" + gblDivName;
 
@@ -395,21 +395,21 @@ $("#searchType5").on("keydown", function(e) {
 
 
 
-<script type="text/javascript" src="/land_info/js/fontsize.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
+<script type="text/javascript" src="/land_info/js/fontsize.js"></script>
 <script type="text/javascript">
 	setFontSize_Check();
 </script>
 <noscript>자바스크립트가 지원되는 브라우저를 사용하여야 정상적인 서비스가 가능합니다.</noscript>
 			<div class="header-top-basic">
 				<div class="wrap">
-					<h1 class="logo"><a href="/land_info/info/baseInfo/baseInfo.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"><img src="/land_info/images/common/logo_11.gif;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" alt="서울특별시  일사편리 부동산정보조회 시스템 - KRAS"/></a></h1>
+					<h1 class="logo"><a href="/land_info/info/baseInfo/baseInfo.do"><img src="/land_info/images/common/logo_11.gif" alt="서울특별시  일사편리 부동산정보조회 시스템 - KRAS"/></a></h1>
 					<ul class="utilmenu clear">
 						<li class="last">
 							<p class="fontsize-tit">글자크기</p>
 							<ul class="fontsize">
-								<li><a href="#utility"  onclick="scaleFont(+1); return false;"><img src="/land_info/images/common/btn_plus.gif;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" alt="글자크게보기" /></a></li>
-								<li><a href="#utility"  onclick="scaleFont(0); return false;"><img src="/land_info/images/common/btn_reset.gif;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" alt="글자크기 원래대로" /></a></li>								
-								<li><a href="#utility" onclick="scaleFont(-1); return false;"><img src="/land_info/images/common/btn_minus.gif;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" alt="글자작게보기"/></a></li>
+								<li><a href="#utility"  onclick="scaleFont(+1); return false;"><img src="/land_info/images/common/btn_plus.gif" alt="글자크게보기" /></a></li>
+								<li><a href="#utility"  onclick="scaleFont(0); return false;"><img src="/land_info/images/common/btn_reset.gif" alt="글자크기 원래대로" /></a></li>								
+								<li><a href="#utility" onclick="scaleFont(-1); return false;"><img src="/land_info/images/common/btn_minus.gif" alt="글자작게보기"/></a></li>
 							</ul>
 						</li>
 					</ul>
@@ -483,19 +483,19 @@ $("#searchType5").on("keydown", function(e) {
 		
 
 			<ul class="quickmenu bold">
-				<li><a href="/land_info/info/baseInfo/baseInfo.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE">부동산정보 통합 열람</a></li>
+				<li><a href="/land_info/info/baseInfo/baseInfo.do">부동산정보 통합 열람</a></li>
 
 
-				<li><a href="/land_info/info/landuse/landuse.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE">토지이용계획</a></li>
+				<li><a href="/land_info/info/landuse/landuse.do">토지이용계획</a></li>
 				
 
-				<li><a href="/land_info/info/landmap/landmap.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE">지적(임야)도</a></li>
-				<!-- <li><a href="/land_info/info/houseprice/houseprice.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE">개별주택가격</a> --></li>
-				<!-- <li><a href="/land_info/info/houseprice/houseprice.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE?service=housePriceDsvInfo">개별주택열람가격</a></li> -->
-				<li><a href="/land_info/info/boundarypoint/boundarypoint.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE">경계점좌표</a></li>
-				<li class="last"><a href="/land_info/info/landsurvey/landsurveyattr.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE">지적측량기준점</a></li>
-<!-- 				<li><a href="/land_info/info/landprice/landprice.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE">개별공시지가</a></li> -->
-<!-- 				<li class="last"><a href="/land_info/info/landprice/landprice.do;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE?service=landPriceDsvInfo">공시지가열람가격</a></li> -->
+				<li><a href="/land_info/info/landmap/landmap.do">지적(임야)도</a></li>
+				<!-- <li><a href="/land_info/info/houseprice/houseprice.do">개별주택가격</a> --></li>
+				<!-- <li><a href="/land_info/info/houseprice/houseprice.do?service=housePriceDsvInfo">개별주택열람가격</a></li> -->
+				<li><a href="/land_info/info/boundarypoint/boundarypoint.do">경계점좌표</a></li>
+				<li class="last"><a href="/land_info/info/landsurvey/landsurveyattr.do">지적측량기준점</a></li>
+<!-- 				<li><a href="/land_info/info/landprice/landprice.do">개별공시지가</a></li> -->
+<!-- 				<li class="last"><a href="/land_info/info/landprice/landprice.do?service=landPriceDsvInfo">공시지가열람가격</a></li> -->
 			</ul>
 			<ul class="quickmenu2 bold">
 				<li class="last"><a href="javascript:openPopup('http://kras.seoul.go.kr/land_info/common/landCode.do?service=popupInquiry', 'popupInquiry', 560, 400, 'no')">시군구<br/>업무담당자<br/>연락처조회</a></li>
@@ -551,7 +551,7 @@ $("#searchType5").on("keydown", function(e) {
 
 
 
-<script type="text/javascript" src="/land_info/js/ajaxComboBoxCommon.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
+<script type="text/javascript" src="/land_info/js/ajaxComboBoxCommon.js"></script>
 <script type="text/javascript">
 //<![CDATA[
   var usecode;
@@ -593,7 +593,7 @@ $("#searchType5").on("keydown", function(e) {
 <span id="ri"   style="visibility:hidden;"><select name="rinm" id="rinm" class="wd-100 vertical-m"><option>리</option></select></span>
 <input type="hidden" id="bobn" name="bobn" value=""/>
 <input type="hidden" id="bubn" name="bubn" value=""/>
-<input type="hidden" name="_csrf" value="1797263058946-1863631116765230985">
+<input type="hidden" name="_csrf" value="1797263136134-964963924389553869">
 
 <span id="jibunins">
 <select name="selectLandType_" id="selectLandType_" class="wd-60 vertical-m"><option value="1">일반</option><option value="2">산</option>
@@ -617,8 +617,8 @@ $("#searchType5").on("keydown", function(e) {
 																												
 							</td>
 							<td>
-								<span id="searching"><a href="javascript:getSearch();" title="검색 버튼"><img src="/land_info/images/sub/btn_search02.png;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" class="vertical-m" alt="검색" /></a></span>
-								<span id="print"><a href="javascript:printPage()" title="인쇄 새창"><img src="/land_info/images/sub/btn_print.png;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" class="vertical-m" alt="인쇄" /></a></span>
+								<span id="searching"><a href="javascript:getSearch();" title="검색 버튼"><img src="/land_info/images/sub/btn_search02.png" class="vertical-m" alt="검색" /></a></span>
+								<span id="print"><a href="javascript:printPage()" title="인쇄 새창"><img src="/land_info/images/sub/btn_print.png" class="vertical-m" alt="인쇄" /></a></span>
 							</td>
 						</tr>
 					</tbody>
@@ -638,7 +638,7 @@ $("#searchType5").on("keydown", function(e) {
 
 
 
-<script type="text/javascript" src="/land_info/js/tab.js;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE"></script>
+<script type="text/javascript" src="/land_info/js/tab.js"></script>
 	<script type="text/javascript">
 	    // <![CDATA[
 	    $(document).ready(function () {
@@ -956,7 +956,7 @@ $("#searchType5").on("keydown", function(e) {
 								<span class="mapsRemarkzoom" style="vertical-align: bottom;" title="지도상의 축소 비율">축척&nbsp;1/</span>
 								<input type="text" id="useScale" name="useScale" onchange="chScale(this.value);" class="selectDiv" value="" size="4" maxlength="4"  style="border:1px solid #666666;margin:30px 5px 0 0;" title="축척 입력"/>
 								<span class="remarkBtn" style="vertical-align: bottom;">
-								<span><a href="javascript:getSearch();"><img src="/land_info/images/sub/btn_search.gif;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" title="도면 이미지가 변경되지 않을 경우 브라우저 설정을 변경해야 합니다. : 브라우저 메뉴 -&gt; 도구 -&gt; 인터넷 옵션 -&gt; 설정 -&gt; 저장된 페이지의 새 버전 확인을 페이지를 열 때마다로 변경" alt="검색"  style="vertical-align: bottom;"/></a></span>
+								<span><a href="javascript:getSearch();"><img src="/land_info/images/sub/btn_search.gif" title="도면 이미지가 변경되지 않을 경우 브라우저 설정을 변경해야 합니다. : 브라우저 메뉴 -&gt; 도구 -&gt; 인터넷 옵션 -&gt; 설정 -&gt; 저장된 페이지의 새 버전 확인을 페이지를 열 때마다로 변경" alt="검색"  style="vertical-align: bottom;"/></a></span>
 								</span>								
 							</td>								
 						</tr>
@@ -1116,7 +1116,7 @@ function toggleUserScale(flag) {
 								</p>
 								<p class="font-18 mt-20">
 									* 15:00 이후 화면을 새로고침 하여 주시기 바랍니다. 시도별로 실제 시간과 20~30분 정도의 오차가 있을 수 있습니다.<br/>
-									&nbsp;&nbsp;&nbsp;(현재서버시간 : 2026-12-15 00:44:18)
+									&nbsp;&nbsp;&nbsp;(현재서버시간 : 2026-12-15 00:45:36)
 								</p>
 							</div>
 						</div>
@@ -1124,7 +1124,7 @@ function toggleUserScale(flag) {
 				</div>
 	
 <div id="upLoad" style="position:absolute; left:50%; top:50%; width:130px; height:64px; margin-top:-32px; margin-left:-65px; z-index:99999; visibility:hidden;">
-	<img src="/land_info/images/common/file_sending.gif;jsessionid=2fmC1aEff6dK1ZKXHfk8jmzSdTm7OWPeJImyIwKVHMcHxg7FjBOpVi1pn6jpTYqE" width="200" height="50" alt="검색중" />
+	<img src="/land_info/images/common/file_sending.gif" width="200" height="50" alt="검색중" />
 </div>
  </body>
 </html>

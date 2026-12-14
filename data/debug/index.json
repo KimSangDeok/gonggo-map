@@ -1,38 +1,50 @@
 [
  {
-  "url": "https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do",
+  "url": "https://kras.seoul.go.kr/land_info/common/jusoPopup.jsp",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 3008,
+  "head": "0d0a3c21444f435459504520",
+  "image": false,
+  "file": "kras_seoul_go_kr_land_info_common_jusoPopup_jsp_c0cd35.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://kras.seoul.go.kr/land_info/js/ajaxComboBoxCommon.js",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/plain",
+  "bytes": 17106,
+  "head": "2f2a2a0d0a202a202a2a2a2a",
+  "image": false,
+  "file": "kras_seoul_go_kr_land_info_js_ajaxComboBoxCommon_js_4cfa2b.js",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.juso.go.kr/support/AddressMainSearch.do?searchKeyword=%EB%A7%8C%EB%A6%AC%EC%9E%AC%EB%A1%9C+125",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 1803,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_juso_go_kr_support_AddressMainSearch_do_searchKeyword_EB_A7_8C_EB_A6_AC_EC_9_49ab90.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do?service=baseInfo&landcode=1150010100103130000&gblDivName=bldInfo&scale=0&gyujae=0&label_type=false",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html;charset=EUC-KR",
-  "bytes": 44589,
+  "bytes": 41472,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "kras_seoul_go_kr_land_info_info_baseInfo_baseInfo_do_db041d.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://kras.seoul.go.kr/land_info/",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html;charset=euc-kr",
-  "bytes": 148,
-  "head": "3c6c696e6b2072656c3d2273",
-  "image": false,
-  "file": "kras_seoul_go_kr_land_info__cdd4cd.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://kras.seoul.go.kr/land_info/info/landInfo/landInfo.do",
-  "post": "",
-  "referer": null,
-  "status": 404,
-  "type": "text/html;charset=euc-kr",
-  "bytes": 691,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "kras_seoul_go_kr_land_info_info_landInfo_landInfo_do_76fe5b.html",
+  "file": "kras_seoul_go_kr_land_info_info_baseInfo_baseInfo_do_service_baseInfo_landcode_1_43f483.html",
   "resp_headers": {}
  }
 ]
