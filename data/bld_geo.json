@@ -1798,5 +1798,336 @@
    "schKorRoadNm": "서울특별시 용산구 효창원로 80 (원효로3가)",
    "bdNm": ""
   }
+ ],
+ "서울특별시 서대문구 신촌로 35": [
+  {
+   "admCd": "1141011600",
+   "lndnMaSn": 502,
+   "lndnSbSn": 11,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 창천동  502-11 맹그로브 창천",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로 35 (창천동, 맹그로브 창천)",
+   "bdNm": "맹그로브 창천"
+  },
+  {
+   "admCd": "1141011600",
+   "lndnMaSn": 285,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 창천동  285 석호 하이빌",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로3길 35 (창천동, 석호 하이빌)",
+   "bdNm": "석호 하이빌"
+  },
+  {
+   "admCd": "1141011600",
+   "lndnMaSn": 231,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 창천동  231 ",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로7안길 35 (창천동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1141011600",
+   "lndnMaSn": 67,
+   "lndnSbSn": 13,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 창천동  67-13 ",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로11길 35 (창천동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1141011000",
+   "lndnMaSn": 251,
+   "lndnSbSn": 4,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 북아현동  251-4 신강빌딩",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로27길 35 (북아현동)",
+   "bdNm": "신강빌딩"
+  },
+  {
+   "admCd": "1141011000",
+   "lndnMaSn": 59,
+   "lndnSbSn": 1,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 북아현동  59-1 ",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로37길 35 (북아현동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1141011600",
+   "lndnMaSn": 67,
+   "lndnSbSn": 9,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 4,
+   "schKorJibunNm": "서울특별시 서대문구 창천동  67-9 ",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로11길 35-4 (창천동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1141011600",
+   "lndnMaSn": 67,
+   "lndnSbSn": 11,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 6,
+   "schKorJibunNm": "서울특별시 서대문구 창천동  67-11 ",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로11길 35-6 (창천동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1141011600",
+   "lndnMaSn": 67,
+   "lndnSbSn": 16,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 7,
+   "schKorJibunNm": "서울특별시 서대문구 창천동  67-16 ",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로11길 35-7 (창천동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1141011000",
+   "lndnMaSn": 60,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 35,
+   "bdSbSn": 2,
+   "schKorJibunNm": "서울특별시 서대문구 북아현동  60 ",
+   "schKorRoadNm": "서울특별시 서대문구 신촌로37길 35-2 (북아현동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 성동구 마장동 339-2": [
+  {
+   "admCd": "1120010500",
+   "lndnMaSn": 836,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 66,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성동구 마장동  836 라봄 성동",
+   "schKorRoadNm": "서울특별시 성동구 마조로 66 (마장동, 라봄 성동)",
+   "bdNm": "라봄 성동"
+  }
+ ],
+ "서울특별시 광진구 자양동 8-8": [
+  {
+   "admCd": "1121510500",
+   "lndnMaSn": 864,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 212,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 광진구 자양동  864 더포디엄830",
+   "schKorRoadNm": "서울특별시 광진구 아차산로 212 (자양동, 더포디엄830)",
+   "bdNm": "더포디엄830"
+  }
+ ],
+ "서울특별시 중구 마른내로 159-4": [
+  {
+   "admCd": "1114014500",
+   "lndnMaSn": 166,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 159,
+   "bdSbSn": 4,
+   "schKorJibunNm": "서울특별시 중구 광희동1가  166 ",
+   "schKorRoadNm": "서울특별시 중구 마른내로 159-4 (광희동1가)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 동작구 노량진동 54-1": [
+  {
+   "admCd": "1159010100",
+   "lndnMaSn": 54,
+   "lndnSbSn": 4,
+   "mtYn": "",
+   "bdMaSn": 174,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동작구 노량진동  54-4 더써밋타워",
+   "schKorRoadNm": "서울특별시 동작구 장승배기로 174 (노량진동, 더써밋타워)",
+   "bdNm": "더써밋타워"
+  }
+ ],
+ "서울특별시 구로구 개봉동 403-29": [
+  {
+   "admCd": "1153010700",
+   "lndnMaSn": 503,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 11,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 구로구 개봉동  503 세이지움 개봉",
+   "schKorRoadNm": "서울특별시 구로구 개봉로19길 11 (개봉동, 세이지움 개봉)",
+   "bdNm": "세이지움 개봉"
+  }
+ ],
+ "서울특별시 서초구 양재동 산17-7": [
+  {
+   "admCd": "1165010200",
+   "lndnMaSn": 27,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 187,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서초구 양재동  27 호반써밋 양재",
+   "schKorRoadNm": "서울특별시 서초구 강남대로 187 (양재동, 호반써밋 양재)",
+   "bdNm": "호반써밋 양재"
+  }
+ ],
+ "서울특별시 서대문구 북가좌동 333-1": [
+  {
+   "admCd": "1141011900",
+   "lndnMaSn": 497,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 123,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 북가좌동  497 이랜드 PEER DMC",
+   "schKorRoadNm": "서울특별시 서대문구 응암로 123 (북가좌동, 이랜드 PEER DMC)",
+   "bdNm": "이랜드 PEER DMC"
+  }
+ ],
+ "서울특별시 은평구 대조동 2-9": [
+  {
+   "admCd": "1138010600",
+   "lndnMaSn": 241,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 767,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 은평구 대조동  241 베르디움STAY1",
+   "schKorRoadNm": "서울특별시 은평구 통일로 767 (대조동, 베르디움STAY1)",
+   "bdNm": "베르디움STAY1"
+  }
+ ],
+ "서울특별시 영등포구 당산동2가 45-5": [
+  {
+   "admCd": "1156011200",
+   "lndnMaSn": 165,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 83,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 영등포구 당산동2가  165 한화포레나당산",
+   "schKorRoadNm": "서울특별시 영등포구 당산로 83 (당산동2가, 한화포레나당산)",
+   "bdNm": "한화포레나당산"
+  }
+ ],
+ "서울특별시 광진구 강변역로 10": [
+  {
+   "admCd": "1121510300",
+   "lndnMaSn": 587,
+   "lndnSbSn": 5,
+   "mtYn": "",
+   "bdMaSn": 10,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 광진구 구의동  587-5 ",
+   "schKorRoadNm": "서울특별시 광진구 강변역로 10 (구의동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1121510300",
+   "lndnMaSn": 546,
+   "lndnSbSn": 11,
+   "mtYn": "",
+   "bdMaSn": 10,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 광진구 구의동  546-11 강변역지너스타워",
+   "schKorRoadNm": "서울특별시 광진구 강변역로4길 10 (구의동)",
+   "bdNm": "강변역지너스타워"
+  }
+ ],
+ "서울특별시 강서구 내발산동 647-1": [
+  {
+   "admCd": "1150010600",
+   "lndnMaSn": 767,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 302,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강서구 내발산동  767 센터스퀘어 발산",
+   "schKorRoadNm": "서울특별시 강서구 공항대로 302 (내발산동, 센터스퀘어 발산)",
+   "bdNm": "센터스퀘어 발산"
+  }
+ ],
+ "서울특별시 강동구 성내동 87-1": [
+  {
+   "admCd": "1174010800",
+   "lndnMaSn": 609,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 610,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 성내동  609 천호역 효성해링턴타워",
+   "schKorRoadNm": "서울특별시 강동구 올림픽로 610 (성내동, 천호역 효성해링턴타워)",
+   "bdNm": "천호역 효성해링턴타워"
+  }
+ ],
+ "서울특별시 광진구 능동로34길 152": [
+  {
+   "admCd": "1121510200",
+   "lndnMaSn": 467,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 152,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 광진구 능동  467 ",
+   "schKorRoadNm": "서울특별시 광진구 능동로34길 152 (능동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 구로구 고척로33나길 4": [
+  {
+   "admCd": "1153010600",
+   "lndnMaSn": 253,
+   "lndnSbSn": 56,
+   "mtYn": "",
+   "bdMaSn": 4,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 구로구 고척동  253-56 하늘사랑채3차",
+   "schKorRoadNm": "서울특별시 구로구 고척로33나길 4 (고척동)",
+   "bdNm": "하늘사랑채3차"
+  }
+ ],
+ "서울특별시 금천구 탑골로7길 11": [
+  {
+   "admCd": "1154510300",
+   "lndnMaSn": 220,
+   "lndnSbSn": 17,
+   "mtYn": "",
+   "bdMaSn": 11,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 금천구 시흥동  220-17 은슬림10",
+   "schKorRoadNm": "서울특별시 금천구 탑골로7길 11 (시흥동, 은슬림10)",
+   "bdNm": "은슬림10"
+  }
+ ],
+ "서울특별시 성북구 장월로28길 49": [
+  {
+   "admCd": "1129013800",
+   "lndnMaSn": 77,
+   "lndnSbSn": 58,
+   "mtYn": "",
+   "bdMaSn": 49,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성북구 장위동  77-58 정목빌",
+   "schKorRoadNm": "서울특별시 성북구 장월로28길 49 (장위동, 정목빌)",
+   "bdNm": "정목빌"
+  }
  ]
 }
