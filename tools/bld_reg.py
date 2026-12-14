@@ -20,6 +20,7 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 KRAS = 'https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do'
 JUSO = 'https://www.juso.go.kr/api/solr/solrKeywordSearch'
 REDO_DAYS = 90
+VER = 2                # 자동 값 형식 — 다르면 다시 찾음(2 = 층별 호수 floor·가구 fm 표시)
 MAX_NEW = 150          # 한 번에 새로 찾는 곳 상한(사이트에 부담 안 주게)
 
 
@@ -216,10 +217,10 @@ def lookup(s, csrf, addr, bjd=None):
         for r in (titles if recap else [])[:6]:
             T2 = parse_title(kras_title(s, pnu, r)); time.sleep(1.0); floors += T2.get('floors') or []
         for t in T: floors += t.get('floors') or []
-    tot = {'in_m': 0, 'in_s': 0, 'out_m': 0, 'out_s': 0, 'ho': 0, 'ga': 0}
+    tot = {'in_m': 0, 'in_s': 0, 'out_m': 0, 'out_s': 0, 'ho': 0, 'ga': 0}; by_floor = False
     for t in T:
         for k in tot: tot[k] += t.get(k) or 0
-        if not (t.get('ho') or t.get('ga')) and t.get('units_fl'): tot['ho'] += t['units_fl']   # 총호수 0 = 집합건물(호수는 전유부) → 층별 용도의 (N실)
+        if not (t.get('ho') or t.get('ga')) and t.get('units_fl'): tot['ho'] += t['units_fl']; by_floor = True   # 총호수 0 = 집합건물(호수는 전유부) → 층별 용도의 (N실)
     uses = [t.get('use') for t in T if t.get('use')] or [r['use'] for r in use_rows if r['use']]
     use = ' / '.join(dict.fromkeys(uses))
     t_all = tot['in_m'] + tot['in_s'] + tot['out_m'] + tot['out_s']; mech = tot['in_m'] + tot['out_m']; hh = tot['ho'] + tot['ga']
@@ -228,7 +229,8 @@ def lookup(s, csrf, addr, bjd=None):
     appr = next((t.get('appr') for t in T if t.get('appr')), '')
     return {'pnu': pnu, 'jibun': (x.get('schKorJibunNm') or '').strip(), 'nm': nm, 'src': 'recap' if recap else 'title', 'n': len(rows), 'use': use,
             'floors': sorted(set(f for f in floors if HOUSING.search(f)))[:6], 't': t_all, 'mech': mech, 'hh': hh, 'appr': appr, 'mixed': '·'.join(nonh),
-            'lift': sum(t.get('lift') or 0 for t in T) if any('lift' in t for t in T) else None, 'park_found': any(t.get('park_found') for t in T)}, ''
+            'lift': sum(t.get('lift') or 0 for t in T) if any('lift' in t for t in T) else None, 'park_found': any(t.get('park_found') for t in T),
+            'floor': by_floor, 'fm': tot['ho'] == 0 and tot['ga'] > 0}, ''
 
 
 # ---------- 대상 ----------
@@ -254,6 +256,7 @@ def targets():
 def stale(v):
     a = (v or {}).get('auto')
     if not a: return False
+    if v.get('v') != VER: return True
     try: return (datetime.date.fromisoformat(today()) - datetime.date.fromisoformat(a)).days >= REDO_DAYS
     except Exception: return True
 
@@ -287,7 +290,9 @@ def main():
         ok += 1
         if need_p:
             per = round(r['t'] / r['hh'], 3) if r['t'] > 0 and r['hh'] > 0 else None
-            e = {'t': r['t'], 'mech': r['mech'], 'hh': r['hh'], 'per': per, 'src': r['src'], 'n': r['n'], 'pnu': r['pnu'], 'nm': r['nm'], 'auto': d, 'jibun': r['jibun']}
+            e = {'t': r['t'], 'mech': r['mech'], 'hh': r['hh'], 'per': per, 'src': r['src'], 'n': r['n'], 'pnu': r['pnu'], 'nm': r['nm'], 'auto': d, 'v': VER, 'jibun': r['jibun']}
+            if r.get('floor'): e['floor'] = True
+            if r.get('fm'): e['fm'] = True
             if r['mixed']: e['mixed'] = r['mixed']
             if r['appr']: e['appr'] = r['appr']
             if r['lift'] is not None: e['lift'] = r['lift']
@@ -296,7 +301,7 @@ def main():
                 PW[k] = '[자동] ' + ('건축물대장 주차 대수가 0으로 적혀 있음(' + str(r['hh']) + '세대·호) — 기재 누락일 수 있어 모름으로 둠' if r['t'] == 0 else '건축물대장에 세대·호수가 비어 있음 (주차 ' + str(r['t']) + '면)') + f' ({d})'
         if need_b:
             t = bt_from_text(r['use'])
-            e = {'pnu': r['pnu'], 'nm': r['nm'], 't': t, 's': 'bld', 'raw': r['use'], 'auto': d}
+            e = {'pnu': r['pnu'], 'nm': r['nm'], 't': t, 's': 'bld', 'raw': r['use'], 'auto': d, 'v': VER}
             if not t and r['floors']:
                 t = []
                 for f in r['floors']:

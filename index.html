@@ -1841,7 +1841,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'e8329e3f31bf';
+var SITE_BUILD = 'cdc5fe1dbd4a';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2258,7 +2258,7 @@ function btFromText(s){ var t = []; String(s || '').split(/[·,\/]/).forEach(fun
 function btOf(p){
   if (p.__bt) return p.__bt;
   var it = BTYPE.items || {}, b = null;
-  if (p.lhmi) { var lraw = [], lt = []; (p.units || []).forEach(function(u){ if (u.bld && lraw.indexOf(u.bld) < 0) lraw.push(u.bld); }); lraw.forEach(function(r){ btFromText(r).forEach(function(k){ if (lt.indexOf(k) < 0) lt.push(k); }); }); b = lt.length ? { t: lt, s: 'lhlist', raw: lraw.join(' / ') } : null; }   // LH 매입임대: 주택목록 '주택유형'
+  if (p.lhmi) { var lraw = [], lt = []; (p.units || []).forEach(function(u){ if (u.bld && lraw.indexOf(u.bld) < 0) lraw.push(u.bld); }); lraw.forEach(function(r){ btFromText(r).forEach(function(k){ if (lt.indexOf(k) < 0) lt.push(k); }); }); var lb = it['lhmi:' + p.addr] || null; b = lt.length ? { t: lt, s: 'lhlist', raw: lraw.join(' / '), chk: lb } : lb; }   // LH 매입임대: 주택목록 '주택유형'
   else if (p.mi) { var bl = it['mi:' + p.addr];
     if (p.units) b = bl || null;
     else { var raw = [], t = []; (p.groups || []).forEach(function(g){ if (g.bld && raw.indexOf(g.bld) < 0) raw.push(g.bld); }); raw.forEach(function(r){ btFromText(r).forEach(function(k){ if (t.indexOf(k) < 0) t.push(k); }); });
@@ -2287,10 +2287,10 @@ function btLabel(p){ var b = btOf(p), ks = btKeys(p); return (ks.length === 1 &&
 function btTag(p){ return ' · <span class="bt-tag' + (btKeys(p).every(function(k){ return k === 'apt' || k === 'opst'; }) ? ' ao' : '') + '">' + btLabel(p) + '</span>'; }
 function btHtml(p){   // 상세의 '건물 종류' 줄: 종류 · 대장/공고문 원문 · 근거 · 추정이면 그 이유
   var b = btOf(p);
-  var src = b.s === 'bld' ? '건축물대장 주용도 — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (BTYPE.updated || '') + ' 조회' + (b.nm ? ' · 대장 건물명 "' + hesc(b.nm) + '"' : '') + (b.pnu ? ' · 고유번호 ' + b.pnu : '')
+  var src = b.s === 'bld' ? '건축물대장 주용도 — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (b.auto ? b.auto + ' 자동 조회' : (BTYPE.updated || '') + ' 조회') + (b.nm ? ' · 대장 건물명 "' + hesc(b.nm) + '"' : '') + (b.pnu ? ' · 고유번호 ' + b.pnu : '')
     : b.s === 'notice' ? 'SH 2026 1차 청년 매입임대 공고문 "1. 공급주택" 표의 주택유형' + (b.chk && b.chk.raw ? ' · 건축물대장(일사편리) 주용도 "' + hesc(b.chk.raw) + '"' : '')
     : b.s === 'kapt' ? 'K-apt 단지분류(공동주택관리정보시스템)' : b.s === 'news' ? '언론 보도(건축물대장 아직 없음)'
-    : b.s === 'lhlist' ? 'LH 공급주택목록(공고 첨부 엑셀)의 주택유형'
+    : b.s === 'lhlist' ? 'LH 공급주택목록(공고 첨부 엑셀)의 주택유형' + (b.chk && b.chk.raw ? ' · 건축물대장(일사편리) 주용도 "' + hesc(b.chk.raw) + '"' : '')
     : b.s === 'web' ? '부동산 정보 서비스 단지 정보' + (b.url ? ' <a href="' + b.url + '" target="_blank" rel="noopener">출처 ↗</a>' : '') + ' — 건축물대장은 공고 지번으로 못 찾음' : '';
   return '<b>' + btLabel(p) + '</b>' + (b.raw ? ' <small>— ' + ({ bld: '대장', notice: '공고문', kapt: 'K-apt', web: '단지 정보', lhlist: '주택목록' }[b.s] || '') + ' "' + hesc(b.raw) + '"</small>' : '') + ' <button type="button" class="bt-i" data-bt="' + btKeys(p)[0] + '" aria-label="이 건물 종류 설명">ⓘ</button>' +
     (src ? '<br><small class="k">근거: ' + src + '</small>' : '') + (b.flo ? '<br><small class="k">대장 주용도에 세부 종류가 없어 표제부 층별 용도까지 봄: ' + hesc(b.flo) + '</small>' : '') + (b.est ? '<br><small class="k">추정 근거: ' + hesc(b.est) + '</small>' : '') + (b.why ? '<br><small class="k">' + hesc(b.why) + '</small>' : '') +
@@ -2301,7 +2301,7 @@ function btHtml(p){   // 상세의 '건물 종류' 줄: 종류 · 대장/공고�
 var PK_KINDS = [{ k: 'ok', name: '넉넉', sub: '세대당 1대 이상' }, { k: 'mid', name: '보통', sub: '0.7~1대' }, { k: 'low', name: '부족', sub: '0.7대 미만' }, { k: 'unk', name: '주차 모름', sub: '' }];
 var PK_NAME = {}, PK_ALL = {}, PK_SHORT = { ok: '넉넉', mid: '보통', low: '부족', unk: '모름' }; PK_KINDS.forEach(function(x){ PK_NAME[x.k] = x.name; PK_ALL[x.k] = true; });
 var PK_ON = Object.assign({}, PK_ALL, PREF.get('park') || {});
-function pkKey(p){ return p.mi ? 'mi:' + p.addr : p.ya ? 'ya:' + ((p.comp && p.comp.code) || '') : p.lh ? 'lh:' + p.name : 'sh:' + p.name; }
+function pkKey(p){ return p.lhmi ? 'lhmi:' + p.addr : p.mi ? 'mi:' + p.addr : p.ya ? 'ya:' + ((p.comp && p.comp.code) || '') : p.lh ? 'lh:' + p.name : 'sh:' + p.name; }
 function pkOf(p){
   var f = factOf(p), kp = f && f.k && f.k.park;
   if (kp && kp.per != null) return { s: 'kapt', per: kp.per, t: kp.t, rng: kp.per_rng, under: kp.under, cars: kp.cars, cars_per: kp.cars_per, ev: kp.ev, hh: f.k.hh };
@@ -2578,7 +2578,7 @@ window.prRefresh = function(){
 function pkSel(p){ if (!PK_BADGE) return ''; var lv = pkLevel(p); return lv === 'unk' ? '' : '<i class="pk-s ' + lv + '">P ' + PK_SHORT[lv] + ' ' + pkNum(pkOf(p).per) + '</i>'; }
 function pkRefreshIcons(){ (window.nmMarkers || []).forEach(function(mk){ if (mk === nmSelected || !mk.__icon || !mk.setIcon) return; try { mk.setIcon(mk.__icon()); } catch(e) {} }); if (window.prLayout) setTimeout(prLayout, 0); }
 function pkBadge(p, sh){ var lv = pkLevel(p); return '<span class="pk-tag ' + lv + '"><i>P</i>' + (sh ? PK_SHORT[lv] : (lv === 'unk' ? '주차 모름' : '주차 ' + PK_NAME[lv])) + '</span> <button type="button" class="bt-i" data-bt="pk-' + lv + '" aria-label="주차 기준 설명">ⓘ</button>'; }
-function pkmSrc(b){ return '건축물대장 ' + (b.src === 'recap' ? '총괄표제부' : '표제부' + (b.n > 1 ? ' ' + b.n + '동 합계' : '')) + ' 주차장 칸(옥내·옥외 자주식·기계식 대수) — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (PARK.updated || '') + ' 조회 · 고유번호 ' + b.pnu; }
+function pkmSrc(b){ return '건축물대장 ' + (b.src === 'recap' ? '총괄표제부' : '표제부' + (b.n > 1 ? ' ' + b.n + '동 합계' : '')) + ' 주차장 칸(옥내·옥외 자주식·기계식 대수) — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (b.auto ? b.auto + ' 자동 조회' : (PARK.updated || '') + ' 조회') + ' · 고유번호 ' + b.pnu; }
 function pkmLine(p, withSrc, sameWhy){   // 상세 '주차 방식' 줄: 자주식 n면 · 기계식 m면(%) · 없으면 '정보 없음'과 까닭(위 줄과 같은 까닭이면 sameWhy)
   var b = pkmOf(p), lv = pkmLevel(p), ib = ' <button type="button" class="bt-i" data-bt="pkm-' + lv + '" aria-label="주차 방식 설명">ⓘ</button>';
   if (!b) { var f = factOf(p), kp = f && f.k && f.k.park, w = String((PARK.why || {})[pkKey(p)] || btOf(p).why || '').replace(/^건축물대장은\s*/, '');
@@ -2596,7 +2596,7 @@ function pkHtml(p){   // 상세 '주차' 줄: 등급 · 세대당 대수 = 주�
     '<br><small class="k">근거: K-apt(공동주택관리정보시스템) 단지 주차대수 ÷ 세대수</small>' + pkmLine(p, true);
   var mech = r.mech || 0;
   return pkBadge(p, 1) + ' 세대당 <b>' + pkNum(r.per) + '대</b> = 주차 ' + r.t + '면 ÷ ' + r.hh + (r.fm ? '가구' : r.floor ? '호(대장 층별 용도의 호수 합)' : '세대·호') + pkmLine(p, false) +
-    '<br><small class="k">근거(주차 대수·기계식·자주식·세대수): 건축물대장 ' + (r.src === 'recap' ? '총괄표제부' : '표제부' + (r.n > 1 ? ' ' + r.n + '동 합계' : '')) + ' — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (PARK.updated || '') + ' 조회 · 고유번호 ' + r.pnu + (r.mixed ? ' · 주차면에 ' + hesc(r.mixed) + ' 몫도 들어 있음' : '') + '</small>';
+    '<br><small class="k">근거(주차 대수·기계식·자주식·세대수): 건축물대장 ' + (r.src === 'recap' ? '총괄표제부' : '표제부' + (r.n > 1 ? ' ' + r.n + '동 합계' : '')) + ' — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (r.auto ? r.auto + ' 자동 조회' : (PARK.updated || '') + ' 조회') + ' · 고유번호 ' + r.pnu + (r.mixed ? ' · 주차면에 ' + hesc(r.mixed) + ' 몫도 들어 있음' : '') + '</small>';
 }
 // ===== 대출 쓰면 — 청년 버팀목 전세자금(주택도시기금): 보증금의 80%·최대 1.5억 · 기본금리 연 2.5%(연소득 2천만 초과~4천만 이하 구간, KB 2026.8.31 기준·변동) =====
 // LH·SH 공공임대는 서울시 청년 임차보증금 이자지원 대상이 아님(서울주거포털 "공공임대주택은 지원 불가") → 버팀목 기준. 청년안심 민간임대만 서울시 이자지원(90%·최대 2억·시 2.0%p 지원·본인 최저 1%)도 가능
@@ -3873,8 +3873,9 @@ function lhmiHtml(p){   // LH 매입임대 집(공급주택목록 엑셀) 상세
   body += '<div class="iw-sec"><div class="iw-sh">사진 <small class="k">LH 공고 \'홍보물\'(' + (Object.keys(kinds).map(function(k){ return k + ' ' + kinds[k] + '쪽'; }).join(' · ') || '없음') + ') — PDF 쪽을 그림으로</small></div>' +
     (tiles.length ? '<div class="iw-strip" data-lb="1">' + tiles.join('') + '</div>' + (pn.length ? '<p style="margin:2px 0 0;font-size:12px;line-height:1.5;color:#5f6b7a">' + pn.map(hesc).join('<br>') + '</p>' : '') : '<div class="iw-nophoto">' + (sns.length ? '홍보물 그림을 만드는 중 — 공고 갱신(하루 두 번) 때 생김' : 'LH 공고에 이 집 홍보물이 없음') + ' · <a href="' + p.sp.url + '" target="_blank" rel="noopener">LH 공고 ↗</a></div>') + '</div>';
   var un = p.lhUnit; if (un) { var C = lhComp(p.it), gu = lhGuOf(un.name), pg = C && C.prev ? lhGuSum(C.prev, gu) : null, nH = ((p.it && p.it.houses) || []).filter(function(h){ return h.unit === un.code; }).length;   // 2026-12-15 '경쟁률 왜 없냐' — 숫자는 있었는데 '경쟁률'이라고 안 써 있었음
-    body += '<div class="iw-sec"><div class="iw-sh">경쟁률 <small class="k">LH 공고 페이지 \'공급정보\'(모집단위마다 모집인원·신청건수)' + (p.lhUpd ? ' · ' + hesc(p.lhUpd) + ' 수집' : '') + '</small></div><p style="margin:4px 0 0;font-size:13.5px;line-height:1.55"><b>' + (un.recruit ? nwR1(un.applied / un.recruit) + ':1' : '모름') + '</b> — 예비 ' + un.recruit + '명 뽑는데 ' + (un.applied || 0).toLocaleString() + '명 신청' + (C && C.open ? '(접수 중 — 마감까지 늘어남)' : '') + ' · 이 모집단위 집 ' + nH + '호' +
+    body += '<div class="iw-sec"><div class="iw-sh">경쟁률 <small class="k">LH 공고 페이지 \'공급정보\'(모집단위마다 모집인원·신청건수)' + (p.lhUpd ? ' · ' + hesc(p.lhUpd) + ' 수집' : '') + '</small></div><p style="margin:4px 0 0;font-size:13.5px;line-height:1.55"><b>' + (un.recruit ? nwR1(un.applied / un.recruit) + ':1' : '모름') + '</b> — 예비 ' + un.recruit + '명 뽑는데 ' + (un.applied || 0).toLocaleString() + '명 신청' + (C && C.open ? '(접수 중 — 마감까지 늘어남)' : '') + ' · 이 모집단위 집 ' + nH + '호' + (nH && un.applied ? '(집 기준 ' + nwR1(un.applied / nH) + ':1)' : '') +
       (C && C.v != null ? '<br><small>공고 전체 ' + nwR1(C.v) + ':1(예비 ' + C.R.toLocaleString() + '명 · 신청 ' + C.A.toLocaleString() + '명)' + (C.prev && C.pv != null ? ' · 지난 ' + hesc(C.plab) + '(마감) 전체 ' + nwR1(C.pv) + ':1' + (gu ? (pg ? ', ' + hesc(gu) + ' ' + nwR1(pg.v) + ':1' : ', ' + hesc(gu) + ' 모집 없었음') : '') : '') + '</small>' : '') +
+      '<br><small>예비입주자 모집이라 집 1호당 2~3명을 뽑아 순번을 매기고, 순번대로 집을 골라 계약 · 예비 자격은 순번 발표일부터 60일(공고문 1쪽)</small>' +
       '<br><small>3순위만의 경쟁률은 모름 — LH가 순위별 신청자 수를 안 내놓음 · 1→2→3순위 차례로 뽑고 같은 순위는 배점(공고문 3·4쪽)</small> <small class="k">— 모집단위 하나만 신청 · 예비 순번대로 집을 골라 계약(공고문 1쪽)</small></p></div>'; }
   body += '<div class="iw-sec"><div class="iw-sh">호실 <small class="k">LH 공급주택목록(공고 첨부 엑셀) · 2·3순위 금액</small></div><table class="iw-t">' + p.units.map(function(x){
     return '<tr><th>' + hesc(x.ho) + '</th><td>전용 <b>' + x.m2 + '㎡(' + py(x.m2) + ')</b> · ' + hesc(x.room || '방 수 모름') + ' · ' + hesc(x.bld || '') + (inSel(x.m2) ? '' : ' <span class="pill warn" style="font-size:11px;padding:0 6px">기준 밖</span>') +
@@ -4041,7 +4042,8 @@ function nwWhy(prog, ms, r){
       mu.sort(function(a, b){ return a.v - b.v; });
       if (C && C.v != null) {
         o.pastLab = '경쟁률';
-        o.past = nwR1(C.v) + ':1 — 예비 ' + C.R.toLocaleString() + '명에 ' + C.A.toLocaleString() + '명 신청' + (C.open ? '(접수 중' + (C.upd ? ', ' + C.upd + ' 수집' : '') + ')' : '') + (C.prev && C.pv != null ? ' · 지난 ' + C.plab + ' ' + nwR1(C.pv) + ':1' : '') + (mu.length ? ' · 내 조건 집 ' + mu.map(function(y){ return y.nm + ' ' + nwR1(y.v) + ':1'; }).join(', ') : '') + ' · 3순위만의 경쟁률은 LH가 안 내놓음';
+        var nHs = ((lhItemOf(r) || {}).houses || []).length;
+        o.past = nwR1(C.v) + ':1 — 예비 ' + C.R.toLocaleString() + '명(집 ' + (nHs || '?') + '호의 2~3배수)에 ' + C.A.toLocaleString() + '명 신청' + (C.open ? '(접수 중' + (C.upd ? ', ' + C.upd + ' 수집' : '') + ')' : '') + (C.prev && C.pv != null ? ' · 지난 ' + C.plab + ' ' + nwR1(C.pv) + ':1' : '') + (mu.length ? ' · 내 조건 집 ' + mu.map(function(y){ return y.nm + ' ' + nwR1(y.v) + ':1'; }).join(', ') : '') + ' · 3순위만의 경쟁률은 LH가 안 내놓음';
         o.why = J(['3순위', '경쟁률 ' + nwR1(C.v) + ':1', mu.length ? '내 조건 집 ' + mu.slice(0, 2).map(function(y){ return nwR1(y.v) + ':1'; }).join(', ') : '']);
         o.fit = J([o.fit, mu.length ? '경쟁률 ' + mu.slice(0, 2).map(function(y){ return nwR1(y.v) + ':1'; }).join(', ') + (C.open ? '(접수 중)' : '') : '공고 전체 경쟁률 ' + nwR1(C.v) + ':1']);
         o.src.push(['경쟁률: LH 공고 페이지 \'공급정보\' — 모집단위(구 안 주택군)마다 모집인원(예비)·신청건수 · 순위별 신청자 수는 안 나옴 · 지난 회차 = 마감된 같은 종류 공고의 같은 표', r && r.url]);
@@ -4295,6 +4297,9 @@ function mapWhyOf(p){ var r = [], on = function(K, O){ return K.filter(function(
   if (!pkmOk(p)) r.push('주차 ' + PKM_SHORT[pkmLevel(p)] + '(' + on(PKM_KINDS, PKM_ON).map(function(k){ return PKM_SHORT[k.k]; }).join('·') + ')');
   if (!burdOk(p)) { var bv = burdOf(p); r.push('월부담 ' + (bv == null ? '모름(모름 뺌)' : bv + '만(' + burdTxt(BURD.min, BURD.max) + ')')); }
   if (!builtOk(p)) r.push('준공 연도(' + BUILT.max + '년차 이내)');
+  if (window.liveOk && !window.liveOk(p)) r.push('접수 끝난 곳(\'접수 끝난 곳 빼기\' 켬)');
+  if (p.cat !== 'na' && window.catsOn) { var co = window.catsOn(); if (co[p.cat] === false) r.push('단지 종류 꺼짐(지도 범례)'); }
+  if (!revOk(p) && !p.planOnly) r.push('공고 확인 전(Claude 확인 줄이 아직 없음)');
   return r; }
 window.renderNoticePanel = function(){
   var html = null;   // 한 번만 계산해 두 상자(지도 사이드바 '공고' 탭 · 공고 화면)에 — '먼저 볼 곳' 번호(__nwPicks)도 둘이 같게
@@ -4838,6 +4843,7 @@ function nmInit(){
     var ref = g.nextSibling; while (ref && ref.className === 'it' && ref.dataset.cat === 'gen') ref = ref.nextSibling; its.forEach(function(it){ list.insertBefore(it, ref); });
   }
   function catsOn(){ var on = {}; document.querySelectorAll('.nmbar input[data-cat]').forEach(function(c){ on[c.dataset.cat] = c.checked; }); return on; }
+  window.catsOn = catsOn;
   function liveOk(p){ return FOFF || !LIVE || nrLive(p) || (PLAN_ON && !!(p.plan && p.plan.st && !p.plan.st.done)) || (EXP_ON && !!expOf(p)); }
   window.liveOk = liveOk;
   // '이 칩을 켜면 몇 곳' — 지금 다른 필터는 그대로 두고 그 칩만 바꿔 셈(마커 기준)
