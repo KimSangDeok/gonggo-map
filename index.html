@@ -1841,7 +1841,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'd9e4e380b167';
+var SITE_BUILD = '2597a41055af';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -5080,6 +5080,7 @@ function nmInit(){
       var fb0 = document.createElement('div'); fb0.id = 'nm-focus'; fb0.className = 'nm-focus'; fb0.hidden = true; mch.insertBefore(fb0, mch.firstChild); focBanner();
       var ob = document.createElement('button'); ob.type = 'button'; ob.id = 'nm-offs'; ob.className = 'pr-off'; ob.hidden = true; mch.appendChild(ob); ob.addEventListener('click', function(e){ e.stopPropagation(); nmFitAll(); }); }
   }
+  window.applyFilter = function(){ return applyFilter(); };   // 건축물대장 자동 수집값을 나중에 받아 다시 거를 때(아래 data/parking.json)
   function applyFilter(){
     var on = {}; document.querySelectorAll('.nmbar input[data-cat]').forEach(function(c){ on[c.dataset.cat] = c.checked; }); if (FOFF) Object.keys(on).forEach(function(k){ on[k] = k !== 'na'; });   // 잠깐 끄기: 단지 종류도 기본(해당 없음만 뺌)
     var nid = document.getElementById('nm-notice').value, FX = (window.__FOC && window.__FOC.ids && !nid) ? window.__FOC.ids : null;   // '공고 보기' 단지 묶음
@@ -5439,6 +5440,18 @@ function applyLive(){
     var heads = ['구','집','건물','전용','호수','2~3순위','보증금 최대·최소 → 월세','1순위','신청자']; box.querySelectorAll('tbody tr').forEach(function(tr){ Array.prototype.forEach.call(tr.children, function(td, i){ td.setAttribute('data-label', heads[i]); }); });
   };
   liveFetch('data/rates.json').then(function(j){ window.__ratesTried = true; setTimeout(tryPlans, 0); if (j && j.posts) { window.RATES = j; buildRatesTable(); if (window.renderNoticePanel) window.renderNoticePanel(); } else { var b = document.getElementById('rates-all'); if (b) b.innerHTML = '<p class="src">경쟁률 데이터 없음 (첫 실행 전이거나 실패)</p>'; } });
+  // 건축물대장 자동 수집값(tools/bld_reg.py 매일 10:13, 2026-12-15 '크롤링해서 사진이나 주차 등등') — 페이지 안 값(2026-11-02 손으로 찾은 것)은 두고, 없거나 '모름'이던 곳만 채움
+  Promise.all([liveFetch('data/parking.json'), liveFetch('data/bldtype.json')]).then(function(rs){
+    var pj = rs[0], bj = rs[1], ch = 0; PARK.items = PARK.items || {}; PARK.why = PARK.why || {}; BTYPE.items = BTYPE.items || {};
+    if (pj && pj.items) Object.keys(pj.items).forEach(function(k){ var v = pj.items[k], cur = PARK.items[k]; if (v && v.auto && (!cur || cur.auto || cur.per == null)) { PARK.items[k] = v; if (v.per != null) delete PARK.why[k]; ch++; } });
+    if (pj && pj.why) Object.keys(pj.why).forEach(function(k){ if (/^\[자동\]/.test(pj.why[k]) && !(PARK.items[k] && PARK.items[k].per != null)) PARK.why[k] = pj.why[k].replace(/^\[자동\]\s*/, ''); });
+    if (bj && bj.items) Object.keys(bj.items).forEach(function(k){ var v = bj.items[k], cur = BTYPE.items[k]; if (v && v.auto && (!cur || cur.auto || !(cur.t || []).length)) { BTYPE.items[k] = v; ch++; } });
+    if (pj && pj.auto_updated) PARK.auto_updated = pj.auto_updated;
+    if (!ch) return;
+    (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; if (p) { delete p.__bt; delete p.__by; } });
+    try { if (window.applyFilter) window.applyFilter(); } catch (e) {}
+    if (window.renderNoticePanel) window.renderNoticePanel();
+  });
   liveFetch('data/lh_promo.json').then(function(j){ window.LH_PROMO = (j && j.items) || {}; });   // LH 매입임대 홍보물(호실사진·평면도) 쪽 그림 — tools/lh_promo.py
   liveFetch('data/lh.json').then(function(j){
     window.__lhTried = true; window.LH_ITEMS_ALL = (j && j.items) || []; setTimeout(tryPlans, 0);   // 공급계획의 LH 칸이 이미 공고됐는지 판정용
