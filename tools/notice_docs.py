@@ -5,6 +5,7 @@
 파일: data/notice_docs/<출처>-<번호>.txt (예: ya-6721.txt) — 머리말(제목·주소·게시·접수·받은 시각) → 게시글 본문 → 첨부 공고문(쪽마다 [p.N] = 공고문 N쪽)
       data/notice_docs/index.json — 공고마다 {file, title, url, fetched, pdfs:[{name, pages}], chars, err}
 첨부 고르기: 이름에 '공고문'이 든 PDF 먼저(없으면 첫 PDF), 최대 2개 · hwp/hwpx 는 글자를 못 꺼내 이름만 적음
+      + 엑셀 '주택목록·주택내역'(LH 매입임대: 주택별 주소·전용면적·임대조건이 공고문 PDF엔 없고 이 엑셀에만 있음, 2026-12-14)은 표 글자로 붙임
 사용: python tools/notice_docs.py [--days 45] [--force] [--key ya:6721 ...]"""
 import os, re, io, sys, json, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +62,25 @@ def pdf_text(data):
             pages.append(f'[p.{i}]\n{clean(t)}')
     return pages
 
+def get_raw(url, headers=None):
+    r = S.get(url, timeout=150, headers=headers or {}); r.raise_for_status()
+    if len(r.content) > MAX_PDF: raise RuntimeError(f'첨부가 너무 큼({len(r.content) // 1_000_000}MB)')
+    return r.content
+
+def is_list_xls(name): return name.lower().endswith(('.xlsx', '.xls')) and bool(re.search(r'주택목록|주택내역|공급주택|주택리스트', name))
+
+def xls_text(data):   # 엑셀 → 시트마다 줄(칸은 ' | ')
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    out = []
+    for ws in wb.worksheets:
+        out.append(f'[시트 {ws.title}]')
+        for row in ws.iter_rows(values_only=True):
+            cells = ['' if v is None else str(v).strip() for v in row]
+            while cells and not cells[-1]: cells.pop()
+            if cells: out.append(' | '.join(cells))
+    return clean('\n'.join(out))
+
 def get_pdf(url, headers=None):
     r = S.get(url, timeout=150, headers=headers or {}); r.raise_for_status()
     if len(r.content) > MAX_PDF: raise RuntimeError(f'첨부가 너무 큼({len(r.content) // 1_000_000}MB)')
@@ -111,7 +131,7 @@ def lh_page(url):          # LH 청약플러스 공고 상세 — '공고문' �
             if not m or not name: continue
             if lab == '공고문' and '공고문' not in name: name = '공고문 ' + name
             u = LH_HOST + '/lhapply/lhFile.do?fileid=' + m.group(1)
-            files.append((name, (lambda u=u: get_pdf(u, {'Referer': url}))))
+            files.append((name, (lambda u=u, x=is_list_xls(name): (get_raw if x else get_pdf)(u, {'Referer': url}))))
     return body, files
 
 def fetch(e):
@@ -120,12 +140,20 @@ def fetch(e):
     elif src == 'sh': body, files = sh_page(num, url)
     elif src == 'lh': body, files = lh_page(url)
     else: raise RuntimeError('모르는 출처 ' + src)
+    xls = [f for f in files if is_list_xls(f[0])][:1]
     use, other = pick(files)
+    other = [n for n in other if not any(n == f[0] for f in xls)]
     parts, pdfs, errs = [], [], []
     for name, get in use:
         try:
             pages = pdf_text(get()); time.sleep(0.6)
             parts.append(f'== 첨부 공고문: {name} ({len(pages)}쪽 — [p.N] = 이 파일 N쪽) ==\n' + '\n'.join(pages)); pdfs.append({'name': name, 'pages': len(pages)})
+        except Exception as ex:
+            errs.append(f'{name}: {ex}'[:200])
+    for name, get in xls:
+        try:
+            t = xls_text(get()); time.sleep(0.6)
+            parts.append(f'== 첨부 주택목록(엑셀): {name} — 칸은 ' | '로 나눔 ==\n' + t); pdfs.append({'name': name, 'pages': 0, 'xls': True})
         except Exception as ex:
             errs.append(f'{name}: {ex}'[:200])
     head = '\n'.join([f'공고 key: {key}', f"제목: {e.get('title') or ''}", f'주소: {url}', f"출처: {e.get('src') or ''} · 게시 {e.get('posted') or '?'}" + (f" · 접수 {e['apply']}" if e.get('apply') else ''),

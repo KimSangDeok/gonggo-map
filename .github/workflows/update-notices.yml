@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q requests beautifulsoup4 pdfplumber pywebpush
+      - run: pip install -q requests beautifulsoup4 pdfplumber pywebpush openpyxl
       - run: python tools/update_notices.py
       - name: rates (지난 공고 경쟁률 PDF)
         run: python tools/update_rates.py

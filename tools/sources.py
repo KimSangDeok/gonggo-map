@@ -166,10 +166,13 @@ def lh_detail(url):
                       'movein': info.get('입주예정월', ''), 'lat': float(lat[idx]) if idx in lat else None, 'lng': float(lng[idx]) if idx in lng else None, 'rows': rows})
     text = soup.get_text('\n', strip=True)
     sched = {}
-    for key, pat in [('접수', r'접수기간\s*:\s*(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})'), ('서류대상자 발표', r'서류제출대상자\s*발표일\s*:\s*(\d{4}\.\d{2}\.\d{2})'),
+    for key, pat in [('접수', r'(?<!서류)접수기간\s*:\s*(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})'),   # 매입임대 페이지엔 '접수기간'이 없고 '서류접수기간'만 있어 그걸 접수로 잡던 것 막음(2026-12-14) ('서류대상자 발표', r'서류제출대상자\s*발표일\s*:\s*(\d{4}\.\d{2}\.\d{2})'),
                      ('서류 접수', r'서류접수기간\s*:\s*(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})'), ('당첨자 발표', r'당첨자발표일\s*:\s*(\d{4}\.\d{2}\.\d{2})')]:
         m = re.search(pat, text)
         if m: sched[key] = [g.replace('.', '-') for g in m.groups()]
+    if '접수' not in sched:   # 매입임대 등: '청약신청기간'·'신청기간' 표기
+        m = re.search(r'(?:청약)?신청기간\s*:\s*(\d{4}\.\d{2}\.\d{2})[^~\n]{0,12}~\s*(\d{4}\.\d{2}\.\d{2})', text)
+        if m: sched['접수'] = [g.replace('.', '-') for g in m.groups()]
     return {'complexes': comps, 'sched': sched}
 
 # ---------------- 기관 공급계획(공고 예고) — 아직 공고 전인 단지를 기관이 미리 밝힌 것 ----------------
