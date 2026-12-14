@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 16:13 KST",
+ "updated": "2026-12-14 17:36 KST",
  "source": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do",
  "items": [
   {
@@ -64,6 +64,62 @@
     ],
     "당첨자 발표": [
      "2026-12-07"
+    ]
+   }
+  },
+  {
+   "src": "LH",
+   "type": "매입임대",
+   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+   "region": "서울특별시",
+   "posted": "2026-12-03",
+   "deadline": "2026-12-16",
+   "status": "접수중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+   "panId": "2015122300021160",
+   "complexes": [],
+   "sched": {
+    "접수": [
+     "2026-12-21",
+     "2026-12-23"
+    ],
+    "서류대상자 발표": [
+     "2026-12-18"
+    ],
+    "서류 접수": [
+     "2026-12-21",
+     "2026-12-23"
+    ],
+    "당첨자 발표": [
+     "2027-04-14"
+    ]
+   }
+  },
+  {
+   "src": "LH",
+   "type": "매입임대",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "region": "서울특별시",
+   "posted": "2026-12-03",
+   "deadline": "2026-12-16",
+   "status": "접수중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+   "panId": "2015122300021163",
+   "complexes": [],
+   "sched": {
+    "접수": [
+     "2026-12-21",
+     "2026-12-23"
+    ],
+    "서류대상자 발표": [
+     "2026-12-18"
+    ],
+    "서류 접수": [
+     "2026-12-21",
+     "2026-12-23"
+    ],
+    "당첨자 발표": [
+     "2027-02-26"
     ]
    }
   },
@@ -589,6 +645,34 @@
     ],
     "당첨자 발표": [
      "2027-01-28"
+    ]
+   }
+  },
+  {
+   "src": "LH",
+   "type": "매입임대",
+   "title": "[서울지역본부] 26년 3차 청년 매입임대주택 예비입주자 모집공고",
+   "region": "서울특별시",
+   "posted": "2026-09-17",
+   "deadline": "2026-09-30",
+   "status": "접수마감",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300020759&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+   "panId": "2015122300020759",
+   "complexes": [],
+   "sched": {
+    "접수": [
+     "2026-10-06",
+     "2026-10-08"
+    ],
+    "서류대상자 발표": [
+     "2026-10-02"
+    ],
+    "서류 접수": [
+     "2026-10-06",
+     "2026-10-08"
+    ],
+    "당첨자 발표": [
+     "2026-12-11"
     ]
    }
   },

@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-14 16:16 KST",
+ "updated": "2026-12-14 17:39 KST",
  "items": {
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
@@ -33,6 +33,36 @@
     }
    ],
    "chars": 67421,
+   "tries": 1,
+   "err": ""
+  },
+  "lh:2015122300021160": {
+   "file": "data/notice_docs/lh-2015122300021160.txt",
+   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+   "fetched": "2026-12-14 17:39 KST",
+   "pdfs": [
+    {
+     "name": "26년_4차_청년매입임대_예비입주자_모집공고문(서울지역본부).pdf",
+     "pages": 26
+    }
+   ],
+   "chars": 55839,
+   "tries": 1,
+   "err": ""
+  },
+  "lh:2015122300021163": {
+   "file": "data/notice_docs/lh-2015122300021163.txt",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+   "fetched": "2026-12-14 17:39 KST",
+   "pdfs": [
+    {
+     "name": "26년_4차_기숙사형_청년주택_예비입주자_모집공고문(서울지역본부).pdf",
+     "pages": 19
+    }
+   ],
+   "chars": 38549,
    "tries": 1,
    "err": ""
   },
