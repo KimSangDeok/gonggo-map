@@ -28,5 +28,5 @@ jobs:
           git add data/ya_plans.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: 청년안심 평면도 전용면적 판독 $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null; sleep 15; done
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
           exit 1

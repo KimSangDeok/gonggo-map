@@ -27,5 +27,5 @@ jobs:
           git add data/fact.json data/raw.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: 단지 수치 갱신 $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null; sleep 15; done
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
           exit 1

@@ -29,5 +29,5 @@ jobs:
           git add -A data/debug
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "debug: fetch $(date -u +%FT%TZ)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 10; done
           exit 1

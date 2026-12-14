@@ -31,5 +31,5 @@ jobs:
           git add -A data/debug; for f in data/parking.json data/bldtype.json data/bld_geo.json data/bjd_seoul.json; do [ -f $f ] && git add $f; done
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: 건축물대장 수집 $(date -u +%FT%TZ)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null; sleep 15; done
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
           exit 1
