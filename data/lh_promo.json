@@ -1,5 +1,1148 @@
 {
- "items": {},
- "updated": "2026-12-14 23:10 KST",
+ "items": {
+  "60952932": {
+   "kind": "카다로그",
+   "name": "홍보파일(역삼동787-5_비엔트)_최종본.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/60952932_1.jpg",
+     "th": "data/lh_promo/60952932_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/60952932_2.jpg",
+     "th": "data/lh_promo/60952932_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/60952932_3.jpg",
+     "th": "data/lh_promo/60952932_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "63428672": {
+   "kind": "평면도",
+   "name": "강동구천호동강동리버스시티_평면도.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/63428672_1.jpg",
+     "th": "data/lh_promo/63428672_1_t.jpg",
+     "w": 1100,
+     "h": 846
+    },
+    {
+     "u": "data/lh_promo/63428672_2.jpg",
+     "th": "data/lh_promo/63428672_2_t.jpg",
+     "w": 1100,
+     "h": 851
+    }
+   ]
+  },
+  "63427202": {
+   "kind": "호실사진",
+   "name": "강동구천호동강동리버스시티_주택사진.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/63427202_1.jpg",
+     "th": "data/lh_promo/63427202_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/63427202_2.jpg",
+     "th": "data/lh_promo/63427202_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/63427202_3.jpg",
+     "th": "data/lh_promo/63427202_3_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "39558982": {
+   "kind": "평면도",
+   "name": "강북구청운미가102동.pdf",
+   "n": 4,
+   "pages": [
+    {
+     "u": "data/lh_promo/39558982_1.jpg",
+     "th": "data/lh_promo/39558982_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/39558982_2.jpg",
+     "th": "data/lh_promo/39558982_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/39558982_3.jpg",
+     "th": "data/lh_promo/39558982_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "38952643": {
+   "kind": "호실사진",
+   "name": "청년강북구청운미가.pdf",
+   "n": 1,
+   "pages": [
+    {
+     "u": "data/lh_promo/38952643_1.jpg",
+     "th": "data/lh_promo/38952643_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "68658318": {
+   "kind": "평면도",
+   "name": "1.현황도-강북미아동(103동-청운미가).pdf",
+   "n": 4,
+   "pages": [
+    {
+     "u": "data/lh_promo/68658318_1.jpg",
+     "th": "data/lh_promo/68658318_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/68658318_2.jpg",
+     "th": "data/lh_promo/68658318_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/68658318_3.jpg",
+     "th": "data/lh_promo/68658318_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "69666078": {
+   "kind": "기타",
+   "name": "청년강북구청운미가.pdf",
+   "n": 1,
+   "pages": [
+    {
+     "u": "data/lh_promo/69666078_1.jpg",
+     "th": "data/lh_promo/69666078_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "60753951": {
+   "kind": "평면도",
+   "name": "강북구수유동수유역더오페라_평면도.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/60753951_1.jpg",
+     "th": "data/lh_promo/60753951_1_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/60753951_2.jpg",
+     "th": "data/lh_promo/60753951_2_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/60753951_3.jpg",
+     "th": "data/lh_promo/60753951_3_t.jpg",
+     "w": 1100,
+     "h": 1556
+    }
+   ]
+  },
+  "60972242": {
+   "kind": "호실사진",
+   "name": "강북구수유동수유역더오페라_주택사진.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/60972242_1.jpg",
+     "th": "data/lh_promo/60972242_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/60972242_2.jpg",
+     "th": "data/lh_promo/60972242_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "38925924": {
+   "kind": "평면도",
+   "name": "평면도_다솜힐하우스103동.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/38925924_1.jpg",
+     "th": "data/lh_promo/38925924_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/38925924_2.jpg",
+     "th": "data/lh_promo/38925924_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "69678026": {
+   "kind": "기타",
+   "name": "주택사진_강북구우이동다솜힐하우스.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/69678026_1.jpg",
+     "th": "data/lh_promo/69678026_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/69678026_2.jpg",
+     "th": "data/lh_promo/69678026_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/69678026_3.jpg",
+     "th": "data/lh_promo/69678026_3_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "58694503": {
+   "kind": "평면도",
+   "name": "광진구중곡동제이앤빌_평면도.pdf",
+   "n": 15,
+   "pages": [
+    {
+     "u": "data/lh_promo/58694503_1.jpg",
+     "th": "data/lh_promo/58694503_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/58694503_2.jpg",
+     "th": "data/lh_promo/58694503_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/58694503_3.jpg",
+     "th": "data/lh_promo/58694503_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "58766015": {
+   "kind": "호실사진",
+   "name": "광진구중곡동제이앤빌_주택사진.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/58766015_1.jpg",
+     "th": "data/lh_promo/58766015_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/58766015_2.jpg",
+     "th": "data/lh_promo/58766015_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "62309563": {
+   "kind": "카다로그",
+   "name": "중곡동231-5_그린나래(최종수정본)).pdf",
+   "n": 4,
+   "pages": [
+    {
+     "u": "data/lh_promo/62309563_1.jpg",
+     "th": "data/lh_promo/62309563_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/62309563_2.jpg",
+     "th": "data/lh_promo/62309563_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/62309563_3.jpg",
+     "th": "data/lh_promo/62309563_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/62309563_4.jpg",
+     "th": "data/lh_promo/62309563_4_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "50055180": {
+   "kind": "카다로그",
+   "name": "#21721,21722홍보파일(중곡동엘림하우스101,102동).pdf",
+   "n": 6,
+   "pages": [
+    {
+     "u": "data/lh_promo/50055180_1.jpg",
+     "th": "data/lh_promo/50055180_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/50055180_2.jpg",
+     "th": "data/lh_promo/50055180_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/50055180_3.jpg",
+     "th": "data/lh_promo/50055180_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/50055180_4.jpg",
+     "th": "data/lh_promo/50055180_4_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "69666879": {
+   "kind": "평면도",
+   "name": "평면도_광진구중곡동인화빌.pdf",
+   "n": 4,
+   "pages": [
+    {
+     "u": "data/lh_promo/69666879_1.jpg",
+     "th": "data/lh_promo/69666879_1_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/69666879_2.jpg",
+     "th": "data/lh_promo/69666879_2_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/69666879_3.jpg",
+     "th": "data/lh_promo/69666879_3_t.jpg",
+     "w": 1100,
+     "h": 1556
+    }
+   ]
+  },
+  "69667312": {
+   "kind": "기타",
+   "name": "주택사진_광진구중곡동인화빌.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/69667312_1.jpg",
+     "th": "data/lh_promo/69667312_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/69667312_2.jpg",
+     "th": "data/lh_promo/69667312_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "64655727": {
+   "kind": "평면도",
+   "name": "동대문구제기동케이유글로벌하우스_평면도.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/64655727_1.jpg",
+     "th": "data/lh_promo/64655727_1_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/64655727_2.jpg",
+     "th": "data/lh_promo/64655727_2_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/64655727_3.jpg",
+     "th": "data/lh_promo/64655727_3_t.jpg",
+     "w": 1100,
+     "h": 1556
+    }
+   ]
+  },
+  "64655654": {
+   "kind": "호실사진",
+   "name": "동대문구제기동케이유글로벌하우스_주택사진.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/64655654_1.jpg",
+     "th": "data/lh_promo/64655654_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/64655654_2.jpg",
+     "th": "data/lh_promo/64655654_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "61011756": {
+   "kind": "평면도",
+   "name": "마포구공덕동에이크로아이트마포_평면도_1.pdf",
+   "n": 23,
+   "pages": [
+    {
+     "u": "data/lh_promo/61011756_1.jpg",
+     "th": "data/lh_promo/61011756_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/61011756_2.jpg",
+     "th": "data/lh_promo/61011756_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/61011756_3.jpg",
+     "th": "data/lh_promo/61011756_3_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "60972013": {
+   "kind": "호실사진",
+   "name": "마포구공덕동에이크로아이트마포_주택사진.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/60972013_1.jpg",
+     "th": "data/lh_promo/60972013_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/60972013_2.jpg",
+     "th": "data/lh_promo/60972013_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/60972013_3.jpg",
+     "th": "data/lh_promo/60972013_3_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "66129838": {
+   "kind": "평면도",
+   "name": "현황도_마포구_성산동더트리니티.pdf",
+   "n": 6,
+   "pages": [
+    {
+     "u": "data/lh_promo/66129838_1.jpg",
+     "th": "data/lh_promo/66129838_1_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/66129838_2.jpg",
+     "th": "data/lh_promo/66129838_2_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/66129838_3.jpg",
+     "th": "data/lh_promo/66129838_3_t.jpg",
+     "w": 1100,
+     "h": 1556
+    }
+   ]
+  },
+  "66164848": {
+   "kind": "호실사진",
+   "name": "주택사진_마포구_월드컵북로20길22(성산동,더트리니티).pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/66164848_1.jpg",
+     "th": "data/lh_promo/66164848_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/66164848_2.jpg",
+     "th": "data/lh_promo/66164848_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "64859889": {
+   "kind": "평면도",
+   "name": "서대문구북아현동신촌헤리센트_평면도.pdf",
+   "n": 9,
+   "pages": [
+    {
+     "u": "data/lh_promo/64859889_1.jpg",
+     "th": "data/lh_promo/64859889_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/64859889_2.jpg",
+     "th": "data/lh_promo/64859889_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/64859889_3.jpg",
+     "th": "data/lh_promo/64859889_3_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "60966256": {
+   "kind": "호실사진",
+   "name": "서대문구북아현동신촌해리센트_주택사진.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/60966256_1.jpg",
+     "th": "data/lh_promo/60966256_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/60966256_2.jpg",
+     "th": "data/lh_promo/60966256_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "47217062": {
+   "kind": "카다로그",
+   "name": "홍보파일매입약정#4201~4203서초구양재동_서원빌.pdf",
+   "n": 6,
+   "pages": [
+    {
+     "u": "data/lh_promo/47217062_1.jpg",
+     "th": "data/lh_promo/47217062_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47217062_2.jpg",
+     "th": "data/lh_promo/47217062_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47217062_3.jpg",
+     "th": "data/lh_promo/47217062_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47217062_4.jpg",
+     "th": "data/lh_promo/47217062_4_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "64571944": {
+   "kind": "평면도",
+   "name": "성북구동소문동7가프레브A동평면도.pdf",
+   "n": 8,
+   "pages": [
+    {
+     "u": "data/lh_promo/64571944_1.jpg",
+     "th": "data/lh_promo/64571944_1_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/64571944_2.jpg",
+     "th": "data/lh_promo/64571944_2_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/64571944_3.jpg",
+     "th": "data/lh_promo/64571944_3_t.jpg",
+     "w": 1100,
+     "h": 1556
+    }
+   ]
+  },
+  "64571560": {
+   "kind": "호실사진",
+   "name": "성북구동소문동7가프레브_주택사진.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/64571560_1.jpg",
+     "th": "data/lh_promo/64571560_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/64571560_2.jpg",
+     "th": "data/lh_promo/64571560_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/64571560_3.jpg",
+     "th": "data/lh_promo/64571560_3_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "64573622": {
+   "kind": "평면도",
+   "name": "성북구동소문동7가프레브B동평면도.pdf",
+   "n": 7,
+   "pages": [
+    {
+     "u": "data/lh_promo/64573622_1.jpg",
+     "th": "data/lh_promo/64573622_1_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/64573622_2.jpg",
+     "th": "data/lh_promo/64573622_2_t.jpg",
+     "w": 1100,
+     "h": 1556
+    },
+    {
+     "u": "data/lh_promo/64573622_3.jpg",
+     "th": "data/lh_promo/64573622_3_t.jpg",
+     "w": 1100,
+     "h": 1556
+    }
+   ]
+  },
+  "64573621": {
+   "kind": "호실사진",
+   "name": "성북구동소문동7가프레브_주택사진.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/64573621_1.jpg",
+     "th": "data/lh_promo/64573621_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/64573621_2.jpg",
+     "th": "data/lh_promo/64573621_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/64573621_3.jpg",
+     "th": "data/lh_promo/64573621_3_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "64436880": {
+   "kind": "평면도",
+   "name": "성북구장위동영림주택_건축물현황도.pdf",
+   "n": 17,
+   "pages": [
+    {
+     "u": "data/lh_promo/64436880_1.jpg",
+     "th": "data/lh_promo/64436880_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/64436880_2.jpg",
+     "th": "data/lh_promo/64436880_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/64436880_3.jpg",
+     "th": "data/lh_promo/64436880_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "56658229": {
+   "kind": "기타",
+   "name": "성북구장위동영림주택_주택사진.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/56658229_1.jpg",
+     "th": "data/lh_promo/56658229_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/56658229_2.jpg",
+     "th": "data/lh_promo/56658229_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "57649174": {
+   "kind": "평면도",
+   "name": "평면도-성북구정릉동형지리버빌.pdf",
+   "n": 4,
+   "pages": [
+    {
+     "u": "data/lh_promo/57649174_1.jpg",
+     "th": "data/lh_promo/57649174_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/57649174_2.jpg",
+     "th": "data/lh_promo/57649174_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/57649174_3.jpg",
+     "th": "data/lh_promo/57649174_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "60207733": {
+   "kind": "호실사진",
+   "name": "성북구정릉동형지리버빌_주택사진1.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/60207733_1.jpg",
+     "th": "data/lh_promo/60207733_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/60207733_2.jpg",
+     "th": "data/lh_promo/60207733_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "48949664": {
+   "kind": "평면도",
+   "name": "성북구_해밀하우스.pdf",
+   "n": 4,
+   "pages": [
+    {
+     "u": "data/lh_promo/48949664_1.jpg",
+     "th": "data/lh_promo/48949664_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/48949664_2.jpg",
+     "th": "data/lh_promo/48949664_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/48949664_3.jpg",
+     "th": "data/lh_promo/48949664_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "48812960": {
+   "kind": "기타",
+   "name": "해밀하우스B_청년.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/48812960_1.jpg",
+     "th": "data/lh_promo/48812960_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/48812960_2.jpg",
+     "th": "data/lh_promo/48812960_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "48949674": {
+   "kind": "평면도",
+   "name": "성북구_해밀하우스C동.pdf",
+   "n": 4,
+   "pages": [
+    {
+     "u": "data/lh_promo/48949674_1.jpg",
+     "th": "data/lh_promo/48949674_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/48949674_2.jpg",
+     "th": "data/lh_promo/48949674_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/48949674_3.jpg",
+     "th": "data/lh_promo/48949674_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "48812977": {
+   "kind": "기타",
+   "name": "해밀하우스C_청년.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/48812977_1.jpg",
+     "th": "data/lh_promo/48812977_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/48812977_2.jpg",
+     "th": "data/lh_promo/48812977_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "46632616": {
+   "kind": "카다로그",
+   "name": "홍보파일매입약정#292송파구석촌동154-6_강연빌.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/46632616_1.jpg",
+     "th": "data/lh_promo/46632616_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/46632616_2.jpg",
+     "th": "data/lh_promo/46632616_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/46632616_3.jpg",
+     "th": "data/lh_promo/46632616_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "47948457": {
+   "kind": "카다로그",
+   "name": "홍보파일매입약정_#348송파동90-13_국영리치빌.pdf",
+   "n": 3,
+   "pages": [
+    {
+     "u": "data/lh_promo/47948457_1.jpg",
+     "th": "data/lh_promo/47948457_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47948457_2.jpg",
+     "th": "data/lh_promo/47948457_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47948457_3.jpg",
+     "th": "data/lh_promo/47948457_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "47746070": {
+   "kind": "카다로그",
+   "name": "홍보파일매입약정#174~175가락동109-3,4_리치하우스(최종)(2).pdf",
+   "n": 5,
+   "pages": [
+    {
+     "u": "data/lh_promo/47746070_1.jpg",
+     "th": "data/lh_promo/47746070_1_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47746070_2.jpg",
+     "th": "data/lh_promo/47746070_2_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47746070_3.jpg",
+     "th": "data/lh_promo/47746070_3_t.jpg",
+     "w": 1100,
+     "h": 778
+    },
+    {
+     "u": "data/lh_promo/47746070_4.jpg",
+     "th": "data/lh_promo/47746070_4_t.jpg",
+     "w": 1100,
+     "h": 778
+    }
+   ]
+  },
+  "67311361": {
+   "kind": "평면도",
+   "name": "현황도_영등포구경인로889(영등포동3가)하이엔드퍼스트.pdf",
+   "n": 30,
+   "pages": [
+    {
+     "u": "data/lh_promo/67311361_1.jpg",
+     "th": "data/lh_promo/67311361_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/67311361_2.jpg",
+     "th": "data/lh_promo/67311361_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/67311361_3.jpg",
+     "th": "data/lh_promo/67311361_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "67311534": {
+   "kind": "호실사진",
+   "name": "주택사진_영등포구경인로889(영등포구3가)하이엔드퍼스트.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/67311534_1.jpg",
+     "th": "data/lh_promo/67311534_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/67311534_2.jpg",
+     "th": "data/lh_promo/67311534_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "69656648": {
+   "kind": "평면도",
+   "name": "현황도_영등포구_선유로198포엠빌.pdf",
+   "n": 10,
+   "pages": [
+    {
+     "u": "data/lh_promo/69656648_1.jpg",
+     "th": "data/lh_promo/69656648_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/69656648_2.jpg",
+     "th": "data/lh_promo/69656648_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/69656648_3.jpg",
+     "th": "data/lh_promo/69656648_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "66292427": {
+   "kind": "호실사진",
+   "name": "주택사진_영등포구선유로198포엠빌(수정).pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/66292427_1.jpg",
+     "th": "data/lh_promo/66292427_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/66292427_2.jpg",
+     "th": "data/lh_promo/66292427_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "67307510": {
+   "kind": "평면도",
+   "name": "현황도_중랑구면목로96길66(상봉동)위버루체정진.pdf",
+   "n": 9,
+   "pages": [
+    {
+     "u": "data/lh_promo/67307510_1.jpg",
+     "th": "data/lh_promo/67307510_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/67307510_2.jpg",
+     "th": "data/lh_promo/67307510_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/67307510_3.jpg",
+     "th": "data/lh_promo/67307510_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "67307982": {
+   "kind": "호실사진",
+   "name": "주택사진_중랑구면목로96길66(상봉동)_위버루체정진.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/67307982_1.jpg",
+     "th": "data/lh_promo/67307982_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/67307982_2.jpg",
+     "th": "data/lh_promo/67307982_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "66123056": {
+   "kind": "평면도",
+   "name": "현황도_중랑구_면목동힐하우스.pdf",
+   "n": 5,
+   "pages": [
+    {
+     "u": "data/lh_promo/66123056_1.jpg",
+     "th": "data/lh_promo/66123056_1_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/66123056_2.jpg",
+     "th": "data/lh_promo/66123056_2_t.jpg",
+     "w": 1100,
+     "h": 1557
+    },
+    {
+     "u": "data/lh_promo/66123056_3.jpg",
+     "th": "data/lh_promo/66123056_3_t.jpg",
+     "w": 1100,
+     "h": 1557
+    }
+   ]
+  },
+  "48775810": {
+   "kind": "기타",
+   "name": "힐하우스_청년.pdf",
+   "n": 2,
+   "pages": [
+    {
+     "u": "data/lh_promo/48775810_1.jpg",
+     "th": "data/lh_promo/48775810_1_t.jpg",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "u": "data/lh_promo/48775810_2.jpg",
+     "th": "data/lh_promo/48775810_2_t.jpg",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "48806886": {
+   "kind": "카다로그",
+   "name": "소리아리2_청년기숙사.pdf",
+   "n": 1,
+   "pages": [
+    {
+     "u": "data/lh_promo/48806886_1.jpg",
+     "th": "data/lh_promo/48806886_1_t.jpg",
+     "w": 1100,
+     "h": 1556
+    }
+   ]
+  }
+ },
+ "updated": "2026-12-14 23:17 KST",
  "note": "LH 매입임대 공고 홍보물(호실사진·평면도 PDF)을 쪽마다 JPG 로 — tools/lh_promo.py"
 }
