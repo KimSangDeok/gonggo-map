@@ -166,14 +166,58 @@ def lh_detail(url):
                       'movein': info.get('입주예정월', ''), 'lat': float(lat[idx]) if idx in lat else None, 'lng': float(lng[idx]) if idx in lng else None, 'rows': rows})
     text = soup.get_text('\n', strip=True)
     sched = {}
-    for key, pat in [('접수', r'(?<!서류)접수기간\s*:\s*(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})'),   # 매입임대 페이지엔 '접수기간'이 없고 '서류접수기간'만 있어 그걸 접수로 잡던 것 막음(2026-12-14) ('서류대상자 발표', r'서류제출대상자\s*발표일\s*:\s*(\d{4}\.\d{2}\.\d{2})'),
+    # '(?<!서류)': 매입임대 페이지엔 '접수기간' 없이 '서류접수기간'만 있어 그걸 접수로 잡던 것 막음(2026-12-14)
+    for key, pat in [('접수', r'(?<!서류)접수기간\s*:\s*(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})'), ('서류대상자 발표', r'서류제출대상자\s*발표일\s*:\s*(\d{4}\.\d{2}\.\d{2})'),
                      ('서류 접수', r'서류접수기간\s*:\s*(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})'), ('당첨자 발표', r'당첨자발표일\s*:\s*(\d{4}\.\d{2}\.\d{2})')]:
         m = re.search(pat, text)
         if m: sched[key] = [g.replace('.', '-') for g in m.groups()]
     if '접수' not in sched:   # 매입임대 등: '청약신청기간'·'신청기간' 표기
         m = re.search(r'(?:청약)?신청기간\s*:\s*(\d{4}\.\d{2}\.\d{2})[^~\n]{0,12}~\s*(\d{4}\.\d{2}\.\d{2})', text)
         if m: sched['접수'] = [g.replace('.', '-') for g in m.groups()]
-    return {'complexes': comps, 'sched': sched}
+    out = {'complexes': comps, 'sched': sched}
+    if not comps:   # 매입임대: 단지 표·좌표가 페이지에 없고 첨부 엑셀 '공급주택목록'에만 집마다 주소·전용·방수·임대조건이 있음(2026-12-14 "필터 통과라면서 누르면 안 나와")
+        for a in soup.select('a[href*="fileDownLoad"]'):
+            m = re.search(r"fileDownLoad\('(\d+)'\)", a.get('href') or ''); nm = a.get_text(' ', strip=True)
+            if not m or not nm.lower().endswith('.xlsx') or not re.search(r'주택목록|주택내역|공급주택|주택리스트', nm): continue
+            try:
+                rr = S.get(LH_FILE + m.group(1), timeout=120, headers={'Referer': url}); rr.raise_for_status()
+                out['houses'] = lh_houses_xlsx(rr.content); out['houses_src'] = nm
+            except Exception as e:
+                log('LH 주택목록 fail', nm, repr(e))
+            break
+    return out
+
+LH_FILE = 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid='
+def lh_houses_xlsx(data):
+    """LH 매입임대 '공급주택목록' 엑셀 → 집마다 {grp 주택군, addr, gu, dong, ho, kind 공급형, sex, m2 전용, rooms 방수, floor, lift, bld 주택유형,
+    dep·rent 기본 보증금·월세, dep_max·rent_min 월세→보증금 최대 전환} — 순위별 금액이 있으면 2·3순위(본인 소득만 보는 3순위가 내 순위)"""
+    import io, openpyxl
+    ws = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True).worksheets[0]
+    rows = [['' if v is None else str(v).strip() for v in r] for r in ws.iter_rows(values_only=True)]
+    hi = next((i for i, r in enumerate(rows) if '주소' in r and '주택유형' in r), None)
+    if hi is None: return []
+    H = [re.sub(r'\s+', '', h) for h in rows[hi]]
+    def col(name): return next((i for i, h in enumerate(H) if h.startswith(name)), None)
+    c = {k: col(k) for k in ('주택군', '주소', '동', '호', '공급형', '성별', '전용', '방수', '층수', '승강기', '주택유형')}
+    if c['주소'] is None or c['전용'] is None: return []
+    money = [i for i, h in enumerate(H) if c['주택유형'] is not None and i > c['주택유형'] and ('보증금' in h or '임대료' in h)]
+    if len(money) >= 8: money = money[-4:]
+    def num(v):
+        v = re.sub(r'[^\d.]', '', str(v or ''))
+        try: return float(v) if '.' in v else int(v)
+        except ValueError: return None
+    res = []
+    for r in rows[hi + 1:]:
+        if not r or not re.fullmatch(r'\d+(?:\.0)?', r[0] or ''): continue
+        g = lambda k: (r[c[k]] if c.get(k) is not None and c[k] < len(r) else '')
+        addr, m2 = g('주소'), num(g('전용'))
+        if not addr or not m2: continue
+        mv = [num(r[i]) if i < len(r) else None for i in money[:4]] + [None] * 4
+        gu = re.search(r'서울특별시\s+(\S+구)', addr)
+        res.append({'grp': g('주택군'), 'addr': addr, 'gu': gu.group(1) if gu else '', 'dong': g('동'), 'ho': g('호'), 'kind': g('공급형'), 'sex': g('성별'),
+                    'm2': m2, 'rooms': num(g('방수')), 'floor': g('층수'), 'lift': g('승강기'), 'bld': g('주택유형'),
+                    'dep': mv[0], 'rent': mv[1], 'dep_max': mv[2], 'rent_min': mv[3]})
+    return res
 
 # ---------------- 기관 공급계획(공고 예고) — 아직 공고 전인 단지를 기관이 미리 밝힌 것 ----------------
 # SH: 인터넷청약 '청약 공급계획 보기'(행복주택·국민임대·청년안심주택 표) · LH: 청약플러스 부동산맵 > 공급계획 > 임대주택(지역 서울)
@@ -286,6 +330,7 @@ def lh_notices(regions=(('11', '서울특별시'),), days=150):   # 목록 + 공
     for x in res:
         try:
             d = lh_detail(x['url']); x['complexes'] = d['complexes']; x['sched'] = d['sched']; nc += len(d['complexes'])
+            if d.get('houses'): x['houses'] = d['houses']; x['houses_src'] = d.get('houses_src', '')
         except Exception as e:
             log('LH detail fail', x['panId'], repr(e))
         time.sleep(0.7)
