@@ -153,7 +153,7 @@ def fetch(e):
     for name, get in xls:
         try:
             t = xls_text(get()); time.sleep(0.6)
-            parts.append(f'== 첨부 주택목록(엑셀): {name} — 칸은 ' | '로 나눔 ==\n' + t); pdfs.append({'name': name, 'pages': 0, 'xls': True})
+            parts.append(f'== 첨부 주택목록(엑셀): {name} — 칸은 " | "로 나눔 ==\n' + t); pdfs.append({'name': name, 'pages': 0, 'xls': True})
         except Exception as ex:
             errs.append(f'{name}: {ex}'[:200])
     head = '\n'.join([f'공고 key: {key}', f"제목: {e.get('title') or ''}", f'주소: {url}', f"출처: {e.get('src') or ''} · 게시 {e.get('posted') or '?'}" + (f" · 접수 {e['apply']}" if e.get('apply') else ''),
