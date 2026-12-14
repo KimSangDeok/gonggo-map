@@ -1840,7 +1840,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '53cbc3da48fb';
+var SITE_BUILD = '3f54c1b9ebf8';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -4633,7 +4633,9 @@ function nmInit(){
   // → 수집기가 lh.json houses 로 옮김 → 집(주소)마다 SH 매입임대와 같은 '매' 마커(지도 필터가 평형·방·건물·월부담·구를 그대로 따짐) · 공고를 누르면 이 마커들
   function lhmiAdd(items){
     var any = 0;
+    var today = new Date(); today = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     (items || []).forEach(function(it){ if (!it.houses || !it.houses.length) return; var nid = 'LH:' + it.panId; if (lhAdded['H' + nid]) return; lhAdded['H' + nid] = 1;
+      if (/마감|종료|완료/.test(it.status || '') || (it.deadline && it.deadline < today)) return;   // 접수 끝난 회차 집은 안 올림(예비 순번으로 이미 배정 — 다음 회차는 새 목록)
       var bld = {}, order = []; it.houses.forEach(function(h){ if (!h.addr) return; if (!bld[h.addr]) { bld[h.addr] = []; order.push(h.addr); } bld[h.addr].push(h); });
       order.forEach(function(addr){ var hs = bld[addr]; if (!hs.some(function(h){ return +h.m2 >= FLOOR_M2; })) return;   // 8평 미만 집만 있는 곳은 안 올림(SH 매입임대와 같음)
         var h0 = hs[0], units = hs.map(function(h){ var n = h.rooms == null || h.rooms === '' ? NaN : +h.rooms;
