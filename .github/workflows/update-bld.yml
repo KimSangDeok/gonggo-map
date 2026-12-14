@@ -1,0 +1,33 @@
+name: update-bld
+# 건축물대장(주차·세대·주용도) 자동 수집 — tools/bld_reg.py (2026-12-15 사용자 '크롤링해서 사진이나 주차 등등 프로그램 못만들어?')
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run(수집) 또는 probe(응답 모양 확인 → data/debug)'
+        required: false
+        default: 'run'
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: update-bld
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests beautifulsoup4
+      - run: python tools/bld_reg.py ${{ inputs.mode == 'probe' && 'probe' || '' }}
+      - name: commit
+        run: |
+          git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
+          git add -A data/debug; [ -f data/parking.json ] && git add data/parking.json; [ -f data/bldtype.json ] && git add data/bldtype.json
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -m "data: 건축물대장 수집 $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null; sleep 15; done
+          exit 1
