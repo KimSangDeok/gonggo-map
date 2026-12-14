@@ -261,7 +261,13 @@ def probe():
     os.makedirs(DBG, exist_ok=True)
     for f in os.listdir(DBG): os.remove(os.path.join(DBG, f))
     s = sess(); csrf = kras_open(s); out = {}
-    for a in ['서울특별시 마포구 만리재로 125(공덕동) 에이크로아이트 마포', '서울 성동구 마장동 783-5 한영스테이', '서울특별시 강동구 양재대로95길 36-9 (성내동 404-10)']:
+    for pnu in ['1144010200100010013']:   # 에이크로아이트 마포(오피스텔 집합건물) — 세대·호수가 0으로 읽혀 원문을 봄
+        h = kras_list(s, csrf, pnu); open(os.path.join(DBG, f'list_{pnu}.html'), 'w', encoding='utf-8').write(h)
+        for i, r in enumerate(parse_list(h)[:3]):
+            open(os.path.join(DBG, f'title_{pnu}_{i}_{r["kind"]}.html'), 'w', encoding='utf-8').write(kras_title(s, pnu, r)); time.sleep(1)
+    P = json.load(open(os.path.join(DATA, 'parking.json'), encoding='utf-8'))['items']; T = targets()
+    man = [k for k in T if k in P and not P[k].get('auto')][:0] + [k for k in ['ya:20000566', 'mi:서울특별시 강남구 개포로24길 13 (개포동 1216-7)', 'mi:서울특별시 강동구 고덕로 46 (암사동 462-22)'] if k in T]
+    for a in [T[k]['addr'] for k in man]:
         try: out[a] = lookup(s, csrf, a)
         except Exception as e: out[a] = repr(e)
     json.dump(out, open(os.path.join(DBG, 'bld_probe.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
