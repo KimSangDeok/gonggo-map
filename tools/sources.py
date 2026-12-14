@@ -209,13 +209,13 @@ def lh_units(html, url):
         u = {'name': name, 'code': code, 'sgg': sgg, 'recruit': int(rec or 0), 'applied': int((app or '0').replace(',', '') or 0), 'pts': [], 'files': []}
         try:
             r = S.post(LH_W + 'selectListLatLtd.do', data={'aptBrndCd': code, 'sbdLgoNo': sgg}, timeout=40, headers=hdr); r.raise_for_status()
-            for x in (r.json() or []):
+            for x in (json.loads(r.content.decode('utf-8', 'replace')) or []):   # 응답이 charset 없는 text/plain 이라 r.json() 은 글자가 깨짐(2026-12-14)
                 if x.get('coaCodtXxs') and x.get('coaCodtYxs'): u['pts'].append({'adr': x.get('dngHsAdr') or '', 'lat': float(x['coaCodtXxs']), 'lng': float(x['coaCodtYxs'])})
         except Exception as e: log('LH 단지 좌표 fail', code, repr(e))
         if cnt and cnt != '0':
             try:
                 r = S.post(LH_W + 'selectListAptBrndAhfInf.do', data={'aptBrndCd': code, 'sbdLgoNo': sgg}, timeout=40, headers=hdr); r.raise_for_status()
-                for x in ((r.json() or {}).get('list') or []):
+                for x in ((json.loads(r.content.decode('utf-8', 'replace')) or {}).get('list') or []):
                     u['files'].append({'sn': str(x.get('cmnAhflSn') or ''), 'kind': x.get('lsSplInfUplFlDsCdNm') or '', 'name': x.get('cmnAhflNm') or '', 'adr': x.get('dngHsAdr') or ''})
             except Exception as e: log('LH 홍보물 fail', code, repr(e))
         out.append(u); time.sleep(0.25)
