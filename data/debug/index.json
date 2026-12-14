@@ -1,14 +1,26 @@
 [
  {
-  "url": "https://www.juso.go.kr/assets/index-7d491d1a.js",
-  "post": "",
-  "referer": null,
+  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListLatLtd.do",
+  "post": "aptBrndCd=P114400011&sbdLgoNo=P11440",
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
   "status": 200,
-  "type": "application/javascript",
-  "bytes": 296178,
-  "head": "2866756e6374696f6e28297b",
+  "type": "text/plain",
+  "bytes": 188,
+  "head": "5b7b22646e67487341646d4e",
   "image": false,
-  "file": "www_juso_go_kr_assets_index_7d491d1a_js_15e526.js",
+  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListLatLtd_do_307709.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectListAptBrndAhfInf.do",
+  "post": "aptBrndCd=P114400011&sbdLgoNo=P11440",
+  "referer": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+  "status": 200,
+  "type": "text/plain",
+  "bytes": 961,
+  "head": "7b226c697374223a5b7b2263",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectListAptBrndAhfInf_do_2d7569.html",
   "resp_headers": {}
  }
 ]
