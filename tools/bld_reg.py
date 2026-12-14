@@ -1,77 +1,273 @@
 # -*- coding: utf-8 -*-
-"""건축물대장 자동 수집 — 주차(옥내·옥외 자주식·기계식 대수)·세대/호/가구 수·주용도 → data/parking.json · data/bldtype.json.
+"""건축물대장 자동 수집 — 주차(옥내·옥외 자주식·기계식 대수)·세대/호/가구 수·주용도·사용승인일 → data/parking.json · data/bldtype.json.
 2026-12-15 사용자 "그냥 크롤링해서 사진이나 주차 등등 프로그램 못만들어?" — 그때까지 주차·건물 종류는 2026-11-02에 Claude 가
 서울시 부동산정보조회(kras.seoul.go.kr)에서 손으로 찾은 값뿐이라, 새로 올라온 LH 매입 집(193호)은 주차가 전부 '모름'이었음.
-흐름: 주소 → (주소정보누리집 juso.go.kr 검색) 법정동코드·지번 → PNU 19자리 → kras 부동산 통합열람 '건축물정보'(총괄표제부·표제부) → 숫자.
-키(API 인증키) 없이 공개 화면이 쓰는 요청만 씀 · 사람 손으로 넣은 기존 값(auto 없음)은 덮어쓰지 않음 · 개인정보 없음.
-사용: python tools/bld_reg.py probe  (러너에서 응답 모양 확인 → data/debug/)  |  python tools/bld_reg.py  (수집)"""
-import os, sys, re, json, time, datetime
+흐름: 주소 → 주소정보누리집(juso.go.kr) 검색 = 법정동코드·지번 → PNU 19자리 → 서울시 부동산 통합열람 '건축물정보'(총괄표제부·표제부) → 숫자.
+- 대상: LH 매입 집(열린 회차, lhmi:주소) · 청년안심 단지(ya:코드) · LH 단지(lh:이름) · SH 매입 1차(mi:주소) — parking.json/bldtype.json 에 없는 것만
+- 사람이 손으로 넣은 값(auto 없음)과 손으로 '모름'이라 적은 것(why)은 그대로 둠 · 자동 값은 90일마다 다시 봄
+- 주차 0대(기재 누락일 수 있음)·세대 0 은 per 없이(모름) 두고 why 에 적음(손으로 할 때와 같은 규칙)
+- 키(API 인증키) 없이 두 사이트의 공개 화면이 쓰는 요청만, 한 건마다 쉼 · 개인정보 없음.
+사용: python tools/bld_reg.py  (수집)  |  python tools/bld_reg.py probe  (응답 모양 확인 → data/debug/)"""
+import os, sys, re, json, time, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DBG = os.path.join(ROOT, 'data', 'debug')
+DATA = os.path.join(ROOT, 'data')
+DBG = os.path.join(DATA, 'debug')
 KST = datetime.timezone(datetime.timedelta(hours=9))
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
 KRAS = 'https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do'
 JUSO = 'https://www.juso.go.kr/api/solr/solrKeywordSearch'
+REDO_DAYS = 90
+MAX_NEW = 150          # 한 번에 새로 찾는 곳 상한(사이트에 부담 안 주게)
+
+
+def log(*a): print(*a, flush=True)
+def today(): return datetime.datetime.now(KST).strftime('%Y-%m-%d')
 
 
 def sess():
     s = requests.Session(); s.headers.update({'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9'}); return s
 
 
+# ---------- 주소 → PNU (주소정보누리집 검색) ----------
+def kw_of(addr):
+    """공고 주소 → 검색어(구 + 도로명 + 건물번호, 또는 구 + 동 + 지번). 건물 이름·괄호는 뺌"""
+    a = re.sub(r'\s+', ' ', str(addr or '')).strip()
+    a = re.sub(r'^서울(?:특별시|시)?\s*', '서울특별시 ', a)
+    m = re.match(r'(서울특별시 \S+구) (\S+(?:로|길))\s+(\d+(?:-\d+)?)', a) or re.match(r'(서울특별시 \S+구) (\S*?\d*(?:로|길))(\d+(?:-\d+)?)(?!\d*(?:로|길))', a)   # '양재대로95길 36-9' = 도로명 '양재대로95길' + 건물번호 '36-9'
+    if m: return f'{m.group(1)} {m.group(2)} {m.group(3)}', 'road', m.group(3)
+    m = re.match(r'(서울특별시 \S+구) (\S+?(?:동\d*가?|가))\s*(산\s*)?(\d+(?:-\d+)?)', a)
+    if m: return f'{m.group(1)} {m.group(2)} {(m.group(3) or "").strip()}{m.group(4)}', 'jibun', m.group(4)
+    return a, '?', ''
+
+
 def juso(s, kw):
     body = {'keyword': kw, 'strSearchType': 'HSTRY', 'strFirstSort': 'none', 'strAblYn': 'N', 'strAotYn': 'N', 'strSynnYn': None, 'strHstryYn': 'Y',
             'reqFrom': 'RN_SEARCH_KOR_MAP', 'checkMoblieYn': 'N', 'strFunctionName': 'Y', 'pageTotal': None, 'pageable': {'page': 0, 'size': 10}}
     r = s.post(JUSO, json=body, timeout=30, headers={'Referer': 'https://www.juso.go.kr/map', 'Origin': 'https://www.juso.go.kr', 'Accept': 'application/json, text/plain, */*'})
-    return r
+    r.raise_for_status()
+    return ((r.json() or {}).get('results') or {}).get('content') or []
 
 
+def pick(res, how, num):
+    """검색 결과 중 번호가 맞는 것 — 도로명이면 건물번호(본번-부번), 지번이면 지번"""
+    if not res: return None
+    a, _, b = num.partition('-'); a = int(a) if a.isdigit() else None; b = int(b) if b.isdigit() else 0
+    for x in res:
+        if how == 'road' and a is not None and x.get('bdMaSn') == a and int(x.get('bdSbSn') or 0) == b: return x
+        if how == 'jibun' and a is not None and x.get('lndnMaSn') == a and int(x.get('lndnSbSn') or 0) == b: return x
+    return res[0] if len(res) == 1 else None
+
+
+def pnu_of(x):
+    if not x or not x.get('admCd') or x.get('lndnMaSn') is None: return None
+    mt = '2' if str(x.get('mtYn') or '') in ('1', '산', 'Y') else '1'
+    return f"{x['admCd']}{mt}{int(x['lndnMaSn']):04d}{int(x.get('lndnSbSn') or 0):04d}"
+
+
+# ---------- 서울시 부동산 통합열람(kras) ----------
 def kras_open(s):
     r = s.get(KRAS, timeout=30); r.encoding = 'euc-kr'
     m = re.search(r'name="_csrf" value="([^"]+)"', r.text)
-    s.cookies.set('landuse', 'landuse', domain='kras.seoul.go.kr', path='/land_info/info/baseInfo/')
+    s.cookies.set('landuse', 'landuse', domain='kras.seoul.go.kr', path='/land_info/info/baseInfo/')   # 페이지 스크립트가 검색 때 심는 쿠키
     return m.group(1) if m else ''
 
 
 def kras_list(s, csrf, pnu):
     url = f'{KRAS}?service=baseInfo&landcode={pnu}&gblDivName=bldInfo&scale=0&gyujae=0&label_type=false'
-    data = {'sidonm': '서울특별시', 'sggnm': '', 'umdnm': '', 'rinm': '', 'bobn': str(int(pnu[11:15])), 'bubn': str(int(pnu[15:19])), '_csrf': csrf,
-            'selectLandType_': pnu[10], 'textfield': str(int(pnu[11:15])), 'textfield2': str(int(pnu[15:19]))}
-    r = s.post(url, data={k: v.encode('euc-kr') if isinstance(v, str) else v for k, v in data.items()}, timeout=40, headers={'Referer': KRAS, 'Origin': 'https://kras.seoul.go.kr'})
-    r.encoding = 'euc-kr'; return r
+    bo, bu = str(int(pnu[11:15])), str(int(pnu[15:19]))
+    data = {'sidonm': '서울특별시', 'sggnm': '', 'umdnm': '', 'rinm': '', 'bobn': bo, 'bubn': bu, '_csrf': csrf, 'selectLandType_': pnu[10], 'textfield': bo, 'textfield2': bu}
+    r = s.post(url, data={k: v.encode('euc-kr') for k, v in data.items()}, timeout=40, headers={'Referer': KRAS, 'Origin': 'https://kras.seoul.go.kr'})
+    r.encoding = 'euc-kr'; return r.text
 
 
-def kras_title(s, pnu, pk, kind):
-    svc = 'bldRecapTitle' if str(kind) == '1' else 'bldTitle'
-    url = f'{KRAS}?service={svc}&mgmBldrgstPk={pk}' + ('&regstrKindCd=1' if svc == 'bldRecapTitle' else '') + f'&landcode={pnu}'
-    r = s.post(url, timeout=40, headers={'Referer': KRAS, 'X-Requested-With': 'XMLHttpRequest'}); r.encoding = 'euc-kr'; return r
+def cells(tr):
+    out = {}
+    for h, v in re.findall(r'<td[^>]*headers="(\w+)"[^>]*>(.*?)</td>', tr, re.S):
+        out[h] = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', v))).strip()
+    return out
+
+
+def parse_list(h):
+    rows, seen = [], set()
+    for tr in re.findall(r'<tr[^>]*getTitleInfo\([^)]*\)[^>]*>.*?</tr>', h, re.S):
+        m = re.search(r"getTitleInfo\('(\d+)'\s*,\s*'(\d*)'\s*,\s*'(\d)'\)", tr)
+        if not m or m.group(1) + m.group(3) in seen: continue
+        seen.add(m.group(1) + m.group(3)); c = cells(tr)
+        rows.append({'pk': m.group(1), 'up': m.group(2), 'kind': m.group(3), 'kname': c.get('regstrKindNm', ''), 'plat': c.get('platNm', ''), 'nm': c.get('bldNm', ''),
+                     'dong': c.get('dongNm', ''), 'use': c.get('purpsNm', ''), 'area': c.get('totarea', '')})
+    return rows
+
+
+def kras_title(s, pnu, row):
+    svc = 'bldRecapTitle' if row['kind'] == '1' else 'bldTitle'
+    url = f"{KRAS}?service={svc}&mgmBldrgstPk={row['pk']}" + ('&regstrKindCd=1' if svc == 'bldRecapTitle' else '') + f'&landcode={pnu}'
+    r = s.post(url, timeout=40, headers={'Referer': KRAS, 'X-Requested-With': 'XMLHttpRequest'}); r.encoding = 'euc-kr'; return r.text
+
+
+def flat(h):
+    h = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', h, flags=re.S)
+    t = html.unescape(re.sub(r'<[^>]+>', ' | ', h)); t = re.sub(r'\s*\|\s*(?:\|\s*)+', ' | ', t); return re.sub(r'\s+', ' ', t)
+
+
+def num(x):
+    try: return int(float(str(x).replace(',', '')))
+    except Exception: return None
+
+
+def parse_title(h):
+    t = flat(h); o = {}
+    m = re.search(r'총호수 \| ([\d,]*) \| 세대\.호/ \| ([\d,]*) \| 가구', t)
+    if m: o['ho'], o['ga'] = num(m.group(1)) or 0, num(m.group(2)) or 0
+    for k, lab in (('in_m', '옥내기계식'), ('in_s', '옥내자주식'), ('out_m', '옥외기계식'), ('out_s', '옥외자주식')):
+        m = re.search(lab + r' \| ([\d,]*) \| 대', t); o[k] = num(m.group(1)) if m and m.group(1) else 0
+    o['park_found'] = bool(re.search(r'옥내기계식 \| [\d,]* \| 대', t))
+    m = re.search(r'주용도 \| (.*?) \| 주구조', t); o['use'] = m.group(1).strip() if m else ''
+    m = re.search(r'명칭 및 번호 \| (.*?) \| 건축면적', t); o['nm'] = m.group(1).strip() if m and '|' not in m.group(1) else ''
+    m = re.search(r'사용승인일자 \| ([\d.]+)', t); o['appr'] = m.group(1).strip('.') if m else ''
+    o['floors'] = [u.strip() for u in re.findall(r'지상\(주\) \| [^|]+ \| [^|]+ \| ([^|]+) \| [\d.,]+', t)]
+    m = re.search(r'승강기 \| 승용 \| ([\d,]*) \| 대 \| 비상용 \| ([\d,]*) \| 대', t)
+    if m: o['lift'] = (num(m.group(1)) or 0) + (num(m.group(2)) or 0)
+    return o
+
+
+HOUSING = re.compile(r'주택|아파트|오피스텔|기숙사|도시형')
+
+
+def bt_from_text(s):
+    """사이트 btFromText 와 같은 규칙(index.html) — 오피스텔 > 도시형 > 다세대 > 다가구 > 연립 > 기숙사 > 아파트"""
+    t = []
+    for x in re.split(r'[·,/]', str(s or '')):
+        k = 'opst' if '오피스텔' in x else 'dosi' if '도시형' in x else 'dase' if '다세대' in x else 'dagu' if '다가구' in x else 'yeon' if '연립' in x else 'gisuk' if '기숙사' in x else 'apt' if '아파트' in x else ''
+        if k and k not in t: t.append(k)
+    return t
+
+
+def lookup(s, csrf, addr):
+    kw, how, n = kw_of(addr)
+    if how == '?': return None, f'주소 모양을 못 읽음: {addr}'
+    res = juso(s, kw); time.sleep(0.6)
+    x = pick(res, how, n); pnu = pnu_of(x)
+    if not pnu: return None, f'주소정보누리집에서 "{kw}"를 못 찾음(결과 {len(res)}건)'
+    rows = parse_list(kras_list(s, csrf, pnu)); time.sleep(1.0)
+    if not rows: return None, f'건축물대장 목록 없음(PNU {pnu}, {x.get("schKorJibunNm", "").strip()})'
+    recap = [r for r in rows if r['kind'] == '1']; titles = [r for r in rows if r['kind'] != '1']
+    use_rows = recap[:1] if recap else titles[:12]
+    T = []
+    for r in use_rows:
+        T.append(parse_title(kras_title(s, pnu, r))); time.sleep(1.0)
+    floors = []
+    if not recap or not any(bt_from_text(r['use']) for r in rows):   # 주용도에 세부 종류가 없으면 표제부 층별 용도까지
+        for r in (titles if recap else [])[:6]:
+            T2 = parse_title(kras_title(s, pnu, r)); time.sleep(1.0); floors += T2.get('floors') or []
+        for t in T: floors += t.get('floors') or []
+    tot = {'in_m': 0, 'in_s': 0, 'out_m': 0, 'out_s': 0, 'ho': 0, 'ga': 0}
+    for t in T:
+        for k in tot: tot[k] += t.get(k) or 0
+    uses = [t.get('use') for t in T if t.get('use')] or [r['use'] for r in use_rows if r['use']]
+    use = ' / '.join(dict.fromkeys(uses))
+    t_all = tot['in_m'] + tot['in_s'] + tot['out_m'] + tot['out_s']; mech = tot['in_m'] + tot['out_m']; hh = tot['ho'] + tot['ga']
+    nonh = sorted({r['use'] for r in rows if r['use'] and not HOUSING.search(r['use'])})
+    nm = next((t.get('nm') for t in T if t.get('nm')), '') or next((r['nm'] for r in rows if r['nm']), '')
+    appr = next((t.get('appr') for t in T if t.get('appr')), '')
+    return {'pnu': pnu, 'jibun': (x.get('schKorJibunNm') or '').strip(), 'nm': nm, 'src': 'recap' if recap else 'title', 'n': len(rows), 'use': use,
+            'floors': sorted(set(f for f in floors if HOUSING.search(f)))[:6], 't': t_all, 'mech': mech, 'hh': hh, 'appr': appr, 'mixed': '·'.join(nonh),
+            'lift': sum(t.get('lift') or 0 for t in T) if any('lift' in t for t in T) else None, 'park_found': any(t.get('park_found') for t in T)}, ''
+
+
+# ---------- 대상 ----------
+def targets():
+    T = {}; d = today()
+    lh = json.load(open(os.path.join(DATA, 'lh.json'), encoding='utf-8'))
+    for it in lh.get('items', []):
+        shut = re.search(r'마감|종료|완료', it.get('status') or '') or (it.get('deadline') and it['deadline'] < d)
+        if not shut:
+            for h in it.get('houses') or []:
+                if h.get('addr'): T.setdefault('lhmi:' + h['addr'], {'addr': h['addr'], 'name': h.get('grp') or ''})
+        for c in it.get('complexes') or []:
+            if c.get('name') and c.get('addr'): T.setdefault('lh:' + c['name'], {'addr': c['addr'], 'name': c['name']})
+    ya = json.load(open(os.path.join(DATA, 'ya.json'), encoding='utf-8'))
+    for c in ya.get('complexes') or []:
+        if c.get('code') and c.get('addr'): T.setdefault('ya:' + str(c['code']), {'addr': c['addr'], 'name': c.get('name') or ''})
+    mi = json.load(open(os.path.join(DATA, 'mi_notice.json'), encoding='utf-8'))
+    for g in mi.get('groups') or []:
+        if g.get('addr'): T.setdefault('mi:' + g['addr'], {'addr': g['addr'], 'name': g.get('name') or ''})
+    return T
+
+
+def stale(v):
+    a = (v or {}).get('auto')
+    if not a: return False
+    try: return (datetime.date.fromisoformat(today()) - datetime.date.fromisoformat(a)).days >= REDO_DAYS
+    except Exception: return True
+
+
+def main():
+    PJ = os.path.join(DATA, 'parking.json'); BJ = os.path.join(DATA, 'bldtype.json')
+    P = json.load(open(PJ, encoding='utf-8')); B = json.load(open(BJ, encoding='utf-8'))
+    PI, BI, PW = P.setdefault('items', {}), B.setdefault('items', {}), P.setdefault('why', {})
+    T = targets(); todo = []
+    for k, v in T.items():
+        p, b = PI.get(k), BI.get(k)
+        need_p = (p is None and k not in PW) or stale(p) or (PW.get(k, '').startswith('[자동]') and k not in PI)
+        need_b = b is None or stale(b) or (b.get('auto') and not b.get('t'))
+        if need_p or need_b: todo.append((k, v, need_p, need_b))
+    log(f'건축물대장: 대상 {len(T)}곳 · 찾을 곳 {len(todo)}곳(한 번에 {MAX_NEW}곳까지)')
+    s = sess(); csrf = kras_open(s); ok = fail = 0; d = today()
+    for i, (k, v, need_p, need_b) in enumerate(todo[:MAX_NEW]):
+        try:
+            r, why = lookup(s, csrf, v['addr'])
+        except Exception as e:
+            r, why = None, repr(e)[:160]
+            try: csrf = kras_open(s)   # 세션이 끊겼을 수 있음
+            except Exception: pass
+        if not r:
+            fail += 1; log('  못 찾음', k, '—', why)
+            if need_p and k not in PI: PW[k] = '[자동] ' + why + f' ({d})'
+            continue
+        ok += 1
+        if need_p:
+            per = round(r['t'] / r['hh'], 3) if r['t'] > 0 and r['hh'] > 0 else None
+            e = {'t': r['t'], 'mech': r['mech'], 'hh': r['hh'], 'per': per, 'src': r['src'], 'n': r['n'], 'pnu': r['pnu'], 'nm': r['nm'], 'auto': d, 'jibun': r['jibun']}
+            if r['mixed']: e['mixed'] = r['mixed']
+            if r['appr']: e['appr'] = r['appr']
+            if r['lift'] is not None: e['lift'] = r['lift']
+            PI[k] = e; PW.pop(k, None)
+            if per is None:
+                PW[k] = '[자동] ' + ('건축물대장 주차 대수가 0으로 적혀 있음(' + str(r['hh']) + '세대·호) — 기재 누락일 수 있어 모름으로 둠' if r['t'] == 0 else '건축물대장에 세대·호수가 비어 있음 (주차 ' + str(r['t']) + '면)') + f' ({d})'
+        if need_b:
+            t = bt_from_text(r['use'])
+            e = {'pnu': r['pnu'], 'nm': r['nm'], 't': t, 's': 'bld', 'raw': r['use'], 'auto': d}
+            if not t and r['floors']:
+                t = []
+                for f in r['floors']:
+                    for x in bt_from_text(f):
+                        if x not in t: t.append(x)
+                e['t'] = t; e['flo'] = ', '.join(r['floors'])
+            if not e['t']: e['s'] = 'none'; e['why'] = '건축물대장 주용도 "' + r['use'] + '"에 세부 종류가 없음'
+            BI[k] = e
+        log(f"  {k[:60]} → 주차 {r['t']}(기계식 {r['mech']}) / {r['hh']}세대·호 · {r['use'][:30]} · {r['pnu']}")
+    now = datetime.datetime.now(KST).strftime('%Y-%m-%d %H:%M KST')
+    P['auto_updated'] = now; B['auto_updated'] = now
+    P['auto_source'] = B['auto_source'] = '자동(tools/bld_reg.py): 주소정보누리집 검색으로 지번·법정동코드 → 서울시 부동산 통합열람(kras.seoul.go.kr) 건축물정보 총괄표제부·표제부 — auto 가 붙은 항목'
+    json.dump(P, open(PJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(B, open(BJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - MAX_NEW)}')
 
 
 def probe():
     os.makedirs(DBG, exist_ok=True)
     for f in os.listdir(DBG): os.remove(os.path.join(DBG, f))
-    out = {}; s = sess()
-    for kw in ['서울특별시 마포구 만리재로 125', '서울특별시 광진구 긴고랑로3길 12', '서울특별시 강서구 강서로33가길 4']:
-        try:
-            r = juso(s, kw); out['juso:' + kw] = {'status': r.status_code, 'ct': r.headers.get('content-type'), 'len': len(r.content)}
-            open(os.path.join(DBG, 'juso_%d.json' % len(out)), 'wb').write(r.content[:400000])
-        except Exception as e: out['juso:' + kw] = {'error': repr(e)}
-    try:
-        csrf = kras_open(s); out['kras_open'] = {'csrf': bool(csrf), 'cookies': sorted(c.name for c in s.cookies)}
-        pnu = '1150010100103130000'   # 염창역 동문디이스트(parking.json 에 손으로 넣은 값과 맞춰 보기)
-        r = kras_list(s, csrf, pnu); open(os.path.join(DBG, 'kras_list.html'), 'w', encoding='utf-8').write(r.text)
-        pks = re.findall(r"getTitleInfo\('?(\d+)'?\s*,\s*'?(\d*)'?\s*,\s*'?(\d)'?\)", r.text)
-        out['kras_list'] = {'status': r.status_code, 'len': len(r.text), 'pks': pks[:20]}
-        for i, (pk, up, kd) in enumerate(pks[:3]):
-            t = kras_title(s, pnu, pk, kd); open(os.path.join(DBG, f'kras_title_{i}_{kd}.html'), 'w', encoding='utf-8').write(t.text)
-            out[f'kras_title_{i}'] = {'status': t.status_code, 'len': len(t.text), 'pk': pk, 'kind': kd}
-            time.sleep(1)
-    except Exception as e: out['kras_error'] = repr(e)
+    s = sess(); csrf = kras_open(s); out = {}
+    for a in ['서울특별시 마포구 만리재로 125(공덕동) 에이크로아이트 마포', '서울 성동구 마장동 783-5 한영스테이', '서울특별시 강동구 양재대로95길 36-9 (성내동 404-10)']:
+        try: out[a] = lookup(s, csrf, a)
+        except Exception as e: out[a] = repr(e)
     json.dump(out, open(os.path.join(DBG, 'bld_probe.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'probe': probe()
+    else: main()
