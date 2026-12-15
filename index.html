@@ -1861,7 +1861,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '73318dc6a637';
+var SITE_BUILD = 'b72291fe1224';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -4734,7 +4734,7 @@ function nmInit(){
     var today = new Date(); today = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     (items || []).forEach(function(it){ if (!it.houses || !it.houses.length) return; var nid = 'LH:' + it.panId; if (lhAdded['H' + nid]) return; lhAdded['H' + nid] = 1;
       if (/마감|종료|완료/.test(it.status || '') || (it.deadline && it.deadline < today)) return;   // 접수 끝난 회차 집은 안 올림(예비 순번으로 이미 배정 — 다음 회차는 새 목록)
-      var bld = {}, order = []; it.houses.forEach(function(h){ if (!h.addr) return; if (!bld[h.addr]) { bld[h.addr] = []; order.push(h.addr); } bld[h.addr].push(h); });
+      var bld = {}, order = []; it.houses.forEach(function(h){ if (!h.addr || /여성/.test(h.sex || '')) return;   /* 2026-12-15 '여성전용은 아예 빼' */ if (!bld[h.addr]) { bld[h.addr] = []; order.push(h.addr); } bld[h.addr].push(h); });
       order.forEach(function(addr){ var hs = bld[addr]; if (!hs.some(function(h){ return +h.m2 >= FLOOR_M2; })) return;   // 8평 미만 집만 있는 곳은 안 올림(SH 매입임대와 같음)
         var h0 = hs[0], units = hs.map(function(h){ var n = h.rooms == null || h.rooms === '' ? NaN : +h.rooms;
           return { name: h.grp, addr: addr, ho: (h.dong ? h.dong + '동 ' : '') + h.ho + '호', m2: +h.m2, n: 1, room: isNaN(n) ? '' : n === 0 ? '원룸(방수 0)' : n === 1 ? '방 1개' : '방 ' + n + '개', rk: isNaN(n) ? null : n === 0 ? ['one'] : n === 1 ? ['one', 'half'] : ['two'],
@@ -5458,7 +5458,7 @@ function applyLive(){
     box.innerHTML = html;
     var heads = ['단지','형 · 전용','호수','A구간(1순위)','B구간(2·3순위)','B구간 보증금 최대·최소 → 월세','신청자(순위)','경쟁률']; box.querySelectorAll('tbody tr').forEach(function(tr){ Array.prototype.forEach.call(tr.children, function(td, i){ td.setAttribute('data-label', heads[i]); }); });
   };
-  Promise.all([liveFetch('data/mi_notice.json'), liveFetch('data/mi_special.json')]).then(function(rs){ var j = rs[0], sp = rs[1]; window.MI = j; window.MISP = sp; renderMi(j); if (window.renderNoticePanel) window.renderNoticePanel();
+  Promise.all([liveFetch('data/mi_notice.json'), liveFetch('data/mi_special.json')]).then(function(rs){ var j = rs[0], sp = rs[1]; if (j && j.groups) j.groups = j.groups.filter(function(g){ return !/여성/.test(g.sex || ''); });   /* 2026-12-15 '여성전용은 아예 빼' */ window.MI = j; window.MISP = sp; renderMi(j); if (window.renderNoticePanel) window.renderNoticePanel();
     if (window.nmAddMI && window.nmMap) { try { window.nmAddMI(j, sp); } catch(e) { console.error(e); } } else window.__miPending = [j, sp]; });
   window.renderMi = function(j){ return withMyCond(function(){ return renderMi0(j); }); };   // 공고 화면 표 = 내 조건(8평↑) 기준
   var renderMi0 = function(j){

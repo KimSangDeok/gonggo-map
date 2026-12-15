@@ -122,7 +122,7 @@ def past_yapub():   # SH 청년안심 공공: 공고문 단지표 + 최종 경�
     return None
 def past_mi():      # SH 청년 매입임대 2026 1차: 주택형 안 호실이 전부 8평 이상인 형만(지도와 같은 규칙, data/mi_notice.json)
     j = load(D('mi_notice.json'), {}) or {}
-    rt = [g for g in (j.get('groups') or []) if g.get('rate') and all(in_sel(float(m)) for m in (g.get('m2s') or [g.get('m2_min') or 0])) and not DUP.search(g.get('struct') or '')]
+    rt = [g for g in (j.get('groups') or []) if g.get('rate') and all(in_sel(float(m)) for m in (g.get('m2s') or [g.get('m2_min') or 0])) and not DUP.search(g.get('struct') or '') and '여성' not in (g.get('sex') or '')]   # 2026-12-15 '여성전용은 아예 빼'
     return ('2026 1차',) + _split(rt) if rt else None
 def past_txt(p, what):
     lab, n, f1, f2, f3 = p
