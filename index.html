@@ -1864,7 +1864,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '0c4d1194b0bf';
+var SITE_BUILD = '6ce69b771504';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2509,9 +2509,10 @@ function prParse(it){ var n = it.querySelector('.num'); if (!n) return ''; var m
 function prW(t){ var w = 0; t = String(t || ''); if (t.indexOf('월세 ') >= 0) { t = t.replace('월세 ', ''); w += 27; } if (t.indexOf('월부담 ') >= 0) { t = t.replace('월부담 ', ''); w += 40; } for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); w += (c >= 48 && c <= 57) ? 8.5 : (c === 46 || c === 44 ? 4 : (c === 47 ? 6.5 : (c === 126 ? 9 : (c === 32 ? 4 : 14.5)))); } return w + 38; }
 // 핀 배치(알약·점·묶음)는 지도 전체 좌표로 한 번 계산해 두고, 줌·필터가 바뀔 때만 다시 계산 — 끌어서 옮기기만 하면 그대로(전엔 멈출 때마다 화면 안 핀으로 다시 계산해 알약이 점으로, 점이 알약으로 바뀌며 흔들렸음)
 var PR_CACHE = { key: '', st: {}, n: {}, zt: {}, lf: {} };
+function prPinKey(){ var a = window.__pinMk, b = window.nmSelected; return (a && a.__p ? a.__p.__mkid : '') + ',' + (b && b.__p ? b.__p.__mkid : ''); }   // 고정·선택이 바뀌면 다시 셈
 function prLayout(force){
   if (!window.nmMap || !nmMap.getZoom) return; var el = document.getElementById('nmap'); if (!el || !el.clientWidth) return;
-  var z = nmMap.getZoom(), key = z + '|' + (window.__prVer || 0);
+  var z = nmMap.getZoom(), key = z + '|' + (window.__prVer || 0) + '|' + prPinKey();
   if (force === true || key !== PR_CACHE.key) prCompute(z, key);
   prApply();
   nmOffUpdate();
@@ -2536,7 +2537,7 @@ function prCompute(z, key){
   (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; mk.__cl = null; if (!p || !p.__mkid || !mk.__vis) return;
     var pos = mk.getPosition(); if (!pos) return; var q = px(pos.lat(), pos.lng()), lv = nrLive(p);
     all.push({ mk: mk, id: p.__mkid, x: q[0], y: q[1], lv: lv, pl: !!p.planOnly, pr: !!(p.__pr && !p.__out && p.cat !== 'na'), w: p.__pr ? Math.max(prW(p.__pr), p.__pb ? prW(p.__pb) : 0) : 0, h2: !!(p.__pr && p.__pb), wm: p.__pr ? Math.round(prW(p.__pb || p.__pr) * 0.9) : 0, f: lv && nmFlag(p) ? 1 : 0,
-      k: lv ? 0 : (p.cat === 'pri' ? 1 : (p.cat === 'na' || p.__out ? 4 : 2)), r: p.__prr || 999 }); });
+      pin: mk === window.__pinMk || mk === window.nmSelected, k: (mk === window.__pinMk || mk === window.nmSelected) ? -1 : lv ? 0 : (p.cat === 'pri' ? 1 : (p.cat === 'na' || p.__out ? 4 : 2)), r: p.__prr || 999 }); });
   all.sort(function(a, b){ return a.k - b.k || a.r - b.r || (a.id < b.id ? -1 : 1); });
   var hit = function(r, q, g){ return !(r.l > q.r + g || r.r < q.l - g || r.t > q.b + g || r.b < q.t - g); };
   var pills = [], st = {}, zt = {}, lf = {};
@@ -2554,13 +2555,13 @@ function prCompute(z, key){
     if (pick) { pills.push({ o: o, b: pick.b, m: [o.mk], mini: pick.k === 'mini' }); st[o.id] = pick.k; if (pick.lf) lf[o.id] = 1; zt[o.id] = o.lv ? 70 : 60; } });
   // 금액이 있는데 한 줄도 안 들어가는 곳: 점으로 두지 않고 가장 가까운 글자 핀에 묶음('+N' · 누르면 갈라질 만큼 확대) — 접수 중은 늘 보이게 겹쳐도 한 줄로
   all.forEach(function(o){ if (st[o.id] || !o.pr) return;
-    if (o.lv) { pills.push({ o: o, b: { l: o.x - 14, t: o.y - 15, r: o.x - 14 + o.wm, b: o.y + 13 }, m: [o.mk], mini: true }); st[o.id] = 'mini'; zt[o.id] = 70; return; }
+    if (o.lv || o.pin) { pills.push({ o: o, b: { l: o.x - 14, t: o.y - 15, r: o.x - 14 + o.wm, b: o.y + 13 }, m: [o.mk], mini: true }); st[o.id] = 'mini'; zt[o.id] = 70; return; }
     var g = null, gd = 1e9; pills.forEach(function(c){ var dx = Math.max(c.b.l - o.x, 0, o.x - c.b.r), dy = Math.max(c.b.t - o.y, 0, o.y - c.b.b), d = dx * dx + dy * dy; if (d < gd) { gd = d; g = c; } });
     if (g) { g.m.push(o.mk); st[o.id] = 'hid'; } });
   var reps = [];
   all.forEach(function(o){ if (st[o.id]) return;
     var r = o.pl ? { l: o.x - 20, t: o.y - 12, r: o.x + 28, b: o.y + 12 } : { l: o.x - 14, t: o.y - 14, r: o.x + 14, b: o.y + 14 };
-    if (!o.lv) { var g = null, i;
+    if (!o.lv && !o.pin) { var g = null, i;
       for (i = 0; i < pills.length && !g; i++) if (hit(r, pills[i].b, -2)) g = pills[i];
       for (i = 0; i < reps.length && !g; i++) if (hit(r, reps[i].b, -2)) g = reps[i];
       if (g) { g.m.push(o.mk); st[o.id] = 'hid'; return; } }
@@ -4132,7 +4133,12 @@ function nfMsFails(m, NF){ var p = m.__p, r = [];
 function nfMsWhy(mine, NF){ var best = null; mine.forEach(function(m){ var r = nfMsFails(m, NF); if (!best || r.length < best.length) best = r; }); return best && best.length ? best.map(function(x){ return x.ev; }).join(' · ') : ''; }
 PREF.onApply('nf', function(){ if (window.renderNoticePanel) window.renderNoticePanel(); });
 // 공고 → 지도: 그 공고 단지를 지도 필터와 상관없이 보여 주는 '공고 보기'(위 띠 · × 로 끝 · 끝나면 지도 필터·보던 자리로) — 2026-11-05
-function nwGoMap(id, pick, cal, title){
+// 공고 탭 접기 상태(2026-12-15 '공고에서 열어 논 거 지도 다녀오면 왜 자꾸 접혀'): 다시 그려도 사람이 열고 닫은 그대로 — 열쇠 = data-ok 또는 (카드 id + 칸 이름)
+var DOPEN = (function(){ try { return JSON.parse(sessionStorage.getItem('kkk-dopen') || '{}') || {}; } catch(e) { return {}; } })();
+function dKey(d){ if (d.dataset.ok) return d.dataset.ok; var c = d.closest('.nc'), sm = d.querySelector('summary'); return (c ? (c.dataset.id || c.dataset.key || '') : '') + '|' + d.className + '|' + (sm ? sm.textContent.replace(/[\d,.:~]+/g, '#').replace(/\s+/g, ' ').trim().slice(0, 30) : ''); }
+function dRestore(box){ box.querySelectorAll('details').forEach(function(d){ var k = dKey(d); if (Object.prototype.hasOwnProperty.call(DOPEN, k) && d.open !== DOPEN[k]) d.open = DOPEN[k]; });
+  if (!box.__dok) { box.__dok = 1; box.addEventListener('toggle', function(e){ var d = e.target; if (!d || d.tagName !== 'DETAILS') return; DOPEN[dKey(d)] = d.open; try { sessionStorage.setItem('kkk-dopen', JSON.stringify(DOPEN)); } catch(err) {} }, true); } }
+function nwGoMap(id, pick, cal, title){ window.__pinMk = pick || null;   // 공고 탭에서 눌러 간 단지 — '공고 보기'가 끝날 때까지 지도에 늘 보임
   var run = function(){ if (window.setSideTab) setSideTab('list');
     var S = (window.__nwSets || {})[id], ids = S && S.ids && Object.keys(S.ids).length ? S.ids : null;
     if (/^PL:/.test(id)) { var pm = planMarker(id); if (pm) { ids = {}; ids[pm.__p.__mkid] = 1; pick = pick || pm; } }
@@ -4278,7 +4284,7 @@ function noticeListHtml(){
       '<div class="n2-hd"><span class="n2-w">' + hesc(o.when) + '</span>' + (o.nw ? '<span class="n2c new">새 알림</span>' : '') + (o.url ? '<a class="nc-link n2-doc" href="' + o.url + '" target="_blank" rel="noopener">' + (o.urlTxt || '공고문') + ' ↗</a>' : '') + '</div>' +
       '<b class="n2-t">' + hesc(o.title) + '</b>' + (li ? '<ul class="nf-why">' + li + '</ul>' : '') + '</div>'; };
   var offFold = function(){ var L = oHid.concat(offBy.open, sHid, offBy.soon); if (!L.length) return '';   // 예상 공고는 '예상 공고' 칸으로(2026-12-15)
-    return '<details class="n2-off"' + (window.__nfHidOpen ? ' open' : '') + '><summary>목록에서 뺀 공고 <b>' + L.length + '건</b> <small>— 위 목록엔 안 나옴 · 기준은 내 지도 필터(+기대 낮음 빼기) · 공고마다 안 맞음/맞음</small></summary>' + L.map(offCard).join('') + '</details>'; };
+    return '<details class="n2-off" data-ok="off"' + (window.__nfHidOpen ? ' open' : '') + '><summary>목록에서 뺀 공고 <b>' + L.length + '건</b> <small>— 위 목록엔 안 나옴 · 기준은 내 지도 필터(+기대 낮음 빼기) · 공고마다 안 맞음/맞음</small></summary>' + L.map(offCard).join('') + '</details>'; };
   var OFF = NFOFF || FOFF, fl = OFF ? [] : (window.__mapFT || mapFilterTxt()).concat(chips.filter(function(c){ return c[0] === 'low' || c[0] === 'cats'; }).map(function(c){ return c[1]; }));   // 필터 = 지도 필터 + 공고에만 있는 것(2026-12-11 하나로)
   var nfHtml = '<div class="nf"><div class="nf-row"><span class="nf-k">필터</span>' +
       '<span class="nf-line' + (OFF ? ' dim' : '') + '">' + (fl.length ? fl.map(function(t){ return '<span class="nf-li">' + hesc(t) + '</span>'; }).join(' · ') : '없음 · 내 조건 공고 전부') + '</span>' +
@@ -4331,13 +4337,13 @@ function noticeListHtml(){
     var li = function(e){ var o = e.os[0], i = window.__nwPicks.push(e.m) - 1;
       return '<li><button type="button" class="n2-nr" data-pk="' + i + '" data-id="' + hesc(o.id || '') + '" data-t="' + hesc(o.title || '') + '">' + hesc(e.m.__p.name) + (e.ms.length > 1 ? ' ×' + e.ms.length : '') + '</button> — ' + hesc(e.y.join(' · ')) +
         '<small>' + e.os.slice(0, 2).map(function(x){ return hesc(shortT(x.title)) + ' · ' + hesc(x.when || ''); }).join(' / ') + (e.os.length > 2 ? ' 외 ' + (e.os.length - 2) + '건' : '') + '</small></li>'; };
-    return '<details class="n2-near" data-st="' + st + '"' + (window[st] ? ' open' : '') + '><summary>' + ttl + ' <b>' + tot + '곳</b> <small>— 공고 단지 중 내 지도 필터에 1개·2개·3개… 안 맞는 곳 · 이름 누르면 지도</small></summary>' +
-      ks.map(function(k){ var n = g[k].reduce(function(t, e){ return t + e.ms.length; }, 0); return '<details class="nr-g"' + (k === ks[0] ? ' open' : '') + '><summary>' + k + '개 안 맞음 <b>' + n + '곳</b></summary><ul>' + g[k].map(li).join('') + '</ul></details>'; }).join('') + '</details>'; };
+    return '<details class="n2-near" data-st="' + st + '" data-ok="' + st + '"' + (window[st] ? ' open' : '') + '><summary>' + ttl + ' <b>' + tot + '곳</b> <small>— 공고 단지 중 내 지도 필터에 1개·2개·3개… 안 맞는 곳 · 이름 누르면 지도</small></summary>' +
+      ks.map(function(k){ var n = g[k].reduce(function(t, e){ return t + e.ms.length; }, 0); return '<details class="nr-g" data-ok="' + st + ':' + k + '"' + (k === ks[0] ? ' open' : '') + '><summary>' + k + '개 안 맞음 <b>' + n + '곳</b></summary><ul>' + g[k].map(li).join('') + '</ul></details>'; }).join('') + '</details>'; };
   // 예상 공고(2026-12-15 '예상들은 좀 따로 다 빼'): 아직 안 나온 공고(지난 같은 공고 날짜로 짐작)·공급계획은 위 목록·뺀 공고·개수별 단지에서 빼고 이 칸 한 곳에
   var expFold = function(){ var eShow = eIn.filter(function(o){ return !outOf(o); }), eOff = eHid.concat(eIn.filter(function(o){ return !!outOf(o); }), pHid),
       none = eOut.map(function(o){ o.sub = '지도에 8평 이상 단지 없음'; return o; }).concat(pOut), n = eShow.length + pIn.length + eOff.length + none.length + later.length; if (!n) return '';
     var sub = function(t, k){ return '<div class="n2-sub">' + t + ' <span>' + k + '</span></div>'; };
-    return '<details class="n2-exp"' + (window.__expOpen ? ' open' : '') + '><summary>예상 공고 <b>' + n + '건</b> <small>— 아직 안 나온 공고(지난 같은 공고 날짜로 짐작 · 기관 발표 아님)와 공급계획</small></summary>' +
+    return '<details class="n2-exp" data-ok="exp"' + (window.__expOpen ? ' open' : '') + '><summary>예상 공고 <b>' + n + '건</b> <small>— 아직 안 나온 공고(지난 같은 공고 날짜로 짐작 · 기관 발표 아님)와 공급계획</small></summary>' +
       (eShow.length + pIn.length ? sub('곧 나올 것 같은 공고', eShow.length + pIn.length) + eShow.map(full).join('') + pIn.map(mini).join('') : '') +
       (eOff.length ? sub('내 필터로 뺀 예상', eOff.length) + eOff.map(offCard).join('') : '') +
       nearFold(eIn.concat(pIn, eHid, pHid), '예상 공고 단지 — 안 맞는 항목 개수별', '__nearExpOpen') +
@@ -4368,7 +4374,7 @@ window.renderNoticePanel = function(){
   var html = null;   // 한 번만 계산해 두 상자(지도 사이드바 '공고' 탭 · 공고 화면)에 — '먼저 볼 곳' 번호(__nwPicks)도 둘이 같게
   ['nm-notices', 'alerts-list'].forEach(function(bid){ var box = document.getElementById(bid); if (!box) return; var cal = bid === 'alerts-list';
     if (html === null) { (window.nmMarkers || []).forEach(function(mk){ try { mk.__mw = mapWhyOf(mk.__p); } catch (e) { mk.__mw = null; } }); try { window.__mapFT = mapFilterTxt(); } catch (e) { window.__mapFT = null; }   /* 지도 필터 요약도 '내 조건' 계산(평형 선택을 잠깐 바꿈) 밖에서 */ var nf0 = NFOFF ? nfDef() : nfGet(); (window.nmMarkers || []).forEach(function(mk){ mk.__nfPy = true; mk.__nfPyWhy = ''; }); if (!nfPyAll(nf0)) withMyCond(function(){ (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; mk.__nfPy = p.cat !== 'na'; mk.__nfPyWhy = mk.__nfPy ? '' : String(p.na || ''); }); }, selOfArr(nf0.pys)); html = withMyCond(noticeListHtml); }
-    box.innerHTML = html;
+    box.innerHTML = html; dRestore(box);
     if (bid === 'nm-notices' && window.__nbScr && box.clientHeight) box.scrollTop = window.__nbScr;   // 다시 그려도 옆 칸 공고 탭 보던 자리
     box.querySelectorAll('.n2-tg').forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); var c = b.closest('.nc'); if (c) ncToggle(c); }); });
     box.querySelectorAll('details.n2-off').forEach(function(d){ d.addEventListener('toggle', function(){ window.__nfHidOpen = d.open; crumb('목록에서 뺀 공고 ' + (d.open ? '펼침' : '접음')); }); });
@@ -4562,7 +4568,7 @@ function kFold(root){
     var ks = Array.prototype.filter.call(cell.querySelectorAll('small.k'), function(k){ return !k.closest('th') && !k.closest('.k-tg'); }); if (!ks.length) return;
     cell.classList.add('k-fold'); var only = !Array.prototype.some.call(cell.childNodes, function(n){ return (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && !(n.matches && n.matches('small.k,br'))); });
     var b = document.createElement('button'); b.type = 'button'; b.className = 'k-tg'; b.setAttribute('aria-expanded', 'false'); b.textContent = only ? '설명 ▾' : '근거 ▾';
-    if (only) cell.insertBefore(b, cell.firstChild); else cell.insertBefore(b, ks[0]); });
+    if (only) cell.insertBefore(b, cell.firstChild); else { var ref = ks[0]; while (ref && ref.parentNode !== cell) ref = ref.parentNode; cell.insertBefore(b, ref || null); } });
   root.querySelectorAll('.iw-sec').forEach(function(sec){
     if (sec.classList.contains('k-sec')) return;
     var ks = Array.prototype.filter.call(sec.children, function(c){ return (c.matches && (c.matches('small.k') || c.matches('ul.iw-fn') || c.matches('p.k'))); });
@@ -5204,7 +5210,7 @@ function nmInit(){
     try { var b = new naver.maps.LatLngBounds(ms[0].getPosition(), ms[0].getPosition()); ms.forEach(function(m){ b.extend(m.getPosition()); });
       var nm = document.getElementById('nmap').getBoundingClientRect(), mc = document.getElementById('mapchips').getBoundingClientRect();
       nmMap.fitBounds(b, { top: Math.max(60, Math.round(mc.bottom - nm.top) + 20), right: 40, bottom: sheet.mobile() ? Math.round(sheet.visH()) + 40 : 60, left: 40 + mapPadL() }); } catch(e) {} };
-  window.nmFocusEnd = function(restore){ var F = window.__FOC; if (!F) return; window.__FOC = null; var sel = document.getElementById('nm-notice'); if (sel && sel.value) sel.value = ''; applyFilter();
+  window.nmFocusEnd = function(restore){ var F = window.__FOC; if (!F) return; window.__FOC = null; window.__pinMk = null; var sel = document.getElementById('nm-notice'); if (sel && sel.value) sel.value = ''; applyFilter();
     if (restore && F.prev) { try { nmMap.setZoom(F.prev.z); nmMap.setCenter(F.prev.c); } catch(e) {} } };
   window.mapNotice = function(id){
     if (!id || !NREG[id]) return 0;
