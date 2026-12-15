@@ -56,7 +56,7 @@ jobs:
     needs: check
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 7
     environment: check-wait
     steps:
       - name: 5분 기다린 뒤 다음 확인 부르기
@@ -66,5 +66,6 @@ jobs:
         run: |
           waited=$(( $(date +%s) - ${DONE:-0} ))
           if [ -z "$DONE" ] || [ "$waited" -lt 240 ]; then echo "::warning title=check-new::대기 타이머가 없어(기다린 시간 ${waited}초) 다음 실행을 안 부름 — 저장소 Settings › Environments › check-wait › Wait timer 5분"; exit 0; fi
-          gh workflow run check-new.yml -R "$GITHUB_REPOSITORY" --ref gh-pages
+          # 2026-12-15 20:25 GitHub API 502 한 번에 사슬이 끊겨 1시간 넘게 멈춤 → 실패하면 몇 번 다시 요청
+          for i in 1 2 3 4 5 6; do gh workflow run check-new.yml -R "$GITHUB_REPOSITORY" --ref gh-pages && break; [ "$i" = 6 ] && exit 1; echo "::warning title=check-new::다음 실행 요청 실패 ${i}번 — $((i*15))초 뒤 다시"; sleep $((i*15)); done
           echo "::notice title=check-new::${waited}초 기다린 뒤 다음 확인을 부름"
