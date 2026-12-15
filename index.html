@@ -828,6 +828,8 @@ details.n2-off .nc.n2.v2.c{background:var(--surface)}
 .n2-off .n2-sub{margin:14px 2px 6px;font-size:14px;font-weight:800;color:var(--fg);word-break:keep-all}
 .n2-off .n2-sub small{display:block;margin-top:1px;font-size:12px;font-weight:600;color:var(--muted)}
 .nf-hk.nf-hk-x{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.nf-hk.nf-hk-o{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.nf-why .nf-lb{margin-right:5px;font-weight:800}
 .nf-hk.nf-hk-m{border-color:var(--muted);background:transparent;color:var(--muted)}
 .nf-hk.nf-hk-c{border-color:var(--line);background:var(--bg);color:var(--fg)}
 details.cal-ref > details.cal-more{margin:8px 0}
@@ -1844,7 +1846,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '171c44dd11e4';
+var SITE_BUILD = '13a5a609c927';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -4232,14 +4234,16 @@ function noticeListHtml(){
   var mapWhyAll = function(o){ if (!ready || FOFF) return ''; var mks = (o.ms && o.ms.length) ? o.ms : ((o.mine && o.mine.length) ? o.mine : (o.all || [])), best = null;
     mks.forEach(function(m){ var y = m.__mw || []; if (!best || y.length < best.y.length) best = { m: m, y: y }; });   // __mw = 지도 실제 필터로 걸린 항목(renderNoticePanel 이 '내 조건' 계산 전에 적음)
     return best ? (best.y.length ? (mks.length > 1 ? '단지 ' + mks.length + '곳 중 가장 덜 걸린 ' + best.m.__p.name + ': ' : '') + best.y.join(' · ') : '통과') : ''; };
-  var NFK = { low: '뺀 이유 · 기대 낮음', cats: '뺀 이유 · 단지 종류 꺼짐', map: '뺀 이유 · 지도 필터' };   // 평형·월부담·구 까닭은 '필터' 줄(지도 필터 기준)에 같이 나오므로 따로 안 씀(2026-12-11 하나로)
+  var NFK = { low: '기대 낮음 빼기', cats: '단지 종류', map: '지도 필터' };   // 2026-12-15 '맞는 건 맞음이라 해 놓고 안 맞는 건 표기 안 하는 근거' → 줄마다 맞음/안 맞음 + 무엇에
   var offCard = function(o){
-    var cv = cnV(o), out = cnOut(o), li = out ? '<li><span class="nf-hk nf-hk-x">안 맞는 이유</span>' + hesc(cv.replace(/^조건 밖\s*—?\s*/, '')) + ' <small class="k">(Claude가 공고문 확인)</small></li>' : '';
-    li += (o.nfr || []).filter(function(x){ return NFK[x.k]; }).map(function(x){ return '<li><span class="nf-hk">' + hesc(NFK[x.k])  + '</span>' + hesc(x.ev) + (x.url ? ' <a href="' + x.url + '" target="_blank" rel="noopener">출처 ↗</a>' : '') + '</li>'; }).join('');
-    var mw = mapWhyAll(o); if (mw && mw !== '통과') li += '<li><span class="nf-hk nf-hk-m">' + (out ? '지도 필터도 안 맞음' : '뺀 이유 · 지도 필터') + '</span>' + hesc(mw) + '</li>';   // '통과'는 뺀 이유가 아니라 안 씀
-    if (!li) li = (o.nfr || []).map(function(x){ return '<li><span class="nf-hk">뺀 이유 · ' + hesc(chipLab[x.k] || x.k) + '</span>' + hesc(x.ev) + '</li>'; }).join('');
-    if (cv && !out) li += '<li><span class="nf-hk nf-hk-c">Claude 확인</span>' + hesc(cnTxt(cv)) + '</li>';
-    var per = o.nfL && o.nfL.length > 1 ? '<details class="nf-hm"><summary>단지 ' + o.nfL.length + '곳 모두 필터에 걸림 — 단지별</summary><ul>' + o.nfL.map(function(y){ return '<li><b>' + hesc(y.m.__p.name) + '</b> ' + y.f.map(function(f){ return hesc((chipLab[f.k] || f.k) + ': ' + f.ev); }).join(' · ') + '</li>'; }).join('') + '</ul></details>' : '';
+    var cv = cnV(o), out = cnOut(o), by = ' <small class="k">(Claude가 공고문 확인)</small>',
+      row = function(ok, lab, v){ return '<li><span class="nf-hk ' + (ok ? 'nf-hk-o">맞음' : 'nf-hk-x">안 맞음') + '</span><b class="nf-lb">' + lab + '</b>' + v + '</li>'; };
+    var li = out ? row(0, '청년·8평↑', hesc(cv.replace(/^조건 밖\s*—?\s*/, '')) + by) : '';
+    li += (o.nfr || []).filter(function(x){ return NFK[x.k]; }).map(function(x){ return row(0, hesc(NFK[x.k]), hesc(x.ev) + (x.url ? ' <a href="' + x.url + '" target="_blank" rel="noopener">출처 ↗</a>' : '')); }).join('');
+    var mw = mapWhyAll(o); if (mw && mw !== '통과') li += row(0, '지도 필터', hesc(mw));   // '통과'는 뺀 까닭이 아니라 안 씀
+    if (!li) li = (o.nfr || []).map(function(x){ return row(0, hesc(chipLab[x.k] || x.k), hesc(x.ev)); }).join('');
+    if (cv && !out) li += /^공고 조건 맞음/.test(cv) ? row(1, '청년·8평↑', hesc(cv.replace(/^공고 조건 맞음\s*—?\s*/, '')) + by) : '<li><span class="nf-hk nf-hk-c">Claude 확인</span>' + hesc(cnTxt(cv)) + '</li>';
+    var per = o.nfL && o.nfL.length > 1 ? '<details class="nf-hm"><summary>단지 ' + o.nfL.length + '곳 모두 지도 필터 안 맞음 — 단지별</summary><ul>' + o.nfL.map(function(y){ return '<li><b>' + hesc(y.m.__p.name) + '</b> ' + y.f.map(function(f){ return hesc((chipLab[f.k] || f.k) + ': ' + f.ev); }).join(' · ') + '</li>'; }).join('') + '</ul></details>' : '';
     return '<div class="nc n2 v2 c nf-h ' + o.st + (o.nw ? ' unseen' : '') + '"' + (o.id ? ' data-id="' + hesc(o.id) + '" role="button" tabindex="0"' : '') + (o.key ? ' data-key="' + hesc(o.key) + '"' : '') + '>' +
       '<div class="n2-hd"><span class="n2-w">' + hesc(o.when) + '</span>' + (o.nw ? '<span class="n2c new">새 알림</span>' : '') + (o.url ? '<a class="nc-link n2-doc" href="' + o.url + '" target="_blank" rel="noopener">' + (o.urlTxt || '공고문') + ' ↗</a>' : '') + '</div>' +
       '<b class="n2-t">' + hesc(o.title) + '</b><ul class="nf-why">' + li + '</ul>' + per + '</div>'; };
