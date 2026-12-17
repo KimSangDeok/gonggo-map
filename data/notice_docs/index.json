@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-17 15:14 KST",
+ "updated": "2026-12-17 16:09 KST",
  "items": {
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
@@ -774,6 +774,126 @@
     }
    ],
    "chars": 8776,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6937": {
+   "file": "data/notice_docs/ya-6937.txt",
+   "title": "[민간임대] 왕십리역 라봄성동 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6937&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_왕십리역_라봄성동_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 10263,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6938": {
+   "file": "data/notice_docs/ya-6938.txt",
+   "title": "[민간임대] 아차산역 백악관타워 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6938&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_아차산역_백악관타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 9522,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6939": {
+   "file": "data/notice_docs/ya-6939.txt",
+   "title": "[민간임대] 강변역 비바힐스강변 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6939&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_강변역_비바힐스강변_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 8905,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6941": {
+   "file": "data/notice_docs/ya-6941.txt",
+   "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6941&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_미아사거리역_미아 헤리츠타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 9994,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6942": {
+   "file": "data/notice_docs/ya-6942.txt",
+   "title": "[민간임대] 연신내역 루체스테이션 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6942&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_연신내역_루체스테이션_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 13466,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6943": {
+   "file": "data/notice_docs/ya-6943.txt",
+   "title": "[민간임대] 노량진역 더써밋타워 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6943&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_노량진역_더써밋타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 9067,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6944": {
+   "file": "data/notice_docs/ya-6944.txt",
+   "title": "[민간임대] 숭곡초교역(예정) 성북펠릭스 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6944&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_숭곡초교역_성북펠릭스_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 9257,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6945": {
+   "file": "data/notice_docs/ya-6945.txt",
+   "title": "[민간임대] 상봉역 상봉동양엔파트 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008",
+   "fetched": "2026-12-17 16:09 KST",
+   "pdfs": [
+    {
+     "name": "민간_261217_상봉역_상봉동양엔파트_청년안심주택 추가모집공고문.pdf",
+     "pages": 7
+    }
+   ],
+   "chars": 11209,
    "tries": 1,
    "err": ""
   }
