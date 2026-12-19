@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 14:28 KST",
+ "updated": "2026-12-19 21:31 KST",
  "source": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
  "known": {
   "304864": "H26-1",
@@ -670,7 +670,7 @@
   "청년안심 공고: 30",
   "청년안심 단지 목록: 104",
   "청년안심 단지(좌표 있음): 101",
-  "SH plan failed 행복주택 ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.i-sh.co.kr', port=443): Read timed out. (read timeout=60)\"))",
+  "SH plan failed 행복주택 HTTPError('502 Server Error: Bad Gateway for url: https://www.i-sh.co.kr/error/error.html')",
   "SH plan failed 국민임대 ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.i-sh.co.kr', port=443): Read timed out. (read timeout=60)\"))",
   "SH plan failed 청년안심주택(공공임대) ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.i-sh.co.kr', port=443): Read timed out. (read timeout=60)\"))",
   "LH plan 서울특별시 3 rows"
