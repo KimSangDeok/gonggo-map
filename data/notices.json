@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 22:00 KST",
+ "updated": "2026-12-19 14:28 KST",
  "source": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
  "known": {
   "304864": "H26-1",
@@ -664,17 +664,15 @@
   "sh:315159": "2026-12-18 17:30"
  },
  "log": [
-  "SH list page 1: 10 rows",
-  "SH list page 2: 10 rows",
-  "SH list page 3: 10 rows",
+  "SH failed: ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.i-sh.co.kr', port=443): Read timed out. (read timeout=40)\"))",
   "LH 서울특별시: 18 rows (all types)",
   "LH details: 10 notices, 14 complexes",
   "청년안심 공고: 30",
   "청년안심 단지 목록: 104",
   "청년안심 단지(좌표 있음): 101",
-  "SH plan 행복주택 2 rows 2026.10. 현재",
-  "SH plan 국민임대 1 rows ",
-  "SH plan 청년안심주택(공공임대) 7 rows 2026년 4월 기준",
+  "SH plan failed 행복주택 ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.i-sh.co.kr', port=443): Read timed out. (read timeout=60)\"))",
+  "SH plan failed 국민임대 ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.i-sh.co.kr', port=443): Read timed out. (read timeout=60)\"))",
+  "SH plan failed 청년안심주택(공공임대) ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.i-sh.co.kr', port=443): Read timed out. (read timeout=60)\"))",
   "LH plan 서울특별시 3 rows"
  ]
 }
