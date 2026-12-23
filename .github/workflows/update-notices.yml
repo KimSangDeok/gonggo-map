@@ -40,10 +40,14 @@ jobs:
       - name: LH 매입임대 홍보물 사진(호실사진·평면도 PDF → 그 집이 나온 쪽만 JPG, data/lh_promo — 2026-12-14 '홍보물 있는데 왜 사진 안 해놨어')
         run: python tools/lh_promo.py
         continue-on-error: true
+      - name: 빠뜨린 것 검사(새 회차 단지가 지도에 없음 · CAD 도면뿐인데 쉬운 평면도 없음 → data/gaps.json — 2026-12-23 '재발 안하게 해라')
+        run: python tools/check_gap.py
+        continue-on-error: true
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
           git add data/notices.json data/lh.json data/ya.json data/rates.json data/sh_files data/alerts.json data/plans.json
+          [ -f data/gaps.json ] && git add data/gaps.json
           git add -A data/push; [ -d data/notice_docs ] && git add -A data/notice_docs
           [ -d data/lh_promo ] && git add -A data/lh_promo; [ -f data/lh_promo.json ] && git add data/lh_promo.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }

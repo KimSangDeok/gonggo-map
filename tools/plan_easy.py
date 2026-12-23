@@ -4,7 +4,7 @@
 
 입력: data/plan_easy.json {items: {원본 평면도 URL: {ty, m2, name, src, grid: 원본 도면 치수 메모, rooms, doors, wins, notes}}}
   좌표는 원본 도면의 벽 중심선 치수(mm) — 왼쪽 위가 (0, 0), 오른쪽이 +x, 아래가 +y. 방 크기 글자(w·h)는 도면의 안목 치수가 있으면 그것.
-  rooms: [{t 이름, k 종류(live·kit·bed·bath·entry·balc·util·out·fix 붙박이), x, y, w, h, sz: [안목 가로, 세로](없으면 그림 크기), open: 위/아래 트임('T'·'B'·'L'·'R' — 그 변은 벽 대신 점선)}]
+  rooms: [{t 이름, k 종류(live·kit·bed·bath·entry·balc·util·out·fix 붙박이), x, y, w, h, sz: [안목 가로, 세로](없으면 그림 크기), open: 위/아래 트임('T'·'B'·'L'·'R' — 그 변은 벽 대신 점선, 소문자는 선 없음), pts: 비스듬한 방의 꼭짓점}]
   opens: [[x1, y1, x2, y2], ...] — 벽 없이 트인 곳(벽을 지우고 점선)
   doors: [{x, y(경첩), dx, dy(닫힌 문짝 방향 단위 벡터 × 폭), sx, sy(열리는 쪽 단위 벡터)}] — 문짝이 열리는 호로 그림
   wins: [[x1, y1, x2, y2], ...] — 벽 위 창(하늘색 두 줄) · slides: [[x1, y1, x2, y2], ...] — 미닫이문(엇갈린 두 줄)
@@ -62,6 +62,10 @@ def text(x, y, s, size, weight=700, fill=INK, anchor='middle'):
 
 def svg(it):
     rooms = it['rooms']
+    for r in rooms:   # 비스듬한 방: pts [[x, y], ...] (mm) — 바깥 네모(x·y·w·h)는 글자 자리·그림 크기용
+        if r.get('pts'):
+            xs, ys = [q[0] for q in r['pts']], [q[1] for q in r['pts']]
+            r.update(x=min(xs), y=min(ys), w=max(xs) - min(xs), h=max(ys) - min(ys))
     body = [r for r in rooms if r['k'] not in ('out', 'fix')]
     X0 = min(r['x'] for r in body); X1 = max(r['x'] + r['w'] for r in body)
     Y0 = min(r['y'] for r in rooms); Y1 = max(r['y'] + r['h'] for r in body)
@@ -84,6 +88,9 @@ def svg(it):
         dash = ' stroke-dasharray="60 50"' if r['k'] == 'out' else ''
         if r['k'] == 'fix':
             continue
+        if r.get('pts'):
+            o.append('<polygon points="' + ' '.join('%d,%d' % (a, b) for a, b in r['pts']) + f'" fill="{FILL.get(r["k"], "#fff")}"/>')
+            continue
         o.append(f'<rect x="{r["x"]}" y="{r["y"]}" width="{r["w"]}" height="{r["h"]}" fill="{FILL.get(r["k"], "#fff")}" stroke="{"#B9BEC4" if r["k"] == "out" else "none"}" stroke-width="30"{dash}/>')
     for r in rooms:   # 붙박이(조리대 등): 벽 없이 옅은 칸
         if r['k'] == 'fix':
@@ -91,8 +98,13 @@ def svg(it):
     # 벽: 방마다 네 변(트인 변은 점선)
     for r in body:
         x, y, w, h = r['x'], r['y'], r['w'], r['h']
+        if r.get('pts'):
+            o.append('<polygon points="' + ' '.join('%d,%d' % (a, b) for a, b in r['pts']) + f'" fill="none" stroke="{WALL}" stroke-width="{70 if r["k"] in ("balc", "util") else 90}" stroke-linejoin="round"/>')
+            continue
         sides = {'T': (x, y, x + w, y), 'B': (x, y + h, x + w, y + h), 'L': (x, y, x, y + h), 'R': (x + w, y, x + w, y + h)}
         for s_, (a, b, c, d) in sides.items():
+            if s_.lower() in (r.get('open') or ''):   # 소문자 = 한 공간을 둘로 나눠 그린 이음매 → 아무 선도 안 그음
+                continue
             if s_ in (r.get('open') or ''):
                 o.append(f'<line x1="{a}" y1="{b}" x2="{c}" y2="{d}" stroke="#9AA2AC" stroke-width="28" stroke-dasharray="90 80"/>')
             else:
@@ -102,6 +114,8 @@ def svg(it):
         x1, y1, x2, y2 = op[:4]
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{FILL[op[4] if len(op) > 4 else "live"]}" stroke-width="110"/>')
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#9AA2AC" stroke-width="28" stroke-dasharray="90 80"/>')
+    for x1, y1, x2, y2 in it.get('walls') or []:   # 더 그을 벽(walls: 이음매로 지운 변에 남아 있는 벽)
+        o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{WALL}" stroke-width="90" stroke-linecap="square"/>')
     # 창(벽 위 하늘색 두 줄)
     for x1, y1, x2, y2 in it.get('wins') or []:
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#FFFFFF" stroke-width="150"/>')
@@ -147,8 +161,9 @@ def svg(it):
             yy += fs * 1.22
     # 아래: 축척 막대 · 메모
     by = Y1 + 420
-    o.append(f'<line x1="{X0}" y1="{by}" x2="{X0 + 1000}" y2="{by}" stroke="{INK}" stroke-width="40"/>')
-    o.append(f'<line x1="{X0}" y1="{by - 80}" x2="{X0}" y2="{by + 80}" stroke="{INK}" stroke-width="30"/><line x1="{X0 + 1000}" y1="{by - 80}" x2="{X0 + 1000}" y2="{by + 80}" stroke="{INK}" stroke-width="30"/>')
+    bar = 1000 * it.get('sc', 1)   # sc: 큰 집을 줄여 그린 비율(글자는 그대로라 폰에서 읽힘)
+    o.append(f'<line x1="{X0}" y1="{by}" x2="{X0 + bar:.0f}" y2="{by}" stroke="{INK}" stroke-width="40"/>')
+    o.append(f'<line x1="{X0}" y1="{by - 80}" x2="{X0}" y2="{by + 80}" stroke="{INK}" stroke-width="30"/><line x1="{X0 + bar:.0f}" y1="{by - 80}" x2="{X0 + bar:.0f}" y2="{by + 80}" stroke="{INK}" stroke-width="30"/>')
     o.append(text(X0 + 1150, by + 70, '1m', 200, 700, INK, 'start'))
     o.append(f'<line x1="{X0 + 1800}" y1="{by}" x2="{X0 + 2500}" y2="{by}" stroke="#FFFFFF" stroke-width="150"/><line x1="{X0 + 1800}" y1="{by}" x2="{X0 + 2500}" y2="{by}" stroke="{WIN}" stroke-width="130"/><line x1="{X0 + 1800}" y1="{by}" x2="{X0 + 2500}" y2="{by}" stroke="#FFFFFF" stroke-width="40"/>')
     o.append(text(X0 + 2620, by + 70, '창', 200, 700, INK, 'start'))

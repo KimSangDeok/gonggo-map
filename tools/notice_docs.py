@@ -159,6 +159,8 @@ def fetch(e):
     head = '\n'.join([f'공고 key: {key}', f"제목: {e.get('title') or ''}", f'주소: {url}', f"출처: {e.get('src') or ''} · 게시 {e.get('posted') or '?'}" + (f" · 접수 {e['apply']}" if e.get('apply') else ''),
                       f"받은 시각: {NOW.strftime('%Y-%m-%d %H:%M KST')} (GitHub 러너가 공고 사이트에서 받음 — tools/notice_docs.py)",
                       ('받지 않은 첨부(이름만): ' + ' / '.join(other)) if other else '', ('받기 실패: ' + ' / '.join(errs)) if errs else ''])
+    if key.startswith('sh:') and re.search('행복주택|국민임대', e.get('title') or '') and re.search('입주자 ?모집', e.get('title') or ''):   # 2026-12-23 3차 때 빠뜨림 → 공고문을 읽는 Claude 가 바로 보게
+        head += '\n[할 일] 이 회차의 청년 8평↑ 단지를 지도 단지표(index.html PLACES·NOTICES, update_notices.py KNOWN)에 넣고 → update-facts·update-bld·update-pamphlets·update-thumbs 를 돌린 뒤 → python tools/check_gap.py 가 0건이 될 때까지(CAD 도면뿐이면 data/plan_easy.json 에 쉬운 평면도를 그림) — 사용자 2026-12-23 "재발 안하게 해라"'
     txt = clean(head) + '\n(가구원수별 월평균소득 표의 금액은 ○,○○○,○○○ 로 가림 — 공고문 원문 참고)\n\n== 게시글 본문 ==\n' + clean(body)[:20000] + ('\n\n' + '\n\n'.join(parts) if parts else '\n\n(첨부 공고문 PDF 없음 — 본문만)')
     txt = mask_income(txt)
     if len(txt) > MAX_CHARS: txt = txt[:MAX_CHARS] + '\n\n(… 15만 자에서 자름)'
