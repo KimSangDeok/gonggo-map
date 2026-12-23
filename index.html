@@ -1868,7 +1868,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '83ff5616ac83';
+var SITE_BUILD = '367ec476eb45';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2764,6 +2764,18 @@ function naviHtml(name, addr, lat, lng, approx){
   return '<div class="iw-nav"><a class="iw-btn" href="' + web + '" data-app="' + place + '" target="_blank" rel="noopener">네이버지도에서 위치 보기</a>' + (route ? '<a class="iw-btn alt" href="' + web + '" data-app="' + route + '" data-only-app="1" target="_blank" rel="noopener">길찾기 (대중교통)</a>' : '') + pv + '</div>' +
     '<small class="k iw-webmap">폰에서는 네이버지도 앱으로 바로 열림 · 앱이 없으면 <a href="' + web + '" target="_blank" rel="noopener">웹 지도로 보기</a></small>';
 }
+// 바깥 링크는 Safari 로(2026-12-23 사용자 "외부 링크 갈때 사파리로 열게해") — 아이폰 홈 화면 앱은 바깥 링크를 앱 안 창으로 띄움. iOS 17+ 의 x-safari-https:// 주소면 Safari 가 엶.
+// 누르는 순간에만 주소를 바꾸고 곧 되돌림(다른 처리기의 preventDefault·확인 표시·길게 누르기 그대로). Safari·안드로이드·PC 는 손대지 않음
+var SAF = (function(){ if (navigator.standalone !== true) return false; var m = navigator.userAgent.match(/OS (\d+)_/); return !m || +m[1] >= 17; })();
+function safUrl(u){ return SAF && /^https?:\/\//i.test(u) && u.indexOf(location.origin + '/') !== 0 ? 'x-safari-' + u : ''; }
+function extOpen(u){ var x = safUrl(u); if (x) location.href = x; else window.open(u, '_blank', 'noopener'); }
+if (SAF) document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.app) return;
+  var x = safUrl(a.href); if (!x) return;
+  var h = a.getAttribute('href'), t = a.getAttribute('target');
+  a.setAttribute('href', x); a.removeAttribute('target');
+  setTimeout(function(){ a.setAttribute('href', h); if (t != null) a.setAttribute('target', t); }, 300);
+}, true);
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[data-app]'); if (!a) return;
   if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { if (a.dataset.onlyApp) { e.preventDefault(); window.open(a.href, '_blank'); } return; }   // PC: 웹 지도
@@ -4431,7 +4443,7 @@ window.renderNoticePanel = function(){
     }
     box.querySelectorAll('.n2-p').forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); var mk = (window.__nwPicks || [])[+b.dataset.pk]; if (!mk) return; var c = b.closest('.nc'), t = c && c.querySelector('.n2-t'); nwGoMap(c ? c.dataset.id : '', mk, cal, t ? t.textContent : ''); }); });
     box.querySelectorAll('.nc').forEach(function(el){ var go = function(e){ var dt = e.target.closest('details'); if (e.target.closest('a,label,input,summary,.n2-p,.n2-tg') || (dt && el.contains(dt))) return; var k = el.dataset.key, id = el.dataset.id; if (!id) return; if (k && window.ALERTS) window.ALERTS.mark(k, true);
-        if (/^AL:/.test(id)) { var a = el.querySelector('.nc-link'); if (a) window.open(a.href, '_blank', 'noopener'); return; }
+        if (/^AL:/.test(id)) { var a = el.querySelector('.nc-link'); if (a) extOpen(a.href); return; }
         var tt = el.querySelector('.n2-t'); nwGoMap(id, null, cal, tt ? tt.textContent : ''); };
       el.addEventListener('click', go); el.addEventListener('keydown', function(e){ if (e.key === 'Enter') go(e); }); });
     box.querySelectorAll('input[data-key]').forEach(function(c){ c.addEventListener('click', function(e){ e.stopPropagation(); }); c.addEventListener('change', function(){ if (window.ALERTS) window.ALERTS.mark(c.dataset.key, c.checked); }); });
