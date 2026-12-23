@@ -252,6 +252,10 @@ def targets():
     ya = json.load(open(os.path.join(DATA, 'ya.json'), encoding='utf-8'))
     for c in ya.get('complexes') or []:
         if c.get('code') and c.get('addr'): T.setdefault('ya:' + str(c['code']), {'addr': c['addr'], 'name': c.get('name') or ''})
+    # SH 행복주택 단지표(index.html PLACES) — 새 회차 단지를 넣으면 주차·건물 종류도 따라오게(2026-12-23 3차). 주소에 번지가 있는 곳만
+    m = re.search(r"var PLACES = (\[.*?\]);\n", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S)
+    for p in (json.loads(m.group(1)) if m else []):
+        if p.get('kind') == '행복주택' and re.search(r'\d', p.get('addr') or ''): T.setdefault('sh:' + p['name'], {'addr': p['addr'], 'name': p['name']})
     mi = json.load(open(os.path.join(DATA, 'mi_notice.json'), encoding='utf-8'))
     for g in mi.get('groups') or []:
         if g.get('addr'): T.setdefault('mi:' + g['addr'], {'addr': g['addr'], 'name': g.get('name') or ''})

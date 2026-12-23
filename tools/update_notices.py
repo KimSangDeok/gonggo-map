@@ -3,7 +3,7 @@
 import json, datetime, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sources as src
-KNOWN = {'304864': 'H26-1', '309337': 'H26-2', '308340': 'K26', '292541': 'K25'}   # 지도에 단지표가 반영된 공고
+KNOWN = {'304864': 'H26-1', '309337': 'H26-2', '315316': 'H26-3', '308340': 'K26', '292541': 'K25'}   # 지도에 단지표가 반영된 공고
 os.makedirs('data', exist_ok=True)
 def _load(f):
     try: return json.load(open(f, encoding='utf-8'))
