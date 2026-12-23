@@ -2155,5 +2155,251 @@
    "schKorRoadNm": "서울특별시 중랑구 양원역로 92 (망우동, LH서울양원1단지)",
    "bdNm": "LH서울양원1단지"
   }
+ ],
+ "서울특별시 동대문구 이문로 120": [
+  {
+   "admCd": "1123011000",
+   "lndnMaSn": 149,
+   "lndnSbSn": 8,
+   "mtYn": "",
+   "bdMaSn": 120,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 이문동  149-8 ",
+   "schKorRoadNm": "서울특별시 동대문구 이문로 120 (이문동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 마포구 백범로31길 19": [
+  {
+   "admCd": "1144010200",
+   "lndnMaSn": 370,
+   "lndnSbSn": 4,
+   "mtYn": "",
+   "bdMaSn": 19,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 마포구 공덕동  370-4 공덕 크로시티",
+   "schKorRoadNm": "서울특별시 마포구 백범로31길 19 (공덕동, 공덕 크로시티)",
+   "bdNm": "공덕 크로시티"
+  }
+ ],
+ "서울특별시 마포구 숭문길 98": [
+  {
+   "admCd": "1144010900",
+   "lndnMaSn": 533,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 98,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 마포구 염리동  533 마포자이 더 센트리지",
+   "schKorRoadNm": "서울특별시 마포구 숭문길 98 (염리동, 마포자이 더 센트리지)",
+   "bdNm": "마포자이 더 센트리지"
+  }
+ ],
+ "서울특별시 서대문구 북아현로1길 17": [
+  {
+   "admCd": "1141011000",
+   "lndnMaSn": 1014,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 17,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 북아현동  1014 이편한세상신촌",
+   "schKorRoadNm": "서울특별시 서대문구 북아현로1길 17 (북아현동, 이편한세상신촌)",
+   "bdNm": "이편한세상신촌"
+  }
+ ],
+ "서울특별시 서대문구 홍은중앙로3길 9": [
+  {
+   "admCd": "1141011800",
+   "lndnMaSn": 467,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 9,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 홍은동  467 북한산 두산위브",
+   "schKorRoadNm": "서울특별시 서대문구 홍은중앙로3길 9 (홍은동, 북한산 두산위브)",
+   "bdNm": "북한산 두산위브"
+  }
+ ],
+ "서울특별시 강동구 상일로12길 95": [
+  {
+   "admCd": "1174010300",
+   "lndnMaSn": 526,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 95,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 상일동  526 푸르내",
+   "schKorRoadNm": "서울특별시 강동구 상일로12길 95 (상일동, 푸르내)",
+   "bdNm": "푸르내"
+  }
+ ],
+ "서울특별시 성동구 난계로 100": [
+  {
+   "admCd": "1120010200",
+   "lndnMaSn": 1071,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 100,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성동구 하왕십리동  1071 왕십리자이",
+   "schKorRoadNm": "서울특별시 성동구 난계로 100 (하왕십리동, 왕십리자이)",
+   "bdNm": "왕십리자이"
+  }
+ ],
+ "서울특별시 성동구 고산자로2길 65": [
+  {
+   "admCd": "1120010700",
+   "lndnMaSn": 380,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 65,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성동구 행당동  380 서울숲리버뷰자이",
+   "schKorRoadNm": "서울특별시 성동구 고산자로2길 65 (행당동, 서울숲리버뷰자이)",
+   "bdNm": "서울숲리버뷰자이"
+  }
+ ],
+ "서울특별시 성북구 보문사길 111": [
+  {
+   "admCd": "1129012800",
+   "lndnMaSn": 458,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 111,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성북구 보문동6가  458 보문파크뷰자이",
+   "schKorRoadNm": "서울특별시 성북구 보문사길 111 (보문동6가, 보문파크뷰자이)",
+   "bdNm": "보문파크뷰자이"
+  }
+ ],
+ "서울특별시 성북구 돌곶이로30길 63": [
+  {
+   "admCd": "1129013800",
+   "lndnMaSn": 37,
+   "lndnSbSn": 59,
+   "mtYn": "",
+   "bdMaSn": 63,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성북구 장위동  37-59 장위자이레디언트아파트1단지",
+   "schKorRoadNm": "서울특별시 성북구 돌곶이로30길 63 (장위동, 장위자이레디언트아파트1단지)",
+   "bdNm": "장위자이레디언트아파트1단지"
+  }
+ ],
+ "서울특별시 성북구 삼선동2가 296": [],
+ "서울특별시 은평구 은평로 240": [
+  {
+   "admCd": "1138010700",
+   "lndnMaSn": 770,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 240,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 은평구 응암동  770 힐스테이트녹번역",
+   "schKorRoadNm": "서울특별시 은평구 은평로 240 (응암동, 힐스테이트녹번역)",
+   "bdNm": "힐스테이트녹번역"
+  }
+ ],
+ "서울특별시 은평구 응암로30길 15": [
+  {
+   "admCd": "1138010700",
+   "lndnMaSn": 768,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 15,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 은평구 응암동  768 백련산해모로",
+   "schKorRoadNm": "서울특별시 은평구 응암로30길 15 (응암동, 백련산해모로)",
+   "bdNm": "백련산해모로"
+  }
+ ],
+ "서울특별시 은평구 수색로 216": [
+  {
+   "admCd": "1138010100",
+   "lndnMaSn": 418,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 216,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 은평구 수색동  418 DMC SK VIEW",
+   "schKorRoadNm": "서울특별시 은평구 수색로 216 (수색동, DMC SK VIEW)",
+   "bdNm": "DMC SK VIEW"
+  }
+ ],
+ "서울특별시 서대문구 세무서8길 30": [
+  {
+   "admCd": "1141011100",
+   "lndnMaSn": 474,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 30,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 서대문구 홍제동  474 홍제역해링턴플레이스",
+   "schKorRoadNm": "서울특별시 서대문구 세무서8길 30 (홍제동, 홍제역해링턴플레이스)",
+   "bdNm": "홍제역해링턴플레이스"
+  }
+ ],
+ "서울특별시 강북구 도봉로78길 21-6": [
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 159,
+   "lndnSbSn": 29,
+   "mtYn": "",
+   "bdMaSn": 21,
+   "bdSbSn": 6,
+   "schKorJibunNm": "서울특별시 강북구 미아동  159-29 ",
+   "schKorRoadNm": "서울특별시 강북구 도봉로78길 21-6 (미아동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 성북구 동소문로13나길 96": [
+  {
+   "admCd": "1129011000",
+   "lndnMaSn": 2,
+   "lndnSbSn": 26,
+   "mtYn": "",
+   "bdMaSn": 96,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성북구 동소문동7가  2-26 ",
+   "schKorRoadNm": "서울특별시 성북구 동소문로13나길 96 (동소문동7가)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 양천구 등촌로 20": [
+  {
+   "admCd": "1147010200",
+   "lndnMaSn": 793,
+   "lndnSbSn": 6,
+   "mtYn": "",
+   "bdMaSn": 20,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 양천구 목동  793-6 목동솔리스타",
+   "schKorRoadNm": "서울특별시 양천구 등촌로 20 (목동)",
+   "bdNm": "목동솔리스타"
+  },
+  {
+   "admCd": "1147010200",
+   "lndnMaSn": 793,
+   "lndnSbSn": 5,
+   "mtYn": "",
+   "bdMaSn": 20,
+   "bdSbSn": 1,
+   "schKorJibunNm": "서울특별시 양천구 목동  793-5 ",
+   "schKorRoadNm": "서울특별시 양천구 등촌로 20-1 (목동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 동작구 상도로47바길 54": [
+  {
+   "admCd": "1159010200",
+   "lndnMaSn": 54,
+   "lndnSbSn": 27,
+   "mtYn": "",
+   "bdMaSn": 54,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동작구 상도동  54-27 상도 청석채",
+   "schKorRoadNm": "서울특별시 동작구 상도로47바길 54 (상도동, 상도 청석채)",
+   "bdNm": "상도 청석채"
+  }
  ]
 }
