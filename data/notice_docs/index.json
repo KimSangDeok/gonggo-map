@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-24 15:30 KST",
+ "updated": "2026-12-24 16:10 KST",
  "items": {
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
@@ -932,6 +932,111 @@
     }
    ],
    "chars": 11209,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6947": {
+   "file": "data/notice_docs/ya-6947.txt",
+   "title": "[민간임대] 천호역 천호한강청년주택 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6947&menuNo=400008",
+   "fetched": "2026-12-24 16:10 KST",
+   "pdfs": [
+    {
+     "name": "민간_261224_천호역_천호한강청년주택_청년안심주택 추가모집공고문.pdf",
+     "pages": 8
+    }
+   ],
+   "chars": 12753,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6948": {
+   "file": "data/notice_docs/ya-6948.txt",
+   "title": "[민간임대] 장한평역 유니트125(UNIT125) 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6948&menuNo=400008",
+   "fetched": "2026-12-24 16:10 KST",
+   "pdfs": [
+    {
+     "name": "민간_261224_장한평역_유니트125_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 12478,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6949": {
+   "file": "data/notice_docs/ya-6949.txt",
+   "title": "[민간임대] 회기역 휘경제이스카이시티 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6949&menuNo=400008",
+   "fetched": "2026-12-24 16:10 KST",
+   "pdfs": [
+    {
+     "name": "민간_261224_회기역_휘경제이스카이시티_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 12798,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6950": {
+   "file": "data/notice_docs/ya-6950.txt",
+   "title": "[민간임대] 노량진역 더써밋타워 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6950&menuNo=400008",
+   "fetched": "2026-12-24 16:10 KST",
+   "pdfs": [
+    {
+     "name": "민간_261224_노량진역_더써밋타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 11195,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6951": {
+   "file": "data/notice_docs/ya-6951.txt",
+   "title": "[민간임대] 가좌역 스타타워 입주자 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6951&menuNo=400008",
+   "fetched": "2026-12-24 16:10 KST",
+   "pdfs": [
+    {
+     "name": "민간_261224_가좌역_스타타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 6
+    }
+   ],
+   "chars": 9177,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6952": {
+   "file": "data/notice_docs/ya-6952.txt",
+   "title": "[민간임대] 서울역 어반허브 서울스테이션 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6952&menuNo=400008",
+   "fetched": "2026-12-24 16:10 KST",
+   "pdfs": [
+    {
+     "name": "민간_261224_서울역_어반허브서울스테이션_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 12608,
+   "tries": 1,
+   "err": ""
+  },
+  "ya:6954": {
+   "file": "data/notice_docs/ya-6954.txt",
+   "title": "[민간임대] 상봉역 상봉생활 추가모집공고",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6954&menuNo=400008",
+   "fetched": "2026-12-24 16:10 KST",
+   "pdfs": [
+    {
+     "name": "민간_261224_상봉역_상봉생활_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 9902,
    "tries": 1,
    "err": ""
   }
