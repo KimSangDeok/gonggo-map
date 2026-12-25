@@ -1,44 +1,45 @@
 [
  {
-  "url": "https://web.archive.org/web/20261005000000/https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=euc-kr",
-  "bytes": 87687,
-  "head": "0a3c6c696e6b2072656c3d22",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 78796,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "web_archive_org_web_20261005000000_https_www_khug_or_kr_jeonse_web_s07_s070102_j_08d807.html",
+  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_c81446.html",
   "resp_headers": {
-   "content-security-policy": "default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob: archive.org web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org analytics.archive.org pragma.archivelab.org wwwb-events.archive.org"
+   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"
   }
  },
  {
-  "url": "https://web.archive.org/web/20260730000000/https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "url": "https://soco.seoul.go.kr/soHouse/pgm/home/sohome/list.do?menuNo=300006",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=euc-kr",
-  "bytes": 87687,
-  "head": "0a3c6c696e6b2072656c3d22",
+  "type": "text/html;charset=utf-8",
+  "bytes": 62295,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "web_archive_org_web_20260730000000_https_www_khug_or_kr_jeonse_web_s07_s070102_j_6385ac.html",
+  "file": "soco_seoul_go_kr_soHouse_pgm_home_sohome_list_do_menuNo_300006_051f00.html",
   "resp_headers": {
-   "content-security-policy": "default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob: archive.org web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org analytics.archive.org pragma.archivelab.org wwwb-events.archive.org"
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
   }
  },
  {
-  "url": "https://web.archive.org/web/20260415000000/https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "url": "https://housing.seoul.go.kr/site/main/sh/publicLease/list?cp=2&supplyType=publicLease",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=euc-kr",
-  "bytes": 87687,
-  "head": "0a3c6c696e6b2072656c3d22",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 71048,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "web_archive_org_web_20260415000000_https_www_khug_or_kr_jeonse_web_s07_s070102_j_9cd789.html",
+  "file": "housing_seoul_go_kr_site_main_sh_publicLease_list_cp_2_supplyType_publicLease_4a05a3.html",
   "resp_headers": {
-   "content-security-policy": "default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob: archive.org web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org analytics.archive.org pragma.archivelab.org wwwb-events.archive.org"
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-cache, no-store, must-revalidate"
   }
  }
 ]
