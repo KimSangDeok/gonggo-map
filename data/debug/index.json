@@ -1,182 +1,62 @@
 [
  {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
+  "url": "https://kimsangdeok.github.io/gonggo-map/version.json?t=1798205582",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 55828,
-  "head": "3c21444f4354595045206874",
+  "type": "application/json; charset=utf-8",
+  "bytes": 25,
+  "head": "7b226275696c64223a202231",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_mainPage_do_7acf73.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=왕십리",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 12185,
-  "head": "7b22726573756c7436223a5b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_07a534.json",
+  "file": "kimsangdeok_github_io_gonggo_map_version_json_t_1798205582_baf66c.json",
   "resp_headers": {
-   "Cache-Control": "no-store"
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
   }
  },
  {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=모노퍼스",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
+  "url": "https://kimsangdeok.github.io/gonggo-map/data/jeon.json?t=1798205582",
+  "post": "",
+  "referer": null,
   "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b2267624c697374223a5b5d",
+  "type": "application/json; charset=utf-8",
+  "bytes": 6523,
+  "head": "7b0a20227570646174656422",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_c77bbf.json",
+  "file": "kimsangdeok_github_io_gonggo_map_data_jeon_json_t_1798205582_2d4179.json",
   "resp_headers": {
-   "Cache-Control": "no-store"
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
   }
  },
  {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=고척리본타운",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
+  "url": "https://kimsangdeok.github.io/gonggo-map/data/jeon/wangsimni_38.jpg",
+  "post": "",
+  "referer": null,
   "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 266,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_90854a.json",
+  "type": "image/jpeg",
+  "bytes": 227363,
+  "head": "ffd8ffe000104a4649460001",
+  "image": true,
+  "file": null,
   "resp_headers": {
-   "Cache-Control": "no-store"
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
   }
  },
  {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=고척동",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
+  "url": "https://kimsangdeok.github.io/gonggo-map/?t=1798205582",
+  "post": "",
+  "referer": null,
   "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 22900,
-  "head": "7b2267624c697374223a5b7b",
+  "type": "text/html; charset=utf-8",
+  "bytes": 1179228,
+  "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_ff980f.json",
+  "file": "kimsangdeok_github_io_gonggo_map_t_1798205582_de103a.html",
   "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=수서하니움",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b2267624c697374223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_537f89.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=수서",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 6992,
-  "head": "7b22726573756c7436223a5b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_ac70a5.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=청량리역롯데캐슬",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 266,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_408652.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=SKY-L65",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 266,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_b2893f.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=수명산롯데캐슬",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 1166,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_b54d0e.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=수명산",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 4169,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_311ae8.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=프레비스타",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b2267624c697374223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_f230eb.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=신정4지구",
-  "referer": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 258,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_160d08.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
   }
  }
 ]
