@@ -182,6 +182,10 @@ def main():
         if keys:
             if e['key'] in keys: want[e['key']] = e
         elif e.get('send') and (e.get('at') or '') >= cut: want[e['key']] = e
+    if any(k not in want for k in keys):   # 직접 지정한 key 는 알림 대상이 아니어도(장기전세 등) 게시판 목록에서 찾아 받음
+        for x in (load(os.path.join(ROOT, 'data', 'notices.json'), {}) or {}).get('items') or []:
+            k = 'sh:' + str(x.get('seq') or '')
+            if k in keys and k not in want and x.get('url'): want[k] = {'key': k, 'url': x['url'], 'title': x.get('title') or '', 'src': 'SH ' + (x.get('cat') or ''), 'posted': x.get('date') or ''}
     done = 0
     for key, e in want.items():
         fn = re.sub(r'[^a-z0-9]+', '-', key.lower()).strip('-') + '.txt'; path = os.path.join(OUT, fn)
@@ -200,7 +204,7 @@ def main():
     # 정리: 알림 기록이 KEEP_DAYS 넘게 지난 사본은 지움
     recent = {e['key'] for e in log_ if e.get('key') and (e.get('at') or '') >= (NOW - datetime.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')}
     for key in list(idx):
-        if key in recent or key in keys: continue
+        if key in recent or key in keys or (idx[key].get('fetched') or '') >= (NOW - datetime.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d'): continue
         f = os.path.join(ROOT, idx[key].get('file') or '')
         if idx[key].get('file') and os.path.exists(f): os.remove(f)
         del idx[key]
