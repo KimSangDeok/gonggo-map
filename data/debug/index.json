@@ -1,69 +1,50 @@
 [
  {
-  "url": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp?mode=S&currentPage=1&articleId=38843",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=euc-kr",
-  "bytes": 42820,
+  "bytes": 38578,
   "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "www_khug_or_kr_jeonse_web_s07_s070301_jsp_85bf79.html",
+  "file": "www_khug_or_kr_jeonse_web_s07_s070301_jsp_mode_S_currentPage_1_articleId_38843_9807a1.html",
   "resp_headers": {}
  },
  {
-  "url": "https://housing.seoul.go.kr/site/main/lh/publicLease/list",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp?mode=S&currentPage=1&articleId=38554",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 67543,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 40980,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "housing_seoul_go_kr_site_main_lh_publicLease_list_907beb.html",
-  "resp_headers": {
-   "X-Frame-Options": "SAMEORIGIN",
-   "Cache-Control": "no-cache, no-store, must-revalidate"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070301_jsp_mode_S_currentPage_1_articleId_38554_1c968a.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://soco.seoul.go.kr/soHouse/bbs/bbsList.do?menuNo=300008",
-  "post": "",
-  "referer": null,
-  "status": 404,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 689,
-  "head": "0d0a0d0a3c21444f43545950",
-  "image": false,
-  "file": "soco_seoul_go_kr_soHouse_bbs_bbsList_do_menuNo_300008_5dac64.html",
-  "resp_headers": {
-   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/soHouse/pgm/home/sohome/list.do?menuNo=300006",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp?mode=S&currentPage=1&articleId=38492",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html;charset=utf-8",
-  "bytes": 62295,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 50582,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "soco_seoul_go_kr_soHouse_pgm_home_sohome_list_do_menuNo_300006_051f00.html",
-  "resp_headers": {
-   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070301_jsp_mode_S_currentPage_1_articleId_38492_0c36a5.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://www.applyhome.co.kr/ai/aia/selectPrivateRentLttotPblancListView.do",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070101.jsp",
   "post": "",
   "referer": null,
-  "status": 404,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 1691,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 79983,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "www_applyhome_co_kr_ai_aia_selectPrivateRentLttotPblancListView_do_892000.html",
+  "file": "www_khug_or_kr_jeonse_web_s07_s070101_jsp_fed858.html",
   "resp_headers": {}
  }
 ]
