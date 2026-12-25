@@ -9,7 +9,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/1
       'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.5'}
 S = requests.Session(); S.headers.update(UA)
 LOG = []
-SEEN = {'sh': [], 'lh': [], 'ya': []}   # 목록에서 본 글 번호(거르기 전) — update_notices.py 가 data/notices.json 'list_ids'로 남기고, check_new.py(5분마다)가 새 글인지 비교
+SEEN = {'sh': [], 'lh': [], 'ya': [], 'hug': [], 'ah': []}   # 목록에서 본 글 번호(거르기 전) — update_notices.py 가 data/notices.json 'list_ids'로 남기고, check_new.py(5분마다)가 새 글인지 비교
 def _seen(k, v):
     v = str(v or '')
     if v and v not in SEEN[k]: SEEN[k].append(v)
@@ -21,12 +21,58 @@ SH_BASE = 'https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/'
 SH_LIST = SH_BASE + 'list.do'
 SH_VIEW = SH_BASE + 'view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq={seq}'
 KEY = re.compile(r'(행복주택|국민임대|통합공공임대|장기전세|청년안심|매입임대|전세임대|재개발임대|영구임대)')
-NOTI = re.compile(r'(모집\s*공고|입주자\s*모집|공급\s*공고)')
-NOT_NOTICE = re.compile(r'(발표|안내|결과|명단|제출|접수증|지연|일정\s*변경|추가\s*서류|설명회)')
+# ---------------- 모집공고 고르기 — 유형으로 골라내지 않음 ----------------
+# 2026-12-25 사용자 "21일에 나온걸 왜 안말하냐고" · "또 니 멋대로 판단한거 다말해": 장기전세·장기안심·일반 매입임대·사회주택 등을 유형째 빼고 말도 안 해서 접수를 놓침
+# → 집을 빌려주는 모집글이면 전부 잡고(is_recruit), 신청 대상이 아닌 공고만 drop_reason() 으로 이유를 붙여 '알리지 않은 공고'(data/alerts.json · 공고 탭 맨 아래)에 남김. 말없이 버리는 글은 없음
+RECRUIT = re.compile(r'모집|특별\s*공급|우선\s*공급|(?:주택|임대)\s*공급\s*공고')
+AFTER = re.compile(r'발표|결과|명단|경쟁률|접수증|접수\s*마감|재계약|안내문|입주\s*안내|계약\s*안내|종료\s*안내|연기\s*안내|서류\s*제출|추가\s*서류|일정\s*변경|주택정보\s*추가|동호\s*배정|설명회|사전\s*점검')   # 모집이 끝난 뒤의 글
+NOT_HOME = re.compile(r'상가|채용|용지|돌보미|매력일자리|인턴|근생|근린생활|오피스|업무시설|매각|매입\s*공고|안전\s*점검|입찰|보상|감정평가|용역|참여자|대체인력|어린이집|임차인\s*모집|운영기관\s*모집|운영사업자|시공사|협력업체')   # 집이 아닌 모집
+OFFICE = re.compile(r'준공인가|사용검사|사용승인|홈페이지|전산작업|시스템|청렴|컨설팅|휴무|사무실\s*이전|찾아오시는|생활\s*수칙|생활백서|당첨자\s*게시|주택공개|집들이|입퇴거|전세자금보증|대출|분양가격|수용재결|지적확정|관리비|처리기준|매도\s*관련|타당성|설계공모|보고서|정비사업|복지제도|현물보상')   # 기관 살림 글
+def is_recruit(title):
+    t = title or ''
+    return bool(RECRUIT.search(t)) and not AFTER.search(t) and not NOT_HOME.search(t)
+def unknown_post(title):
+    """모집글도 아니고, 모집 뒤 글·집 아닌 글·기관 살림 글도 아닌 것 = 처음 보는 종류 → 버리지 않고 '모르는 글'(k=ask)로 올려 Claude 가 읽음. 2026-08-25~12-25 SH 글 340개에선 1건(신내4 이주대책 변경공고)"""
+    t = title or ''
+    return bool(t) and not is_recruit(t) and not any(rx.search(t) for rx in (AFTER, NOT_HOME, OFFICE))
+# 신청 대상이 아닌 공고 — 이유는 공고문에서 확인한 신청자격(2026-12-25: 미리내집·희망하우징·신내의료안심·영구임대·도전숙·자립준비청년·신혼희망타운 공고문). (제목 무늬, 이유, '청년'이 제목에 같이 있어도 빼는지)
+DROPS = [
+    (r'분양주택|공공\s*분양|뉴\s*:?\s*홈', '분양(사는 집) — 빌리는 공고가 아님', True),
+    (r'여성\s*전용|여성\s*안심', '여성 전용', True),
+    (r'자립준비청년|보호종료', '자립준비청년(보호시설 퇴소) 대상', True),
+    (r'장기전세주택\s*2|장기전세\s*2(?!\d)|미리\s*내\s*집', '신혼부부 대상(미리내집)', True),
+    (r'도전숙|창업', '창업자·지정 업종 종사자 대상', True),
+    (r'철거민|이주대책', '철거민 대상', True),
+    (r'희망하우징|공공기숙사|대학생', '대학(원) 재학생 대상', False),
+    (r'다자녀', '다자녀 가구 대상', False),
+    (r'육아|신생아(?!.*청년)|신혼', '신혼부부·아이 있는 가구 대상', False),
+    (r'의료안심', '의료 필요자·만 50~64세 대상', False),
+    (r'고령자|어르신|노인|실버', '고령자 대상', False),
+    (r'장애인', '장애인 대상', False),
+    (r'영구임대', '수급자·장애인·국가유공자 등 대상(일반공급 1순위만 모집)', False),
+    (r'한부모', '한부모 가족 대상', False),
+    (r'지원주택|노숙|쪽방|주거취약|비주택|긴급', '주거취약계층·돌봄 필요자 대상', False),
+    (r'국가유공자|보훈|북한이탈', '국가유공자 등 대상', False),
+    (r'예술인|연극인', '예술인 대상', False),
+    (r'종사자', '지정 업종 종사자 대상', False)]
+DROPS = [(re.compile(a), b, c) for a, b, c in DROPS]
+def drop_reason(title):
+    """신청 대상이 아니면 이유, 신청할 수 있거나 모르면 ''(모르면 빼지 않고 알림)"""
+    t = title or ''; youth = '청년' in t
+    for rx, why, always in DROPS:
+        if rx.search(t) and (always or not youth): return why
+    return ''
+CATS = [(r'장기전세', '장기전세'), (r'장기안심', '장기안심주택'), (r'행복주택', '행복주택'), (r'국민임대', '국민임대'), (r'통합공공임대', '통합공공임대'), (r'영구임대', '영구임대'), (r'재개발\s*임대', '재개발임대'),
+        (r'청년안심', '청년안심'), (r'든든전세', '든든전세'), (r'전세임대', '전세임대'), (r'매입임대|미리\s*내\s*집', '매입임대'), (r'사회주택', '사회주택'), (r'협동조합주택|협동조합\s*주택', '협동조합주택'),
+        (r'도시형생활주택|원룸|도시마을', '도시형생활주택'), (r'희망하우징|기숙사|의료안심|지원주택|도전숙|맞춤형', '맞춤형주택')]
+def cat_of(title):
+    return next((c for rx, c in CATS if re.search(rx, title or '')), '기타')
 
-def sh_list(pages=3):
+PREV_SH = set()   # 지난 전체 수집이 본 SH 글 번호(update_notices.py 가 넣음)
+def sh_list(pages=3, most=12):
     rows = []
-    for page in range(1, pages + 1):
+    for page in range(1, most + 1):
+        if page > pages and (not PREV_SH or any(x['seq'] in PREV_SH for x in rows)): break   # 3쪽을 다 봤는데 지난번 글이 안 나오면(수집이 며칠 멈췄던 때) 나올 때까지 더 봄
         r = S.get(SH_LIST, params={'page': page}, timeout=40); r.raise_for_status()
         soup = BeautifulSoup(r.text, 'html.parser')
         got = 0
@@ -54,13 +100,13 @@ def sh_list(pages=3):
         seen.add(x['seq']); out.append(x)
     return out
 
-DATE = re.compile(r'(\d{4})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})')
+DATE = re.compile(r'(\d{4})\s*(?:[.\-/]|년)\s*(\d{1,2})\s*(?:[.\-/]|월)\s*(\d{1,2})')   # 2026. 12. 17 · 2026-12-17 · 2026년 12월 17일
 PART = re.compile(r'(?<!\d)(\d{1,2})\s*[.\-/]\s*(\d{1,2})(?!\d)')
 def _iso(y, m, d): return f'{int(y):04d}-{int(m):02d}-{int(d):02d}'
 
 def extract_steps(text):
     """공고 페이지 본문(텍스트)에서 일정 추출. 라벨 뒤 같은 항목(■/○ 글머리표 전까지) 안의 날짜를 읽는다."""
-    labels = [('공고', [r'모집\s*공고\s*일', r'모집\s*공고\s*[(:：]', r'공고\s*일\s*[:：]']), ('접수', [r'인터넷\s*접수', r'접수\s*기간', r'접수\s*일']),
+    labels = [('공고', [r'모집\s*공고\s*일', r'모집\s*공고\s*[(:：]', r'공고\s*일\s*[:：]']), ('접수', [r'인터넷\s*(?:접수|청약\s*신청)', r'접\s*수\s*기\s*간', r'신청\s*(?:접수\s*)?기간', r'모집\s*신청일', r'접수\s*일']),
               ('서류심사대상자 발표', [r'서류\s*심사\s*대상자\s*발표']), ('서류 제출', [r'서류\s*제출\s*기간', r'서류\s*제출']),
               ('당첨자 발표', [r'당첨자\s*발표']), ('계약', [r'계약\s*체결\s*기간', r'계약\s*기간', r'계약\s*체결']), ('입주', [r'입주\s*예정\s*(시기|일)', r'입주\s*(시기|일)'])]
     steps = []
@@ -107,10 +153,13 @@ def sh_notices(known_seqs):
     rows = sh_list()
     items = []
     for x in rows:
-        if not KEY.search(x['title']): continue
-        is_notice = bool(NOTI.search(x['title'])) and not NOT_NOTICE.search(x['title'])
-        it = dict(x); it['kind'] = '공고' if is_notice else '안내'; it['url'] = SH_VIEW.format(seq=x['seq'])
-        it['cat'] = KEY.search(x['title']).group(1)
+        is_notice = is_recruit(x['title']); ask = unknown_post(x['title'])
+        if not is_notice and not ask and not KEY.search(x['title']): continue
+        it = dict(x); it['kind'] = '공고' if is_notice else ('모름' if ask else '안내'); it['url'] = SH_VIEW.format(seq=x['seq'])
+        if ask: it['cat'] = '기타'; items.append(it); continue
+        it['cat'] = cat_of(x['title']) if is_notice else KEY.search(x['title']).group(1)
+        why = drop_reason(x['title']) if is_notice else ''
+        if why: it['drop'] = why   # 신청 대상이 아님 → 알리지 않은 공고 목록에 이유와 함께
         if is_notice or x['seq'] in known_seqs:
             try:
                 v = sh_view(x['seq']); it.update(v); time.sleep(0.7)
@@ -129,14 +178,18 @@ def sh_notices(known_seqs):
 # ---------------- LH 청약플러스 ----------------
 LH_LIST = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do'
 LH_INFO = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do'
-LH_TYPES = ('행복주택', '국민임대', '통합공공임대')
-def lh_keep(x):   # 사이트·알림이 다루는 LH 공고
-    # 2026-12-13 사용자 "4차 lh 서울청년 매입임대 공고 왜 없어?" — 10-26부터 위 세 유형만 받아서 LH 매입임대(uppAisTpCd=13)는 목록에서 버려졌음
-    # → 매입임대·전세임대 중 제목에 '청년'이 든 공고(청년 매입임대·기숙사형 청년주택·청년 전세임대)도 받음. 신혼·다자녀 등 청년 아닌 계층 전용은 그대로 뺌
-    ty, ti, u = x.get('type') or '', x.get('title') or '', x.get('url') or ''
-    if '신혼희망' in ty: return False
-    if any(t in ty for t in LH_TYPES): return True
-    return ('매입' in ty or '전세임대' in ty or 'uppAisTpCd=13' in u) and '청년' in ti
+OTHER_REGION = re.compile(r'경기|인천|부산|대구|대전|광주|울산|세종|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주')
+def lh_seoul(x):   # LH 는 서울 공고도 지역을 '전국'으로 올림(2026-11-24 [서울지역본부] 일반 매입임대 — 지역 '서울'만 읽어서 놓침)
+    reg, ti = x.get('region') or '', x.get('title') or ''
+    if '서울' in reg or '서울' in ti: return True
+    return reg in ('', '전국') and not OTHER_REGION.search(ti)
+def lh_drop(x):   # 신청 대상이 아닌 LH 공고의 이유('' = 알림) — 2026-10-26 유형 셋만, 12-13 '청년'만 받던 것을 없앰(2026-12-25)
+    ty, ti = x.get('type') or '', x.get('title') or ''
+    if '신혼희망' in ty: return '신혼부부·한부모 가족 대상(신혼희망타운)'
+    return drop_reason(ti + ' ' + ty)
+def lh_home(x):   # 집을 빌려주는 공고인지(어린이집·운영기관 모집 등은 아님)
+    return not NOT_HOME.search((x.get('title') or '') + ' ' + (x.get('type') or ''))
+LH_DROPPED = []   # 신청 대상이 아니라 뺀 서울 공고(이유 포함) — update_notices.py 가 data/lh.json 'dropped' 로 남김
 def lh_detail(url):
     """LH 공고 상세 페이지: 단지별 소재지·좌표(var lat_N/lng_N)·세대수·주택형 표·공급일정."""
     r = S.get(url, timeout=60, headers={'Referer': LH_LIST + '?mi=1026'}); r.raise_for_status()
@@ -325,16 +378,17 @@ def lh_plans(regions=(('11', '서울특별시'),)):
             log('LH plan failed', rname, repr(e))
     return out
 
-def lh_rows(regions=(('11', '서울특별시'),), days=150):   # LH 공고 목록만(요청 1번, 상세는 안 읽음) — 서울만 (경기 제외 — 2026-10-27)
-    today = datetime.date.today(); start = today - datetime.timedelta(days=days)
+def lh_rows(regions=(('11', '서울특별시', 150), ('', '전국', 45))):   # LH 공고 목록만(상세는 안 읽음) — 서울만 (경기 제외 — 2026-10-27). 두 번째 = 지역을 '전국'으로 올린 서울 공고(2026-12-25)
+    today = datetime.date.today()
     out = []
-    for code, rname in regions:
-        data = {'mi': '1026', 'currPage': '1', 'listCo': '100', 'prevListCo': '100', 'srchUppAisTpCd': '061339', 'uppAisTpCd': '06', 'aisTpCd': '', 'srchAisTpCd': '',
+    for code, rname, days in regions:
+        start = today - datetime.timedelta(days=days)
+        data = {'mi': '1026', 'currPage': '1', 'listCo': '300', 'prevListCo': '300', 'srchUppAisTpCd': '061339', 'uppAisTpCd': '06', 'aisTpCd': '', 'srchAisTpCd': '',
                 'cnpCd': code, 'panSs': '', 'mvinQf': '', 'schTy': '0', 'startDt': start.isoformat(), 'endDt': today.isoformat(),
-                'panStDt': start.strftime('%Y%m%d'), 'panEdDt': today.strftime('%Y%m%d'), 'srchY': 'Y', 'srchFilter': 'N', 'indVal': 'N', 'viewType': '', 'xssChk': 'N', 'csCd': 'CNP_CD', 'minSn': '0', 'maxSn': '100'}
+                'panStDt': start.strftime('%Y%m%d'), 'panEdDt': today.strftime('%Y%m%d'), 'srchY': 'Y', 'srchFilter': 'N', 'indVal': 'N', 'viewType': '', 'xssChk': 'N', 'csCd': 'CNP_CD', 'minSn': '0', 'maxSn': '300'}
         r = S.post(LH_LIST, data=data, timeout=60, headers={'Referer': LH_LIST + '?mi=1026'}); r.raise_for_status()
         soup = BeautifulSoup(r.text, 'html.parser')
-        n = 0
+        n = 0; have = {x['panId'] for x in out}
         for tr in soup.select('table tbody tr'):
             a = tr.select_one('a.wrtancInfoBtn')
             if not a: continue
@@ -349,20 +403,26 @@ def lh_rows(regions=(('11', '서울특별시'),), days=150):   # LH 공고 목�
             region = cells[3] if len(cells) > 3 else rname
             ids = {k: a.get('data-id' + str(i)) for i, k in ((1, 'panId'), (2, 'ccrCnntSysDsCd'), (3, 'uppAisTpCd'), (4, 'aisTpCd'))}
             url = LH_INFO + '?mi=1026&' + '&'.join(f'{k}={v or ""}' for k, v in ids.items())
-            out.append({'src': 'LH', 'type': ty, 'title': title, 'region': region, 'posted': dates[0].replace('.', '-') if dates else '', 'deadline': dates[1].replace('.', '-') if len(dates) > 1 else '', 'status': status, 'url': url, 'panId': ids['panId']}); n += 1; _seen('lh', ids['panId'])
-        log(f'LH {rname}: {n} rows (all types)')
+            n += 1
+            x = {'src': 'LH', 'type': ty, 'title': title, 'region': region, 'posted': dates[0].replace('.', '-') if dates else '', 'deadline': dates[1].replace('.', '-') if len(dates) > 1 else '', 'status': status, 'url': url, 'panId': ids['panId']}
+            if not code and (ids['panId'] in have or not lh_seoul(x)): continue   # 전국 목록에선 서울 것만, 위에서 읽은 것은 빼고
+            out.append(x); _seen('lh', ids['panId'])
+        log(f'LH {rname}: {n} rows (all types), 서울 {len(out) - len(have)}')
         if n == 0: log('LH sample:', r.text[:600])
         time.sleep(1)
     return out
 
-def lh_notices(regions=(('11', '서울특별시'),), days=150):   # 목록 + 공고마다 상세(단지 좌표·주택형 표·일정)
-    out = lh_rows(regions, days)
-    seen = set(); res = []
+def lh_notices():   # 목록 + 공고마다 상세(단지 좌표·주택형 표·일정)
+    out = lh_rows()
+    seen = set(); res = []; LH_DROPPED.clear()
     for x in out:
         k = x['panId'] + x['title']
         if k in seen: continue
         seen.add(k)
-        if lh_keep(x): res.append(x)
+        if not lh_home(x): continue
+        why = lh_drop(x)
+        if why: LH_DROPPED.append(dict(x, drop=why))
+        else: res.append(x)
     nc = 0
     for x in res:
         try:
@@ -374,6 +434,104 @@ def lh_notices(regions=(('11', '서울특별시'),), days=150):   # 목록 + 공
         time.sleep(0.7)
     log(f'LH details: {len(res)} notices, {nc} complexes')
     return res
+
+# ---------------- 그 밖의 곳(2026-12-25부터) — HUG 든든전세 · 청약홈 민간임대 · 서울주거포털(빠뜨린 것 대조용) ----------------
+# 2026-12-25 사용자 "앞으로 새로운 유형들 생기면 어쩔래? 또 놓치고 배쨀거야?" — 그전엔 SH·LH·서울시 청년안심 세 곳만 봤음. 마이홈(myhome.go.kr)은 러너에서 접속이 막혀 못 읽음
+HUG = 'https://www.khug.or.kr'
+HUG_BBS = HUG + '/jeonse/web/s07/s070301.jsp'     # 든든전세주택 공지사항(회차마다 '입주자모집공고 사전안내' → 모집 → 경쟁률)
+HUG_LIST = HUG + '/jeonse/web/s07/s070102.jsp'    # 모집 중인 집 목록(모집 기간에만 줄이 있음): 번호·공고일자·청약 접수기간·시도·시군구·주소·주택유형·매입유형·전용면적·임대보증금액·신청자수
+HUG_TOTAL = [None, None]   # [화면의 '총 n건', 실제로 읽은 줄 수]
+def _hug(url, **params):
+    r = S.get(url, params=params or None, timeout=60, headers={'Referer': HUG + '/jeonse/index.jsp'}); r.raise_for_status()
+    return BeautifulSoup(r.content.decode('cp949', 'ignore'), 'html.parser')
+YMD = re.compile(r"(?:['‘’`]?\s*(\d{2}|20\d{2})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*\(")
+def hug_range(text, posted):
+    """공고일정 : '26.12.30(수) ~ '27.1.8(금) · 9.30(수) ~ 10.12(월) → '2026-12-30~2027-01-08' (해가 없으면 게시일의 해)"""
+    m = re.search(r'공고\s*일정\s*[:：]\s*([^\n]{6,60})', text)
+    ds = YMD.findall(m.group(1)) if m else []
+    if not ds: return ''
+    y = int((posted or str(datetime.date.today()))[:4]); out = []
+    for yy, mm, dd in ds[:2]:
+        if yy: y = int(yy) if len(yy) == 4 else 2000 + int(yy)
+        out.append(_iso(y, mm, dd))
+    return '~'.join(out)
+def hug_notices():
+    """HUG 든든전세주택: 공지사항의 모집 글(사전안내 포함) + 모집 중이면 서울 집 목록 → (공고 목록, 서울 집 목록)"""
+    out, houses = [], []
+    soup = _hug(HUG_BBS); rows = []
+    for a in soup.select('a[href*="articleId="]'):
+        m = re.search(r'articleId=(\d+)', a.get('href') or ''); ti = ' '.join(a.get_text(' ', strip=True).split())
+        if not m or not ti or any(r[0] == m.group(1) for r in rows): continue
+        d = a.find_next(string=re.compile(r'\d{4}-\d{2}-\d{2}')); rows.append((m.group(1), ti, re.search(r'\d{4}-\d{2}-\d{2}', d).group(0) if d else '')); _seen('hug', m.group(1))
+    log('HUG 든든전세 공지:', len(rows))
+    if not rows: raise RuntimeError('HUG 공지 목록 0건 — 화면 구조가 바뀌었는지 확인')
+    for aid, ti, posted in rows:
+        if not is_recruit(ti): continue
+        it = {'key': 'hug:b' + aid, 'src': 'HUG 든든전세', 'cat': '든든전세', 'title': ti, 'posted': posted, 'url': HUG_BBS + '?mode=S&currentPage=1&articleId=' + aid, 'apply': '', 'kind': '예고' if '사전' in ti else '공고'}
+        try:
+            pg = _hug(HUG_BBS, mode='S', currentPage=1, articleId=aid)
+            for z in pg(['script', 'style']): z.decompose()
+            t = pg.get_text('\n', strip=True); i = t.find('공고호수'); it['apply'] = hug_range(t, posted)
+            m = re.search(r'공고\s*호수\s*[:：]\s*([^\n]{3,80})', t); it['units'] = m.group(1).strip() if m else ''
+        except Exception as e: log('HUG 글 fail', aid, repr(e))
+        out.append(it); time.sleep(0.4)
+    pg_param = 'currentPage'; page = 1; total = 0; seen = set()
+    while page <= 80:   # 집 목록: 칸 이름으로 읽음(순서가 바뀌어도) · 쪽 넘김 이름은 화면의 쪽 링크에서 찾음
+        soup = _hug(HUG_LIST, **({pg_param: page} if page > 1 else {})); t = soup.select_one('table.d_list') or soup.find('table')
+        if page == 1:
+            tot = soup.select_one('.total'); total = int(re.sub(r'\D', '', tot.get_text()) or 0) if tot else 0; HUG_TOTAL[0] = total
+            m = re.search(r'[?&](\w*[pP]age\w*)=2\b', str(soup.select_one('.paging') or '')); pg_param = m.group(1) if m else pg_param
+        heads = [re.sub(r'\s+', '', th.get_text(' ', strip=True)) for th in t.select('thead th')] if t else []; n0 = len(seen)
+        for tr in (t.select('tbody tr') if t else []):
+            c = [' '.join(td.get_text(' ', strip=True).split()) for td in tr.find_all('td')]
+            if len(c) < 8 or len(c) > len(heads) + 1: continue
+            d = dict(zip(heads, c)); g = lambda k: next((v for h, v in d.items() if h.startswith(k)), ''); a = tr.find('a')
+            k = g('공고일자') + '|' + g('주소') + '|' + g('전용면적')
+            if k in seen: continue
+            seen.add(k)
+            if '서울' not in g('시도') and '서울' not in g('주소'): continue
+            num = lambda v: float(re.sub(r'[^\d.]', '', v) or 0)
+            u = (a.get('href') or '') if a else ''
+            houses.append({'date': g('공고일자').replace('.', '-'), 'apply': g('청약'), 'gu': g('시군구'), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': (HUG + u if u.startswith('/') else (HUG_LIST if not u.startswith('http') else u))})
+        if len(seen) == n0 or len(seen) >= total: break
+        page += 1; time.sleep(0.4)
+    HUG_TOTAL[1] = len(seen); log(f'HUG 든든전세 집: 전체 {total} · 읽음 {len(seen)} · 서울 {len(houses)}')
+    for day in sorted({h['date'] for h in houses if h['date']}):
+        hs = [h for h in houses if h['date'] == day]; _seen('hug', 'h' + re.sub(r'\D', '', day)); ds = [x.replace('.', '-') for x in re.findall(r'\d{4}[.\-]\d{1,2}[.\-]\d{1,2}', hs[0]['apply'])]
+        ds = [_iso(*x.split('-')) for x in ds]
+        out.append({'key': 'hug:h' + re.sub(r'\D', '', day), 'src': 'HUG 든든전세', 'cat': '든든전세', 'title': f'HUG 든든전세주택 입주자 모집공고({day}) — 서울 {len(hs)}호', 'posted': day, 'url': HUG_LIST, 'apply': (ds[0] + '~' + ds[-1]) if ds else '', 'kind': '공고', 'units': f'서울 {len(hs)}호'})
+    return out, houses
+
+AH = 'https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do'   # 청약홈 '오피스텔/도시형/(공공지원)민간임대' 분양정보
+def ah_notices(months=3, pages=3):
+    """청약홈: 서울의 민간임대(0203)·공공지원민간임대(0303) — 청년안심 밖의 서울 민간임대(2026년엔 8월 성동스페이스 1건)"""
+    out = []; t = datetime.date.today(); b = t - datetime.timedelta(days=30 * months); e = t + datetime.timedelta(days=31)
+    for sec in ('0303', '0203'):
+        for page in range(1, pages + 1):
+            r = S.post(AH, data={'beginPd': b.strftime('%Y%m'), 'endPd': e.strftime('%Y%m'), 'searchHouseSecd': sec, 'suplyAreaCode': '', 'houseNm': '', 'pageIndex': str(page)}, timeout=60, headers={'Referer': AH}); r.raise_for_status()
+            soup = BeautifulSoup(r.text, 'html.parser'); rows = [tr for tr in soup.select('table tbody tr') if tr.get('data-pbno')]
+            for tr in rows:
+                c = [' '.join(td.get_text(' ', strip=True).split()) for td in tr.find_all('td')]; no = tr.get('data-pbno')
+                if len(c) < 7 or '서울' not in c[0]: continue
+                _seen('ah', no); ds = re.findall(r'\d{4}-\d{2}-\d{2}', c[6])
+                out.append({'key': 'ah:' + no, 'src': '청약홈 ' + c[1], 'cat': c[1], 'title': c[2] + ' 입주자 모집(' + c[1] + ')', 'posted': c[5], 'url': AH, 'apply': (ds[0] + '~' + ds[-1]) if ds else '', 'kind': '공고', 'org': c[3]})
+            if len(rows) < 10: break
+            time.sleep(0.4)
+    log('청약홈 서울 민간임대:', len(out)); return out
+
+PORTAL = 'https://housing.seoul.go.kr/site/main/sh/publicLease/list'   # 서울주거포털 SH 공공임대 목록(서울시가 따로 정리 — 모집상태 '모집중')
+def portal_open(pages=2):
+    """서울주거포털이 '모집중'이라고 하는 SH 공고 — 우리 기록에 없으면 빠뜨린 것(check_gap.py 'miss')"""
+    out = []
+    for page in range(1, pages + 1):
+        r = S.get(PORTAL, params={'cp': page, 'supplyType': 'publicLease'}, timeout=60); r.raise_for_status()
+        for tr in BeautifulSoup(r.text, 'html.parser').select('table tbody tr'):
+            c = [' '.join(td.get_text(' ', strip=True).split()) for td in tr.find_all('td')]; a = tr.find('a', href=re.compile(r'seq=\d+'))
+            if len(c) < 6 or not a: continue
+            out.append({'seq': re.search(r'seq=(\d+)', a['href']).group(1), 'type': c[1], 'title': c[2], 'date': c[3], 'status': c[5]})
+        time.sleep(0.4)
+    if not out: raise RuntimeError('서울주거포털 목록 0건 — 화면 구조가 바뀌었는지 확인')
+    log('서울주거포털:', len(out), '모집중', sum(1 for x in out if x['status'] == '모집중')); return out
 
 # ---------------- SH 주택정보 (houseinfo) ----------------
 HI = 'https://www.i-sh.co.kr/houseinfo'

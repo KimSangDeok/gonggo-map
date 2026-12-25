@@ -4,17 +4,17 @@ data/notices.json(SH 게시판)·lh.json(LH 청약플러스 서울)·ya.json(서
 ① 웹 푸시(사이트에서 구독한 기기 data/push/*.json, 서명 키는 저장소 비밀값 PUSH_SEED 에서 유도) ② ntfy(NTFY_TOPIC — 비밀값, 있으면)
 ③ data/alerts.json 기록(Claude 앱 예약 작업이 읽음). 비밀값이 없으면 기록만 함.
 
-보내는 것
-- SH: 모집공고(제목에 모집·공급 공고) 중 행복주택·국민임대·통합공공임대·청년안심·매입임대·전세임대·장기전세(2026-12-25부터, 신혼용 장기전세2 빼고). 재개발·영구임대 빼고,
-      신혼·고령자 등 청년이 아닌 계층만 대상인 공고도 뺌(제목 기준)
-- LH 서울: 새 공고 전부(정정공고·영구임대·청년 아닌 계층 전용 제외) — 행복주택·국민임대·통합공공임대 + 2026-12-13부터 청년 매입임대·전세임대(sources.lh_keep).
-      마감일이 이미 지난 공고는 기록만 하고 안 보냄(받는 유형을 늘린 날 지난 공고가 한꺼번에 '새 공고'로 가지 않게)
-- 청년안심(민간): 지도와 같은 규칙(build_site.py yaSplit·fitArea·yaNoticesFor)으로 청년 자격 형이 전용 8평(26.45㎡) 이상이거나
-      26㎡대(경계)인 단지, 또는 단지 매칭이 안 돼 판정 못 한 공고. 원룸(8평 미만)뿐이면 기록만 하고 안 보냄.
-      청년안심 공공임대 공고는 SH 게시판에도 올라오므로 SH 쪽으로 보냄(중복 방지)
+보내는 것 — 집을 빌려주는 서울 모집공고 전부(2026-12-25 사용자 "21일에 나온걸 왜 안말하냐고": 52차 장기전세·장기안심·일반 매입임대를 유형째 빼고 말도 안 해서 놓침 → 유형으로 고르지 않음)
+빼는 것 — 아래뿐이고, 전부 이유(why·k)를 붙여 기록 → 공고 탭 맨 아래 '알리지 않은 공고'에 보이고, 매일 요약도 새로 뺀 것을 이유와 함께 말해야 함
+- target: 신청 대상이 아님(신혼·고령자·수급자·대학생·창업자… sources.drop_reason — 공고문 신청자격으로 확인한 유형만, 모르면 빼지 않음)
+- small : 청년안심 민간인데 청년 자격 형이 전부 전용 8평(26.45㎡) 미만(지도와 같은 규칙 — 사용자가 정한 8평 기준)
+- ask   : 규칙으로 분류가 안 되는 글(처음 보는 종류) — 버리지 않고 올림, Claude 가 읽고 모집이면 알림
+- late  : 접수가 끝난 뒤에 찾은 공고 · fix: 이미 알린 공고의 정정본 · dup: 같은 사회주택을 다시 올린 글(처음 것은 알림) · sh: 청년안심 공공은 SH 게시판 공고로 알림
 첫 실행(alerts.json 없음)은 지금 있는 공고를 '본 것'으로만 기록하고 보내지 않음.
 사용: python tools/notify_new.py [--dry-run] [--test]"""
 import json, os, re, sys, glob, base64, datetime, urllib.request, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sources import drop_reason
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def D(f): return os.path.join(ROOT, 'data', f)
@@ -137,12 +137,16 @@ def judge_sh(cat, title, posted):
     if cat == '매입임대':
         if '특화형' in title: return '순위 없음 — 운영기관이 자체 심사로 뽑음 · 은행 전세대출 되는지는 공고문 확인'
         if '청년' in title: return judge3(past_mi(), '', '수급자·차상위·한부모')
+        if '일반' in title: return '1순위(수급자 등)에서 다 차면 2순위(소득 50% 이하)는 안 받음(2026.11 LH 서울 공고) — 순위는 공고문 확인'
         return '대상 계층·순위는 공고문 확인'
     if cat == '행복주택':
         pri = '강서·동대문' if (posted or '9999') <= PRI_UNTIL else '강서'
         return f'우선 1순위 = {pri} 단지(공고일 기준) · 그 외 서울 단지 = 일반공급 추첨(배점 없음) — 어느 단지인지는 공고문 단지표'
     if cat == '장기전세': return '월세 없음 · 건설형 60㎡↓은 소득 70%↓ + 청약 24회↑ 1순위, 매입형 50㎡↓은 단지 구 거주 1순위 · 보증금 3억 이하 단지만 청년 버팀목 가능'
     if cat == '국민임대': return '39·49형 = 해당구·연접구 거주 1순위(소득 50%, 1인 70% 안에서) · 59형 = 청약 24회↑ 1순위지만 배점에 밀림'
+    if cat == '장기안심주택': return '집은 직접 구하고 SH가 보증금 일부를 무이자로 대 줌(2026 2차: 40%·최대 7,000만, 보증금 1.5억 이하 집은 50%·최대 6,000만 · 전용 85㎡·보증금 4.9억 이하 · 최장 10년) · 청년 특별공급 있음 · 2026 1차 특별공급은 적격자 전원 당첨'
+    if cat == '사회주택': return '민간이 운영, 서류·면접으로 뽑음 — 소득 기준·면적·월세·주차는 공고문 확인'
+    if cat == '든든전세': return '월세 없는 전세 — 자격·순위는 공고문 확인'
     return '이 유형은 지도 자료 없음 — 대상·순위는 공고문 확인'
 def judge_lh(it):
     rows = [r for c in (it.get('complexes') or []) for r in (c.get('rows') or [])]
@@ -151,45 +155,84 @@ def judge_lh(it):
         except ValueError: return 0
     ok = sorted({m2(r) for r in rows if m2(r) >= FLOOR})
     size = (f'8평↑ 형 {len(ok)}개(전용 {ok[0]:g}' + (f'~{ok[-1]:g}' if len(ok) > 1 else '') + f'㎡ = {ok[0] / 3.3058:.1f}' + (f'~{ok[-1] / 3.3058:.1f}' if len(ok) > 1 else '') + '평)') if ok else ('8평↑ 형 없음 → 내 조건 밖' if rows else '형별 표 없음')
+    if '일반' in (it.get('title') or '') and '매입' in (it.get('type') or ''): return size + ' · 1순위(수급자 등)에서 다 차면 2순위(소득 50% 이하)는 안 받음(2026.11 공고)'
     return size + ' · 순위는 LH 공고문 확인(LH 페이지에 순위 자료 없음)'
+def judge_hug(it, houses):   # HUG 든든전세(12차 공고문 1~5쪽): 무주택만 봄 · 무작위 추첨 · 1세대 1채 · 월세 없음 · 최장 8년
+    base = '월세 없는 전세(시세 90% 이하, 최장 8년) · 무주택이면 됨 — 소득·자산 안 봄 · 무작위 추첨 · 1세대 1채만 신청 · 서류 대상자가 서류를 안 내면 다음 회차 신청 못 함'
+    if it['key'].startswith('hug:h'):
+        hs = [h for h in houses if re.sub(r'\D', '', h.get('date') or '') == it['key'][5:]]; ok = [h for h in hs if (h.get('m2') or 0) >= FLOOR]
+        gu = {}
+        for h in ok: gu[h['gu']] = gu.get(h['gu'], 0) + 1
+        return f"서울 {len(hs)}호 중 8평↑ {len(ok)}호(" + ' · '.join(f'{g} {n}' for g, n in sorted(gu.items(), key=lambda x: -x[1])[:8]) + ') · ' + base
+    return (it.get('units') or '') + ' · 집 주소·크기·보증금은 접수 시작일에 공개 · ' + base
 YA_PRIV = '민간 특별공급 자격 됨(소득 120%·자산 2억 5,100만·차 4,542만 이하 — 본인 세대 기준) · 지난 경쟁률 자료 없음'
 
 # ---------- 대상 고르기 ----------
-SH_CATS = {'행복주택', '국민임대', '장기전세', '통합공공임대', '청년안심', '매입임대', '전세임대'}
-NOT_YOUTH = re.compile(r'신혼|신생아|다자녀|고령자|어르신|주거취약|노숙|쪽방|장애인|대학생|기숙사|희망하우징|영구임대')
-def youth_ok(title): return not (NOT_YOUTH.search(title or '') and '청년' not in (title or ''))
+TODAY = NOW.strftime('%Y-%m-%d')
 def step(it, name):
     for s in it.get('steps') or []:
         if s and s[0] == name: return s[1] + ('~' + s[2] if len(s) > 2 and s[2] else '')
     return ''
+def norm_title(t):   # 정정본·다시 올린 글 알아보기: 머리말·공고 날짜·빈칸을 뺀 제목(회차 숫자는 남김)
+    t = re.sub(r'\(\s*(?:20)?\d{2}\s*\.[^)]*\)', '', t or ''); t = re.sub(r'정정|수정|재공고|재게시|공고문|공고|모집', '', t)
+    return re.sub(r'[^0-9A-Za-z가-힣]', '', t)
+def md(d): return (d or '')[5:].replace('-', '.')
+def late(end): return ('late', f'접수가 끝난 뒤에 찾음(~{md(end)})') if end and end < TODAY else ('', '')
 
 def collect():
     out = []
     for it in (load(D('notices.json'), {}).get('items') or []):
-        if not it.get('seq') or it.get('kind') != '공고' or it.get('cat') not in SH_CATS: continue
+        if not it.get('seq') or it.get('kind') not in ('공고', '모름'): continue
         title = it.get('title') or ''
-        if not title or not youth_ok(title) or re.search(r'장기전세주택\s*2|미리내집', title): continue   # 장기전세2(미리내집)는 신혼부부 대상
-        ap = step(it, '접수')
-        posted = it.get('date') or step(it, '공고')
-        out.append({'key': 'sh:' + str(it['seq']), 'src': 'SH ' + it.get('cat', ''), 'title': title, 'url': it.get('url'),
-                    'posted': posted, 'apply': ap, 'fit': '', 'why': '', 'send': not re.search(r'정정', title), 'prio': 4, 'judge': judge_sh(it.get('cat'), title, posted)})
-    for it in (load(D('lh.json'), {}).get('items') or []):
+        if not title: continue
+        if it['kind'] == '모름':   # 처음 보는 종류의 글 — 버리지 않고 올려 Claude 가 읽고 판단
+            out.append({'key': 'sh:' + str(it['seq']), 'src': 'SH 분류 안 됨', 'title': title, 'url': it.get('url'), 'cat': '기타', 'posted': it.get('date') or '', 'apply': '', 'fit': '', 'k': 'ask', 'why': '처음 보는 종류의 글 — 읽고 판단해야 함', 'send': False, 'prio': 3, 'judge': ''}); continue
+        ap = step(it, '접수'); posted = it.get('date') or step(it, '공고'); cat = it.get('cat') or '기타'
+        why = it.get('drop') or drop_reason(title); k = 'target' if why else ''
+        if not why: k, why = late(ap.split('~')[-1][:10])
+        out.append({'key': 'sh:' + str(it['seq']), 'src': 'SH ' + cat, 'title': title, 'url': it.get('url'), 'cat': cat,
+                    'posted': posted, 'apply': ap, 'fit': '', 'k': k, 'why': why, 'send': not why, 'prio': 4, 'judge': '' if why else judge_sh(cat, title, posted)})
+    lh = load(D('lh.json'), {})
+    for it in (lh.get('items') or []) + (lh.get('dropped') or []):
         title = it.get('title') or ''
         if not it.get('panId'): continue
-        send = not re.search(r'정정', title) and youth_ok(title) and (it.get('type') or '') != '영구임대' and not ((it.get('deadline') or '') and it['deadline'] < NOW.strftime('%Y-%m-%d'))
-        out.append({'key': 'lh:' + str(it['panId']), 'src': 'LH 서울 ' + (it.get('type') or ''), 'title': title, 'url': it.get('url') or 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026',
-                    'posted': it.get('posted') or '', 'apply': ('~' + it['deadline']) if it.get('deadline') else '', 'fit': '', 'why': '', 'send': send, 'prio': 4, 'judge': judge_lh(it)})
+        why = it.get('drop') or ''; k = 'target' if why else ''
+        if not why: k, why = late(it.get('deadline') or '')
+        out.append({'key': 'lh:' + str(it['panId']), 'src': 'LH 서울 ' + (it.get('type') or ''), 'title': title, 'url': it.get('url') or 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026', 'cat': it.get('type') or '',
+                    'posted': it.get('posted') or '', 'apply': ('~' + it['deadline']) if it.get('deadline') else '', 'fit': '', 'k': k, 'why': why, 'send': not why, 'prio': 4, 'judge': '' if why else judge_lh(it)})
+    etc = load(D('etc.json'), {})   # HUG 든든전세 · 청약홈 서울 민간임대(2026-12-25)
+    for it in etc.get('items') or []:
+        title = it.get('title') or ''
+        if not it.get('key') or not title: continue
+        why = drop_reason(title); k = 'target' if why else ''
+        if not why: k, why = late((it.get('apply') or '').split('~')[-1][:10])
+        if not why and it.get('kind') == '예고' and any(o.get('kind') == '공고' and (o.get('apply') or 'x')[:10] == (it.get('apply') or '')[:10] for o in etc['items'] if o['key'].startswith('hug:h')): continue   # 모집이 시작돼 집 목록이 뜨면 사전안내 글은 새로 알리지 않음(같은 회차)
+        out.append({'key': it['key'], 'src': it.get('src') or '', 'title': title, 'url': it.get('url'), 'cat': it.get('cat') or '', 'posted': it.get('posted') or '', 'apply': it.get('apply') or '', 'fit': '',
+                    'k': k, 'why': why, 'send': not why, 'prio': 4, 'judge': '' if why else (judge_hug(it, etc.get('hug_houses') or []) if it['key'].startswith('hug:') else '서울 민간임대(청약홈) — 자격·금액은 사업자 공고문 확인')})
     ya = apply_ya_fix(load(D('ya.json'), {}))   # 형 이름 ≠ 전용면적인 단지는 평면도의 전용면적으로
     comps = ya.get('complexes') or []
     for n in ya.get('notices') or []:
         if not n.get('id'): continue
         if n.get('kind') == '공공임대':
-            fit, why, send = '', 'SH 게시판 공고로 따로 알림', False
+            fit, why, send, k = '', 'SH 게시판 공고로 따로 알림', False, 'sh'
         else:
-            fit, why = ya_fit(n, comps); send = fit != '원룸뿐'
+            fit, why = ya_fit(n, comps); send = fit != '원룸뿐'; k = '' if send else 'small'
         out.append({'key': 'ya:' + str(n['id']), 'src': '청년안심 ' + (n.get('kind') or ''), 'title': n.get('title') or '', 'url': n.get('url'),
-                    'posted': n.get('posted') or '', 'apply': n.get('apply') or '', 'fit': fit, 'why': why, 'send': send, 'prio': 3, 'judge': YA_PRIV if n.get('kind') != '공공임대' else ''})
+                    'posted': n.get('posted') or '', 'apply': n.get('apply') or '', 'fit': fit, 'k': k, 'why': why, 'send': send, 'prio': 3, 'judge': YA_PRIV if n.get('kind') != '공공임대' else ''})
     return out
+
+def mark_repeat(new, log_):
+    """이미 알린 공고의 정정본(fix)·같은 사회주택을 다시 올린 글(dup)은 다시 알리지 않되 이유를 남김. 처음 공고를 알린 적이 없으면 그대로 알림"""
+    past = [e for e in log_ if e.get('key') and e.get('send') and e.get('title')]
+    for it in sorted(new, key=lambda x: x.get('posted') or ''):
+        if not it['send']: continue
+        fix = bool(re.search(r'정정|\(수정\)|\[수정\]', it['title'])); soc = it.get('cat') == '사회주택'
+        if fix or soc:
+            days, nt, sp = (120 if fix else 60), norm_title(it['title']), it['key'].split(':')[0]
+            cut = (NOW - datetime.timedelta(days=days)).strftime('%Y-%m-%d')
+            old = next((e for e in past if e['key'] != it['key'] and e['key'].split(':')[0] == sp and (e.get('at') or '') >= cut and norm_title(e['title']) == nt), None)
+            if old: it['send'] = False; it['k'] = 'fix' if fix else 'dup'; it['judge'] = ''; it['why'] = (f"정정 공고 — 처음 공고는 {md((old.get('at') or '')[:10])}에 알림(바뀐 곳은 공고문 확인)" if fix else f"같은 집을 다시 올린 글 — {md((old.get('at') or '')[:10])}에 알림")
+        if it['send']: past.append(dict(it, at=TODAY))
 
 def ntfy(title, msg, url, prio=3, tags=('house',)):
     body = {'topic': TOPIC, 'title': title[:120], 'message': msg[:1000], 'priority': prio, 'tags': list(tags),   # ntfy 메시지 한도 4,096바이트(한글 3바이트) 안으로
@@ -318,6 +361,7 @@ def main():
     else:
         seen = st.setdefault('seen', {})
         new = [it for it in items if it['key'] not in seen]
+        mark_repeat(new, st.get('log') or [])
         for it in new: seen[it['key']] = today
     sent = 0
     for it in new:
@@ -331,7 +375,7 @@ def main():
             if errs: it['err'] = ' / '.join(errs)[:240]
             if PUSH_RES: it['push_res'] = ' '.join(PUSH_RES)[:240]; print('  push', it['key'], PUSH_RES); PUSH_RES.clear()
             if done: sent += 1
-        rec = {k: it.get(k) for k in ('at', 'key', 'src', 'title', 'url', 'posted', 'apply', 'fit', 'why', 'judge', 'send', 'pushed', 'err', 'push_res') if it.get(k) not in (None, '')}
+        rec = {k: it.get(k) for k in ('at', 'key', 'src', 'title', 'url', 'posted', 'apply', 'fit', 'k', 'why', 'judge', 'send', 'pushed', 'err', 'push_res') if it.get(k) not in (None, '')}
         st['log'].append(rec); it['_rec'] = rec
     # 보낸 새 공고를 Claude 요약으로 바로 넘김(한 번에 묶어 1세션) — 저녁 정기 요약은 claude='fired' 인 것은 다시 안 함
     fired = [it for it in new if it['send']][:8]
@@ -351,7 +395,9 @@ def main():
     st['seen'] = {k: v for k, v in st['seen'].items() if k in keys or v >= cut}
     st['log'] = st['log'][-300:]
     st['updated'] = NOW.strftime('%Y-%m-%d %H:%M KST')
-    st['about'] = '새 모집공고 알림 기록(tools/notify_new.py). send=알림 대상 여부(2026-11-05부터 바로 알림은 끔 — Claude 17:30 정리 대상), pushed=보낸 경로(ntfy·webpush×기기 수). 청년안심은 fit(8평 이상·경계·원룸뿐·판정 불가)으로 거름'
+    st['about'] = ('새 모집공고 기록(tools/notify_new.py) — 집을 빌려주는 서울 모집공고 전부. send=true: 매일 17:30 Claude 가 공고문을 확인해 정리·알림(2026-11-05부터 바로 알림은 끔). '
+                   'send=false: 뺀 공고, 까닭은 why, 종류는 k(target 신청 대상 아님 · small 8평 미만뿐 · late 접수 끝난 뒤 찾음 · fix 정정본 · dup 다시 올린 글 · sh SH 쪽으로 알림 · ask 처음 보는 종류의 글 → 글을 읽고 모집공고면 알릴 것). '
+                   '[매일 요약 규칙] 새로 생긴 send=false 도 "뺀 공고 n건: 제목(이유)"로 반드시 말하고, 하나라도 있으면 "새 공고 없음"이라고만 쓰지 말 것 — 2026-12-25 사용자 "21일에 나온걸 왜 안말하냐고". 유형째 빼는 규칙을 새로 만들지 말 것')
     if not DRY: json.dump(st, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('items', len(items), 'new', len(new), 'to-send', sum(1 for it in new if it['send']), 'pushed', sent, 'subs', len(push_subs()), '(dry-run)' if DRY else '')
     for it in new: print(' ', 'SEND' if it['send'] else 'skip', it['key'], it['src'], '|', it['title'][:60], '|', it['fit'], it['why'][:60])

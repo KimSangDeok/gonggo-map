@@ -4,6 +4,11 @@
   map  = 접수가 안 끝난 SH 행복주택·국민임대 회차인데 지도 단지표(update_notices.KNOWN)에 없음
   plan = 단지 평면도가 흑백 CAD 도면인데 쉬운 평면도(PLAN_EASY)가 없음(색 있는 평면도는 그대로 읽히므로 뺌). 눈으로 보고 괜찮으면 PLAN_OK 에 넣음
   room = 접수 안 끝난 행복주택 단지인데 방 구조(RM_PLAN)를 평면도로 안 봄(평면도가 있는 곳만)
+  2026-12-25 사용자 "앞으로 새로운 유형들 생기면 어쩔래? 또 놓치고 배쨀거야?" →
+  miss = 서울주거포털(서울시가 따로 정리한 목록)이 '모집중'이라는 SH 공고가 우리 기록(data/alerts.json — 알림 또는 이유와 함께 뺀 것)에 없음
+  note = 알림 대상으로 잡았는데 하루 넘게 공고문 확인(data/claude_notes.json)을 안 씀 → 형님한테 말이 안 간 공고
+  ask  = 규칙으로 분류가 안 된 글(처음 보는 종류)을 아직 안 읽음 — 읽고 모집이 아니면 data/claude_notes.json 'read' 목록에 key 를 넣음
+  src  = 공고를 가져오는 곳(SH·LH·청년안심·HUG·청약홈·서울주거포털)을 하루 넘게 못 읽음
 사용: python tools/check_gap.py   (공고 단지를 넣은 뒤 · 매일 공고 확인 뒤 · update-notices 워크플로)"""
 import datetime, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,11 +30,34 @@ def gray(path):   # 색 있는 점의 비율이 0.5% 미만이면 흑백 도면
     return sum(1 for _, s, v in im.getdata() if s > 40 and v > 60) / 40000 < 0.005
 
 
+def notices(out, now):
+    today = now.date().isoformat(); al = load('data/alerts.json'); log = [e for e in al.get('log') or [] if e.get('key')]; keys = {e['key'] for e in log} | set(al.get('seen') or {})
+    cn = load('data/claude_notes.json'); notes = cn.get('items') or {}; read = set(cn.get('read') or [])
+    try: etc = load('data/etc.json')
+    except Exception: etc = {}
+    for x in etc.get('portal') or []:
+        if x.get('status') == '모집중' and 'sh:' + str(x.get('seq')) not in keys: out.append({'k': 'miss', 'what': x.get('title') or '', 'why': 'sh:' + str(x.get('seq')) + ' 서울주거포털엔 모집중인데 우리 기록에 없음(' + (x.get('date') or '') + ')'})
+    at = lambda e: datetime.datetime.strptime((e.get('at') or '2000-01-01 00:00')[:16], '%Y-%m-%d %H:%M')
+    for e in log:
+        try: age = (now - at(e)).total_seconds() / 3600
+        except ValueError: continue
+        if not 26 < age < 24 * 30: continue
+        end = (e.get('apply') or '').split('~')[-1][:10]
+        if e.get('send') and e['key'] not in notes and (not end or end >= today): out.append({'k': 'note', 'what': e.get('title') or '', 'why': e['key'] + ' 알림 대상인데 공고문 확인을 안 씀(접수 ~' + (end or '?') + ')'})
+        if e.get('k') == 'ask' and e['key'] not in notes and e['key'] not in read: out.append({'k': 'ask', 'what': e.get('title') or '', 'why': e['key'] + ' 처음 보는 종류의 글 — 아직 안 읽음'})
+    name = {'sh': 'SH 게시판', 'lh': 'LH 청약플러스', 'ya': '서울시 청년안심 게시판', 'hug': 'HUG 든든전세', 'ah': '청약홈 민간임대', 'portal': '서울주거포털'}
+    for k, n in name.items():
+        t = (etc.get('ok') or {}).get(k)
+        if etc and (not t or (now - datetime.datetime.strptime(t[:16], '%Y-%m-%d %H:%M')).total_seconds() > 86400): out.append({'k': 'src', 'what': n, 'why': '하루 넘게 못 읽음 — 마지막 ' + (t or '없음')})
+    if etc.get('hug_total') and etc.get('hug_read') is not None and etc['hug_read'] < etc['hug_total']: out.append({'k': 'src', 'what': 'HUG 든든전세 집 목록', 'why': f"{etc['hug_total']}채 중 {etc['hug_read']}채만 읽음 — 쪽 넘김 확인"})
+
+
 def main():
     html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     known = json.loads(re.search(r'KNOWN = (\{.*?\})', open(os.path.join(ROOT, 'tools/update_notices.py'), encoding='utf-8').read()).group(1).replace("'", '"'))
     out, seen = [], set()
+    notices(out, (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).replace(tzinfo=None))
     for e in load('data/alerts.json')['log']:
         k = e.get('key') or ''
         if k in seen or not k.startswith('sh:') or k[3:] in known: continue

@@ -134,9 +134,22 @@ def lh_page(url):          # LH 청약플러스 공고 상세 — '공고문' �
             files.append((name, (lambda u=u, x=is_list_xls(name): (get_raw if x else get_pdf)(u, {'Referer': url}))))
     return body, files
 
+def hug_page(url):         # HUG 든든전세 공지 글 — 첨부는 /khugcms/board/skin_jeonse/download.jsp
+    r = S.get(url, timeout=60, headers={'Referer': 'https://www.khug.or.kr/jeonse/index.jsp'}); r.raise_for_status()
+    soup = BeautifulSoup(r.content.decode('cp949', 'ignore'), 'html.parser')
+    for s in soup(['script', 'style']): s.decompose()
+    t = soup.get_text('\n', strip=True); i = t.find('든든전세주택 제'); j = t.find('이전글', i if i > 0 else 0)
+    files = []
+    for a in soup.select('a[href*="download.jsp"]'):
+        name = a.get_text(' ', strip=True); u = a.get('href') or ''
+        if name and not any(name == f[0] for f in files): files.append((name, (lambda u='https://www.khug.or.kr' + u if u.startswith('/') else u: get_pdf(u, {'Referer': url}))))
+    return t[i if i > 0 else 0: j if j > 0 else len(t)], files
+
 def fetch(e):
     key = e['key']; src, _, num = key.partition(':'); url = e.get('url') or ''
     if src == 'ya': body, files = ya_page(url)
+    elif src == 'hug': body, files = hug_page(url)
+    elif src == 'ah': body, files = f"{e.get('title') or ''}\n(청약홈 목록에서 잡은 공고 — 공고문은 청약홈 상세·사업자 홈페이지에 있음)", []
     elif src == 'sh': body, files = sh_page(num, url)
     elif src == 'lh': body, files = lh_page(url)
     else: raise RuntimeError('모르는 출처 ' + src)
@@ -181,7 +194,7 @@ def main():
         if not e.get('key') or not e.get('url'): continue
         if keys:
             if e['key'] in keys: want[e['key']] = e
-        elif e.get('send') and (e.get('at') or '') >= cut: want[e['key']] = e
+        elif (e.get('send') or e.get('k') in ('ask', 'fix')) and (e.get('at') or '') >= cut: want[e['key']] = e   # ask = 처음 보는 종류의 글, fix = 정정본 — Claude 가 읽어야 하므로 사본을 받음
     if any(k not in want for k in keys):   # 직접 지정한 key 는 알림 대상이 아니어도(장기전세 등) 게시판 목록에서 찾아 받음
         for x in (load(os.path.join(ROOT, 'data', 'notices.json'), {}) or {}).get('items') or []:
             k = 'sh:' + str(x.get('seq') or '')
