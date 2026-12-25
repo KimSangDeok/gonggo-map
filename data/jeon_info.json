@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 22:22 KST",
+ "updated": "2026-12-25 22:32 KST",
  "source": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
  "items": {
   "22342": {
@@ -132,10 +132,7 @@
      "imgs": [
       "/upload//lease/20211229181217209_2_48.png"
      ],
-     "files": [
-      "data/jeon/30144_4833.jpg"
-     ],
-     "w": 611
+     "files": []
     }
    ]
   },
