@@ -3,7 +3,7 @@
 2026-12-15 사용자 "그냥 크롤링해서 사진이나 주차 등등 프로그램 못만들어?" — 그때까지 주차·건물 종류는 2026-11-02에 Claude 가
 서울시 부동산정보조회(kras.seoul.go.kr)에서 손으로 찾은 값뿐이라, 새로 올라온 LH 매입 집(193호)은 주차가 전부 '모름'이었음.
 흐름: 주소 → 주소정보누리집(juso.go.kr) 검색 = 법정동코드·지번 → PNU 19자리 → 서울시 부동산 통합열람 '건축물정보'(총괄표제부·표제부) → 숫자.
-- 대상: LH 매입 집(열린 회차, lhmi:주소) · 청년안심 단지(ya:코드) · LH 단지(lh:이름) · SH 매입 1차(mi:주소) — parking.json/bldtype.json 에 없는 것만
+- 대상: 전세형(jn:주소 — SH 장기전세·HUG 든든전세) · LH 매입 집(열린 회차, lhmi:주소) · 청년안심 단지(ya:코드) · LH 단지(lh:이름) · SH 매입 1차(mi:주소) — parking.json/bldtype.json 에 없는 것만
 - 사람이 손으로 넣은 값(auto 없음)과 손으로 '모름'이라 적은 것(why)은 그대로 둠 · 자동 값은 90일마다 다시 봄
 - 주차 0대(기재 누락일 수 있음)·세대 0 은 per 없이(모름) 두고 why 에 적음(손으로 할 때와 같은 규칙)
 - 키(API 인증키) 없이 두 사이트의 공개 화면이 쓰는 요청만, 한 건마다 쉼 · 개인정보 없음.
@@ -256,6 +256,13 @@ def targets():
     m = re.search(r"var PLACES = (\[.*?\]);\n", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S)
     for p in (json.loads(m.group(1)) if m else []):
         if p.get('kind') == '행복주택' and re.search(r'\d', p.get('addr') or ''): T.setdefault('sh:' + p['name'], {'addr': p['addr'], 'name': p['name']})
+    # 월세 없는 전세(2026-12-25): SH 장기전세 단지(data/jeon.json) · HUG 든든전세 모집 중인 서울 집의 건물(data/etc.json) — 8평↑·3억 이하 집이 있는 곳만
+    for f, get in (('jeon.json', lambda j: [(x.get('addr'), x.get('name'), x.get('pk')) for x in j.get('items') or []]),
+                   ('etc.json', lambda j: [(h.get('base'), h.get('bname'), '') for h in j.get('hug_houses') or [] if (h.get('m2') or 0) >= 26.45 and 0 < (h.get('dep') or 0) <= 300_000_000])):
+        try: rows = get(json.load(open(os.path.join(DATA, f), encoding='utf-8')))
+        except Exception: rows = []
+        for a, n, pk in rows:
+            if a and not pk: T.setdefault('jn:' + a, {'addr': a, 'name': n or ''})
     mi = json.load(open(os.path.join(DATA, 'mi_notice.json'), encoding='utf-8'))
     for g in mi.get('groups') or []:
         if g.get('addr'): T.setdefault('mi:' + g['addr'], {'addr': g['addr'], 'name': g.get('name') or ''})

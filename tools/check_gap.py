@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """빠뜨린 것 검사 — 2026-12-23 사용자 "재발 안하게 해라"(3차 행복주택 단지가 지도에 없었고, 해링턴 CAD 도면을 쉬운 평면도로 안 그렸음).
 결과: data/gaps.json {items: [{k 종류, what, why}]} + 화면 출력. 남은 것이 있으면 종료 코드 1.
-  map  = 접수가 안 끝난 SH 행복주택·국민임대 회차인데 지도 단지표(update_notices.KNOWN)에 없음
+  map  = 접수가 안 끝난 SH 모집공고(알림 대상)인데 단지가 지도에 없음 — 행복주택·국민임대는 단지표(update_notices.KNOWN) · 장기전세는 data/jeon.json ·
+         매입임대는 mi_notice/mi_special.json 에 있어야 함. 그 밖의 처음 보는 종류도 걸림(특화형 매입임대는 집이 몇 채뿐이라 공고문 확인 글로 대신)
   plan = 단지 평면도가 흑백 CAD 도면인데 쉬운 평면도(PLAN_EASY)가 없음(색 있는 평면도는 그대로 읽히므로 뺌). 눈으로 보고 괜찮으면 PLAN_OK 에 넣음
   room = 접수 안 끝난 행복주택 단지인데 방 구조(RM_PLAN)를 평면도로 안 봄(평면도가 있는 곳만)
   2026-12-25 사용자 "앞으로 새로운 유형들 생기면 어쩔래? 또 놓치고 배쨀거야?" →
@@ -56,12 +57,17 @@ def main():
     html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     known = json.loads(re.search(r'KNOWN = (\{.*?\})', open(os.path.join(ROOT, 'tools/update_notices.py'), encoding='utf-8').read()).group(1).replace("'", '"'))
+    onmap = {'sh:' + k for k in known}   # 단지가 지도에 있는 공고
+    for f, get in (('data/jeon.json', lambda j: [x.get('key') for x in j['items']]), ('data/mi_special.json', lambda j: ['sh:' + str(x.get('seq')) for x in j['notices']]),
+                   ('data/mi_notice.json', lambda j: ['sh:' + x for x in re.findall(r'seq=(\d+)$', j.get('notice_url') or '')])):
+        try: onmap |= set(get(load(f)))
+        except Exception as ex: print('못 읽음', f, ex)
     out, seen = [], set()
     notices(out, (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).replace(tzinfo=None))
     for e in load('data/alerts.json')['log']:
         k = e.get('key') or ''
-        if k in seen or not k.startswith('sh:') or k[3:] in known: continue
-        if not e.get('send') or not re.search('행복주택|국민임대', e.get('title') or '') or not re.search('입주자 ?모집', e['title']): continue
+        if k in seen or not k.startswith('sh:') or k in onmap: continue
+        if not e.get('send') or '모집' not in (e.get('title') or '') or '특화형' in e['title']: continue
         end = (e.get('apply') or '').split('~')[-1][:10]
         if end and end >= today: seen.add(k); out.append({'k': 'map', 'what': e['title'], 'why': k + ' 단지가 지도에 없음 (접수 ~' + end + ')'})
     places, easy, fact = var(html, 'PLACES'), var(html, 'PLAN_EASY'), load('data/fact.json')

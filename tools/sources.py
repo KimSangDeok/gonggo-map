@@ -455,6 +455,15 @@ def hug_range(text, posted):
         if yy: y = int(yy) if len(yy) == 4 else 2000 + int(yy)
         out.append(_iso(y, mm, dd))
     return '~'.join(out)
+def hug_addr(a):
+    """'서울특별시 광진구 구의동 236-25외 1필지 솔렌시아2 제2층 제205호' → ('서울특별시 광진구 구의동 236-25', '솔렌시아2', '2층 205호')"""
+    a = re.sub(r'\s+', ' ', a or '').strip(); a = re.sub(r'^서울(?:특별시|시)?(?=\s)', '서울특별시', a)
+    m = re.match(r'(서울특별시 \S+구 \S+\s*(?:산\s*)?\d+(?:-\d+)?)(?:번지)?\s*(?:외\s*\d+\s*필지)?\s*,?\s*(.*)$', a)
+    if not m: return a, '', ''
+    rest = re.sub(r'^\([^)]*\)\s*', '', m.group(2)); h = re.search(r'(?:제?\s*([0-9A-Za-z가-힣]+)\s*동\s*)?제?\s*(지하)?\s*(\d+)\s*층\s*,?\s*제?\s*([0-9A-Za-z가-힣-]+)\s*호', rest) or re.search(r'()()()제?\s*([0-9A-Za-z-]+)\s*호', rest)
+    if not h: return m.group(1), rest.strip(' ,'), ''
+    d, b, f, n = h.groups(); d = re.sub(r'^제', '', d or '')
+    return m.group(1), rest[:h.start()].strip(' ,'), ' '.join(x for x in ((d + '동') if d else '', (b or '') + f + '층' if f else '', n + '호') if x)
 def hug_notices():
     """HUG 든든전세주택: 공지사항의 모집 글(사전안내 포함) + 모집 중이면 서울 집 목록 → (공고 목록, 서울 집 목록)"""
     out, houses = [], []
@@ -492,7 +501,8 @@ def hug_notices():
             if '서울' not in g('시도') and '서울' not in g('주소'): continue
             num = lambda v: float(re.sub(r'[^\d.]', '', v) or 0)
             u = (a.get('href') or '') if a else ''
-            houses.append({'date': g('공고일자').replace('.', '-'), 'apply': g('청약'), 'gu': g('시군구'), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': (HUG + u if u.startswith('/') else (HUG_LIST if not u.startswith('http') else u))})
+            base, bname, ho = hug_addr(g('주소') if '서울' in g('주소') else g('시도') + ' ' + g('시군구') + ' ' + g('주소'))
+            houses.append({'base': base, 'bname': bname, 'ho': ho, 'date': g('공고일자').replace('.', '-'), 'apply': g('청약'), 'gu': g('시군구'), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': (HUG + u if u.startswith('/') else (HUG_LIST if not u.startswith('http') else u))})
         if len(seen) == n0 or len(seen) >= total: break
         page += 1; time.sleep(0.4)
     HUG_TOTAL[1] = len(seen); log(f'HUG 든든전세 집: 전체 {total} · 읽음 {len(seen)} · 서울 {len(houses)}')

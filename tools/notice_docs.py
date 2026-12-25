@@ -174,6 +174,10 @@ def fetch(e):
                       ('받지 않은 첨부(이름만): ' + ' / '.join(other)) if other else '', ('받기 실패: ' + ' / '.join(errs)) if errs else ''])
     if key.startswith('sh:') and re.search('행복주택|국민임대', e.get('title') or '') and re.search('입주자 ?모집', e.get('title') or ''):   # 2026-12-23 3차 때 빠뜨림 → 공고문을 읽는 Claude 가 바로 보게
         head += '\n[할 일] 이 회차의 청년 8평↑ 단지를 지도 단지표(index.html PLACES·NOTICES, update_notices.py KNOWN)에 넣고 → update-facts·update-bld·update-pamphlets·update-thumbs 를 돌린 뒤 → python tools/check_gap.py 가 0건이 될 때까지(CAD 도면뿐이면 data/plan_easy.json 에 쉬운 평면도를 그림) — 사용자 2026-12-23 "재발 안하게 해라"'
+    elif key.startswith('sh:') and '장기전세' in (e.get('title') or '') and '모집' in e['title']:   # 2026-12-25 52차 때 지도에 없던 것
+        head += '\n[할 일] 전세금 3억 이하(청년 버팀목 대상) · 8평↑ 단지를 data/jeon.json 에 새 회차로 바꿔 넣고(칸은 지금 파일 그대로: 단지·주소·순위·형·전용·전세금·모집·쪽 + SH 직전 회차 커트라인 PDF + 전자팸플릿 평면도) → update-bld 로 주차·건물 → python tools/check_gap.py 0건까지. 내 배점과 지난 커트라인을 꼭 견줘 보고 말할 것(52차 때 안 보고 추천했다가 틀림)'
+    elif key.startswith('sh:') and '모집' in (e.get('title') or '') and '특화형' not in e['title']:
+        head += '\n[할 일] 지도에 자동으로 안 올라가는 종류 — 조건에 맞는 집이 있으면 단지를 지도에 넣고 python tools/check_gap.py 가 0건이 될 때까지. 안 맞으면 어느 칸이 왜 안 맞는지 공고문 확인 글에 적고 형님께 말할 것(말 없이 빼지 않음 — 사용자 2026-12-25)'
     txt = clean(head) + '\n(가구원수별 월평균소득 표의 금액은 ○,○○○,○○○ 로 가림 — 공고문 원문 참고)\n\n== 게시글 본문 ==\n' + clean(body)[:20000] + ('\n\n' + '\n\n'.join(parts) if parts else '\n\n(첨부 공고문 PDF 없음 — 본문만)')
     txt = mask_income(txt)
     if len(txt) > MAX_CHARS: txt = txt[:MAX_CHARS] + '\n\n(… 15만 자에서 자름)'
