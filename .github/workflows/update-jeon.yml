@@ -1,0 +1,29 @@
+name: update-jeon
+# SH 장기전세 단지의 형별 방 수·평면도(SH 주택정보) — tools/jeon_plan.py. data/jeon.json 이 새 회차로 바뀌면 저절로 돎
+on:
+  workflow_dispatch:
+  push:
+    paths: ['data/jeon.json', 'tools/jeon_plan.py', '.github/workflows/update-jeon.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests beautifulsoup4 pdfplumber pillow
+      - run: python tools/jeon_plan.py
+      - name: commit
+        run: |
+          git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
+          git add data/jeon_info.json data/jeon
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -m "data: 장기전세 평면도·방 수 $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
+          exit 1
