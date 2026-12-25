@@ -5,7 +5,7 @@ data/notices.json(SH 게시판)·lh.json(LH 청약플러스 서울)·ya.json(서
 ③ data/alerts.json 기록(Claude 앱 예약 작업이 읽음). 비밀값이 없으면 기록만 함.
 
 보내는 것
-- SH: 모집공고(제목에 모집·공급 공고) 중 행복주택·국민임대·통합공공임대·청년안심·매입임대·전세임대. 장기전세·재개발·영구임대 빼고,
+- SH: 모집공고(제목에 모집·공급 공고) 중 행복주택·국민임대·통합공공임대·청년안심·매입임대·전세임대·장기전세(2026-12-25부터, 신혼용 장기전세2 빼고). 재개발·영구임대 빼고,
       신혼·고령자 등 청년이 아닌 계층만 대상인 공고도 뺌(제목 기준)
 - LH 서울: 새 공고 전부(정정공고·영구임대·청년 아닌 계층 전용 제외) — 행복주택·국민임대·통합공공임대 + 2026-12-13부터 청년 매입임대·전세임대(sources.lh_keep).
       마감일이 이미 지난 공고는 기록만 하고 안 보냄(받는 유형을 늘린 날 지난 공고가 한꺼번에 '새 공고'로 가지 않게)
@@ -141,6 +141,7 @@ def judge_sh(cat, title, posted):
     if cat == '행복주택':
         pri = '강서·동대문' if (posted or '9999') <= PRI_UNTIL else '강서'
         return f'우선 1순위 = {pri} 단지(공고일 기준) · 그 외 서울 단지 = 일반공급 추첨(배점 없음) — 어느 단지인지는 공고문 단지표'
+    if cat == '장기전세': return '월세 없음 · 건설형 60㎡↓은 소득 70%↓ + 청약 24회↑ 1순위, 매입형 50㎡↓은 단지 구 거주 1순위 · 보증금 3억 이하 단지만 청년 버팀목 가능'
     if cat == '국민임대': return '39·49형 = 해당구·연접구 거주 1순위(소득 50%, 1인 70% 안에서) · 59형 = 청약 24회↑ 1순위지만 배점에 밀림'
     return '이 유형은 지도 자료 없음 — 대상·순위는 공고문 확인'
 def judge_lh(it):
@@ -154,7 +155,7 @@ def judge_lh(it):
 YA_PRIV = '민간 특별공급 자격 됨(소득 120%·자산 2억 5,100만·차 4,542만 이하 — 본인 세대 기준) · 지난 경쟁률 자료 없음'
 
 # ---------- 대상 고르기 ----------
-SH_CATS = {'행복주택', '국민임대', '통합공공임대', '청년안심', '매입임대', '전세임대'}
+SH_CATS = {'행복주택', '국민임대', '장기전세', '통합공공임대', '청년안심', '매입임대', '전세임대'}
 NOT_YOUTH = re.compile(r'신혼|신생아|다자녀|고령자|어르신|주거취약|노숙|쪽방|장애인|대학생|기숙사|희망하우징|영구임대')
 def youth_ok(title): return not (NOT_YOUTH.search(title or '') and '청년' not in (title or ''))
 def step(it, name):
@@ -167,7 +168,7 @@ def collect():
     for it in (load(D('notices.json'), {}).get('items') or []):
         if not it.get('seq') or it.get('kind') != '공고' or it.get('cat') not in SH_CATS: continue
         title = it.get('title') or ''
-        if not title or not youth_ok(title): continue
+        if not title or not youth_ok(title) or re.search(r'장기전세주택\s*2|미리내집', title): continue   # 장기전세2(미리내집)는 신혼부부 대상
         ap = step(it, '접수')
         posted = it.get('date') or step(it, '공고')
         out.append({'key': 'sh:' + str(it['seq']), 'src': 'SH ' + it.get('cat', ''), 'title': title, 'url': it.get('url'),
