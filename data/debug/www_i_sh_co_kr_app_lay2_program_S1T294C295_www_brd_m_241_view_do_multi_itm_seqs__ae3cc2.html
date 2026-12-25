@@ -1571,6 +1571,11 @@ $(document).ready(function(){
 
 
 
+
+
+<script type="text/javascript" src="/app/inno/common/innorix.config.js"></script>
+<script type="text/javascript" src="/app/js/sh/board-common.js"></script>
+<script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=514b939ad0481fef4897fd799b0b5c22&amp;libraries=services"></script>
 <!-- <script type="text/javascript" src="/app/js/sh/netfunnel.js" charset="UTF-8"></script> -->
 <script
     src="https://netf.i-sh.co.kr/content/netfunnel-statics/agents/client/javascript/netfunnel-javascript-agent.js"
@@ -1581,792 +1586,467 @@ $(document).ready(function(){
     data-nf-retry-count="0"
     data-nf-network-timeout="3000"
 ></script>
-<script type="text/javascript">
-//<![CDATA[
-	/**
-	 * 페이징
-	 */
-	function getPaging(pageNo, param) {
-		if (pageNo) {
-			$('#page').val(pageNo);
+	<script type="text/javascript">
+		//<![CDATA[
+//		document.title = "2026년 마곡 도전숙 예비1차 당첨자 발표" + " < " + vTitle;
+
+		function goList() {
+			var f = document.mainform;
+			f.submit();
 		}
-		var f = document.mainform;
-		f.submit();
-	}
-	
-	/** 상세 이동 */
-	function getDetailView(seq){
+
+		/**메뉴 만족도 Script **/
 		
-		/* NetFunnel_Action(
-			{action_id:'app'}, 
-			function(ev,ret){ 
-				var f = document.mainform;
-				f.seq.value = seq;
-				f.action = "view.do";
-				f.submit();
-				return false;
-			}
-		); */
-		
-		nfStart({
-			projectKey: "service_1",
-			segmentKey: "app"
-		}, function(response) {
-			// TODO: response에 따라 상황에 맞는 콜백 함수를 구현합니다.
-			if(response.status === "Success" || response.status === "Error" || response.status === "NetworkError") {
-				var f = document.mainform;
-				f.seq.value = seq;
-				f.action = "view.do";
-				f.submit();
-				return false;	
-			}
+
+		$(document).ready(function(){
+			
+			/*
+			* 이노릭스 시작
+			*/
+			
+			initParam = {"allowExt":["PDF","pdf","PPT","ppt","PPTX","pptx","DOC","doc","DOCX","docx","DWG","dwg","JPG","jpg","BMP","bmp","TIF","tif","TIFF","tiff","GIF","gif","TXT","txt","AVI","avi","ASF","asf","MPEG","mpeg","MOV","mov","WMV","wmv","MP4","mp4","SKM","skm","K3G","k3g","MP3","mp3","WAV","wav","ZIP","zip","AI","ai","M4A","m4a","HWPX","hwpx","ODT","odt","ODS","ods"],"fileSize":"5242880","fileCnt":"30","width":"710","height":"200","type":"I","downList":"","callBackFunction":"FSubmit()"};
+			initParam.downList = [{"brdId":"GS0401","seq":"312850","fileSeq":"1","fileSize":"49161","oriFileNm":"당첨자명부.pdf","fileTp":"A"},{"brdId":"GS0401","seq":"312850","fileSeq":"2","fileSize":"202141","oriFileNm":"마곡 도전숙(2026_05_04_)예비 1차 계약 안내문.pdf","fileTp":"A"}];
+			initInnorix();
+			
+			/*
+			* 이노릭스 끝
+			*/
 		});
-	}
-	
-	/** 검색 */
-	function goSearch(){
-		$("#page").val(1);
-		var f = document.mainform;
-		f.submit();
-	}
-//]]>
-</script>
-
-
-
-	
-
-	<form name="mainform" id="mainform" action="./list.do" method="post" onSubmit="$('#page').val(1); return true;">
-		<input type="hidden" name="page" id="page" value="1" />
-		<input type="hidden" name="seq" id="seq" value="" />
-		<input type="hidden" name="multi_itm_seq" value="0" />
-		<input type="hidden" name="multi_itm_seqsStr" value="" />
 		
+		function biznsImg(flag, fileNm){
+			var imgPath = "";
+			imgPath += '<div class="tabContent">';
+			imgPath += '		<div class="imgWrap">';
+			imgPath += "			<img src=\"/app/upload/biznsmng/thumbnail/" + fileNm + "\" alt=\"단지 관련 이미지\" onError=\"this.src='/app/images/www/common/img_noimg01.gif'\"/>";
+			imgPath += '		</div>';
+			imgPath += '</div>';
+			
+			$('.bizns_lnb ul li').removeClass('curr');
+			
+			$('#li_'+flag).addClass('curr');
+			
+			$('#imgLayer').html(imgPath);
+		}
+		
+		function goPage(gubun){
+			if(gubun == 'P'){
+				window.open("/app/lay2/program/S1T1645C348/www/brd/m_135/list.do?itm_seq_1=1", "_blank");
+			}else if(gubun == 'C'){
+				window.open("/app/lay2/S1T1642C1643/contents.do", "_blank");
+			}
+		}
+		
+		function showMap(addr){
+			if($('#biznsMap').css('display') == 'block'){
+				$('#biznsMap').css('display', 'none');
+				$('#biznsMap').html();
+			}else{
+				$('#biznsMap').css('display', 'block');
+				
+				var address = addr;
+				var map = createMap("biznsMap"); // 지도 생성
+			
+				buildMarker(map, address);
+			}
+		}
+		
+	 	/**
+	 	 * 지도를 생성한다.
+	 	 */
+	 	function createMap(elId) {
+	 		var map = new daum.maps.Map(document.getElementById(elId), { // 지도를 생성할 때 필요한 기본 옵션
+	 			center : new daum.maps.LatLng(37.6, 127), // 지도의 중심좌표
+	 			level : 6
+	 		// 지도의 레벨(확대, 축소 정도)
+	 		}); // 지도 생성 및 객체 리턴
+	 		map.addControl(new daum.maps.MapTypeControl(), daum.maps.ControlPosition.TOPRIGHT); // 일반 지도와 스카이뷰로 지도 타입을 전환할 수 있는 지도타입 컨트롤을 생성합니다.
+	 		map.addControl(new daum.maps.ZoomControl(), daum.maps.ControlPosition.RIGHT); // 지도 확대 축소를 제어할 수 있는  줌 컨트롤을 생성합니다.
 
- 			
-				<!-- 검색 영역 [2개=v2, 3개=없음, 4개=v8] -->
+	 		return map;
+	 	}
+
+	 	/**
+	 	 * 마커를 생성한다.
+	 	 */
+	 	function buildMarker(map, addr) {
+	 		var geocoder = new daum.maps.services.Geocoder(); // 주소-좌표 변환 객체를 생성합니다.
+	 		
+	 		geocoder.addressSearch(addr, function(result,status) { // 주소로 좌표를 검색합니다.
+				if (status === daum.maps.services.Status.OK) { // 정상적으로 검색이 완료됐으면
+					var coords = new daum.maps.LatLng(result[0].y, result[0].x);
 				
+					var toolTip = '<div class="blue_box j-tooltip" padding: 10px; width: 168px; text-align: center;">'
+				                + '<p class="mb10">'+addr+'</p>'
+				                + '</div>';
+
+					var customOverlay = new daum.maps.CustomOverlay({ // 커스텀 오버레이를 생성합니다.
+						content : toolTip,
+						map : map,
+						position : coords,
+						xAnchor : -0.1,
+						yAnchor : 1
+					});
+					customOverlay.setVisible(false);
+
+					daum.maps.event.addListener(new daum.maps.Marker({ // 결과값으로 받은 위치를 마커로 표시합니다.
+						clickable : true,// 마커를 클릭했을 때 지도의 클릭 이벤트가 발생하지 않도록 설정합니다.
+						map : map,
+						position : coords
+					}), 'click', function() { // 마커에 클릭이벤트를 등록합니다.
+						customOverlay.setVisible(!customOverlay.getVisible());
+					});
+					map.setCenter(coords);
+				}
+			});
+	 	}	
+		
+		/** 상세 이동 */
+		function getDetailView(seq){
+			var f = document.mainform;
+			f.seq.value = seq;
+			f.action = "view.do";
+			f.submit();
+		}
+		
+		/**
+		 * 진행중인 모집공고 클릭 후 단지목록 조회
+		 */
+		function selectHouseList(pageNum,recrnotiCd,ctgrCd,sortGubun,gubun, seq) {
+			
+			if(typeof pageNum == "undefined" || pageNum == null || pageNum == ""){
+				pageNum =1;
+			}
+			
+			if(typeof sortGubun == "undefined" || sortGubun == null || sortGubun == "" ){
+				sortGubun = "hoCntSort";
+			}
+			
+			//진행중인 모집공고에서 들어올 경우 주택 유형이 없음.
+			$("#ctgrCd").val("");
+			
+			//진행중인 모집공고 타이틀 보이기 설정
+			$("#sigEmdNm").show();
+			$("#viewGb").val(gubun);
+			//정렬 보이게 설정
+			$("#sortCategory").show();
+			
+			
+			//진행중인 공고 있을 경우 class 추가
+			$(".cont-item").removeClass("no-title");
+			
+			//진쟁중인 공고명 길이가 50자 이상일 경우 정렬 클래스 추가
+			if($(".notice-tit span").text().trim().length >= 50){
 				
+				$(".notice-tit").addClass("t50");
 				
-					
+			}
+			
+			//진쟁중인 공고명 길이가 80자 이상일 경우 정렬 클래스 추가
+			if($(".notice-tit span").text().trim().length >= 80){
+				
+				$(".notice-tit").addClass("t80");
+				
+			}
+			
+			//아파트 등 다가구 원룸 다보이도록 설정
+			$("#aptMainView").addClass("apt on");
+			$("#mtlMainView").addClass("mtl on");
+			$("#ormMainView").addClass("orm on");
+
+			
+			
+			var params = {
+				pageNum : pageNum,
+				recrnotiCd : recrnotiCd,
+				ctgrCd : ctgrCd,
+				sortGubun : sortGubun,
+				gubun : gubun, 
+				seq : seq
+			}
+			
+			postOpen("POST", "/houseinfo/main/selectFromMain.do", params, "_blank");
+			
+		}//function end
+		
+		//주택정보 홈페이지 새창열기
+		function postOpen(method, url, data, target) {
+			var domain = "";
+			let exp = /dev/;
+			var hostNm = window.location.hostname;
+			if (hostNm == "127.0.0.1") {
+				domain = "http://127.0.0.1";
+			} else if (exp.test(hostNm)){ // 개발서버
+				domain = window.location.protocol + "//dev.i-sh.co.kr";
+			} else {
+				domain = window.location.protocol + "//www.i-sh.co.kr";
+			}
+			
+			var form = document.createElement("form");
+			
+			form.action = domain + url;
+			form.method = method;
+			form.target = target || "_blank";
+			//form.target = target || "_self";
+			
+			if (data) {
+				for (var key in data) {
+					var input = document.createElement("textarea");
+					input.name = key;
+					input.value = typeof data[key] == "object" ? JSON.stringify(data[key]) : data[key];
+					form.appendChild(input);
+				}
+			}
+			form.style.display = "none";
+			document.body.appendChild(form);
+			form.submit();
+		}
+
+		//]]>
+	</script>
+	
+
+
+				<!-- 테이블 영역 -->
+				<div class="detailTable gs0401Table firgs0401Table">
+					<table>
+						<caption>2026년 마곡 도전숙 예비1차 당첨자 발표</caption>
+						<colgroup>
+							<col style="width:85px">
+							<col style="width:auto">
+						</colgroup>
+						<thead>
+							<tr>
+								<th scope="col" colspan="2">2026년 마곡 도전숙 예비1차 당첨자 발표</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td colspan="2">
+									<ul>
+									
+									
+										<!-- 등록일 -->
+										<li>
+											<strong>등록일 : </strong>
+											
+												
+													2026-11-06
+												
+												
+											
+										</li>
+										<!-- 조회수 -->
+										<li><strong>조회수 : </strong>6,542</li>
+
+									</ul>
+								</td>
+							</tr>
+					<!-- 첨부파일 Start -->
 					
 						
+							<tr>
+								<th scope="row">첨부</th>
+								<td>
+									<div id="fileControl" style="display: none"></div>
+									<!--
+									파일 확장자에 따른 아이콘입니다.
+									<a href="#" class="btnAttach v1">.pdf</a>
+									<a href="#" class="btnAttach v2">.hwp</a>
+									<a href="#" class="btnAttach v3">.xls</a>
+									<a href="#" class="btnAttach v4">.ppt</a>
+									<a href="#" class="btnAttach v5">.doc</a>
+									<a href="#" class="btnAttach v6">.txt</a>
+									<a href="#" class="btnAttach v7">.png</a>
+									<a href="#" class="btnAttach v8">.mp4</a>
+									<a href="#" class="btnAttach v9">.mp3</a>
+									<a href="#" class="btnAttach v10">.zip</a>
+									<a href="#" class="btnAttach v11">.etc</a>
+									-->
+									
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<a href="#" class="btnAttach v1" onclick="existFile('0'); return false;">
+										
+										당첨자명부.pdf
+									</a>
+									
+									
+										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=312850&amp;data_tp=A&amp;file_seq=1" class="btn btnWhite h32 icoView" target="_blank" title="당첨자명부.pdf 미리보기 새창열림"><span>미리보기</span></a>
+								
+								</td>
+							</tr>
+						
+					
+						
+							<tr>
+								<th scope="row">첨부</th>
+								<td>
+									<div id="fileControl" style="display: none"></div>
+									<!--
+									파일 확장자에 따른 아이콘입니다.
+									<a href="#" class="btnAttach v1">.pdf</a>
+									<a href="#" class="btnAttach v2">.hwp</a>
+									<a href="#" class="btnAttach v3">.xls</a>
+									<a href="#" class="btnAttach v4">.ppt</a>
+									<a href="#" class="btnAttach v5">.doc</a>
+									<a href="#" class="btnAttach v6">.txt</a>
+									<a href="#" class="btnAttach v7">.png</a>
+									<a href="#" class="btnAttach v8">.mp4</a>
+									<a href="#" class="btnAttach v9">.mp3</a>
+									<a href="#" class="btnAttach v10">.zip</a>
+									<a href="#" class="btnAttach v11">.etc</a>
+									-->
+									
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<a href="#" class="btnAttach v1" onclick="existFile('1'); return false;">
+										
+										마곡 도전숙(2026_05_04_)예비 1차 계약 안내문.pdf
+									</a>
+									
+									
+										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=312850&amp;data_tp=A&amp;file_seq=2" class="btn btnWhite h32 icoView" target="_blank" title="마곡 도전숙(2026_05_04_)예비 1차 계약 안내문.pdf 미리보기 새창열림"><span>미리보기</span></a>
+								
+								</td>
+							</tr>
+						
+					
+					<!-- 첨부파일 End -->
+
+
+
+							<tr>
+								<td colspan="2" class="cont">
+									
+										
+											<p>※ 당첨자 명단은 성명 별 가나다순으로 게시하였습니다.</p>
+<p>※ 당첨자 명단에는 개인정보 보호를 위하여 최소한의 정보만 기입되었으므로 신청자분들께서는 개별적으로 본인의 당첨여부를 확인해 주시기 바랍니다.&nbsp;</p>
+<p>※ 계약 절차 및 입주지정기간 등 자세한 계약 관련 사항은 [첨부2. 계약안내문]을 참고하시기 바랍니다.&nbsp;</p>
+<p><br/></p>
+<p>2026년 마곡 도전숙 입주자 모집공고(일자리연계형 지원주택, 2026.5.4) 예비1차 당첨자를 발표합니다.&nbsp;</p>
+<p><br/></p>
+<p>□ 계약기간&nbsp;</p>
+<p>-온라인 계약  &middot;기간 : 2026년 11월 18일(수) 10:00 ~ 11월 20일(금) 17:00&nbsp;</p>
+<p>&middot;온라인 계약은 업무시간 외에도 계약이 가능합니다.&nbsp;</p>
+<p><br/></p>
+<p>-방문 계약 &middot;기간 : 2026년 11월 20일(금) 10:00 ~ 17:00 (점심시간 12:00 ~13:00 제외)&nbsp;</p>
+<p>&middot;장소 : 3호선 대청역 서울주택도시개발공사 1층 공공주택공급부&nbsp;</p>
+<p><br/></p>
+<p>□ 계약안내&nbsp;</p>
+<p>-계약안내문 : 마곡 도전숙 [첨부2. 계약안내문]을 참고하시기 바랍니다.&nbsp;</p>
+<p>-계약금고지서 : 개별 문자 및 등기 발송 -계약 체결 이후 상호전환 시에는 [첨부2. 계약안내문] - [붙임2. 상호 전환 절차 안내] 파일을 참고하시기 바랍니다.&nbsp;</p>
+<p><br/></p>
+<p>□ 입주안내&nbsp;</p>
+<p>-계약 체결 이후 입주 절차는 강서주거안심종합센터에서 진행되오니 [첨부2. 계약안내문]을 확인하시어 문의하여 주시기 바랍니다.&nbsp;</p>
+<p><br/></p>
+<p>□ 유의 사항&nbsp;</p>
+<p>-임대보증금을 임대료로 전환할 시 주택임대차보호법 및 동법 시행령에 의거, 한국은행 기준 금리 변동에 따라 전환 이율이 변동될 수 있습니다.&nbsp;</p>
+<p>-공가현황 및 공급상황에 따라 일정이 변경될 수 있습니다.&nbsp;</p>
+<p>-당첨자라 하더라도 신청내용이 사실과 다른 것으로 밝혀질 경우 계약(당첨)이 취소될 수 있습니다.&nbsp;</p>
+<p>-고객의 혼선을 막기 위하여 본 게시물에 첨부된 당첨자 명단을 무단으로 수정하여 배포하는 것을 금지합니다. 서울주택도시개발공사의 동의 없이 배포할 경우 개인정보 유출 및 홈페이지 불법복제 등 관련 법령에 따라 민형사상의 책임을 질 수가 있습니다.&nbsp;</p>
+<p><br/></p>
+<p>2026.11.6.&nbsp;</p>
+<p><br/></p>
+<p>&nbsp;서울주택도시개발공사 공공주택공급부</p>
+										
+										
+									
+									
+								</td>
+							</tr>
+							
+						</tbody>
+					</table>
+				</div>
+				
 					
 				
-				<div class="searchArea v2">
-					<div class="inner">
-						<p>
-						<!-- 분류1  -->
-						 
-					<!-- 분류2  -->
-					
-							<select name="srchTp" id="s_keyword" title="검색목록선택">
-								<option value="0"  selected="selected">제목</option>
-								<option value="1" >내용</option>
-							</select>
-						</p>
-						<p>
-							<input type="text" value="도전숙" name="srchWord" id="srchWord" title="검색어 입력" placeholder="검색어 입력"/>
-							<a href="javascript:void(0);" class="btn btnGreen" onclick="goSearch();">검색</a>
-						</p>
-					</div>
+				<div class="detailTable"> 
+					<table>
+						<caption>다음, 이전글의 제목을 확인하고 이동할 수 있는 버튼이 있는 표</caption>
+						<colgroup>							
+							<col style="width:85px">
+							<col style="width:auto">							
+						</colgroup>
+						<tbody>
+							
+								
+								<tr class="tableNav">
+									<th><a href="#" class="btnPrev" onclick="javascript:getDetailView('312926');return false;" title="페이지 이동">이전글</a></th>
+									<td><a href="#" onclick="javascript:getDetailView('312926');return false;" title="페이지 이동">2026년 1차 청년안심주택(2026. 3. 31. 공고) 예비2차 당첨자 발표</a><span>2026-11-06</span></td>
+								</tr>
+								
+								
+							
+							
+								
+								<tr class="tableNav">
+									<th><a href="#" class="btnNext"  onclick="javascript:getDetailView('312849');return false;" title="페이지 이동">다음글</a></th>
+									<td><a href="#" onclick="javascript:getDetailView('312849');return false;" title="페이지 이동">2026년 창동 아우르네빌리지 예비3차 당첨자 발표</a><span>2026-11-06</span></td>
+								</tr>
+								
+								
+							
+						</tbody>
+					</table>
 				</div>
-				<!--// 검색 영역 -->
+				<div class="btnRight">
+					<a href="#" class="btn btnGreen" onclick="javascript:goList();return false;">목록</a>
+				</div>
+				<!--// 테이블 영역 -->
+				
+				
+
+	<form name="mainform" id="mainform" action="./list.do" method="post">
+		<input type="hidden" name="page" id="page" value="1" />
+		<input type="hidden" name="srchFr" id="srchFr" value="" />
+		<input type="hidden" name="srchTo" id="srchTo" value="" />
+		<input type="hidden" name="srchWord" id="srchWord" value="" />
+		<input type="hidden" name="srchTp" id="srchTp" value="" />
+		<input type="hidden" name="itm_seq_1" id="itm_seq_1" value="0" />
+		<input type="hidden" name="itm_seq_2" id="itm_seq_2" value="0" />
+		<input type="hidden" name="multi_itm_seq" id="multi_itm_seq" value="0" />
+		<input type="hidden" name="multi_itm_seqs" id="multi_itm_seqs" value="1,2,4,8,16,32,64,128,256" />
+		
+		<input type="hidden" name="seq" id="seq" value="" />
 	</form>
+	
+	
 
-				<!-- 테이블 탑 -->
-				<div class="topTxt">
-					<p>총 <strong class="cBrown bold">18</strong> 건 [1/2페이지]</p>
-				</div>
-				<!--// 테이블 탑 -->
-				
-					
-						<!-- 테이블 영역 -->
-						<div id="listTb" class="listTable colRm">
-							<table>
-								<caption>
-									
-									
-									
-									
-									공고 및 공지 목록
-								</caption>
-								
-								
-									
-								
-								 
-								 
-								 
-								 
-								 
-								 
-								
-								
-								
-									<!-- 번호 -->
-									
-								
-								
-								
-								
-								
-								
-								<!-- 제목 -->
-								
-								
-								
-								
-									<!-- 부서명 -->
-									
-								
-								
-								
-									<!-- 등록일  -->
-									
-								
-								
-									<!-- 조회수  -->
-									 <!-- 조회수는 글번호와 같이 빠진다  -->
-								
-								
-								
-								
-								
-								<!-- 반응형으로 삭제되는 컬럼 지정 -->
-								 
-									
-									
-									
-										
-										
-										
-										
-										
-											
-											<script>$(function(){ $("#listTb").addClass("col1  col4 col5   col3"); });</script>
-											
-											
-												
-												 
-													 
-														
-														<script>$(function(){ $("#listTb").removeClass("col4"); });</script>
-													
-													
-													
-												
-												
-											
-										
-									
-								
-								
-								<colgroup>
-									
-										<col style="width :10%" />
-									<!-- 번호 -->
-									
-									
-									
-									
-									
-									<col style="width: auto" />
-									<!-- 제목 -->
-									
-									
-										<col style="width :160px" />
-									<!-- 부서명 -->
-									
-									
-									
-										<col style="width :100px" />
-									<!-- 작성일 -->
-									
-									
-										<col style="width :80px" />
-									<!-- 조회수 -->
-									
-									
-									
-									
-								</colgroup>
-								<thead>
-									<tr>
-										
-											<th scope="col">번호</th>
-										<!-- 번호 -->
-										
-										
-										
-										
-										
-											<th scope="col">제목</th>
-										<!-- 제목 -->
-										
-										<!-- bckang 리스트에서 첨부파일 삭제 -->
-										
-										
-											<th scope="col">담당부서</th>
-										<!-- 부서명 -->
-										
-										
-										
-										
-											<th scope="col">등록일</th>
-										<!-- 작성일 -->
-										
-										
-											<th scope="col">조회수</th>
-										<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								</thead>
-								<tbody>
-								<!-- 공지여부 -->
-								
-								
-									<tr>
-										
-											<td>18</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('314237');return false;">
-											
-												
-											마곡 이음스테이(도전숙) 입주자 모집 공고 
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												공공주택공급부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2026-12-07
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">52524</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>17</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('312850');return false;">
-											
-												
-											2026년 마곡 도전숙 예비1차 당첨자 발표
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												공공주택공급부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2026-11-06
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">6541</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>16</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('312377');return false;">
-											
-												
-											마곡이음스테이(도전숙) 사용검사확인증 게시
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												강서주거안심종합센터
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2026-10-29
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">1216</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>15</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('312376');return false;">
-											
-												
-											마곡이음스테이(도전숙) 사용검사확인증 게시
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												강서주거안심종합센터
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2026-10-29
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">481</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>14</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('246759');return false;">
-											
-												
-											노원구 도전숙 입주자 추가 모집 공고
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												노원주거안심종합센터
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2022-03-17
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">18</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>13</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('242696');return false;">
-											
-												
-											도봉구 도전숙, 문화예술인마을5차 (수요자맞춤형 매입임대) 입주자 추가 모집공고 안내
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												맞춤주택부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2021-11-19
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">13344</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>12</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('241288');return false;">
-											
-												
-											노원구 도전숙 입주자 추가모집 안내
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												맞춤주택부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2021-10-19
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">10491</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>11</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('207473');return false;">
-											
-												
-											도봉구 청년도전숙 잔여세대 추가입주자 모집(2019.08.23.공고)
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												맞춤주택부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2019-09-09
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">12735</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>10</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('203949');return false;">
-											
-												
-											성북구 도전숙 10호점 및 잔여세대 모집(19.1.28.공고) 입주대상자 공고
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												맞춤주택부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2019-04-25
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">12233</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>9</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('189309');return false;">
-											
-												
-											성북구 정릉동 도전숙(1,5호점) 잔여세대 및 보문동 도전숙(6호) 당첨자 발표(2017.09.29 공고)
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												맞춤임대부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2017-11-30
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">8120</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-								
-								</tbody>
-							</table>
-						</div>
-						<!--// 테이블 영역 -->
-					
-					
-				
+				<!-- 박스 영역 -->
+				<ul class="personInfo">
+					<li><span>담당부서</span> : 공공주택공급부</li>
+					<li></li>
+					<li><span>전화번호</span> : 1600-3456</li>
+				</ul>
+				<!--// 박스 영역 -->
 
-				<!-- 페이징 영역 -->
-				<div class="pagingWrap">
-					<div class="inner"><div class="page"><strong>1</strong>
-<a href="#none" onclick="getPaging(2,null);return false">2</a>
-</div></div>
 
-				</div>
-				
-				<!--// 페이징 영역 -->
-				
+
+	
+
 <script type="text/javascript">
 	$(document).ready(function(){	
 		/* NetFunnel_Complete(); */

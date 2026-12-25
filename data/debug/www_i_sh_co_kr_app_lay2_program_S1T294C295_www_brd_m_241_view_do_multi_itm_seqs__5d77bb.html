@@ -1571,6 +1571,11 @@ $(document).ready(function(){
 
 
 
+
+
+<script type="text/javascript" src="/app/inno/common/innorix.config.js"></script>
+<script type="text/javascript" src="/app/js/sh/board-common.js"></script>
+<script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=514b939ad0481fef4897fd799b0b5c22&amp;libraries=services"></script>
 <!-- <script type="text/javascript" src="/app/js/sh/netfunnel.js" charset="UTF-8"></script> -->
 <script
     src="https://netf.i-sh.co.kr/content/netfunnel-statics/agents/client/javascript/netfunnel-javascript-agent.js"
@@ -1581,480 +1586,522 @@ $(document).ready(function(){
     data-nf-retry-count="0"
     data-nf-network-timeout="3000"
 ></script>
-<script type="text/javascript">
-//<![CDATA[
-	/**
-	 * 페이징
-	 */
-	function getPaging(pageNo, param) {
-		if (pageNo) {
-			$('#page').val(pageNo);
+	<script type="text/javascript">
+		//<![CDATA[
+//		document.title = "2026년 제1차 보증금지원형 장기안심주택 입주자 모집공고" + " < " + vTitle;
+
+		function goList() {
+			var f = document.mainform;
+			f.submit();
 		}
-		var f = document.mainform;
-		f.submit();
-	}
-	
-	/** 상세 이동 */
-	function getDetailView(seq){
+
+		/**메뉴 만족도 Script **/
 		
-		/* NetFunnel_Action(
-			{action_id:'app'}, 
-			function(ev,ret){ 
-				var f = document.mainform;
-				f.seq.value = seq;
-				f.action = "view.do";
-				f.submit();
-				return false;
-			}
-		); */
-		
-		nfStart({
-			projectKey: "service_1",
-			segmentKey: "app"
-		}, function(response) {
-			// TODO: response에 따라 상황에 맞는 콜백 함수를 구현합니다.
-			if(response.status === "Success" || response.status === "Error" || response.status === "NetworkError") {
-				var f = document.mainform;
-				f.seq.value = seq;
-				f.action = "view.do";
-				f.submit();
-				return false;	
-			}
+
+		$(document).ready(function(){
+			
+			/*
+			* 이노릭스 시작
+			*/
+			
+			initParam = {"allowExt":["PDF","pdf","PPT","ppt","PPTX","pptx","DOC","doc","DOCX","docx","DWG","dwg","JPG","jpg","BMP","bmp","TIF","tif","TIFF","tiff","GIF","gif","TXT","txt","AVI","avi","ASF","asf","MPEG","mpeg","MOV","mov","WMV","wmv","MP4","mp4","SKM","skm","K3G","k3g","MP3","mp3","WAV","wav","ZIP","zip","AI","ai","M4A","m4a","HWPX","hwpx","ODT","odt","ODS","ods"],"fileSize":"5242880","fileCnt":"30","width":"710","height":"200","type":"I","downList":"","callBackFunction":"FSubmit()"};
+			initParam.downList = [{"brdId":"GS0401","seq":"303656","fileSeq":"1","fileSize":"1259648","oriFileNm":"2026년 제1차 보증금지원형 장기안심주택 공고문(웹용).pdf","fileTp":"A"},{"brdId":"GS0401","seq":"303656","fileSeq":"2","fileSize":"125440","oriFileNm":"개인정보 수집이용 및 제3자제공동의서(장기안심주택)_필수작성서류.hwp","fileTp":"A"}];
+			initInnorix();
+			
+			/*
+			* 이노릭스 끝
+			*/
 		});
-	}
-	
-	/** 검색 */
-	function goSearch(){
-		$("#page").val(1);
-		var f = document.mainform;
-		f.submit();
-	}
-//]]>
-</script>
-
-
-
-	
-
-	<form name="mainform" id="mainform" action="./list.do" method="post" onSubmit="$('#page').val(1); return true;">
-		<input type="hidden" name="page" id="page" value="2" />
-		<input type="hidden" name="seq" id="seq" value="" />
-		<input type="hidden" name="multi_itm_seq" value="0" />
-		<input type="hidden" name="multi_itm_seqsStr" value="" />
 		
+		function biznsImg(flag, fileNm){
+			var imgPath = "";
+			imgPath += '<div class="tabContent">';
+			imgPath += '		<div class="imgWrap">';
+			imgPath += "			<img src=\"/app/upload/biznsmng/thumbnail/" + fileNm + "\" alt=\"단지 관련 이미지\" onError=\"this.src='/app/images/www/common/img_noimg01.gif'\"/>";
+			imgPath += '		</div>';
+			imgPath += '</div>';
+			
+			$('.bizns_lnb ul li').removeClass('curr');
+			
+			$('#li_'+flag).addClass('curr');
+			
+			$('#imgLayer').html(imgPath);
+		}
+		
+		function goPage(gubun){
+			if(gubun == 'P'){
+				window.open("/app/lay2/program/S1T1645C348/www/brd/m_135/list.do?itm_seq_1=1", "_blank");
+			}else if(gubun == 'C'){
+				window.open("/app/lay2/S1T1642C1643/contents.do", "_blank");
+			}
+		}
+		
+		function showMap(addr){
+			if($('#biznsMap').css('display') == 'block'){
+				$('#biznsMap').css('display', 'none');
+				$('#biznsMap').html();
+			}else{
+				$('#biznsMap').css('display', 'block');
+				
+				var address = addr;
+				var map = createMap("biznsMap"); // 지도 생성
+			
+				buildMarker(map, address);
+			}
+		}
+		
+	 	/**
+	 	 * 지도를 생성한다.
+	 	 */
+	 	function createMap(elId) {
+	 		var map = new daum.maps.Map(document.getElementById(elId), { // 지도를 생성할 때 필요한 기본 옵션
+	 			center : new daum.maps.LatLng(37.6, 127), // 지도의 중심좌표
+	 			level : 6
+	 		// 지도의 레벨(확대, 축소 정도)
+	 		}); // 지도 생성 및 객체 리턴
+	 		map.addControl(new daum.maps.MapTypeControl(), daum.maps.ControlPosition.TOPRIGHT); // 일반 지도와 스카이뷰로 지도 타입을 전환할 수 있는 지도타입 컨트롤을 생성합니다.
+	 		map.addControl(new daum.maps.ZoomControl(), daum.maps.ControlPosition.RIGHT); // 지도 확대 축소를 제어할 수 있는  줌 컨트롤을 생성합니다.
 
- 			
-				<!-- 검색 영역 [2개=v2, 3개=없음, 4개=v8] -->
+	 		return map;
+	 	}
+
+	 	/**
+	 	 * 마커를 생성한다.
+	 	 */
+	 	function buildMarker(map, addr) {
+	 		var geocoder = new daum.maps.services.Geocoder(); // 주소-좌표 변환 객체를 생성합니다.
+	 		
+	 		geocoder.addressSearch(addr, function(result,status) { // 주소로 좌표를 검색합니다.
+				if (status === daum.maps.services.Status.OK) { // 정상적으로 검색이 완료됐으면
+					var coords = new daum.maps.LatLng(result[0].y, result[0].x);
 				
+					var toolTip = '<div class="blue_box j-tooltip" padding: 10px; width: 168px; text-align: center;">'
+				                + '<p class="mb10">'+addr+'</p>'
+				                + '</div>';
+
+					var customOverlay = new daum.maps.CustomOverlay({ // 커스텀 오버레이를 생성합니다.
+						content : toolTip,
+						map : map,
+						position : coords,
+						xAnchor : -0.1,
+						yAnchor : 1
+					});
+					customOverlay.setVisible(false);
+
+					daum.maps.event.addListener(new daum.maps.Marker({ // 결과값으로 받은 위치를 마커로 표시합니다.
+						clickable : true,// 마커를 클릭했을 때 지도의 클릭 이벤트가 발생하지 않도록 설정합니다.
+						map : map,
+						position : coords
+					}), 'click', function() { // 마커에 클릭이벤트를 등록합니다.
+						customOverlay.setVisible(!customOverlay.getVisible());
+					});
+					map.setCenter(coords);
+				}
+			});
+	 	}	
+		
+		/** 상세 이동 */
+		function getDetailView(seq){
+			var f = document.mainform;
+			f.seq.value = seq;
+			f.action = "view.do";
+			f.submit();
+		}
+		
+		/**
+		 * 진행중인 모집공고 클릭 후 단지목록 조회
+		 */
+		function selectHouseList(pageNum,recrnotiCd,ctgrCd,sortGubun,gubun, seq) {
+			
+			if(typeof pageNum == "undefined" || pageNum == null || pageNum == ""){
+				pageNum =1;
+			}
+			
+			if(typeof sortGubun == "undefined" || sortGubun == null || sortGubun == "" ){
+				sortGubun = "hoCntSort";
+			}
+			
+			//진행중인 모집공고에서 들어올 경우 주택 유형이 없음.
+			$("#ctgrCd").val("");
+			
+			//진행중인 모집공고 타이틀 보이기 설정
+			$("#sigEmdNm").show();
+			$("#viewGb").val(gubun);
+			//정렬 보이게 설정
+			$("#sortCategory").show();
+			
+			
+			//진행중인 공고 있을 경우 class 추가
+			$(".cont-item").removeClass("no-title");
+			
+			//진쟁중인 공고명 길이가 50자 이상일 경우 정렬 클래스 추가
+			if($(".notice-tit span").text().trim().length >= 50){
 				
+				$(".notice-tit").addClass("t50");
 				
-					
+			}
+			
+			//진쟁중인 공고명 길이가 80자 이상일 경우 정렬 클래스 추가
+			if($(".notice-tit span").text().trim().length >= 80){
+				
+				$(".notice-tit").addClass("t80");
+				
+			}
+			
+			//아파트 등 다가구 원룸 다보이도록 설정
+			$("#aptMainView").addClass("apt on");
+			$("#mtlMainView").addClass("mtl on");
+			$("#ormMainView").addClass("orm on");
+
+			
+			
+			var params = {
+				pageNum : pageNum,
+				recrnotiCd : recrnotiCd,
+				ctgrCd : ctgrCd,
+				sortGubun : sortGubun,
+				gubun : gubun, 
+				seq : seq
+			}
+			
+			postOpen("POST", "/houseinfo/main/selectFromMain.do", params, "_blank");
+			
+		}//function end
+		
+		//주택정보 홈페이지 새창열기
+		function postOpen(method, url, data, target) {
+			var domain = "";
+			let exp = /dev/;
+			var hostNm = window.location.hostname;
+			if (hostNm == "127.0.0.1") {
+				domain = "http://127.0.0.1";
+			} else if (exp.test(hostNm)){ // 개발서버
+				domain = window.location.protocol + "//dev.i-sh.co.kr";
+			} else {
+				domain = window.location.protocol + "//www.i-sh.co.kr";
+			}
+			
+			var form = document.createElement("form");
+			
+			form.action = domain + url;
+			form.method = method;
+			form.target = target || "_blank";
+			//form.target = target || "_self";
+			
+			if (data) {
+				for (var key in data) {
+					var input = document.createElement("textarea");
+					input.name = key;
+					input.value = typeof data[key] == "object" ? JSON.stringify(data[key]) : data[key];
+					form.appendChild(input);
+				}
+			}
+			form.style.display = "none";
+			document.body.appendChild(form);
+			form.submit();
+		}
+
+		//]]>
+	</script>
+	
+
+
+				<!-- 테이블 영역 -->
+				<div class="detailTable gs0401Table firgs0401Table">
+					<table>
+						<caption>2026년 제1차 보증금지원형 장기안심주택 입주자 모집공고</caption>
+						<colgroup>
+							<col style="width:85px">
+							<col style="width:auto">
+						</colgroup>
+						<thead>
+							<tr>
+								<th scope="col" colspan="2">2026년 제1차 보증금지원형 장기안심주택 입주자 모집공고</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td colspan="2">
+									<ul>
+									
+									
+										<!-- 등록일 -->
+										<li>
+											<strong>등록일 : </strong>
+											
+												
+													2026-04-30
+												
+												
+											
+										</li>
+										<!-- 조회수 -->
+										<li><strong>조회수 : </strong>136,413</li>
+
+									</ul>
+								</td>
+							</tr>
+					<!-- 첨부파일 Start -->
 					
 						
+							<tr>
+								<th scope="row">첨부</th>
+								<td>
+									<div id="fileControl" style="display: none"></div>
+									<!--
+									파일 확장자에 따른 아이콘입니다.
+									<a href="#" class="btnAttach v1">.pdf</a>
+									<a href="#" class="btnAttach v2">.hwp</a>
+									<a href="#" class="btnAttach v3">.xls</a>
+									<a href="#" class="btnAttach v4">.ppt</a>
+									<a href="#" class="btnAttach v5">.doc</a>
+									<a href="#" class="btnAttach v6">.txt</a>
+									<a href="#" class="btnAttach v7">.png</a>
+									<a href="#" class="btnAttach v8">.mp4</a>
+									<a href="#" class="btnAttach v9">.mp3</a>
+									<a href="#" class="btnAttach v10">.zip</a>
+									<a href="#" class="btnAttach v11">.etc</a>
+									-->
+									
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<a href="#" class="btnAttach v1" onclick="existFile('0'); return false;">
+										
+										2026년 제1차 보증금지원형 장기안심주택 공고문(웹용).pdf
+									</a>
+									
+									
+										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=303656&amp;data_tp=A&amp;file_seq=1" class="btn btnWhite h32 icoView" target="_blank" title="2026년 제1차 보증금지원형 장기안심주택 공고문(웹용).pdf 미리보기 새창열림"><span>미리보기</span></a>
+								
+								</td>
+							</tr>
+						
 					
-				
-				<div class="searchArea v2">
-					<div class="inner">
-						<p>
-						<!-- 분류1  -->
-						 
-					<!-- 분류2  -->
+						
+							<tr>
+								<th scope="row">첨부</th>
+								<td>
+									<div id="fileControl" style="display: none"></div>
+									<!--
+									파일 확장자에 따른 아이콘입니다.
+									<a href="#" class="btnAttach v1">.pdf</a>
+									<a href="#" class="btnAttach v2">.hwp</a>
+									<a href="#" class="btnAttach v3">.xls</a>
+									<a href="#" class="btnAttach v4">.ppt</a>
+									<a href="#" class="btnAttach v5">.doc</a>
+									<a href="#" class="btnAttach v6">.txt</a>
+									<a href="#" class="btnAttach v7">.png</a>
+									<a href="#" class="btnAttach v8">.mp4</a>
+									<a href="#" class="btnAttach v9">.mp3</a>
+									<a href="#" class="btnAttach v10">.zip</a>
+									<a href="#" class="btnAttach v11">.etc</a>
+									-->
+									
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<a href="#" class="btnAttach v2" onclick="existFile('1'); return false;">
+										
+										개인정보 수집이용 및 제3자제공동의서(장기안심주택)_필수작성서류.hwp
+									</a>
+									
+									
+										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=303656&amp;data_tp=A&amp;file_seq=2" class="btn btnWhite h32 icoView" target="_blank" title="개인정보 수집이용 및 제3자제공동의서(장기안심주택)_필수작성서류.hwp 미리보기 새창열림"><span>미리보기</span></a>
+								
+								</td>
+							</tr>
+						
 					
-							<select name="srchTp" id="s_keyword" title="검색목록선택">
-								<option value="0"  selected="selected">제목</option>
-								<option value="1" >내용</option>
-							</select>
-						</p>
-						<p>
-							<input type="text" value="장기미임대" name="srchWord" id="srchWord" title="검색어 입력" placeholder="검색어 입력"/>
-							<a href="javascript:void(0);" class="btn btnGreen" onclick="goSearch();">검색</a>
-						</p>
-					</div>
-				</div>
-				<!--// 검색 영역 -->
-	</form>
+					<!-- 첨부파일 End -->
 
-				<!-- 테이블 탑 -->
-				<div class="topTxt">
-					<p>총 <strong class="cBrown bold">14</strong> 건 [2/2페이지]</p>
+
+
+							<tr>
+								<td colspan="2" class="cont">
+									
+										
+											<p class="0" style="line-height: 100%; text-align: center;"><span style="font-weight: bold;"><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; font-size: 14pt;"><br/></span></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span style="font-weight: bold;"><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; font-size: 14pt;">2026</span><span style="font-family: '맑은 고딕'; font-size: 14pt;">년 제</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; font-size: 14pt;">1</span></span><span style="font-family: '맑은 고딕';"><span style="font-weight: bold; font-size: 14pt; font-family: '맑은 고딕';">차 보증금지원형 장기안심주택 입주자 모집공고</span></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span style="font-family: '맑은 고딕';"><br/></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span style="font-family: '맑은 고딕';"><br/></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span style="font-family: '맑은 고딕'; font-size: 11pt;">임차인이 거주를 원하는 서울시내 주택 보증금의 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; font-size: 11pt;">40%, </span><span style="font-family: '맑은 고딕'; font-size: 11pt;">최대 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; font-size: 11pt;">7</span><span style="font-family: '맑은 고딕'; font-size: 11pt;">천만원까지 무이자 지원받을 수 있는 보증금지원형 장기안심주택 입주자를 다음과 같이 모집합니다</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; font-size: 11pt;">.</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕'; font-size: 11pt;"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕'; font-size: 11pt;">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;■ </span><span style="font-family: '맑은 고딕';">모집공고일 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: 2026.04.30.(</span><span style="font-family: '맑은 고딕';">목</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">)</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;■ </span><span style="font-family: '맑은 고딕';">공급호수 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: 6,000</span><span style="font-family: '맑은 고딕';">호</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;■ </span><span style="font-family: '맑은 고딕';">신청자격 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: </span><span style="font-family: '맑은 고딕';">공고일 현재 서울특별시에 거주하는 무주택세대구성원으로서 공급유형별 신청자격 및 소득</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">&middot;</span><span style="font-family: '맑은 고딕';">자산 기준을 충족하는 자</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;■ </span><span style="font-family: '맑은 고딕';">인터넷 청약접수 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: 2026.05.11.(</span><span style="font-family: '맑은 고딕';">월</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">) 10</span><span style="font-family: '맑은 고딕';">시 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">~ 2026.05.13.(</span><span style="font-family: '맑은 고딕';">수</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">) 17</span><span style="font-family: '맑은 고딕';">시</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;■ </span><span style="font-family: '맑은 고딕';">인터넷 청약자 서류제출기간 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: 2026.05.21.(</span><span style="font-family: '맑은 고딕';">목</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">)</span><span style="font-family: '맑은 고딕';">까지 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">[</span><span style="font-family: '맑은 고딕';">등기우편 접수만 가능하며</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">, 2026.05.21.</span><span style="font-family: '맑은 고딕';">일자 우체국 소인분까지만 인정</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">]</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;- </span><span style="font-family: '맑은 고딕';">제출서류 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: [</span><span style="font-family: '맑은 고딕';">첨부</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">1] </span><span style="font-family: '맑은 고딕';">공고문 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">17~18</span><span style="font-family: '맑은 고딕';">페이지를 참조하되</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">, </span><span style="font-family: '맑은 고딕'; color: rgb(255, 0, 0);">반드시 </span><span style="font-weight: bold;"><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">[</span><span style="font-family: '맑은 고딕'; color: rgb(255, 0, 0);">첨부</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">2] "</span><span style="font-family: '맑은 고딕'; color: rgb(255, 0, 0);">개인정보 수집이용 및 제</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">3</span><span style="font-family: '맑은 고딕'; color: rgb(255, 0, 0);">자제공동의서</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">(</span><span style="font-family: '맑은 고딕'; color: rgb(255, 0, 0);">장기안심주택</span></span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);"><span style="font-weight: bold;">)"</span></span><span style="font-family: '맑은 고딕'; color: rgb(255, 0, 0);">을 함께 제출하여야 함</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-weight: bold;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt; color: rgb(0, 0, 255);">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;※ </span></span><span style="font-family: '맑은 고딕';"><span style="font-weight: bold; color: rgb(0, 0, 255);">동의서 미제출 또는 타 임대주택 동의서 양식에 작성 시 접수불가</span></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;■ </span><span style="font-family: '맑은 고딕';">당첨자발표 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: 2026.07.31.(</span><span style="font-family: '맑은 고딕';">금</span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">) 14</span><span style="font-family: '맑은 고딕';">시 이후</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="font-family: '맑은 고딕';"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;■ </span><span style="font-family: '맑은 고딕';">신청문의 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">: </span><span style="font-family: '맑은 고딕';">서울주택도시개발공사 콜센터 </span><span lang="EN-US" style="letter-spacing: 0pt; font-family: '맑은 고딕';">T.1600-3456</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span></p>
+<p class="0" style="line-height: 100%;"><span style="font-family: '맑은 고딕';"></span><!--[if !supportEmptyParas]--><span style="font-family: '맑은 고딕';">&nbsp;</span><!--[endif]--><span style="font-family: '맑은 고딕';"></span></p>
+<p style="line-height: 100%;"><br/></p>
+<div id="hwpEditorBoardContent" class="hwp_editor_board_content" data-hjsonver="1.0" data-jsonlen="16884" style="line-height: 100%;"><!--[data-hwpjson]{ "documentPr": { "di": "", "dp": { "dn": "test.hwp", "ta": 1, "d1": 5, "d2": 1, "dv": 0, "dr": 1, "do": 1, "vj": "1.1", "an": "Hancom Office Hangul", "av": "12, 0, 0, 4426", "ao": "WIN", "ab": "32", "ar": "LE", "as": "Windows_10" }, "dis": false, "ds": { "ti": "", "la": "ko", "cr": "", "su": "", "de": "", "cd": "2026-04-28T06:37:50.439Z", "ke": "" } }, "dh": { "do": { "pa": 1, "fo": 1, "en": 1, "pi": 1, "tb": 1, "eq": 1 }, "fo": [ ], "cd": { "tp": 0, "lc": { "af": false, "ui": false, "fu": false, "dn": false, "ul": false, "el": false, "at": false, "tq": false, "da": false, "dw": false, "dj": false, "bc": false, "bu": false, "al": false, "ab": false, "ap": false, "an": false, "aa": false, "ds": false, "de": false, "as": false, "cp": false, "ao": false, "et": false, "ay": false, "am": false, "a1": false, "bt": false, "av": false, "dh": false, "dp": false, "d1": false, "mf": false, "bl": false, "ag": false, "dg": false, "ae": false, "df": false, "do": false, "dl": false, "di": false, "d2": false, "d3": false, "ob": false, "d4": false, "ev": false, "d5": false, "d6": false, "a2": false, "dc": false } }, "ld": { "pa": "", "pi": true, "fo": false } }, "bf": { "01DCD6D988F1AF6000000442": { "id": 1, "td": false, "sh": false, "st": 0, "sc": 0, "si": false, "bt": 0, "bi": false, "cl": 0, "bc": false, "lt": 0, "lw": 0, "lc": 0, "rt": 0, "rw": 0, "rc": 0, "tt": 0, "tw": 0, "tc": 0, "bbt": 0, "bbw": 0, "bbc": 0, "dt": 1, "dw": 0, "dc": 0, "fi": { } }, "01DCD6D988F1AF6000000443": { "id": 2, "td": false, "sh": false, "st": 0, "sc": 0, "si": false, "bt": 0, "bi": false, "cl": 0, "bc": false, "lt": 0, "lw": 0, "lc": 0, "rt": 0, "rw": 0, "rc": 0, "tt": 0, "tw": 0, "tc": 0, "bbt": 0, "bbw": 0, "bbc": 0, "dt": 1, "dw": 0, "dc": 0, "fi": { "wb": { "fc": 4294967295, "hc": 10066329, "al": 0, "hs": -1 } } } }, "cp": { "01DCD6D988F1AF6000000444": { "id": 0, "he": 1000, "tc": 0, "sc": 4294967295, "uf": false, "uk": false, "sm": 0, "bf": "01DCD6D988F1AF6000000443", "f1": "함초롬바탕", "t1": 1, "f2": "함초롬바탕", "t2": 1, "f3": "함초롬바탕", "t3": 1, "f4": "함초롬바탕", "t4": 1, "f5": "함초롬바탕", "t5": 1, "f6": "함초롬바탕", "t6": 1, "f7": "함초롬바탕", "t7": 1, "r1": 100, "r2": 100, "r3": 100, "r4": 100, "r5": 100, "r6": 100, "r7": 100, "s1": 0, "s2": 0, "s3": 0, "s4": 0, "s5": 0, "s6": 0, "s7": 0, "e1": 100, "e2": 100, "e3": 100, "e4": 100, "e5": 100, "e6": 100, "e7": 100, "o1": 0, "o2": 0, "o3": 0, "o4": 0, "o5": 0, "o6": 0, "o7": 0, "it": false, "bo": false, "ut": 0, "us": 1, "uc": 0, "st": false, "ss": 1, "so": 0, "ot": 0, "ht": 0, "hc": 0, "hx": 0, "hy": 0, "em": false, "en": false, "su": false, "sb": false } }, "tp": { "01DCD6D988F1AF6000000445": { "id": 0, "al": false, "ar": false, "tp": [ ] } }, "nu": { }, "bu": { }, "pp": { "01DCD6D988F1AF6000000446": { "id": 0, "ah": 0, "av": 0, "ht": 0, "hi": "", "hl": 0, "tp": "01DCD6D988F1AF6000000445", "kb": 0, "kn": true, "ko": false, "kk": false, "kl": false, "kp": false, "kw": 0, "co": 0, "fl": false, "st": true, "sl": false, "ae": false, "aa": false, "mi": 0, "ml": 0, "mr": 0, "mp": 0, "mn": 0, "lt": 0, "lv": 160, "bf": "01DCD6D988F1AF6000000443", "bl": 0, "br": 0, "bt": 0, "bb": 0, "bc": false, "bi": false } }, "st": { "01DCD6D988F1AF6000000447": { "id": 0, "ty": 0, "na": "바탕글", "en": "Normal", "pp": "01DCD6D988F1AF6000000446", "cp": "01DCD6D988F1AF6000000444", "ns": "01DCD6D988F1AF6000000447", "li": 1042, "lf": false } }, "mp": { }, "ro": { "hp": "01DCD6D988F1AF6000000415", "01DCD6D988F1AF6000000415": { "np": "01DCD6D988F1AF6000000416", "id": 0, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 3, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "cc": 2, "ci": 1936024420, "co": "01DCD6D988F1AF6000000413" } , { "cc": 2, "ci": 1668246628, "co": "01DCD6D988F1AF6000000414" } , { "t": "2026년 제1차 보증금지원형 장기안심주택 입주자 모집공고" } ] } ] }, "01DCD6D988F1AF6000000416": { "np": "01DCD6D988F1AF6000000417", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000417": { "np": "01DCD6D988F1AF6000000418", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000418": { "np": "01DCD6D988F1AF6000000419", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000419": { "np": "01DCD6D988F1AF600000041A", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000041A": { "np": "01DCD6D988F1AF600000041B", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000041B": { "np": "01DCD6D988F1AF600000041C", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "임차인이 거주를 원하는 서울시내 주택 보증금의 40%, 최대 7천만원까지 무이자 지원받을 수 있는 보증금지원형 장기안심주택 입주자를 다음과 같이 모집합니다." } ] } ] }, "01DCD6D988F1AF600000041C": { "np": "01DCD6D988F1AF600000041D", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000041D": { "np": "01DCD6D988F1AF600000041E", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000041E": { "np": "01DCD6D988F1AF600000041F", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000041F": { "np": "01DCD6D988F1AF6000000420", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": " " } ] } ] }, "01DCD6D988F1AF6000000420": { "np": "01DCD6D988F1AF6000000421", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000421": { "np": "01DCD6D988F1AF6000000422", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "    ■ 모집공고일 : 2026.04.30.(목)" } ] } ] }, "01DCD6D988F1AF6000000422": { "np": "01DCD6D988F1AF6000000423", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000423": { "np": "01DCD6D988F1AF6000000424", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000424": { "np": "01DCD6D988F1AF6000000425", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "    ■ 공급호수 : 6,000호" } ] } ] }, "01DCD6D988F1AF6000000425": { "np": "01DCD6D988F1AF6000000426", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000426": { "np": "01DCD6D988F1AF6000000427", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000427": { "np": "01DCD6D988F1AF6000000428", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000428": { "np": "01DCD6D988F1AF6000000429", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "    ■ 신청자격 : 공고일 현재 서울특별시에 거주하는 무주택세대구성원으로서 공급유형별 신청자격 및 소득·자산 기준을 충족하는 자" } ] } ] }, "01DCD6D988F1AF6000000429": { "np": "01DCD6D988F1AF600000042A", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000042A": { "np": "01DCD6D988F1AF600000042B", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000042B": { "np": "01DCD6D988F1AF600000042C", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "    ■ 인터넷 청약접수 : 2026.05.11.(월) 10시 ~ 2026.05.13.(수) 17시" } ] } ] }, "01DCD6D988F1AF600000042C": { "np": "01DCD6D988F1AF600000042D", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000042D": { "np": "01DCD6D988F1AF600000042E", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000042E": { "np": "01DCD6D988F1AF600000042F", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000042F": { "np": "01DCD6D988F1AF6000000430", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "    ■ 인터넷 청약자 서류제출기간 : 2026.05.21.(목)까지 [등기우편 접수만 가능하며, 2026.05.21.일자 우체국 소인분까지만 인정]" } ] } ] }, "01DCD6D988F1AF6000000430": { "np": "01DCD6D988F1AF6000000431", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000431": { "np": "01DCD6D988F1AF6000000432", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000432": { "np": "01DCD6D988F1AF6000000433", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000433": { "np": "01DCD6D988F1AF6000000434", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "      - 제출서류 : [첨부1] 공고문 17~18페이지를 참조하되, 반드시 [첨부2] \"개인정보 수집이용 및 제3자제공동의서(장기안심주택)\"을 함께 제출하여야 함" } ] } ] }, "01DCD6D988F1AF6000000434": { "np": "01DCD6D988F1AF6000000435", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000435": { "np": "01DCD6D988F1AF6000000436", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "  " } ] } ] }, "01DCD6D988F1AF6000000436": { "np": "01DCD6D988F1AF6000000437", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000437": { "np": "01DCD6D988F1AF6000000438", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "      ※ 동의서 미제출 또는 타 임대주택 동의서 양식에 작성 시 접수불가" } ] } ] }, "01DCD6D988F1AF6000000438": { "np": "01DCD6D988F1AF6000000439", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000439": { "np": "01DCD6D988F1AF600000043A", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000043A": { "np": "01DCD6D988F1AF600000043B", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "    ■ 당첨자발표 : 2026.07.31.(금) 14시 이후" } ] } ] }, "01DCD6D988F1AF600000043B": { "np": "01DCD6D988F1AF600000043C", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000043C": { "np": "01DCD6D988F1AF600000043D", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000043D": { "np": "01DCD6D988F1AF600000043E", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "    ■ 신청문의 : 서울주택도시개발공사 콜센터 T.1600-3456" } ] } ] }, "01DCD6D988F1AF600000043E": { "np": "01DCD6D988F1AF600000043F", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF600000043F": { "np": "01DCD6D988F1AF6000000440", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000440": { "np": "01DCD6D988F1AF6000000441", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "" } ] } ] }, "01DCD6D988F1AF6000000441": { "np": "", "id": -2147483648, "pp": "01DCD6D988F1AF6000000446", "si": "01DCD6D988F1AF6000000447", "bf": 0, "ru": [ { "cp": "01DCD6D988F1AF6000000444", "ch": [ { "t": "      ※ 자세한 사항은 첨부된 공고문을 참조하시기 바랍니다. " } ] } ] } }, "sl": { }, "cs": { "01DCD6D988F1AF6000000413": { "cc": 2, "ci": 1936024420, "td": 0, "tv": false, "sc": 1134, "ts": 8000, "ms": "", "os": "", "gl": 0, "gc": 0, "gw": false, "ns": 0, "np": 0, "ni": 0, "nt": 0, "ne": 0, "hh": false, "hf": false, "hm": false, "fb": false, "hb": false, "fi": false, "hi": false, "hp": false, "he": false, "sl": false, "lr": 0, "lc": 0, "ld": 0, "ls": 0, "pp": { "ls": false, "wi": 59528, "he": 84188, "gt": 0, "ml": 8504, "mr": 8504, "mt": 5668, "mb": 4252, "mh": 4252, "mf": 4252, "mg": 0 }, "fn": { "at": 0, "au": "", "ap": "", "ac": ")", "as": false, "ll": -1, "lt": 1, "lw": 1, "lc": 0, "sa": 850, "sb": 567, "st": 283 , "nt": 0, "nn": 1, "pp": 0, "pb": false }, "en": { "at": 0, "au": "", "ap": "", "ac": ")", "as": false, "ll": -4, "lt": 1, "lw": 1, "lc": 0, "sa": 850, "sb": 567, "st": 0 , "nt": 0, "nn": 1, "pp": 0, "pb": false }, "pb": [ { "ty": 0, "bf": "01DCD6D988F1AF6000000442", "tb": true, "hi": false, "fi": false, "fa": 0, "ol": 1417, "or": 1417, "ot": 1417, "ob": 1417 }, { "ty": 1, "bf": "01DCD6D988F1AF6000000442", "tb": true, "hi": false, "fi": false, "fa": 0, "ol": 1417, "or": 1417, "ot": 1417, "ob": 1417 }, { "ty": 2, "bf": "01DCD6D988F1AF6000000442", "tb": true, "hi": false, "fi": false, "fa": 0, "ol": 1417, "or": 1417, "ot": 1417, "ob": 1417 } ], "mp": [ ] } , "01DCD6D988F1AF6000000414": { "cc": 2, "ci": 1668246628, "ty": 0, "la": 0, "co": 1, "ss": true, "sg": 0, "lt": 0, "lw": 0, "lc": 0, "cs": [ ] } }, "bi": [ ], "bidt": { } }--></div>
+<p><br/></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US"></span><span style="font-family: '맑은 고딕'; letter-spacing: 0pt;">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;※ </span><span style="font-family: '맑은 고딕';">자세한 사항은 첨부된 공고문을 참조하시기 바랍니다</span><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕';">.</span></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕';"><br/></span></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕';"><br/></span></span></p>
+<p class="0" style="line-height: 100%;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕';"><br/></span></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕'; font-size: 12pt;"><br/></span></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕'; font-size: 12pt;">2026.04.30.</span></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕'; font-size: 12pt;"><br/></span></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕'; font-size: 12pt;"><br/></span></span></p>
+<p class="0" style="line-height: 100%; text-align: center;"><span lang="EN-US" style="letter-spacing: 0pt;"><span style="font-family: '맑은 고딕'; font-size: 12pt;">서울주택도시개발공사</span></span></p>
+										
+										
+									
+									
+										
+											 
+										
+									
+								</td>
+							</tr>
+							
+						</tbody>
+					</table>
 				</div>
-				<!--// 테이블 탑 -->
 				
 					
-						<!-- 테이블 영역 -->
-						<div id="listTb" class="listTable colRm">
+						<div class="detailTable gs0401Tab"> 
 							<table>
-								<caption>
-									
-									
-									
-									
-									공고 및 공지 목록
-								</caption>
-								
-								
-									
-								
-								 
-								 
-								 
-								 
-								 
-								 
-								
-								
-								
-									<!-- 번호 -->
-									
-								
-								
-								
-								
-								
-								
-								<!-- 제목 -->
-								
-								
-								
-								
-									<!-- 부서명 -->
-									
-								
-								
-								
-									<!-- 등록일  -->
-									
-								
-								
-									<!-- 조회수  -->
-									 <!-- 조회수는 글번호와 같이 빠진다  -->
-								
-								
-								
-								
-								
-								<!-- 반응형으로 삭제되는 컬럼 지정 -->
-								 
-									
-									
-									
-										
-										
-										
-										
-										
-											
-											<script>$(function(){ $("#listTb").addClass("col1  col4 col5   col3"); });</script>
-											
-											
-												
-												 
-													 
-														
-														<script>$(function(){ $("#listTb").removeClass("col4"); });</script>
-													
-													
-													
-												
-												
-											
-										
-									
-								
-								
-								<colgroup>
-									
-										<col style="width :10%" />
-									<!-- 번호 -->
-									
-									
-									
-									
-									
-									<col style="width: auto" />
-									<!-- 제목 -->
-									
-									
-										<col style="width :160px" />
-									<!-- 부서명 -->
-									
-									
-									
-										<col style="width :100px" />
-									<!-- 작성일 -->
-									
-									
-										<col style="width :80px" />
-									<!-- 조회수 -->
-									
-									
-									
+								<caption>공지문과 관련된 공고를 게시한 표</caption>
+								<colgroup>							
+									<col style="width:auto">
+									<col style="width:auto">
 									
 								</colgroup>
 								<thead>
 									<tr>
-										
-											<th scope="col">번호</th>
-										<!-- 번호 -->
-										
-										
-										
-										
-										
-											<th scope="col">제목</th>
-										<!-- 제목 -->
-										
-										<!-- bckang 리스트에서 첨부파일 삭제 -->
-										
-										
-											<th scope="col">담당부서</th>
-										<!-- 부서명 -->
-										
-										
-										
-										
-											<th scope="col">등록일</th>
-										<!-- 작성일 -->
-										
-										
-											<th scope="col">조회수</th>
-										<!-- 조회수 -->
-										
-										
-										
+										<th colspan="2">관련 공고</th>
 									</tr>
 								</thead>
 								<tbody>
-								<!-- 공지여부 -->
 								
-								
-									<tr>
-										
-											<td>4</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
+									<tr class="gs0401RecrnotiCdTr">
+										<th>
 											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('191646');return false;">
 											
+											당첨자공고
+										</th>
+										<td>
+												<a href="#" title="페이지 이동" class="btnPrev" onclick="javascript:getDetailView('307777');return false;">
 												
-											매입임대(원룸) 장기미임대주택 청약 접수결과 게시
-											
-												</a>
-											
+												2026년 제1차 보증금지원형 장기안심주택 당첨자 발표 및 계약안내</a><span>2026-07-30</span>
 										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												북부주거복지단 동대문센터
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2018-03-23
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">19</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>3</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('191572');return false;">
-											
-												
-											매입임대 원룸 장기미임대주택 후순위 접수여부 게시
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												맞춤임대부
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2018-03-21
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">17262</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>2</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('191586');return false;">
-											
-												
-											매입임대(원룸) 장기미임대 주택 후순위 접수여부 게시
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												북부주거복지단 동대문센터
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2018-03-21
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">15</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-									<tr>
-										
-											<td>1</td>
-											<!-- 번호 -->
-										
-										
-										
-										
-										
-										<td class="txtL">
-											
-												<a href="#" class="ellipsis " onclick="javascript:getDetailView('191216');return false;">
-											
-												
-											매입임대(다가구,원룸) 장기미임대주택 입주자모집 공고(18.03.02)
-											
-												</a>
-											
-										</td>
-										<!-- 제목 -->
-										<!-- 첨부파일 Start -->
-										
-										<!-- 첨부파일 End -->
-										
-											<td>
-												북부주거복지단 동대문센터
-											</td>
-											<!-- 부서명 -->
-										
-										
-										
-										
-											
-												
-													<td class="num">
-														
-															
-															2018-03-06
-														
-													</td>
-												
-											
-											
-										
-										
-											<td class="num">32</td>
-											<!-- 조회수 -->
-										
-										
-										
-									</tr>
-								
-								
+									</tr>	
+								 
 								</tbody>
 							</table>
-						</div>
-						<!--// 테이블 영역 -->
-					
+						</div>	
 					
 				
-
-				<!-- 페이징 영역 -->
-				<div class="pagingWrap">
-					<div class="inner"><div class="page"><a href="#none" onclick="getPaging(1,null);return false">1</a>
-<strong>2</strong>
-</div></div>
-
+				<div class="detailTable"> 
+					<table>
+						<caption>다음, 이전글의 제목을 확인하고 이동할 수 있는 버튼이 있는 표</caption>
+						<colgroup>							
+							<col style="width:85px">
+							<col style="width:auto">							
+						</colgroup>
+						<tbody>
+							
+								
+								<tr class="tableNav">
+									<th><a href="#" class="btnPrev" onclick="javascript:getDetailView('303768');return false;" title="페이지 이동">이전글</a></th>
+									<td><a href="#" onclick="javascript:getDetailView('303768');return false;" title="페이지 이동">제6차 장기전세주택2(미리내집) [한화포레나미아] 입주안내문 게시</a><span>2026-04-30</span></td>
+								</tr>
+								
+								
+							
+							
+								
+								<tr class="tableNav">
+									<th><a href="#" class="btnNext"  onclick="javascript:getDetailView('303757');return false;" title="페이지 이동">다음글</a></th>
+									<td><a href="#" onclick="javascript:getDetailView('303757');return false;" title="페이지 이동">[제6차 장기전세주택 당첨자 및 예비1차] 잠실르엘 계약자 입주안내문</a><span>2026-04-30</span></td>
+								</tr>
+								
+								
+							
+						</tbody>
+					</table>
 				</div>
+				<div class="btnRight">
+					<a href="#" class="btn btnGreen" onclick="javascript:goList();return false;">목록</a>
+				</div>
+				<!--// 테이블 영역 -->
 				
-				<!--// 페이징 영역 -->
 				
+
+	<form name="mainform" id="mainform" action="./list.do" method="post">
+		<input type="hidden" name="page" id="page" value="1" />
+		<input type="hidden" name="srchFr" id="srchFr" value="" />
+		<input type="hidden" name="srchTo" id="srchTo" value="" />
+		<input type="hidden" name="srchWord" id="srchWord" value="" />
+		<input type="hidden" name="srchTp" id="srchTp" value="" />
+		<input type="hidden" name="itm_seq_1" id="itm_seq_1" value="0" />
+		<input type="hidden" name="itm_seq_2" id="itm_seq_2" value="0" />
+		<input type="hidden" name="multi_itm_seq" id="multi_itm_seq" value="0" />
+		<input type="hidden" name="multi_itm_seqs" id="multi_itm_seqs" value="1,2,4,8,16,32,64,128,256" />
+		
+		<input type="hidden" name="seq" id="seq" value="" />
+	</form>
+	
+	
+
+				<!-- 박스 영역 -->
+				<ul class="personInfo">
+					<li><span>담당부서</span> : 맞춤주택공급부</li>
+					<li></li>
+					<li><span>전화번호</span> : 1600-3456</li>
+				</ul>
+				<!--// 박스 영역 -->
+
+
+
+	
+
 <script type="text/javascript">
 	$(document).ready(function(){	
 		/* NetFunnel_Complete(); */

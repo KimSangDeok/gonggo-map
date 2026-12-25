@@ -1,244 +1,50 @@
 [
  {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=300405&fileSeq=3",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=300405",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 136907,
-  "head": "255044462d312e370d0a25b5",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_300405_fileSeq_3_c434f4.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EC%A0%9C49%EC%B0%A8%20%EC%9E%A5%EA%B8%B0%EC%A0%84%EC%84%B8%EC%A3%BC%ED%83%9D%20%EC%84%9C%EB%A5%98%EC%8B%AC%EC%82%AC%20%EB%8C%80%EC%83%81%EC%9E%90%20%EC%BB%A4%ED%8A%B8%EB%9D%BC%EC%9D%B8.pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=306770&fileSeq=3",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=306770",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 113583,
-  "head": "255044462d312e370a0a3420",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_306770_fileSeq_3_aca76b.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EC%A0%9C49%EC%B0%A8%20%EC%9E%A5%EA%B8%B0%EC%A0%84%EC%84%B8%EC%A3%BC%ED%83%9D%20%EC%B5%9C%EC%A2%85%20%EB%8B%B9%EC%B2%A8%EC%9E%90%20%EB%B0%8F%20%EC%98%88%EB%B9%84%EC%9E%90%20%EC%BB%A4%ED%8A%B8%EB%9D%BC%EC%9D%B8%28%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B2%8C%EC%8B%9C%EC%9A%A9%29.pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=299825&fileSeq=9",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=299825",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 42103,
-  "head": "255044462d312e370d25e2e3",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_299825_fileSeq_9_fce57a.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EC%A0%9C48%EC%B0%A8%20%EC%9E%A5%EA%B8%B0%EC%A0%84%EC%84%B8%EC%A3%BC%ED%83%9D%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%282025_8_14_%29%20%EC%BB%A4%ED%8A%B8%EB%9D%BC%EC%9D%B8_%EA%B2%8C%EC%8B%9C%EC%9A%A9.pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=295906&fileSeq=15",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=295906",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 114180,
-  "head": "255044462d312e370d0a25b5",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_295906_fileSeq_1_586f7f.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EC%A0%9C47%EC%B0%A8%20%EC%9E%A5%EA%B8%B0%EC%A0%84%EC%84%B8%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%282025_4_30_%29%20%EC%BB%A4%ED%8A%B8%EB%9D%BC%EC%9D%B8_%EA%B2%8C%EC%8B%9C%EC%9A%A9.pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=305473&fileSeq=3",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=305473",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 108313,
-  "head": "255044462d312e370a0a3420",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_305473_fileSeq_3_89ce93.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EC%A0%9C50%EC%B0%A8%20%EC%9E%A5%EA%B8%B0%EC%A0%84%EC%84%B8%EC%A3%BC%ED%83%9D%20%EC%84%9C%EB%A5%98%EC%8B%AC%EC%82%AC%EB%8C%80%EC%83%81%EC%9E%90%20%EC%BB%A4%ED%8A%B8%EB%9D%BC%EC%9D%B8.pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=299102&fileSeq=1",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=299102",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 216111,
-  "head": "255044462d312e370d0a25b5",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_299102_fileSeq_1_8ccae2.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EC%A0%9C49%EC%B0%A8%20%EC%9E%A5%EA%B8%B0%EC%A0%84%EC%84%B8%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%282025_12_15_%29%20%EC%B5%9C%EC%A2%85%20%EC%A0%91%EC%88%98%EA%B2%B0%EA%B3%BC.pdf\""
-  }
- },
- {
-  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69507232",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=307777",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/octet-stream;charset=utf-8",
-  "bytes": 809022,
-  "head": "255044462d312e360d25ffff",
-  "image": false,
-  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_69507232_efd8a5.pdf",
-  "resp_headers": {
-   "Content-disposition": "attachment;filename=\"2026ëì¼ë°ë§¤ììëì£¼íìë¹ìì£¼ìëª¨ì§ê³µê³ ë¬¸(ìì¸ì§ì­ë³¸ë¶).pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=1&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=장기안심",
-  "referer": null,
-  "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 150645,
+  "bytes": 169033,
   "head": "0d0a0d0a0d0a0d0a3c21444f",
   "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_2a6cb4.html",
+  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_view_do_multi_itm_seqs__4b5ee5.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=2&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=장기안심",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=303656",
+  "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 150626,
+  "bytes": 182420,
   "head": "0d0a0d0a0d0a0d0a3c21444f",
   "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_531129.html",
+  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_view_do_multi_itm_seqs__5d77bb.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=1&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=일반매입",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=312850",
+  "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 139179,
+  "bytes": 150584,
   "head": "0d0a0d0a0d0a0d0a3c21444f",
   "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_0b8e4e.html",
+  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_view_do_multi_itm_seqs__ae3cc2.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=2&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=일반매입",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=311406",
+  "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 139179,
+  "bytes": 149273,
   "head": "0d0a0d0a0d0a0d0a3c21444f",
   "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_178b67.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=1&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=일반%20매입임대",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 139188,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_2a174a.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=2&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=일반%20매입임대",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 139188,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_e4c7e1.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=1&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=도전숙",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 149961,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_1d6571.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=2&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=도전숙",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 147799,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_b678b1.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=1&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=장기미임대",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 150213,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_b076d2.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=2&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=장기미임대",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 143502,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_8b0518.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=1&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=재개발임대",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 150585,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_219d61.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
-  "post": "page=2&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=재개발임대",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 150458,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_420575.html",
+  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_view_do_multi_itm_seqs__ced031.html",
   "resp_headers": {}
  }
 ]
