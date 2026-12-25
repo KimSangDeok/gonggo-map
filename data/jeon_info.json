@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 22:14 KST",
+ "updated": "2026-12-25 22:22 KST",
  "source": "https://www.i-sh.co.kr/houseinfo/main/mainPage.do",
  "items": {
   "22342": {
@@ -39,12 +39,7 @@
       "/upload//lease/20221115140422735_282_49A1평면도.pdf_page_1.jpg",
       "/upload//lease/20221115140522937_285_49B평면도.pdf_page_1.jpg"
      ],
-     "files": [
-      "data/jeon/22342_4933.jpg",
-      "data/jeon/22342_4933_1.jpg",
-      "data/jeon/22342_4933_2.jpg"
-     ],
-     "w": 793
+     "files": []
     },
     {
      "sp": "49S",
@@ -56,11 +51,7 @@
       "/upload//lease/20221115140320757_280_49A-S평면도.pdf_page_1.jpg",
       "/upload//lease/20221115140452962_283_49A1-S평면도.pdf_page_1.jpg"
      ],
-     "files": [
-      "data/jeon/22342_49S33.jpg",
-      "data/jeon/22342_49S33_1.jpg"
-     ],
-     "w": 793
+     "files": []
     },
     {
      "sp": "59",
@@ -185,10 +176,7 @@
      "imgs": [
       "/upload/lease/20190514103416748_167_33(3).JPG"
      ],
-     "files": [
-      "data/jeon/70430_3333.jpg"
-     ],
-     "w": 400
+     "files": []
     },
     {
      "sp": "33",
@@ -199,10 +187,7 @@
      "imgs": [
       "/upload/lease/20190514103416748_167_33(3).JPG"
      ],
-     "files": [
-      "data/jeon/70430_3323.jpg"
-     ],
-     "w": 400
+     "files": []
     },
     {
      "sp": "33",
@@ -213,10 +198,7 @@
      "imgs": [
       "/upload/lease/20190514103416748_167_33(3).JPG"
      ],
-     "files": [
-      "data/jeon/70430_3338.jpg"
-     ],
-     "w": 400
+     "files": []
     },
     {
      "sp": "49",
