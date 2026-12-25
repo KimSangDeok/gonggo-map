@@ -1,28 +1,42 @@
 [
  {
   "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
-  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0303&suplyAreaCode=%EC%84%9C%EC%9A%B8&houseNm=&pageIndex=1",
+  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0303&suplyAreaCode=&houseNm=&pageIndex=1",
   "referer": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
   "status": 200,
   "type": "text/html;charset=UTF-8",
-  "bytes": 70120,
+  "bytes": 78364,
   "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_051598.html",
+  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_5932d1.html",
   "resp_headers": {
    "cache-control": "no-store, no-cache, must-revalidate, max-age=0"
   }
  },
  {
   "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
-  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0203&suplyAreaCode=%EC%84%9C%EC%9A%B8&houseNm=&pageIndex=1",
+  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0203&suplyAreaCode=&houseNm=&pageIndex=1",
   "referer": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
   "status": 200,
   "type": "text/html;charset=UTF-8",
-  "bytes": 70120,
+  "bytes": 73856,
   "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_cc94b7.html",
+  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_eceb6b.html",
+  "resp_headers": {
+   "cache-control": "no-store, no-cache, must-revalidate, max-age=0"
+  }
+ },
+ {
+  "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
+  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0303&suplyAreaCode=&houseNm=&pageIndex=2",
+  "referer": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 78367,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "image": false,
+  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_457fd9.html",
   "resp_headers": {
    "cache-control": "no-store, no-cache, must-revalidate, max-age=0"
   }
