@@ -1,94 +1,69 @@
 [
  {
-  "url": "https://housing.seoul.go.kr/site/main/sh/publicLease/list",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 42820,
+  "head": "0a3c6c696e6b2072656c3d22",
+  "image": false,
+  "file": "www_khug_or_kr_jeonse_web_s07_s070301_jsp_85bf79.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://housing.seoul.go.kr/site/main/lh/publicLease/list",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 70829,
+  "bytes": 67543,
   "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "housing_seoul_go_kr_site_main_sh_publicLease_list_18a4d0.html",
+  "file": "housing_seoul_go_kr_site_main_lh_publicLease_list_907beb.html",
   "resp_headers": {
    "X-Frame-Options": "SAMEORIGIN",
    "Cache-Control": "no-cache, no-store, must-revalidate"
   }
  },
  {
-  "url": "https://housing.seoul.go.kr/site/main/home",
+  "url": "https://soco.seoul.go.kr/soHouse/bbs/bbsList.do?menuNo=300008",
   "post": "",
   "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 74254,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "status": 404,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 689,
+  "head": "0d0a0d0a3c21444f43545950",
   "image": false,
-  "file": "housing_seoul_go_kr_site_main_home_bfdb7e.html",
-  "resp_headers": {
-   "X-Frame-Options": "SAMEORIGIN",
-   "Cache-Control": "no-cache, no-store, must-revalidate"
-  }
- },
- {
-  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=euc-kr",
-  "bytes": 82176,
-  "head": "0a3c6c696e6b2072656c3d22",
-  "image": false,
-  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_acaa8e.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.khug.or.kr/jeonse/web/s07/s070101.jsp",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=euc-kr",
-  "bytes": 79983,
-  "head": "0a3c6c696e6b2072656c3d22",
-  "image": false,
-  "file": "www_khug_or_kr_jeonse_web_s07_s070101_jsp_fed858.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcView.do",
-  "post": "",
-  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.myhome.go.kr', port=443): Max retries exceeded with url: /hws/portal/sch/selectRsdtRcritNtcView.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.myhome.go.kr', port=443) at 0x7f5f3a064ad0>, 'Connection to www.myhome.go.kr timed out. (connect timeout=90)'))\"))"
- },
- {
-  "url": "https://m.myhome.go.kr/hws/mbl/sch/selectRsdtRcritNtcView.do",
-  "post": "",
-  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='m.myhome.go.kr', port=443): Max retries exceeded with url: /hws/mbl/sch/selectRsdtRcritNtcView.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.myhome.go.kr', port=443) at 0x7f5f3a0649b0>, 'Connection to m.myhome.go.kr timed out. (connect timeout=90)'))\"))"
- },
- {
-  "url": "https://soco.seoul.go.kr/soHouse/main/main.do",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html;charset=utf-8",
-  "bytes": 35480,
-  "head": "0d0a200d0a0d0a0d0a0d0a0d",
-  "image": false,
-  "file": "soco_seoul_go_kr_soHouse_main_main_do_280c76.html",
+  "file": "soco_seoul_go_kr_soHouse_bbs_bbsList_do_menuNo_300008_5dac64.html",
   "resp_headers": {
    "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
   }
  },
  {
-  "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
+  "url": "https://soco.seoul.go.kr/soHouse/pgm/home/sohome/list.do?menuNo=300006",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 78796,
+  "type": "text/html;charset=utf-8",
+  "bytes": 62295,
   "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_c81446.html",
+  "file": "soco_seoul_go_kr_soHouse_pgm_home_sohome_list_do_menuNo_300006_051f00.html",
   "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
   }
+ },
+ {
+  "url": "https://www.applyhome.co.kr/ai/aia/selectPrivateRentLttotPblancListView.do",
+  "post": "",
+  "referer": null,
+  "status": 404,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 1691,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "image": false,
+  "file": "www_applyhome_co_kr_ai_aia_selectPrivateRentLttotPblancListView_do_892000.html",
+  "resp_headers": {}
  }
 ]
