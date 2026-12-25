@@ -1,30 +1,26 @@
 [
  {
-  "url": "https://www.khug.or.kr/khugcms/board/skin_jeonse/download.jsp?id=1295&fileId=28402",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070103.jsp?dt=20260930&no=2023321244",
   "post": "",
-  "referer": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp?mode=S&currentPage=1&articleId=38554",
+  "referer": null,
   "status": 200,
-  "type": "application/octet-stream;  charset=euc-kr",
-  "bytes": 679876,
-  "head": "255044462d312e340a25aaab",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 54784,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "www_khug_or_kr_khugcms_board_skin_jeonse_download_jsp_id_1295_fileId_28402_b6348b.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"1. ë ë ì ì¸ì£¼í 12ì°¨ ìì£¼ì ëª¨ì§ ê³µê³ ì(ìµì¢).pdf\";"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070103_jsp_dt_20260930_no_2023321244_6efb84.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://www.khug.or.kr/khugcms/board/skin_jeonse/download.jsp?id=1295&fileId=28403",
+  "url": "https://www.khug.or.kr/hug/homepage_file_upload/jeonse_notice_260724.pdf",
   "post": "",
-  "referer": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp?mode=S&currentPage=1&articleId=38554",
+  "referer": null,
   "status": 200,
-  "type": "application/octet-stream;  charset=euc-kr",
-  "bytes": 68757,
-  "head": "255044462d312e360d25ffff",
+  "type": "application/pdf",
+  "bytes": 678197,
+  "head": "255044462d312e340a25aaab",
   "image": false,
-  "file": "www_khug_or_kr_khugcms_board_skin_jeonse_download_jsp_id_1295_fileId_28403_5e90b4.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"2. ë ë ì ì¸ì£¼í 12ì°¨ ìì£¼ì ëª¨ì§ê³µê³  ì§ì­ë³ ê²½ìë¥ .pdf\";"
-  }
+  "file": "www_khug_or_kr_hug_homepage_file_upload_jeonse_notice_260724_pdf_b574d7.pdf",
+  "resp_headers": {}
  }
 ]
