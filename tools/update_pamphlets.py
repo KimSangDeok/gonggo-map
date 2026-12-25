@@ -4,7 +4,7 @@
 - 다운로드: GET /app/com/file/innoFD.do?brdId=JI1901&seq=<seq>&fileTp=&fileSeq=1 (Innorix 없이 바로 받아짐, 직접 확인)
 - 단지 ↔ 팸플릿 대응은 PAM 표(수동 확인). 여러 단지를 묶은 팸플릿은 페이지 글자에 키워드가 있는 쪽만 고름.
 출력: data/pamphlets/<seq>_p<N>.jpg, data/pamphlets.json"""
-import os, re, io, sys, json, time, datetime
+import os, re, io, sys, json, time, datetime, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sources import S, log
 import pdfplumber
@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTD = os.path.join(ROOT, 'data', 'pamphlets'); OUTJ = os.path.join(ROOT, 'data', 'pamphlets.json')
 LIST = 'https://www.i-sh.co.kr/app/lay2/program/S48T582C583/www/brd/m_134/list.do'
 DL = 'https://www.i-sh.co.kr/app/com/file/innoFD.do'
+FULL = os.environ.get('FULL') == '1'   # 매월 예약 실행만 전부 다시. 그 밖에는 표(PAM·PAGE_FIX)가 바뀐 단지만 받음 — 한 번에 35분 걸리던 것(2026-12-25)
 MAX_PAGES = 12       # 단지당 최대 렌더 페이지(평면도·배치도 먼저, 조감도 등은 데이터용으로 뒤에)
 WIDTH = 1000         # 기본 렌더 가로 px(조감도 등 데이터용)
 HI_WIDTH = 1800      # 평면도(이 사이트 단지의 형)·배치도: 폰에서 확대해도 깨지지 않게 크게
@@ -80,7 +81,7 @@ PAM = {
   # 52차 장기전세 중 보증금 3억 이하 단지(2026-12-25, data/jeon.json) — 방 구조·평면도 확인용
   '프레비스타': [('139', '수유')],                              # 강북 수유 장기전세 41A·41B(인수봉로 101)
   '신정숲속마을 장기전세': [('171577', None)],                  # 신정4보금자리 장기전세 49A·49A1·49B·59A
-  '왕십리 주상복합': [('251', None), ('128', '왕십리')],
+  '왕십리 주상복합': [('128', None)],                          # 장기전세 38·47형(글자 없는 그림 PDF). 251 은 업무용 오피스텔 분양 안내라 뺌
   '고척리본타운': [('195134', None)],
   '수서하니움': [('165876', '수서')],
   'SKY-L65': [('269321', None)],
@@ -325,9 +326,24 @@ def main():
         hits = [c for c in cat if c.get('seq') and len(key) >= 3 and key in _norm((c.get('title') or '') + ' ' + (c.get('file') or ''))]
         if hits: PAM[nm] = [(h['seq'], key) for h in hits[:2]]; log('auto-mapped', nm, [(h['seq'], h.get('title')) for h in hits[:2]])
         else: log('no pamphlet found for', nm, 'key', key)
+    if not cat:   # 목록을 못 읽은 날엔 이름으로 찾던 단지가 빠져 그림까지 지워지지 않게 지난 결과의 대응을 그대로 씀
+        for nm, o in (old.get('items') or {}).items():
+            if nm not in PAM and nm in TYS: PAM[nm] = [(e['seq'], e.get('kw')) for e in o]
     # 같은 쪽을 여러 단지가 쓰면 한 번은 고해상도 조건을 만족할 때 다시 그린다(아래 hi 판정)
-    items, rendered, errors = {}, {}, []
+    items, rendered, errors, sigs = {}, {}, [], {}
+    sig = lambda name, lst: hashlib.sha1(repr((lst, [PAGE_FIX.get((name, str(q))) for q, _ in lst], sorted(TYS.get(name, set())), MAX_PAGES, WIDTH, HI_WIDTH)).encode()).hexdigest()[:10]
+    todo = []
+    for name, lst in PAM.items():   # 안 바뀐 단지는 지난 결과를 그대로 씀(그림 파일이 다 있을 때만). 서명이 없던 옛 결과는 팸플릿 번호·키워드가 같으면 그대로
+        sigs[name] = sig(name, lst); o = (old.get('items') or {}).get(name); so = (old.get('sigs') or {}).get(name)
+        same = o and (so == sigs[name] if so else [(str(e.get('seq')), e.get('kw')) for e in o] == [(str(q), k) for q, k in lst])
+        fs = [pg[k] for e in o or [] for pg in e['pages'] for k in ('img', 'th')]
+        if FULL or not same or not all(os.path.exists(os.path.join(ROOT, f)) for f in fs): todo.append(name); continue
+        items[name] = o
+        for e in o:
+            for pg in e['pages']: rendered.setdefault(f"{e['seq']}_p{pg['n']}", {k: pg[k] for k in ('img', 'th', 'w', 'h', 'hi')})
+    log('다시 만들 단지', len(todo), '/', len(PAM), todo[:12])
     for name, lst in PAM.items():
+        if name not in todo: continue
         ent = []
         for seq, kw in lst:
             try:
@@ -356,6 +372,7 @@ def main():
         if ent: items[name] = ent
     # 펼침면 반쪽 그림(모든 렌더가 끝난 뒤 최종 그림에서 자름)
     for name, ent in items.items():
+        if name not in todo: continue
         for e in ent: _split_pages(name, e['seq'], e['pages'])
     # 더 이상 안 쓰는 렌더 파일 정리(쪽 선택 규칙이 바뀌면 생김) — 반쪽 그림(_L·_R)은 그 쪽이 남아 있으면 둠
     if rendered:
@@ -367,7 +384,7 @@ def main():
     # 새 행복주택/국민임대 팸플릿(최근 400일) 중 PAM에 없는 것 — 사람이 보고 PAM에 추가하라고 로그·JSON에 남김
     known = {s for lst in PAM.values() for s, _ in lst}
     recent = [c for c in cat if c.get('seq') and c['seq'] not in known and re.search(r'행복주택|국민임대', c.get('title') or '')][:40]
-    json.dump({'updated': now, 'source': 'SH 인터넷청약 > 청약정보 > 전자 팸플릿', 'list_url': LIST, 'count': len(cat), 'items': items, 'errors': errors, 'unmapped_recent': recent}, open(OUTJ, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'updated': now, 'source': 'SH 인터넷청약 > 청약정보 > 전자 팸플릿', 'list_url': LIST, 'count': len(cat), 'items': {n: items[n] for n in PAM if n in items}, 'sigs': {n: sigs[n] for n in items}, 'errors': errors, 'unmapped_recent': recent}, open(OUTJ, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log('wrote', OUTJ, 'items', len(items), 'pages', len(rendered))
 
 if __name__ == '__main__':

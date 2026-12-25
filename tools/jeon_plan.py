@@ -2,7 +2,7 @@
 """SH 장기전세 단지(data/jeon.json)의 형별 방 수·세대수·평면도 그림을 SH 주택정보(houseinfo)에서 받음 — 2026-12-25 52차 때 평면도 없는 단지가 6곳이라 만듦.
 - 단지 코드: jeon.json 의 hi(SH 주택정보 코드) → 없으면 이름으로 검색해 같은 구에서 하나뿐일 때만 씀
 - 결과: data/jeon_info.json {코드: {nm, gu, types: [{sp 형, cl 세부형, ar 전용, hh 세대, rooms 방 수, imgs: [원본 주소], files: [data/jeon/…jpg]}]}}
-- 그림은 jeon.json 에 있는 면적(±0.6㎡)의 형만 저장(가로 1400px까지 + 썸네일 360px). 새 회차로 jeon.json 이 바뀌면 워크플로(update-jeon)가 저절로 돎
+- 그림은 jeon.json 에서 평면도(plan)가 아직 빈 형(면적 ±0.6㎡)만 저장(가로 1400px까지 + 썸네일 360px). 새 회차로 jeon.json 이 바뀌면 워크플로(update-jeon)가 저절로 돎
 방 구조(1.5룸·투룸)는 방 수만으로 정하지 않음 — 평면도를 눈으로 보고 jeon.json 의 rk·room·plan 에 적음(SH 방 수는 거실을 방으로 센 곳이 있음)"""
 import datetime, io, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,7 +38,7 @@ def main():
         try: cd = find(x)
         except Exception as e: src.log('검색 fail', x['name'], repr(e)); continue
         if not cd: continue
-        want = [u['m2'] for u in x['units']]; o = out[cd] = {'nm': x['name'], 'gu': x.get('gu'), 'types': []}
+        want = [u['m2'] for u in x['units'] if not u.get('plan')]; o = out[cd] = {'nm': x['name'], 'gu': x.get('gu'), 'types': []}
         for sp in [t['splyTy'] for t in (src.hi_post('/map/selectSplyTyInfo.do', {'biznsCd': cd}).get('result') or [])]:
             tl = src.hi_post('/map/selectHouseHsTyTagInfo.do', {'biznsCd': cd, 'splyTy': sp}).get('result') or []; time.sleep(0.3)
             for t in tl or [{}]:

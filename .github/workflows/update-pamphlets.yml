@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '37 2 2 * *'       # 매월 2일 11:37 KST
   workflow_dispatch:
+    inputs:
+      full: { description: '전부 다시 받기', required: false, default: false, type: boolean }
   push:
     paths: ['tools/update_pamphlets.py', '.github/workflows/update-pamphlets.yml']
 permissions:
@@ -20,6 +22,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q requests beautifulsoup4 pdfplumber pillow
       - run: python tools/update_pamphlets.py
+        env: { FULL: "${{ (github.event_name == 'schedule' || inputs.full) && '1' || '' }}" }   # 예약(매월)·직접 '전부 다시'일 때만 전부, 그 밖에는 바뀐 단지만
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
