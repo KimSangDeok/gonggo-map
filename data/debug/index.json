@@ -1,56 +1,94 @@
 [
  {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=314237&fileSeq=1",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=314237",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 526631,
-  "head": "255044462d312e360d0a25a1",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_314237_fileSeq_1_aac7e7.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EB%A7%88%EA%B3%A1%20%EB%8F%84%EC%A0%84%EC%88%99%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%20%EA%B3%B5%EA%B3%A0%EB%AC%B8%2820261207%29.pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=314237&fileSeq=6",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=314237",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 71217,
-  "head": "504b03041400000000000000",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_314237_fileSeq_6_750635.html",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%5B%EB%B6%99%EC%9E%845%5D%20%EB%A7%88%EA%B3%A1%EC%A7%80%EA%B5%AC%20%EC%A0%84%EB%9E%B5%EC%82%B0%EC%97%85%20%EC%97%85%EC%A2%85%20%EB%B0%8F%20%EC%8B%A0%EC%82%B0%EC%97%85%20%EC%B0%BD%EC%97%85%20%EB%B6%84%EC%95%BC.hwpx\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&fileTp=A&seq=315082&fileSeq=3",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315082",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 1654259,
-  "head": "255044462d312e370d0a25b5",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_fileTp_A_seq_315082_fileSeq_3_122a4d.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"%EC%98%A5%EB%A5%98%EC%84%9C%EC%9B%90%20%EC%9E%85%EC%A3%BC%EC%9E%90%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf\""
-  }
- },
- {
-  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021143&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42",
+  "url": "https://housing.seoul.go.kr/site/main/sh/publicLease/list",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 220834,
-  "head": "0d0a0d0a0d0a0d0a0d0a3c21",
+  "bytes": 70829,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectWrtancInfo_do_mi_1026_panId_2015122_c262c2.html",
+  "file": "housing_seoul_go_kr_site_main_sh_publicLease_list_18a4d0.html",
+  "resp_headers": {
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-cache, no-store, must-revalidate"
+  }
+ },
+ {
+  "url": "https://housing.seoul.go.kr/site/main/home",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 74254,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "image": false,
+  "file": "housing_seoul_go_kr_site_main_home_bfdb7e.html",
+  "resp_headers": {
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-cache, no-store, must-revalidate"
+  }
+ },
+ {
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 82176,
+  "head": "0a3c6c696e6b2072656c3d22",
+  "image": false,
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_acaa8e.html",
   "resp_headers": {}
+ },
+ {
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070101.jsp",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 79983,
+  "head": "0a3c6c696e6b2072656c3d22",
+  "image": false,
+  "file": "www_khug_or_kr_jeonse_web_s07_s070101_jsp_fed858.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcView.do",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.myhome.go.kr', port=443): Max retries exceeded with url: /hws/portal/sch/selectRsdtRcritNtcView.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.myhome.go.kr', port=443) at 0x7f5f3a064ad0>, 'Connection to www.myhome.go.kr timed out. (connect timeout=90)'))\"))"
+ },
+ {
+  "url": "https://m.myhome.go.kr/hws/mbl/sch/selectRsdtRcritNtcView.do",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='m.myhome.go.kr', port=443): Max retries exceeded with url: /hws/mbl/sch/selectRsdtRcritNtcView.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.myhome.go.kr', port=443) at 0x7f5f3a0649b0>, 'Connection to m.myhome.go.kr timed out. (connect timeout=90)'))\"))"
+ },
+ {
+  "url": "https://soco.seoul.go.kr/soHouse/main/main.do",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "bytes": 35480,
+  "head": "0d0a200d0a0d0a0d0a0d0a0d",
+  "image": false,
+  "file": "soco_seoul_go_kr_soHouse_main_main_do_280c76.html",
+  "resp_headers": {
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
+  }
+ },
+ {
+  "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 78796,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "image": false,
+  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_c81446.html",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"
+  }
  }
 ]
