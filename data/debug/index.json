@@ -1,44 +1,38 @@
 [
  {
-  "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
-  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0303&suplyAreaCode=&houseNm=&pageIndex=1",
-  "referer": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "post": "view_Count=Y&CMB_SIDO=ALL&sbGugun=ALL&BJAMT=ALL&BJAREA=ALL&BJORDER=ALL",
+  "referer": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 78364,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 82174,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_5932d1.html",
-  "resp_headers": {
-   "cache-control": "no-store, no-cache, must-revalidate, max-age=0"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_75e9a8.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
-  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0203&suplyAreaCode=&houseNm=&pageIndex=1",
-  "referer": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp?view_Count=Y&CMB_SIDO=ALL",
+  "post": "",
+  "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 73856,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 82203,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_eceb6b.html",
-  "resp_headers": {
-   "cache-control": "no-store, no-cache, must-revalidate, max-age=0"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_view_Count_Y_CMB_SIDO_ALL_e7aab5.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
-  "post": "beginPd=202601&endPd=202701&searchHouseSecd=0303&suplyAreaCode=&houseNm=&pageIndex=2",
-  "referer": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "post": "",
+  "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 78367,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 82174,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "www_applyhome_co_kr_ai_aia_selectOtherLttotPblancListView_do_457fd9.html",
-  "resp_headers": {
-   "cache-control": "no-store, no-cache, must-revalidate, max-age=0"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_acaa8e.html",
+  "resp_headers": {}
  }
 ]
