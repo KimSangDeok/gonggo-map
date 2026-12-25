@@ -1,7 +1,17 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-25 20:21 KST",
+ "updated": "2026-12-25 21:35 KST",
  "items": {
+  "hug:b38843": {
+   "file": "data/notice_docs/hug-b38843.txt",
+   "title": "든든전세주택 제13차 입주자모집공고 사전안내",
+   "url": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp?mode=S&currentPage=1&articleId=38843",
+   "fetched": "2026-12-25 21:35 KST",
+   "pdfs": [],
+   "chars": 613,
+   "tries": 1,
+   "err": ""
+  },
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
    "title": "서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",

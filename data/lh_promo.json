@@ -1,5 +1,5 @@
 {
  "items": {},
- "updated": "2026-12-25 20:22 KST",
+ "updated": "2026-12-25 21:35 KST",
  "note": "LH 매입임대 공고 홍보물(호실사진·평면도 PDF)에서 그 공고 집의 호수·층이 나온 쪽만 JPG 로(글자 없으면 OCR) — tools/lh_promo.py · pages[].lab = 맞은 호수/층, hit = 맞음, miss = 못 찾아 앞쪽만, rep = PDF 에 \"대표 1호를 촬영\" 표시"
 }
