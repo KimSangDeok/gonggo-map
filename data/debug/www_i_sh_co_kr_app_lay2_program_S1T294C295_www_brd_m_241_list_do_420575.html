@@ -1571,11 +1571,6 @@ $(document).ready(function(){
 
 
 
-
-
-<script type="text/javascript" src="/app/inno/common/innorix.config.js"></script>
-<script type="text/javascript" src="/app/js/sh/board-common.js"></script>
-<script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=514b939ad0481fef4897fd799b0b5c22&amp;libraries=services"></script>
 <!-- <script type="text/javascript" src="/app/js/sh/netfunnel.js" charset="UTF-8"></script> -->
 <script
     src="https://netf.i-sh.co.kr/content/netfunnel-statics/agents/client/javascript/netfunnel-javascript-agent.js"
@@ -1586,588 +1581,798 @@ $(document).ready(function(){
     data-nf-retry-count="0"
     data-nf-network-timeout="3000"
 ></script>
-	<script type="text/javascript">
-		//<![CDATA[
-//		document.title = "제47차 장기전세주택 입주자 모집 공고(2025.4.30. 공고) 당첨자 및 예비입주자 발표" + " < " + vTitle;
-
-		function goList() {
-			var f = document.mainform;
-			f.submit();
+<script type="text/javascript">
+//<![CDATA[
+	/**
+	 * 페이징
+	 */
+	function getPaging(pageNo, param) {
+		if (pageNo) {
+			$('#page').val(pageNo);
 		}
-
-		/**메뉴 만족도 Script **/
+		var f = document.mainform;
+		f.submit();
+	}
+	
+	/** 상세 이동 */
+	function getDetailView(seq){
 		
-
-		$(document).ready(function(){
-			
-			/*
-			* 이노릭스 시작
-			*/
-			
-			initParam = {"allowExt":["PDF","pdf","PPT","ppt","PPTX","pptx","DOC","doc","DOCX","docx","DWG","dwg","JPG","jpg","BMP","bmp","TIF","tif","TIFF","tiff","GIF","gif","TXT","txt","AVI","avi","ASF","asf","MPEG","mpeg","MOV","mov","WMV","wmv","MP4","mp4","SKM","skm","K3G","k3g","MP3","mp3","WAV","wav","ZIP","zip","AI","ai","M4A","m4a","HWPX","hwpx","ODT","odt","ODS","ods"],"fileSize":"5242880","fileCnt":"30","width":"710","height":"200","type":"I","downList":"","callBackFunction":"FSubmit()"};
-			initParam.downList = [{"brdId":"GS0401","seq":"295906","fileSeq":"13","fileSize":"178966","oriFileNm":"제47차 장기전세주택 당첨자 명단_게시용.pdf","fileTp":"A"},{"brdId":"GS0401","seq":"295906","fileSeq":"14","fileSize":"172082","oriFileNm":"제47차 장기전세주택 예비자 명단_게시용.pdf","fileTp":"A"},{"brdId":"GS0401","seq":"295906","fileSeq":"15","fileSize":"114180","oriFileNm":"제47차 장기전세주택 입주자 모집공고(2025_4_30_) 커트라인_게시용.pdf","fileTp":"A"},{"brdId":"GS0401","seq":"295906","fileSeq":"16","fileSize":"166880","oriFileNm":"제47차 장기전세주택 입주자모집공고 계약 안내문.pdf","fileTp":"A"}];
-			initInnorix();
-			
-			/*
-			* 이노릭스 끝
-			*/
+		/* NetFunnel_Action(
+			{action_id:'app'}, 
+			function(ev,ret){ 
+				var f = document.mainform;
+				f.seq.value = seq;
+				f.action = "view.do";
+				f.submit();
+				return false;
+			}
+		); */
+		
+		nfStart({
+			projectKey: "service_1",
+			segmentKey: "app"
+		}, function(response) {
+			// TODO: response에 따라 상황에 맞는 콜백 함수를 구현합니다.
+			if(response.status === "Success" || response.status === "Error" || response.status === "NetworkError") {
+				var f = document.mainform;
+				f.seq.value = seq;
+				f.action = "view.do";
+				f.submit();
+				return false;	
+			}
 		});
-		
-		function biznsImg(flag, fileNm){
-			var imgPath = "";
-			imgPath += '<div class="tabContent">';
-			imgPath += '		<div class="imgWrap">';
-			imgPath += "			<img src=\"/app/upload/biznsmng/thumbnail/" + fileNm + "\" alt=\"단지 관련 이미지\" onError=\"this.src='/app/images/www/common/img_noimg01.gif'\"/>";
-			imgPath += '		</div>';
-			imgPath += '</div>';
-			
-			$('.bizns_lnb ul li').removeClass('curr');
-			
-			$('#li_'+flag).addClass('curr');
-			
-			$('#imgLayer').html(imgPath);
-		}
-		
-		function goPage(gubun){
-			if(gubun == 'P'){
-				window.open("/app/lay2/program/S1T1645C348/www/brd/m_135/list.do?itm_seq_1=1", "_blank");
-			}else if(gubun == 'C'){
-				window.open("/app/lay2/S1T1642C1643/contents.do", "_blank");
-			}
-		}
-		
-		function showMap(addr){
-			if($('#biznsMap').css('display') == 'block'){
-				$('#biznsMap').css('display', 'none');
-				$('#biznsMap').html();
-			}else{
-				$('#biznsMap').css('display', 'block');
-				
-				var address = addr;
-				var map = createMap("biznsMap"); // 지도 생성
-			
-				buildMarker(map, address);
-			}
-		}
-		
-	 	/**
-	 	 * 지도를 생성한다.
-	 	 */
-	 	function createMap(elId) {
-	 		var map = new daum.maps.Map(document.getElementById(elId), { // 지도를 생성할 때 필요한 기본 옵션
-	 			center : new daum.maps.LatLng(37.6, 127), // 지도의 중심좌표
-	 			level : 6
-	 		// 지도의 레벨(확대, 축소 정도)
-	 		}); // 지도 생성 및 객체 리턴
-	 		map.addControl(new daum.maps.MapTypeControl(), daum.maps.ControlPosition.TOPRIGHT); // 일반 지도와 스카이뷰로 지도 타입을 전환할 수 있는 지도타입 컨트롤을 생성합니다.
-	 		map.addControl(new daum.maps.ZoomControl(), daum.maps.ControlPosition.RIGHT); // 지도 확대 축소를 제어할 수 있는  줌 컨트롤을 생성합니다.
+	}
+	
+	/** 검색 */
+	function goSearch(){
+		$("#page").val(1);
+		var f = document.mainform;
+		f.submit();
+	}
+//]]>
+</script>
 
-	 		return map;
-	 	}
 
-	 	/**
-	 	 * 마커를 생성한다.
-	 	 */
-	 	function buildMarker(map, addr) {
-	 		var geocoder = new daum.maps.services.Geocoder(); // 주소-좌표 변환 객체를 생성합니다.
-	 		
-	 		geocoder.addressSearch(addr, function(result,status) { // 주소로 좌표를 검색합니다.
-				if (status === daum.maps.services.Status.OK) { // 정상적으로 검색이 완료됐으면
-					var coords = new daum.maps.LatLng(result[0].y, result[0].x);
-				
-					var toolTip = '<div class="blue_box j-tooltip" padding: 10px; width: 168px; text-align: center;">'
-				                + '<p class="mb10">'+addr+'</p>'
-				                + '</div>';
 
-					var customOverlay = new daum.maps.CustomOverlay({ // 커스텀 오버레이를 생성합니다.
-						content : toolTip,
-						map : map,
-						position : coords,
-						xAnchor : -0.1,
-						yAnchor : 1
-					});
-					customOverlay.setVisible(false);
-
-					daum.maps.event.addListener(new daum.maps.Marker({ // 결과값으로 받은 위치를 마커로 표시합니다.
-						clickable : true,// 마커를 클릭했을 때 지도의 클릭 이벤트가 발생하지 않도록 설정합니다.
-						map : map,
-						position : coords
-					}), 'click', function() { // 마커에 클릭이벤트를 등록합니다.
-						customOverlay.setVisible(!customOverlay.getVisible());
-					});
-					map.setCenter(coords);
-				}
-			});
-	 	}	
-		
-		/** 상세 이동 */
-		function getDetailView(seq){
-			var f = document.mainform;
-			f.seq.value = seq;
-			f.action = "view.do";
-			f.submit();
-		}
-		
-		/**
-		 * 진행중인 모집공고 클릭 후 단지목록 조회
-		 */
-		function selectHouseList(pageNum,recrnotiCd,ctgrCd,sortGubun,gubun, seq) {
-			
-			if(typeof pageNum == "undefined" || pageNum == null || pageNum == ""){
-				pageNum =1;
-			}
-			
-			if(typeof sortGubun == "undefined" || sortGubun == null || sortGubun == "" ){
-				sortGubun = "hoCntSort";
-			}
-			
-			//진행중인 모집공고에서 들어올 경우 주택 유형이 없음.
-			$("#ctgrCd").val("");
-			
-			//진행중인 모집공고 타이틀 보이기 설정
-			$("#sigEmdNm").show();
-			$("#viewGb").val(gubun);
-			//정렬 보이게 설정
-			$("#sortCategory").show();
-			
-			
-			//진행중인 공고 있을 경우 class 추가
-			$(".cont-item").removeClass("no-title");
-			
-			//진쟁중인 공고명 길이가 50자 이상일 경우 정렬 클래스 추가
-			if($(".notice-tit span").text().trim().length >= 50){
-				
-				$(".notice-tit").addClass("t50");
-				
-			}
-			
-			//진쟁중인 공고명 길이가 80자 이상일 경우 정렬 클래스 추가
-			if($(".notice-tit span").text().trim().length >= 80){
-				
-				$(".notice-tit").addClass("t80");
-				
-			}
-			
-			//아파트 등 다가구 원룸 다보이도록 설정
-			$("#aptMainView").addClass("apt on");
-			$("#mtlMainView").addClass("mtl on");
-			$("#ormMainView").addClass("orm on");
-
-			
-			
-			var params = {
-				pageNum : pageNum,
-				recrnotiCd : recrnotiCd,
-				ctgrCd : ctgrCd,
-				sortGubun : sortGubun,
-				gubun : gubun, 
-				seq : seq
-			}
-			
-			postOpen("POST", "/houseinfo/main/selectFromMain.do", params, "_blank");
-			
-		}//function end
-		
-		//주택정보 홈페이지 새창열기
-		function postOpen(method, url, data, target) {
-			var domain = "";
-			let exp = /dev/;
-			var hostNm = window.location.hostname;
-			if (hostNm == "127.0.0.1") {
-				domain = "http://127.0.0.1";
-			} else if (exp.test(hostNm)){ // 개발서버
-				domain = window.location.protocol + "//dev.i-sh.co.kr";
-			} else {
-				domain = window.location.protocol + "//www.i-sh.co.kr";
-			}
-			
-			var form = document.createElement("form");
-			
-			form.action = domain + url;
-			form.method = method;
-			form.target = target || "_blank";
-			//form.target = target || "_self";
-			
-			if (data) {
-				for (var key in data) {
-					var input = document.createElement("textarea");
-					input.name = key;
-					input.value = typeof data[key] == "object" ? JSON.stringify(data[key]) : data[key];
-					form.appendChild(input);
-				}
-			}
-			form.style.display = "none";
-			document.body.appendChild(form);
-			form.submit();
-		}
-
-		//]]>
-	</script>
 	
 
-
-				<!-- 테이블 영역 -->
-				<div class="detailTable gs0401Table firgs0401Table">
-					<table>
-						<caption>제47차 장기전세주택 입주자 모집 공고(2025.4.30. 공고) 당첨자 및 예비입주자 발표</caption>
-						<colgroup>
-							<col style="width:85px">
-							<col style="width:auto">
-						</colgroup>
-						<thead>
-							<tr>
-								<th scope="col" colspan="2">제47차 장기전세주택 입주자 모집 공고(2025.4.30. 공고) 당첨자 및 예비입주자 발표</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td colspan="2">
-									<ul>
-									
-									
-										<!-- 등록일 -->
-										<li>
-											<strong>등록일 : </strong>
-											
-												
-													2025-11-14
-												
-												
-											
-										</li>
-										<!-- 조회수 -->
-										<li><strong>조회수 : </strong>16,949</li>
-
-									</ul>
-								</td>
-							</tr>
-					<!-- 첨부파일 Start -->
-					
-						
-							<tr>
-								<th scope="row">첨부</th>
-								<td>
-									<div id="fileControl" style="display: none"></div>
-									<!--
-									파일 확장자에 따른 아이콘입니다.
-									<a href="#" class="btnAttach v1">.pdf</a>
-									<a href="#" class="btnAttach v2">.hwp</a>
-									<a href="#" class="btnAttach v3">.xls</a>
-									<a href="#" class="btnAttach v4">.ppt</a>
-									<a href="#" class="btnAttach v5">.doc</a>
-									<a href="#" class="btnAttach v6">.txt</a>
-									<a href="#" class="btnAttach v7">.png</a>
-									<a href="#" class="btnAttach v8">.mp4</a>
-									<a href="#" class="btnAttach v9">.mp3</a>
-									<a href="#" class="btnAttach v10">.zip</a>
-									<a href="#" class="btnAttach v11">.etc</a>
-									-->
-									
-									
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-									
-									<a href="#" class="btnAttach v1" onclick="existFile('0'); return false;">
-										
-										제47차 장기전세주택 당첨자 명단_게시용.pdf
-									</a>
-									
-									
-										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=295906&amp;data_tp=A&amp;file_seq=13" class="btn btnWhite h32 icoView" target="_blank" title="제47차 장기전세주택 당첨자 명단_게시용.pdf 미리보기 새창열림"><span>미리보기</span></a>
-								
-								</td>
-							</tr>
-						
-					
-						
-							<tr>
-								<th scope="row">첨부</th>
-								<td>
-									<div id="fileControl" style="display: none"></div>
-									<!--
-									파일 확장자에 따른 아이콘입니다.
-									<a href="#" class="btnAttach v1">.pdf</a>
-									<a href="#" class="btnAttach v2">.hwp</a>
-									<a href="#" class="btnAttach v3">.xls</a>
-									<a href="#" class="btnAttach v4">.ppt</a>
-									<a href="#" class="btnAttach v5">.doc</a>
-									<a href="#" class="btnAttach v6">.txt</a>
-									<a href="#" class="btnAttach v7">.png</a>
-									<a href="#" class="btnAttach v8">.mp4</a>
-									<a href="#" class="btnAttach v9">.mp3</a>
-									<a href="#" class="btnAttach v10">.zip</a>
-									<a href="#" class="btnAttach v11">.etc</a>
-									-->
-									
-									
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-									
-									<a href="#" class="btnAttach v1" onclick="existFile('1'); return false;">
-										
-										제47차 장기전세주택 예비자 명단_게시용.pdf
-									</a>
-									
-									
-										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=295906&amp;data_tp=A&amp;file_seq=14" class="btn btnWhite h32 icoView" target="_blank" title="제47차 장기전세주택 예비자 명단_게시용.pdf 미리보기 새창열림"><span>미리보기</span></a>
-								
-								</td>
-							</tr>
-						
-					
-						
-							<tr>
-								<th scope="row">첨부</th>
-								<td>
-									<div id="fileControl" style="display: none"></div>
-									<!--
-									파일 확장자에 따른 아이콘입니다.
-									<a href="#" class="btnAttach v1">.pdf</a>
-									<a href="#" class="btnAttach v2">.hwp</a>
-									<a href="#" class="btnAttach v3">.xls</a>
-									<a href="#" class="btnAttach v4">.ppt</a>
-									<a href="#" class="btnAttach v5">.doc</a>
-									<a href="#" class="btnAttach v6">.txt</a>
-									<a href="#" class="btnAttach v7">.png</a>
-									<a href="#" class="btnAttach v8">.mp4</a>
-									<a href="#" class="btnAttach v9">.mp3</a>
-									<a href="#" class="btnAttach v10">.zip</a>
-									<a href="#" class="btnAttach v11">.etc</a>
-									-->
-									
-									
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-									
-									<a href="#" class="btnAttach v1" onclick="existFile('2'); return false;">
-										
-										제47차 장기전세주택 입주자 모집공고(2025_4_30_) 커트라인_게시용.pdf
-									</a>
-									
-									
-										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=295906&amp;data_tp=A&amp;file_seq=15" class="btn btnWhite h32 icoView" target="_blank" title="제47차 장기전세주택 입주자 모집공고(2025_4_30_) 커트라인_게시용.pdf 미리보기 새창열림"><span>미리보기</span></a>
-								
-								</td>
-							</tr>
-						
-					
-						
-							<tr>
-								<th scope="row">첨부</th>
-								<td>
-									<div id="fileControl" style="display: none"></div>
-									<!--
-									파일 확장자에 따른 아이콘입니다.
-									<a href="#" class="btnAttach v1">.pdf</a>
-									<a href="#" class="btnAttach v2">.hwp</a>
-									<a href="#" class="btnAttach v3">.xls</a>
-									<a href="#" class="btnAttach v4">.ppt</a>
-									<a href="#" class="btnAttach v5">.doc</a>
-									<a href="#" class="btnAttach v6">.txt</a>
-									<a href="#" class="btnAttach v7">.png</a>
-									<a href="#" class="btnAttach v8">.mp4</a>
-									<a href="#" class="btnAttach v9">.mp3</a>
-									<a href="#" class="btnAttach v10">.zip</a>
-									<a href="#" class="btnAttach v11">.etc</a>
-									-->
-									
-									
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-										
-									
-									<a href="#" class="btnAttach v1" onclick="existFile('3'); return false;">
-										
-										제47차 장기전세주택 입주자모집공고 계약 안내문.pdf
-									</a>
-									
-									
-										<a href="/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=295906&amp;data_tp=A&amp;file_seq=16" class="btn btnWhite h32 icoView" target="_blank" title="제47차 장기전세주택 입주자모집공고 계약 안내문.pdf 미리보기 새창열림"><span>미리보기</span></a>
-								
-								</td>
-							</tr>
-						
-					
-					<!-- 첨부파일 End -->
-
-
-
-							<tr>
-								<td colspan="2" class="cont">
-									
-										
-											<p class="0"><span style="font-family: 맑은; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">제</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">47</span><span style="font-family: 맑은; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">차 장기전세주택 입주자 모집 공고</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">(2025.4.30.&nbsp;</span><span style="font-family: 맑은; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">공고</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">)</span><span style="font-family: 맑은; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">의 당첨자 및 예비입주자를 아래와 같이 발표합니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-weight: bold; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">□</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">결과확인 방법</span></p>
-<p class="0"><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">홈페이지 초기화면 우측</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&rarr;</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨자 조회</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&rarr;</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">공동인증서</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">구 공인인증서</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">로그인</span></p>
-<p class="0"><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;ARS: 1600-3456&nbsp;</span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&rarr;</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;4&nbsp;</span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&rarr;</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;2 (</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨자조회</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)&nbsp;</span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&rarr;</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">주민등록번호</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;13</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">자리 입력 및</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;&ldquo;#&rdquo;</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">□</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">계약체결기간</span></p>
-<p class="0"><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">온라인전자계약</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">: 2025. 11. 26.(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">수</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">) 10:00 ~ 11. 28.(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">금</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">) 17:00</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">방문계약</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">: 2025. 11. 27.(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">목</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">), 11. 28.(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">금</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">각일</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;10</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">시</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;~ 17</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">시</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">점심시간</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">: 12</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">시</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">~13</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">시 제외</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;&nbsp;</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">□</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">계약장소</span></p>
-<p class="0"><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">온라인계약</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">:&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">한국부동산원 부동산전자계약시스템</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">(https://irts.molit.go.kr)</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">방문계약</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">:&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">서울주택도시개발공사</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;1</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">층 미리내집공급부</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">□</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">유의사항</span></p>
-<p class="0"><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">계약안내문 및 계약금 고지서 등은 등기우편으로 발송 예정입니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨발표일로부터 약</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;1</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">주일 이내 도착 예정</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">).</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">-&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">계약기간 내 계약금을 납부하였으나 기간 내 계약체결 하지 않을 시 계약의사 없는 것으로 간주하여 당첨이 취소되오니 반드시 계약기간 내 계약을 완료하시기 바랍니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">-&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">주소변동 등으로 계약금 고지서 미수신한 경우에도 반드시 계약기간 내 계약을 체결하여야 합니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">-&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">주택 사전 점검 관련 안내는 관할 주거안심종합센터에서 별도 안내할 예정이며</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">,&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">관련 문의는 관할 주거안심종합센터로 문의하여 주시기 바랍니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">계약이 체결된 이후에 계약을 취소하실 경우에는 추후 모집공고에서 재당첨에 대한 감점의 불이익을 받으실 수 있으니 계약 시 유의하여 주시기 바랍니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨자라 하더라도 신청내용과 사실이 다른 것으로 밝혀질 경우 계약</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">이 취소될 수 있습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">향후 당첨자발표일 이전 분양권 소유</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">주택 소유</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">등의 사실이 확인될 경우 즉시 계약취소 및 퇴거될 수 있습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">입주 후에도 동일 적용</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○ </span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨자 및 예비입주자 명단은 개인정보 보호를 위하여 최소한의&nbsp;정보를 기입하였으며&nbsp;이름 중 일부를 마스킹하여 가나다순으로 게시하였습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨자의 미계약 또는 계약취소 등의 사유 발생 시 예비자에게 예비순번에 따라 공급되며 예비자의 공급 유효기간은</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;2026. 11. 13.(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">금</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">당첨일로부터</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;12</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">개월</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">까지입니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">예비</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">1</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">차 당첨자 발표는</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;올해</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;12</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">월 중순에 예정되어 있습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">공가현황 및 공급 상황에 따라 일정은 변경될 수 있습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">○</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">신규 단지 준공 및 등기 사항 정리 지연으로 인하여 입주 시기가 지연되거나 전세 자금 대출이 불가할 수 있으며</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">,&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">보증금 금액에 따라 제한이 있는 대출 상품이 있으니 개인별 자금 계획을 반드시 고려하시기 바랍니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">우리 공사는 공공주택사업자로서 준공 일정 및 대출에 관여할 수 없습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p class="0"><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">※</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;&lsquo;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">장기전세주택</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&rsquo;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">은 공공주택 특별법 시행령 제</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">2</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">조 제</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">1</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">항 제</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">4</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">호에 따라 전세계약의 방식으로 공급하는 공공임대주택으로</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">,&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">동 시행령 제</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">2</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">조 제</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">1</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">항 제</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">5</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">호</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;&lsquo;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">분양전환공공임대주택</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">(</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">일정 기간 임대 후 분양전환할 목적으로 공급하는 공공임대주택</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">)&rsquo;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">과는 구별되는 임차인에게 우선 분양전환 되지 않는 공공임대주택이며 입주자격이 유지되는 경우</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;2</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">년마다 계약을 갱신할 수 있습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.</span></p>
-<p class="0"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span></p>
-<p class="0" style="font-size: 7pt; color: rgb(102, 102, 102);"><span style="font-size: 10pt; color: rgb(0, 0, 0);"></span><!--[if !supportEmptyParas]--><span style="font-size: 10pt; color: rgb(0, 0, 0);">&nbsp;</span><!--[endif]--><span style="font-size: 10pt; color: rgb(0, 0, 0);"></span></p>
-<p><br/></p>
-<div id="hwpEditorBoardContent" class="hwp_editor_board_content" data-hjsonver="1.0" data-jsonlen="19218"><!--[data-hwpjson]{ "documentPr": { "di": "", "dp": { "dn": "test.hwp", "ta": 1, "d1": 5, "d2": 1, "dv": 0, "dr": 1, "do": 1, "vj": "1.1", "an": "Hancom Office Hangul", "av": "12, 0, 0, 4204", "ao": "WIN", "ab": "32", "ar": "LE", "as": "Windows_10" }, "dis": false, "ds": { "ti": "", "la": "ko", "cr": "", "su": "", "de": "", "cd": "2025-11-10T02:40:45.768Z", "ke": "" } }, "dh": { "do": { "pa": 1, "fo": 1, "en": 1, "pi": 1, "tb": 1, "eq": 1 }, "fo": [ ], "cd": { "tp": 0, "lc": { "af": false, "ui": false, "fu": false, "dn": false, "ul": false, "el": false, "at": false, "tq": false, "da": false, "dw": false, "dj": false, "bc": false, "bu": false, "al": false, "ab": false, "ap": false, "an": false, "aa": false, "ds": false, "de": false, "as": false, "cp": false, "ao": false, "et": false, "ay": false, "am": false, "a1": false, "bt": false, "av": false, "dh": false, "dp": false, "d1": false, "mf": false, "bl": false, "ag": false, "dg": false, "ae": false, "df": false, "do": false, "dl": false, "di": false, "d2": false, "d3": false, "ob": false, "d4": false, "ev": false, "d5": false, "d6": false, "a2": false, "dc": false } }, "ld": { "pa": "", "pi": true, "fo": false } }, "bf": { "01DC51EB6A902BF00000008D": { "id": 1, "td": false, "sh": false, "st": 0, "sc": 0, "si": false, "bt": 0, "bi": false, "cl": 0, "bc": false, "lt": 0, "lw": 0, "lc": 0, "rt": 0, "rw": 0, "rc": 0, "tt": 0, "tw": 0, "tc": 0, "bbt": 0, "bbw": 0, "bbc": 0, "dt": 1, "dw": 0, "dc": 0, "fi": { } }, "01DC51EB6A902BF00000008E": { "id": 2, "td": false, "sh": false, "st": 0, "sc": 0, "si": false, "bt": 0, "bi": false, "cl": 0, "bc": false, "lt": 0, "lw": 0, "lc": 0, "rt": 0, "rw": 0, "rc": 0, "tt": 0, "tw": 0, "tc": 0, "bbt": 0, "bbw": 0, "bbc": 0, "dt": 1, "dw": 0, "dc": 0, "fi": { "wb": { "fc": 4294967295, "hc": 0, "al": 0, "hs": -1 } } }, "01DC51EB6A902BF00000008F": { "id": 3, "td": false, "sh": false, "st": 0, "sc": 0, "si": false, "bt": 0, "bi": false, "cl": 0, "bc": false, "lt": 0, "lw": 0, "lc": 0, "rt": 0, "rw": 0, "rc": 0, "tt": 0, "tw": 0, "tc": 0, "bbt": 0, "bbw": 0, "bbc": 0, "dt": 1, "dw": 0, "dc": 0, "fi": { "wb": { "fc": 4294967295, "hc": 4278190080, "al": 0, "hs": -1 } } } }, "cp": { "01DC51EB6A902BF000000090": { "id": 0, "he": 700, "tc": 6710886, "sc": 4294967295, "uf": false, "uk": false, "sm": 0, "bf": "01DC51EB6A902BF00000008E", "f1": "맑은", "t1": 5, "f2": "맑은", "t2": 5, "f3": "맑은", "t3": 5, "f4": "맑은", "t4": 5, "f5": "맑은", "t5": 5, "f6": "맑은", "t6": 5, "f7": "맑은", "t7": 5, "r1": 100, "r2": 100, "r3": 100, "r4": 100, "r5": 100, "r6": 100, "r7": 100, "s1": 0, "s2": 0, "s3": 0, "s4": 0, "s5": 0, "s6": 0, "s7": 0, "e1": 100, "e2": 100, "e3": 100, "e4": 100, "e5": 100, "e6": 100, "e7": 100, "o1": 0, "o2": 0, "o3": 0, "o4": 0, "o5": 0, "o6": 0, "o7": 0, "it": false, "bo": true, "ut": 0, "us": 1, "uc": 0, "st": false, "ss": 1, "so": 0, "ot": 0, "ht": 0, "hc": 0, "hx": 0, "hy": 0, "em": false, "en": false, "su": false, "sb": false }, "01DC51EB6A902BF000000091": { "id": 1, "he": 700, "tc": 6710886, "sc": 4294967295, "uf": false, "uk": false, "sm": 0, "bf": "01DC51EB6A902BF00000008E", "f1": "맑은", "t1": 5, "f2": "맑은", "t2": 5, "f3": "맑은", "t3": 5, "f4": "맑은", "t4": 5, "f5": "맑은", "t5": 5, "f6": "맑은", "t6": 5, "f7": "맑은", "t7": 5, "r1": 100, "r2": 100, "r3": 100, "r4": 100, "r5": 100, "r6": 100, "r7": 100, "s1": 0, "s2": 0, "s3": 0, "s4": 0, "s5": 0, "s6": 0, "s7": 0, "e1": 100, "e2": 100, "e3": 100, "e4": 100, "e5": 100, "e6": 100, "e7": 100, "o1": 0, "o2": 0, "o3": 0, "o4": 0, "o5": 0, "o6": 0, "o7": 0, "it": false, "bo": false, "ut": 0, "us": 1, "uc": 0, "st": false, "ss": 1, "so": 0, "ot": 0, "ht": 0, "hc": 0, "hx": 0, "hy": 0, "em": false, "en": false, "su": false, "sb": false }, "01DC51EB6A902BF000000092": { "id": 2, "he": 700, "tc": 0, "sc": 4294967295, "uf": false, "uk": false, "sm": 0, "bf": "01DC51EB6A902BF00000008E", "f1": "맑은", "t1": 5, "f2": "맑은", "t2": 5, "f3": "맑은", "t3": 5, "f4": "맑은", "t4": 5, "f5": "맑은", "t5": 5, "f6": "맑은", "t6": 5, "f7": "맑은", "t7": 5, "r1": 100, "r2": 100, "r3": 100, "r4": 100, "r5": 100, "r6": 100, "r7": 100, "s1": 0, "s2": 0, "s3": 0, "s4": 0, "s5": 0, "s6": 0, "s7": 0, "e1": 100, "e2": 100, "e3": 100, "e4": 100, "e5": 100, "e6": 100, "e7": 100, "o1": 0, "o2": 0, "o3": 0, "o4": 0, "o5": 0, "o6": 0, "o7": 0, "it": false, "bo": false, "ut": 0, "us": 1, "uc": 0, "st": false, "ss": 1, "so": 0, "ot": 0, "ht": 0, "hc": 0, "hx": 0, "hy": 0, "em": false, "en": false, "su": false, "sb": false }, "01DC51EB6A902BF000000093": { "id": 3, "he": 1000, "tc": 0, "sc": 4294967295, "uf": false, "uk": false, "sm": 0, "bf": "01DC51EB6A902BF00000008F", "f1": "함초롬바탕", "t1": 1, "f2": "함초롬바탕", "t2": 1, "f3": "함초롬바탕", "t3": 1, "f4": "함초롬바탕", "t4": 1, "f5": "함초롬바탕", "t5": 1, "f6": "함초롬바탕", "t6": 1, "f7": "함초롬바탕", "t7": 1, "r1": 100, "r2": 100, "r3": 100, "r4": 100, "r5": 100, "r6": 100, "r7": 100, "s1": 0, "s2": 0, "s3": 0, "s4": 0, "s5": 0, "s6": 0, "s7": 0, "e1": 100, "e2": 100, "e3": 100, "e4": 100, "e5": 100, "e6": 100, "e7": 100, "o1": 0, "o2": 0, "o3": 0, "o4": 0, "o5": 0, "o6": 0, "o7": 0, "it": false, "bo": false, "ut": 0, "us": 1, "uc": 0, "st": false, "ss": 1, "so": 0, "ot": 0, "ht": 0, "hc": 0, "hx": 0, "hy": 0, "em": false, "en": false, "su": false, "sb": false } }, "tp": { "01DC51EB6A902BF000000094": { "id": 0, "al": false, "ar": false, "tp": [ ] } }, "nu": { }, "bu": { }, "pp": { "01DC51EB6A902BF000000095": { "id": 0, "ah": 1, "av": 0, "ht": 0, "hi": "", "hl": 0, "tp": "01DC51EB6A902BF000000094", "kb": 0, "kn": true, "ko": false, "kk": false, "kl": false, "kp": false, "kw": 0, "co": 0, "fl": false, "st": true, "sl": false, "ae": false, "aa": false, "mi": 0, "ml": 0, "mr": 0, "mp": 0, "mn": 0, "lt": 0, "lv": 160, "bf": "01DC51EB6A902BF00000008E", "bl": 0, "br": 0, "bt": 0, "bb": 0, "bc": false, "bi": false }, "01DC51EB6A902BF000000096": { "id": 1, "ah": 0, "av": 0, "ht": 0, "hi": "", "hl": 0, "tp": "01DC51EB6A902BF000000094", "kb": 0, "kn": true, "ko": false, "kk": false, "kl": false, "kp": false, "kw": 0, "co": 0, "fl": false, "st": true, "sl": false, "ae": false, "aa": false, "mi": 0, "ml": 0, "mr": 0, "mp": 0, "mn": 0, "lt": 0, "lv": 160, "bf": "01DC51EB6A902BF00000008F", "bl": 0, "br": 0, "bt": 0, "bb": 0, "bc": false, "bi": false } }, "st": { "01DC51EB6A902BF000000097": { "id": 0, "ty": 0, "na": "바탕글", "en": "Normal", "pp": "01DC51EB6A902BF000000096", "cp": "01DC51EB6A902BF000000093", "ns": "01DC51EB6A902BF000000097", "li": 1042, "lf": false } }, "mp": { }, "ro": { "hp": "01DC51EB6A902BF00000006E", "01DC51EB6A902BF00000006E": { "np": "01DC51EB6A902BF00000006F", "id": 0, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 3, "ru": [ { "cp": "01DC51EB6A902BF000000090", "ch": [ { "cc": 2, "ci": 1936024420, "co": "01DC51EB6A902BF00000006C" } , { "cc": 2, "ci": 1668246628, "co": "01DC51EB6A902BF00000006D" } , { "t": "제47차 장기전세주택 입주자 모집 공고(2025.4.30.？공고)의 당첨자 및 예비입주자를 아래와 같이 발표합니다." } ] } ] }, "01DC51EB6A902BF00000006F": { "np": "01DC51EB6A902BF000000070", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "？" } ] } ] }, "01DC51EB6A902BF000000070": { "np": "01DC51EB6A902BF000000071", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "？" } ] } ] }, "01DC51EB6A902BF000000071": { "np": "01DC51EB6A902BF000000072", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "□？결과확인 방법" } ] } ] }, "01DC51EB6A902BF000000072": { "np": "01DC51EB6A902BF000000073", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？홈페이지 초기화면 우측？→？당첨자 조회？→？공동인증서(구 공인인증서)？로그인" } ] } ] }, "01DC51EB6A902BF000000073": { "np": "01DC51EB6A902BF000000074", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？ARS: 1600-3456？→？4？→？2 (당첨자조회)？→？주민등록번호？13자리 입력 및？“#”" } ] } ] }, "01DC51EB6A902BF000000074": { "np": "01DC51EB6A902BF000000075", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "？" } ] } ] }, "01DC51EB6A902BF000000075": { "np": "01DC51EB6A902BF000000076", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "□？계약체결기간" } ] } ] }, "01DC51EB6A902BF000000076": { "np": "01DC51EB6A902BF000000077", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？온라인전자계약: 2025. 11. 26.(수) 10:00 ~ 11. 28.(금) 17:00" } ] } ] }, "01DC51EB6A902BF000000077": { "np": "01DC51EB6A902BF000000078", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？방문계약: 2025. 11. 27.(목), 11. 28.(금)？각일？10시？~ 17시(점심시간: 12시~13시 제외)" } ] } ] }, "01DC51EB6A902BF000000078": { "np": "01DC51EB6A902BF000000079", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "？？" } ] } ] }, "01DC51EB6A902BF000000079": { "np": "01DC51EB6A902BF00000007A", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "□？계약장소" } ] } ] }, "01DC51EB6A902BF00000007A": { "np": "01DC51EB6A902BF00000007B", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？온라인계약:？한국부동산원 부동산전자계약시스템(https://irts.molit.go.kr)" } ] } ] }, "01DC51EB6A902BF00000007B": { "np": "01DC51EB6A902BF00000007C", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？방문계약:？서울주택도시개발공사？1층 미리내집공급부" } ] } ] }, "01DC51EB6A902BF00000007C": { "np": "01DC51EB6A902BF00000007D", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "？" } ] } ] }, "01DC51EB6A902BF00000007D": { "np": "01DC51EB6A902BF00000007E", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "□？유의사항" } ] } ] }, "01DC51EB6A902BF00000007E": { "np": "01DC51EB6A902BF00000007F", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？계약안내문 및 계약금 고지서 등은 등기우편으로 발송 예정입니다(당첨발표일로부터 약？1주일 이내 도착 예정)." } ] } ] }, "01DC51EB6A902BF00000007F": { "np": "01DC51EB6A902BF000000080", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "-？계약기간 내 계약금을 납부하였으나 기간 내 계약체결 하지 않을 시 계약의사 없는 것으로 간주하여 당첨이 취소되오니 반드시 계약기간 내 계약을 완료하시기 바랍니다." } ] } ] }, "01DC51EB6A902BF000000080": { "np": "01DC51EB6A902BF000000081", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "-？주소변동 등으로 계약금 고지서 미수신한 경우에도 반드시 계약기간 내 계약을 체결하여야 합니다." } ] } ] }, "01DC51EB6A902BF000000081": { "np": "01DC51EB6A902BF000000082", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "-？주택 사전 점검 관련 안내는 관할 주거안심종합센터에서 별도 안내할 예정이며,？관련 문의는 관할 주거안심종합센터로 문의하여 주시기 바랍니다." } ] } ] }, "01DC51EB6A902BF000000082": { "np": "01DC51EB6A902BF000000083", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？계약이 체결된 이후에 계약을 취소하실 경우에는 추후 모집공고에서 재당첨에 대한 감점의 불이익을 받으실 수 있으니 계약 시 유의하여 주시기 바랍니다." } ] } ] }, "01DC51EB6A902BF000000083": { "np": "01DC51EB6A902BF000000084", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？당첨자라 하더라도 신청내용과 사실이 다른 것으로 밝혀질 경우 계약(당첨)이 취소될 수 있습니다." } ] } ] }, "01DC51EB6A902BF000000084": { "np": "01DC51EB6A902BF000000085", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？향후 당첨자발표일 이전 분양권 소유(주택 소유)？등의 사실이 확인될 경우 즉시 계약취소 및 퇴거될 수 있습니다.(입주 후에도 동일 적용)" } ] } ] }, "01DC51EB6A902BF000000085": { "np": "01DC51EB6A902BF000000086", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000092", "ch": [ { "t": "○ 당첨자 및 예비입주자 명단은 개인정보 보호를 위하여 이름 중 일부를 마스킹하여 가나다순으로 게시하였습니다." } ] } ] }, "01DC51EB6A902BF000000086": { "np": "01DC51EB6A902BF000000087", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？당첨자의 미계약 또는 계약취소 등의 사유 발생 시 예비자에게 예비순번에 따라 공급되며 예비자의 공급 유효기간은？2026. 11. 13.(금)(당첨일로부터？12개월)까지입니다." } ] } ] }, "01DC51EB6A902BF000000087": { "np": "01DC51EB6A902BF000000088", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？예비1차 당첨자 발표는？내년 1월 중순에 예정되어 있습니다.？공가현황 및 공급 상황에 따라 일정은 변경될 수 있습니다." } ] } ] }, "01DC51EB6A902BF000000088": { "np": "01DC51EB6A902BF000000089", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "○？신규 단지 준공 및 등기 사항 정리 지연으로 인하여 입주 시기가 지연되거나 전세 자금 대출이 불가할 수 있으며,？보증금 금액에 따라 제한이 있는 대출 상품이 있으니 개인별 자금 계획을 반드시 고려하시기 바랍니다.？우리 공사는 공공주택사업자로서 준공 일정 및 대출에 관여할 수 없습니다." } ] } ] }, "01DC51EB6A902BF000000089": { "np": "01DC51EB6A902BF00000008A", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "※？‘장기전세주택’은 공공주택 특별법 시행령 제2조 제1항 제4호에 따라 전세계약의 방식으로 공급하는 공공임대주택으로,？동 시행령 제2조 제1항 제5호？‘분양전환공공임대주택(일정 기간 임대 후 분양전환할 목적으로 공급하는 공공임대주택)’과는 구별되는 임차인에게 우선 분양전환 되지 않는 공공임대주택이며 입주자격이 유지되는 경우？2년마다 계약을 갱신할 수 있습니다." } ] } ] }, "01DC51EB6A902BF00000008A": { "np": "01DC51EB6A902BF00000008B", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "？" } ] } ] }, "01DC51EB6A902BF00000008B": { "np": "01DC51EB6A902BF00000008C", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "" } ] } ] }, "01DC51EB6A902BF00000008C": { "np": "", "id": -2147483648, "pp": "01DC51EB6A902BF000000095", "si": "01DC51EB6A902BF000000097", "bf": 0, "ru": [ { "cp": "01DC51EB6A902BF000000091", "ch": [ { "t": "\u003C？본 게시물의 불법복제 및 무단배포를 금지하며,？서울주택도시개발공사 동의 없이 배포 시 개인정보 유출,？홈페이지 불법복제 등으로 형사처벌 될 수 있습니다.\u003E" } ] } ] } }, "sl": { }, "cs": { "01DC51EB6A902BF00000006C": { "cc": 2, "ci": 1936024420, "td": 0, "tv": false, "sc": 1134, "ts": 8000, "ms": "", "os": "", "gl": 0, "gc": 0, "gw": false, "ns": 0, "np": 0, "ni": 0, "nt": 0, "ne": 0, "hh": false, "hf": false, "hm": false, "fb": false, "hb": false, "fi": false, "hi": false, "hp": false, "he": false, "sl": false, "lr": 0, "lc": 0, "ld": 0, "ls": 0, "pp": { "ls": false, "wi": 59528, "he": 84188, "gt": 0, "ml": 8504, "mr": 8504, "mt": 5668, "mb": 4252, "mh": 4252, "mf": 4252, "mg": 0 }, "fn": { "at": 0, "au": "", "ap": "", "ac": ")", "as": false, "ll": -1, "lt": 1, "lw": 1, "lc": 0, "sa": 850, "sb": 567, "st": 283 , "nt": 0, "nn": 1, "pp": 0, "pb": false }, "en": { "at": 0, "au": "", "ap": "", "ac": ")", "as": false, "ll": -4, "lt": 1, "lw": 1, "lc": 0, "sa": 850, "sb": 567, "st": 0 , "nt": 0, "nn": 1, "pp": 0, "pb": false }, "pb": [ { "ty": 0, "bf": "01DC51EB6A902BF00000008D", "tb": true, "hi": false, "fi": false, "fa": 0, "ol": 1417, "or": 1417, "ot": 1417, "ob": 1417 }, { "ty": 1, "bf": "01DC51EB6A902BF00000008D", "tb": true, "hi": false, "fi": false, "fa": 0, "ol": 1417, "or": 1417, "ot": 1417, "ob": 1417 }, { "ty": 2, "bf": "01DC51EB6A902BF00000008D", "tb": true, "hi": false, "fi": false, "fa": 0, "ol": 1417, "or": 1417, "ot": 1417, "ob": 1417 } ], "mp": [ ] } , "01DC51EB6A902BF00000006D": { "cc": 2, "ci": 1668246628, "ty": 0, "la": 0, "co": 1, "ss": true, "sg": 0, "lt": 0, "lw": 0, "lc": 0, "cs": [ ] } }, "bi": [ ], "bidt": { } }--></div>
-<p><br/></p>
-<p class="0" style="text-align: left;"><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">&lt;&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">본 게시물의 불법복제 및 무단배포를 금지하며</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">,&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">서울주택도시개발공사 동의 없이 배포 시 개인정보 유출</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">,&nbsp;</span><span style="font-family: 맑은; font-size: 10pt; color: rgb(0, 0, 0);">홈페이지 불법복제 등으로 형사처벌 될 수 있습니다</span><span lang="EN-US" style="font-family: 맑은; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0);">.&gt;</span></p>
-<p><br/></p>
-<p style="text-align: center;"><span style="font-size: 10pt; color: rgb(0, 0, 0);"><br/></span></p>
-<p style="text-align: center;"><span style="font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">2025.11.14.</span></p>
-<p style="text-align: center;"><span style="font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';"><br/></span></p>
-<p style="text-align: center;"><span style="font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">서울주택도시개발공사 미리내집공급부</span></p>
-										
-										
-									
-									
-								</td>
-							</tr>
-							
-						</tbody>
-					</table>
-				</div>
-				
-					
-				
-				<div class="detailTable"> 
-					<table>
-						<caption>다음, 이전글의 제목을 확인하고 이동할 수 있는 버튼이 있는 표</caption>
-						<colgroup>							
-							<col style="width:85px">
-							<col style="width:auto">							
-						</colgroup>
-						<tbody>
-							
-								
-								<tr class="tableNav">
-									<th><a href="#" class="btnPrev" onclick="javascript:getDetailView('296011');return false;" title="페이지 이동">이전글</a></th>
-									<td><a href="#" onclick="javascript:getDetailView('296011');return false;" title="페이지 이동">제44차 장기전세주택(2024.06.27.공고) 예비 6차 입주대상자 발표</a><span>2025-11-14</span></td>
-								</tr>
-								
-								
-							
-							
-								
-								<tr class="tableNav">
-									<th><a href="#" class="btnNext"  onclick="javascript:getDetailView('296088');return false;" title="페이지 이동">다음글</a></th>
-									<td><a href="#" onclick="javascript:getDetailView('296088');return false;" title="페이지 이동">2024년 제1차 국민임대주택(2024.09.26.공고) 예비4차 당첨자 및 동호배정 결과</a><span>2025-11-14</span></td>
-								</tr>
-								
-								
-							
-						</tbody>
-					</table>
-				</div>
-				<div class="btnRight">
-					<a href="#" class="btn btnGreen" onclick="javascript:goList();return false;">목록</a>
-				</div>
-				<!--// 테이블 영역 -->
-				
-				
-
-	<form name="mainform" id="mainform" action="./list.do" method="post">
-		<input type="hidden" name="page" id="page" value="1" />
-		<input type="hidden" name="srchFr" id="srchFr" value="" />
-		<input type="hidden" name="srchTo" id="srchTo" value="" />
-		<input type="hidden" name="srchWord" id="srchWord" value="" />
-		<input type="hidden" name="srchTp" id="srchTp" value="" />
-		<input type="hidden" name="itm_seq_1" id="itm_seq_1" value="0" />
-		<input type="hidden" name="itm_seq_2" id="itm_seq_2" value="0" />
-		<input type="hidden" name="multi_itm_seq" id="multi_itm_seq" value="0" />
-		<input type="hidden" name="multi_itm_seqs" id="multi_itm_seqs" value="1,2,4,8,16,32,64,128,256" />
-		
+	<form name="mainform" id="mainform" action="./list.do" method="post" onSubmit="$('#page').val(1); return true;">
+		<input type="hidden" name="page" id="page" value="2" />
 		<input type="hidden" name="seq" id="seq" value="" />
+		<input type="hidden" name="multi_itm_seq" value="0" />
+		<input type="hidden" name="multi_itm_seqsStr" value="" />
+		
+
+ 			
+				<!-- 검색 영역 [2개=v2, 3개=없음, 4개=v8] -->
+				
+				
+				
+					
+					
+						
+					
+				
+				<div class="searchArea v2">
+					<div class="inner">
+						<p>
+						<!-- 분류1  -->
+						 
+					<!-- 분류2  -->
+					
+							<select name="srchTp" id="s_keyword" title="검색목록선택">
+								<option value="0"  selected="selected">제목</option>
+								<option value="1" >내용</option>
+							</select>
+						</p>
+						<p>
+							<input type="text" value="재개발임대" name="srchWord" id="srchWord" title="검색어 입력" placeholder="검색어 입력"/>
+							<a href="javascript:void(0);" class="btn btnGreen" onclick="goSearch();">검색</a>
+						</p>
+					</div>
+				</div>
+				<!--// 검색 영역 -->
 	</form>
-	
-	
 
-				<!-- 박스 영역 -->
-				<ul class="personInfo">
-					<li><span>담당부서</span> : 미리내집공급부</li>
-					<li></li>
-					<li><span>전화번호</span> : 1600-3456</li>
-				</ul>
-				<!--// 박스 영역 -->
+				<!-- 테이블 탑 -->
+				<div class="topTxt">
+					<p>총 <strong class="cBrown bold">254</strong> 건 [2/26페이지]</p>
+				</div>
+				<!--// 테이블 탑 -->
+				
+					
+						<!-- 테이블 영역 -->
+						<div id="listTb" class="listTable colRm">
+							<table>
+								<caption>
+									
+									
+									
+									
+									공고 및 공지 목록
+								</caption>
+								
+								
+									
+								
+								 
+								 
+								 
+								 
+								 
+								 
+								
+								
+								
+									<!-- 번호 -->
+									
+								
+								
+								
+								
+								
+								
+								<!-- 제목 -->
+								
+								
+								
+								
+									<!-- 부서명 -->
+									
+								
+								
+								
+									<!-- 등록일  -->
+									
+								
+								
+									<!-- 조회수  -->
+									 <!-- 조회수는 글번호와 같이 빠진다  -->
+								
+								
+								
+								
+								
+								<!-- 반응형으로 삭제되는 컬럼 지정 -->
+								 
+									
+									
+									
+										
+										
+										
+										
+										
+											
+											<script>$(function(){ $("#listTb").addClass("col1  col4 col5   col3"); });</script>
+											
+											
+												
+												 
+													 
+														
+														<script>$(function(){ $("#listTb").removeClass("col4"); });</script>
+													
+													
+													
+												
+												
+											
+										
+									
+								
+								
+								<colgroup>
+									
+										<col style="width :10%" />
+									<!-- 번호 -->
+									
+									
+									
+									
+									
+									<col style="width: auto" />
+									<!-- 제목 -->
+									
+									
+										<col style="width :160px" />
+									<!-- 부서명 -->
+									
+									
+									
+										<col style="width :100px" />
+									<!-- 작성일 -->
+									
+									
+										<col style="width :80px" />
+									<!-- 조회수 -->
+									
+									
+									
+									
+								</colgroup>
+								<thead>
+									<tr>
+										
+											<th scope="col">번호</th>
+										<!-- 번호 -->
+										
+										
+										
+										
+										
+											<th scope="col">제목</th>
+										<!-- 제목 -->
+										
+										<!-- bckang 리스트에서 첨부파일 삭제 -->
+										
+										
+											<th scope="col">담당부서</th>
+										<!-- 부서명 -->
+										
+										
+										
+										
+											<th scope="col">등록일</th>
+										<!-- 작성일 -->
+										
+										
+											<th scope="col">조회수</th>
+										<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								</thead>
+								<tbody>
+								<!-- 공지여부 -->
+								
+								
+									<tr>
+										
+											<td>244</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('310561');return false;">
+											
+												
+											2026-9차 재개발임대주택 철거민 특별공급
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-09-21
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">2777</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>243</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('310041');return false;">
+											
+												
+											2026년 재개발임대주택 일반모집 공고(2026. 9. 9.)
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-09-09
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">318794</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>242</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('309366');return false;">
+											
+												
+											2025년 재개발임대주택 예비4차 당첨자 발표(2025.10.24.공고)
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-08-28
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">6587</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>241</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('308884');return false;">
+											
+												
+											2026-8차 재개발임대주택 철거민 특별공급
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-08-20
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">3172</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>240</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('308394');return false;">
+											
+												
+											2026년 재개발임대주택 입주자 모집 일정 연기 안내
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-08-10
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">88456</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>239</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('307816');return false;">
+											
+												
+											2025년 재개발임대주택 예비3차 당첨자 발표(2025.10.24.공고)
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-07-31
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">10738</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>238</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('307211');return false;">
+											
+												
+											2026-7차 재개발임대주택 철거민 특별공급
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-07-20
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">5257</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>237</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('306277');return false;">
+											
+												
+											2025년 재개발임대주택 예비2차 당첨자 발표(2025.10.24.공고)
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-06-29
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">5901</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>236</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('305940');return false;">
+											
+												
+											2026-6차 재개발임대주택 철거민 특별공급
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-06-22
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">2265</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+									<tr>
+										
+											<td>235</td>
+											<!-- 번호 -->
+										
+										
+										
+										
+										
+										<td class="txtL">
+											
+												<a href="#" class="ellipsis " onclick="javascript:getDetailView('304942');return false;">
+											
+												
+											2025년 재개발임대주택 예비1차 당첨자 발표(2025.10.24.공고)
+											
+												</a>
+											
+										</td>
+										<!-- 제목 -->
+										<!-- 첨부파일 Start -->
+										
+										<!-- 첨부파일 End -->
+										
+											<td>
+												주택공급기준부
+											</td>
+											<!-- 부서명 -->
+										
+										
+										
+										
+											
+												
+													<td class="num">
+														
+															
+															2026-05-29
+														
+													</td>
+												
+											
+											
+										
+										
+											<td class="num">7410</td>
+											<!-- 조회수 -->
+										
+										
+										
+									</tr>
+								
+								
+								</tbody>
+							</table>
+						</div>
+						<!--// 테이블 영역 -->
+					
+					
+				
 
+				<!-- 페이징 영역 -->
+				<div class="pagingWrap">
+					<div class="inner"><a href="#none" onclick="getPaging(1,null);return false" class="btnFirst">첫페이지</a>
+<a href="#none" onclick="getPaging(1,null);return false" class="btnPrev">이전페이지</a>
+<div class="page"><a href="#none" onclick="getPaging(1,null);return false">1</a>
+<strong>2</strong>
+<a href="#none" onclick="getPaging(3,null);return false">3</a>
+<a href="#none" onclick="getPaging(4,null);return false">4</a>
+<a href="#none" onclick="getPaging(5,null);return false">5</a>
+</div><a href="#none" onclick="getPaging(6,null);return false" class="btnNext">다음페이지</a>
+<a href="#none" onclick="getPaging(26,null);return false" class="btnLast">마지막페이지</a></div>
 
-
-	
-
+				</div>
+				
+				<!--// 페이징 영역 -->
+				
 <script type="text/javascript">
 	$(document).ready(function(){	
 		/* NetFunnel_Complete(); */
