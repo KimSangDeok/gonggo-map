@@ -2401,5 +2401,182 @@
    "schKorRoadNm": "서울특별시 동작구 상도로47바길 54 (상도동, 상도 청석채)",
    "bdNm": "상도 청석채"
   }
+ ],
+ "서울특별시 성동구 청계천로 474": [
+  {
+   "admCd": "1120010200",
+   "lndnMaSn": 286,
+   "lndnSbSn": 2,
+   "mtYn": "",
+   "bdMaSn": 474,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성동구 하왕십리동  286-2 왕십리 모노퍼스 주상복합",
+   "schKorRoadNm": "서울특별시 성동구 청계천로 474 (하왕십리동, 왕십리 모노퍼스 주상복합)",
+   "bdNm": "왕십리 모노퍼스 주상복합"
+  }
+ ],
+ "서울특별시 강북구 인수봉로 101": [
+  {
+   "admCd": "1130510300",
+   "lndnMaSn": 486,
+   "lndnSbSn": 682,
+   "mtYn": "",
+   "bdMaSn": 101,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 수유동  486-682 프레비스타",
+   "schKorRoadNm": "서울특별시 강북구 인수봉로 101 (수유동, 프레비스타)",
+   "bdNm": "프레비스타"
+  }
+ ],
+ "서울특별시 구로구 고척로52나길 25": [
+  {
+   "admCd": "1153010600",
+   "lndnMaSn": 156,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 25,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 구로구 고척동  156 고척리본타운",
+   "schKorRoadNm": "서울특별시 구로구 고척로52나길 25 (고척동, 고척리본타운)",
+   "bdNm": "고척리본타운"
+  }
+ ],
+ "서울특별시 강남구 광평로60길 32": [
+  {
+   "admCd": "1168011500",
+   "lndnMaSn": 721,
+   "lndnSbSn": 1,
+   "mtYn": "",
+   "bdMaSn": 32,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강남구 수서동  721-1 하니움",
+   "schKorRoadNm": "서울특별시 강남구 광평로60길 32 (수서동, 하니움)",
+   "bdNm": "하니움"
+  }
+ ],
+ "서울특별시 동대문구 답십리로 27": [
+  {
+   "admCd": "1123010400",
+   "lndnMaSn": 620,
+   "lndnSbSn": 47,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 전농동  620-47 청량리역 롯데캐슬 SKY-L65",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로 27 (전농동, 청량리역 롯데캐슬 SKY-L65)",
+   "bdNm": "청량리역 롯데캐슬 SKY-L65"
+  },
+  {
+   "admCd": "1123010400",
+   "lndnMaSn": 680,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 전농동  680 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로15길 27 (전농동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1123010400",
+   "lndnMaSn": 209,
+   "lndnSbSn": 67,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 전농동  209-67 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로23나길 27 (전농동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1123010400",
+   "lndnMaSn": 209,
+   "lndnSbSn": 5,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 전농동  209-5 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로23다길 27 (전농동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1123010500",
+   "lndnMaSn": 470,
+   "lndnSbSn": 4,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 답십리동  470-4 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로38길 27 (답십리동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1123010500",
+   "lndnMaSn": 467,
+   "lndnSbSn": 20,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 답십리동  467-20 세종캐슬",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로40길 27 (답십리동, 세종캐슬)",
+   "bdNm": "세종캐슬"
+  },
+  {
+   "admCd": "1123010400",
+   "lndnMaSn": 295,
+   "lndnSbSn": 181,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 전농동  295-181 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로45나길 27 (전농동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1123010500",
+   "lndnMaSn": 48,
+   "lndnSbSn": 5,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 답십리동  48-5 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로48가길 27 (답십리동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1123010500",
+   "lndnMaSn": 50,
+   "lndnSbSn": 16,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 답십리동  50-16 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로48길 27 (답십리동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1123010500",
+   "lndnMaSn": 1,
+   "lndnSbSn": 90,
+   "mtYn": "",
+   "bdMaSn": 27,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 동대문구 답십리동  1-90 ",
+   "schKorRoadNm": "서울특별시 동대문구 답십리로59길 27 (답십리동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 양천구 월정로 303": [
+  {
+   "admCd": "1147010300",
+   "lndnMaSn": 1036,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 303,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 양천구 신월동  1036 수명산 롯데캐슬",
+   "schKorRoadNm": "서울특별시 양천구 월정로 303 (신월동, 수명산 롯데캐슬)",
+   "bdNm": "수명산 롯데캐슬"
+  }
  ]
 }
