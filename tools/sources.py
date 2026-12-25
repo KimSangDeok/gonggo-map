@@ -441,9 +441,31 @@ HUG = 'https://www.khug.or.kr'
 HUG_BBS = HUG + '/jeonse/web/s07/s070301.jsp'     # 든든전세주택 공지사항(회차마다 '입주자모집공고 사전안내' → 모집 → 경쟁률)
 HUG_LIST = HUG + '/jeonse/web/s07/s070102.jsp'    # 모집 중인 집 목록(모집 기간에만 줄이 있음): 번호·공고일자·청약 접수기간·시도·시군구·주소·주택유형·매입유형·전용면적·임대보증금액·신청자수
 HUG_TOTAL = [None, None]   # [화면의 '총 n건', 실제로 읽은 줄 수]
-def _hug(url, **params):
-    r = S.get(url, params=params or None, timeout=60, headers={'Referer': HUG + '/jeonse/index.jsp'}); r.raise_for_status()
+def _hug(url, _post=None, **params):
+    h = {'Referer': HUG + '/jeonse/index.jsp'}
+    r = S.post(url, data=_post, timeout=60, headers=h) if _post else S.get(url, params=params or None, timeout=60, headers=h); r.raise_for_status()
     return BeautifulSoup(r.content.decode('cp949', 'ignore'), 'html.parser')
+# 집 목록 화면의 '조회' 단추가 보내는 값 — 그냥 열어서 0건이면 이걸로 한 번 더(view_Count=N 이면 안 보여 줄 수도 있음)
+HUG_FORM = {'view_Count': 'Y', 'CMB_SIDO': 'ALL', 'sbGugun': 'ALL', 'BJAMT': 'ALL', 'BJAREA': 'ALL', 'BJORDER': 'ALL'}
+def _hug_rows(soup):
+    """집 목록 표 → [(칸 이름→값, 줄의 a 태그)] — 칸 이름으로 읽음(순서가 바뀌어도)"""
+    t = soup.select_one('table.d_list') or soup.find('table'); out = []
+    heads = [re.sub(r'\s+', '', th.get_text(' ', strip=True)) for th in t.select('thead th')] if t else []
+    for tr in (t.select('tbody tr') if t else []):
+        c = [' '.join(td.get_text(' ', strip=True).split()) for td in tr.find_all('td')]
+        if 8 <= len(c) <= len(heads) + 1: out.append((dict(zip(heads, c)), tr.find('a'), tr))
+    return out
+def _hug_pagers(first, form):
+    """2쪽부터 여는 방법 후보 — 화면의 쪽 링크 그대로 → 흔한 쪽 이름(주소 뒤에) → 조회 값과 함께 보내기. 집 목록에 줄이 있을 때(모집 기간)만 실제 모양을 알 수 있어 차례로 해 봄"""
+    out = []
+    for a in first.select('.paging a'):
+        u = a.get('href') or ''
+        if re.search(r'[?&]\w*[pP]age\w*=2(?!\d)', u):
+            f = re.sub(r'([?&]\w*[pP]age\w*=)2(?!\d)', r'\1{n}', u.replace('{', '').replace('}', '')); f = HUG_LIST + f if f.startswith('?') else HUG + f if f.startswith('/') else HUG_LIST.rsplit('/', 1)[0] + '/' + f if not f.startswith('http') else f
+            out.append(lambda n, f=f: _hug(f.replace('{n}', str(n)))); break
+    for k in ('currentPage', 'page', 'pageNo', 'pageIndex', 'curPage', 'nowPage', 'cpage'):
+        out.append(lambda n, k=k: _hug(HUG_LIST, **{**({'view_Count': 'Y'} if form else {}), k: n})); out.append(lambda n, k=k: _hug(HUG_LIST, {**HUG_FORM, k: n}))
+    return out
 YMD = re.compile(r"(?:['‘’`]?\s*(\d{2}|20\d{2})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*\(")
 def hug_range(text, posted):
     """공고일정 : '26.12.30(수) ~ '27.1.8(금) · 9.30(수) ~ 10.12(월) → '2026-12-30~2027-01-08' (해가 없으면 게시일의 해)"""
@@ -484,27 +506,37 @@ def hug_notices():
             m = re.search(r'공고\s*호수\s*[:：]\s*([^\n]{3,80})', t); it['units'] = m.group(1).strip() if m else ''
         except Exception as e: log('HUG 글 fail', aid, repr(e))
         out.append(it); time.sleep(0.4)
-    pg_param = 'currentPage'; page = 1; total = 0; seen = set()
-    while page <= 80:   # 집 목록: 칸 이름으로 읽음(순서가 바뀌어도) · 쪽 넘김 이름은 화면의 쪽 링크에서 찾음
-        soup = _hug(HUG_LIST, **({pg_param: page} if page > 1 else {})); t = soup.select_one('table.d_list') or soup.find('table')
-        if page == 1:
-            tot = soup.select_one('.total'); total = int(re.sub(r'\D', '', tot.get_text()) or 0) if tot else 0; HUG_TOTAL[0] = total
-            m = re.search(r'[?&](\w*[pP]age\w*)=2\b', str(soup.select_one('.paging') or '')); pg_param = m.group(1) if m else pg_param
-        heads = [re.sub(r'\s+', '', th.get_text(' ', strip=True)) for th in t.select('thead th')] if t else []; n0 = len(seen)
-        for tr in (t.select('tbody tr') if t else []):
-            c = [' '.join(td.get_text(' ', strip=True).split()) for td in tr.find_all('td')]
-            if len(c) < 8 or len(c) > len(heads) + 1: continue
-            d = dict(zip(heads, c)); g = lambda k: next((v for h, v in d.items() if h.startswith(k)), ''); a = tr.find('a')
+    first = _hug(HUG_LIST); form = False
+    if not _hug_rows(first): first = _hug(HUG_LIST, HUG_FORM); form = True
+    tot = first.select_one('.total'); total = int(re.sub(r'\D', '', tot.get_text()) or 0) if tot else 0; HUG_TOTAL[0] = total; seen = set()
+    def take(soup):
+        n0 = len(seen)
+        for d, a, tr in _hug_rows(soup):
+            g = lambda k: next((v for h, v in d.items() if h.startswith(k)), '')
             k = g('공고일자') + '|' + g('주소') + '|' + g('전용면적')
             if k in seen: continue
             seen.add(k)
             if '서울' not in g('시도') and '서울' not in g('주소'): continue
             num = lambda v: float(re.sub(r'[^\d.]', '', v) or 0)
             u = (a.get('href') or '') if a else ''
+            if not re.match(r'(https?:|/|\?|s0)', u):   # javascript:…('20261230','2023321244') 처럼 단추로 여는 모양이면 집 상세 주소를 만들어 줌
+                m = re.search(r"(20\d{6})\D+(\d{6,})", u + ' ' + str(tr)); u = f'/jeonse/web/s07/s070103.jsp?dt={m.group(1)}&no={m.group(2)}' if m else ''
+            u = HUG + u if u.startswith('/') else HUG_LIST.rsplit('/', 1)[0] + '/' + u if u.startswith('s0') else HUG_LIST + u if u.startswith('?') else u or HUG_LIST
             base, bname, ho = hug_addr(g('주소') if '서울' in g('주소') else g('시도') + ' ' + g('시군구') + ' ' + g('주소'))
-            houses.append({'base': base, 'bname': bname, 'ho': ho, 'date': g('공고일자').replace('.', '-'), 'apply': g('청약'), 'gu': g('시군구'), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': (HUG + u if u.startswith('/') else (HUG_LIST if not u.startswith('http') else u))})
-        if len(seen) == n0 or len(seen) >= total: break
-        page += 1; time.sleep(0.4)
+            houses.append({'base': base, 'bname': bname, 'ho': ho, 'date': g('공고일자').replace('.', '-'), 'apply': g('청약'), 'gu': g('시군구'), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': u})
+        return len(seen) > n0
+    take(first); go = None; page = 2
+    while seen and len(seen) < total and page <= 120:
+        time.sleep(0.4)
+        if go is None:   # 2쪽: 새 집이 나오는 방법을 찾을 때까지 차례로
+            for f in _hug_pagers(first, form):
+                try:
+                    if take(f(2)): go = f; break
+                except Exception as e: log('HUG 쪽 넘김 fail', repr(e)[:80])
+                time.sleep(0.4)
+            if go is None: break
+        elif not take(go(page)): break
+        page += 1
     HUG_TOTAL[1] = len(seen); log(f'HUG 든든전세 집: 전체 {total} · 읽음 {len(seen)} · 서울 {len(houses)}')
     for day in sorted({h['date'] for h in houses if h['date']}):
         hs = [h for h in houses if h['date'] == day]; _seen('hug', 'h' + re.sub(r'\D', '', day)); ds = [x.replace('.', '-') for x in re.findall(r'\d{4}[.\-]\d{1,2}[.\-]\d{1,2}', hs[0]['apply'])]
