@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-25 20:15 KST",
+ "updated": "2026-12-25 20:16 KST",
  "items": {
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
@@ -243,6 +243,25 @@
     }
    ],
    "chars": 28733,
+   "tries": 1,
+   "err": ""
+  },
+  "sh:315155": {
+   "file": "data/notice_docs/sh-315155.txt",
+   "title": "제52차 장기전세주택 입주자 모집공고(2026.12.21. 공고)",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315155",
+   "fetched": "2026-12-25 20:16 KST",
+   "pdfs": [
+    {
+     "name": "제52차 장기전세주택 입주자 모집공고(2026_12_21_).pdf",
+     "pages": 64
+    },
+    {
+     "name": "제52차 장기전세주택 신규 공급주택 입주자 유의사항(개별)(최종).pdf",
+     "pages": 5
+    }
+   ],
+   "chars": 99441,
    "tries": 1,
    "err": ""
   },
