@@ -6,6 +6,7 @@
 - 대상: 전세형(jn:주소 — SH 장기전세·HUG 든든전세) · LH 매입 집(열린 회차, lhmi:주소) · 청년안심 단지(ya:코드) · LH 단지(lh:이름) · SH 매입 1차(mi:주소) — parking.json/bldtype.json 에 없는 것만
 - 사람이 손으로 넣은 값(auto 없음)과 손으로 '모름'이라 적은 것(why)은 그대로 둠 · 자동 값은 90일마다 다시 봄
 - 주차 0대(기재 누락일 수 있음)·세대 0 은 per 없이(모름) 두고 why 에 적음(손으로 할 때와 같은 규칙)
+- 주택+오피스텔 건물은 총호수에 오피스텔이 빠져 있어 층별 용도에서 더함(sd 주택 · of 오피스텔 · hh 합계, 호수를 모르면 ofx) — fill_mixed
 - 키(API 인증키) 없이 두 사이트의 공개 화면이 쓰는 요청만, 한 건마다 쉼 · 개인정보 없음.
 사용: python tools/bld_reg.py  (수집)  |  python tools/bld_reg.py probe  (응답 모양 확인 → data/debug/)"""
 import os, sys, re, json, time, html, datetime
@@ -312,6 +313,59 @@ def fill_appr(s, csrf, PI, tried, t0, save):
     log(f'사용승인일: 채움 {ok} · 대장에 없음 {no}')
 
 
+# ---------- 주택 + 오피스텔이 한 건물 ----------
+# 대장 '총호수'는 그런 건물에서 주택 세대만 적고 오피스텔 호수를 뺌 → 세대당 주차가 부풀려짐(목동 솔리스타 40면 ÷ 18 = 2.22대로 나왔는데 실제 74집이라 0.54대, SH 팸플릿 '총 74세대' — 2026-12-27 전체 대조)
+# → 층별 용도의 '오피스텔-4호' 를 더함. 층별 용도에 호수가 없으면 모름으로
+OF_HAND = {'jn:서울특별시 성동구 청계천로 474': (28, 'SH 전자팸플릿(왕십리 주상복합) 5쪽 동호수표')}   # 층별 용도에 호수가 없는 곳을 다른 공식 자료로 센 것
+
+
+def mixed_use(b):   # b = bldtype.json 한 곳(주용도 raw · 층별 용도 flo). '업무시설'만 적힌 곳도 층별 용도를 봐야 오피스텔인지 앎(공공업무시설은 아님)
+    raw = str((b or {}).get('raw') or ''); x = raw + ' ' + str((b or {}).get('flo') or '')
+    return bool(('오피스텔' in x or re.search(r'(?<!공공)업무시설', raw)) and HOUSING.search(x.replace('오피스텔', '')))
+
+
+def count_mixed(use, floors):
+    """→ (오피스텔 호수 · 오피스텔이 아예 없으면 0 · 있는데 호수를 모르면 None, 주택 세대수 합 또는 0)"""
+    of = hs = miss = 0
+    for f in floors:
+        if '오피스텔' in f or ('오피스텔(주거용)' in use and re.search(r'\d+\s*호\s*\(주거용\)', f)):
+            m = re.search(r'오피스텔[^\d]{0,9}(\d+)\s*(?:호|실)', f) or re.search(r'(\d+)\s*호\s*\(주거용\)', f)
+            if m: of += int(m.group(1))
+            elif re.fullmatch(r'\s*(?:업무시설\s*\(\s*)?(?:주거용\s*)?오피스텔(?:\s*\(주거용\))?\s*\)?\s*', f): miss += 1
+        elif HOUSING.search(f):
+            m = re.search(r'(\d+)\s*(?:세대|호|실)', f); hs += int(m.group(1)) if m else 0
+    if not of and not miss:
+        m = re.search(r'오피스텔\s*(?:\(|[-_:])\s*(\d+)\s*(?:호|실|\))', use); of = int(m.group(1)) if m else 0
+    if miss or (not of and any('오피스텔' in f for f in floors + [use])): return None, hs
+    return of, hs
+
+
+def fill_mixed(s, csrf, PI, BI, PW, t0):
+    todo = [k for k, v in PI.items() if v.get('pnu') and v.get('hh') and v.get('of') is None and not v.get('ofx') and mixed_use(BI.get(k))]
+    log(f'주택+오피스텔 건물(오피스텔 호수 더할 곳) {len(todo)}')
+    for k in todo:
+        if time.time() - t0 > BUDGET: log('  시간 상한 — 다음 번에'); break
+        v = PI[k]; use = BI[k].get('raw') or ''; why = '건축물대장 층별 용도'
+        if k in OF_HAND: of, hs, why = OF_HAND[k][0], 0, OF_HAND[k][1]
+        else:
+            try:
+                rows = parse_list(kras_list(s, csrf, v['pnu'])); time.sleep(0.8); fl = []
+                for r in [r for r in rows if r['kind'] != '1'][:12]: fl += parse_title(kras_title(s, v['pnu'], r)).get('floors') or []; time.sleep(0.8)
+            except Exception as e: log('  실패', k[:50], repr(e)[:100]); continue
+            if not fl: log('  층별 용도 없음', k[:60]); continue
+            of, hs = count_mixed(use, fl)
+        sd = v['hh']
+        if of == 0: v['of'] = 0; log('  오피스텔 없음(업무시설 = 사무실 등)', k[:60]); continue
+        if of and hs and hs + of == sd: v['sd'], v['of'] = hs, of   # 총호수가 이미 둘을 합친 수
+        elif of: v['sd'], v['of'], v['hh'] = sd, of, sd + of
+        else:
+            v['ofx'] = True; v['per'] = None
+            PW[k] = f"[자동] 주차 {v['t']}면을 주택 {sd}세대와 오피스텔이 같이 쓰는데 건축물대장에 오피스텔 호수가 안 적혀 있음 → 세대당 {v['t'] / sd:.2f}대보다 적음(정확한 값은 모름)" if v.get('t') else '[자동] 건축물대장 주차 대수가 0으로 적혀 있음'
+            log('  오피스텔 호수 모름', k[:60], sd); continue
+        v['ofs'] = why; v['per'] = round(v['t'] / v['hh'], 3) if v.get('t') else None
+        log(f"  {k[:60]} → 주택 {v['sd']} + 오피스텔 {v['of']} = {v['hh']} · 세대당 {v['per']}")
+
+
 def stale(v):
     a = (v or {}).get('auto')
     if not a: return False
@@ -393,6 +447,7 @@ def main():
                 if old and old.get('why') and not old.get('auto'): e['was'] = old['why'][:120]
                 if e['t'] or not old: BI[k] = e
         log(f"  {k[:60]} → 주차 {r['t']}(기계식 {r['mech']}) / {r['hh']}세대·호 · {r['use'][:30]} · {r['pnu']}")
+    fill_mixed(s, csrf, PI, BI, PW, t0)
     fill_appr(s, csrf, PI, P.setdefault('appr_tried', {}), t0, save)
     save()
     log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - done)}')
@@ -416,10 +471,6 @@ def probe():
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
-def mixed_use(raw):   # 주택과 오피스텔이 한 건물에 있음 — 대장 '총호수'가 세대만 적고 오피스텔 호수를 빼는 곳
-    x = str(raw or ''); return '오피스텔' in x and bool(HOUSING.search(x.replace('오피스텔', '')))
-
-
 def probe_mixed():
     """주택+오피스텔 건물의 대장 글자 그대로 → data/debug/bld_mixed.json"""
     os.makedirs(DBG, exist_ok=True)
@@ -428,7 +479,7 @@ def probe_mixed():
     s = sess(); csrf = kras_open(s); out = {}
     for k, b in B.items():
         pnu = (P.get(k) or {}).get('pnu') or b.get('pnu')
-        if not mixed_use(b.get('raw')) or not pnu: continue
+        if not mixed_use(b) or not pnu: continue
         try:
             h = kras_list(s, csrf, pnu); rows = parse_list(h); time.sleep(0.8); o = {'hh': (P.get(k) or {}).get('hh'), 't': (P.get(k) or {}).get('t'), 'raw': b.get('raw'), 'rows': rows[:12], 'n': len(rows), 'title': []}
             for r in rows[:6]:

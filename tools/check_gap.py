@@ -87,6 +87,12 @@ def main():
             elif gray(f): out.append({'k': 'plan', 'what': key, 'why': 'CAD 도면뿐 — 쉬운 평면도 없음 ' + os.path.relpath(f, ROOT)})
         m = re.search(r'(\d)차', p.get('notice') or '')
         if p['kind'] == '행복주택' and m and 'H26-' + m.group(1) in live and key not in rm: out.append({'k': 'room', 'what': key, 'why': '방 구조를 평면도로 안 봄'})
+    try:   # 팸플릿은 받았는데 평면도 쪽이 하나도 없음 = 글자가 그림이라 쪽을 못 고른 것(2026-12-27 — 단지 10곳이 '평면도 없음'으로 틀리게 나오고 있었음)
+        pam = load('data/pamphlets.json').get('items') or {}
+        for n in sorted({p['name'] for p in places}):
+            if pam.get(n) and not any(g.get('kind') == 'plan' or any(h.get('kind') == 'plan' for h in g.get('halves') or []) for e in pam[n] for g in e['pages']):
+                out.append({'k': 'plan', 'what': n, 'why': 'SH 팸플릿이 있는데 평면도 쪽을 못 찾음 → PDF 쪽을 열어 보고 tools/update_pamphlets.py PAGE_FIX pick 에 적기'})
+    except Exception as ex: out.append({'k': 'src', 'what': '전자팸플릿', 'why': f'검사가 멈춤: {ex}'[:200]})
     try:   # 지도에 적은 값 ↔ 공고문 글자(보증금·월세·평형·모집 수·빠진 단지) — 2026-12-27 사용자 "왜 해도해도 계속 틀렸다고만 하는거지"
         sys.path.insert(0, os.path.join(ROOT, 'tools')); import check_truth; check_truth.check(out)
     except Exception as ex: out.append({'k': 'src', 'what': '공고문 대조', 'why': f'검사가 멈춤: {ex}'[:200]})

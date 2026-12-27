@@ -1878,7 +1878,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'a15dc6e8f80d';
+var SITE_BUILD = '5a9fd7f45992';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2407,7 +2407,7 @@ var RM_PLAN = {
   '공덕동 크로시티|36.67': ['half', '침실1 · 거실/침실 · 주방/식당', 'data/pamphlets/256854_p7_R.jpg'],
   '홍제센트럴아이파크|34.89': ['half', '침실2 · 거실 겸 침실 · 주방 및 식당', 'data/pamphlets/261103_p3.jpg'],
   '왕십리자이|38.19': ['two', '침실1 · 침실2 · 주방/식당', 'sh'],
-  '힐스테이트신촌|37.97': ['two', '침실-1 · 침실-2 · 거실 · 주방/식당', 'sh'],
+  '힐스테이트신촌|37.97': ['two', '침실-1 · 침실-2 · 거실 · 주방/식당', 'data/pamphlets/221031_p5_R.jpg'],
   '래미안장위퍼스트하이|36.14': ['two', '침실1 · 침실2 · 주방', 'data/pamphlets/207726_p28.jpg'],
   '은뜨락|39.49': ['two', '침실1 · 침실2 · 거실 · 주방/식당', 'data/pamphlets/256702_p7.jpg'],
   'e편한세상 청계센트럴포레|39.92': ['half', '침실1 · 거실 · 주방/식당', 'data/pamphlets/234861_p6_L.jpg'],
@@ -2429,16 +2429,18 @@ var RM_PLAN = {
   '아크로타워스퀘어|26.78': ['half', '침실 · 거실 · 주방', 'data/pamphlets/185053_p6.jpg'],
   '용산센트럴파크 헤링턴스퀘어|40.67': ['half', '침실 · 거실 · 주방/식당', 'sh'],
   '홍제역 해링턴플레이스|39.38': ['two', '침실1 · 침실2 · 거실 · 주방', 'sh'],
-  '솔리스타|29.18': ['half', '침실1 · 거실 · 주방/식당', 'sh'],
+  '솔리스타|29.18': ['two', '침실1 · 침실2 · 거실 · 주방/식당', 'data/pamphlets/236503_p37_R.jpg'],   // 잘린 작은 그림으로 1.5룸이라 적었던 것(2026-12-27 팸플릿 37쪽으로 고침)
+  '대치르엘|35.96': ['half', '침실1 · 거실 · 주방/식당', 'data/pamphlets/236503_p7_R.jpg'],
+  '신내3-3 도시형생활주택|29.84': ['one', '거실/침실 · 주방 — 트인 한 칸', 'data/pamphlets/182670_p39.jpg'],
   '이든채|39.48': ['two', '침실1 · 침실2 · 거실 · 주방/식당', 'data/pamphlets/256703_p10.jpg'],
   '강동리엔파크11단지|36.22': ['half', '침실 · 거실 · 주방/식당', 'data/pamphlets/217510_p16_L.jpg'],
   '이든채|31.31': ['half', '침실 · 거실 · 주방/식당', 'data/pamphlets/256703_p9.jpg'],
-  '장위자이레디언트|39.91': ['half', '침실 · 거실 · 주방', 'sh'],
+  '장위자이레디언트|39.91': ['half', '침실 · 거실 · 주방', 'data/pamphlets/282722_p4.jpg'],
   '천왕연지마을1|32.31': ['half', '거실/침실 · 주방/식당 — 벽으로 나뉨(분리형)', 'data/pamphlets/182670_p14.jpg'],
   '천왕연지마을2|31.06': ['half', '침실 · 거실 · 주방', 'sh'],
   '천왕이펜하우스8단지|36.87': ['half', '침실 · 거실 · 주방/식당', 'data/pamphlets/191854_p23_L.jpg'],
   '힐스테이트녹번역|39.12': ['half', '침실 · 거실 · 주방/식당', 'sh'],
-  '이문 아이파크 자이|33.54': ['one', '거실/침실 · 주방/식당 — 트인 한 칸', 'sh'],
+  '이문 아이파크 자이|33.54': ['one', '거실/침실 · 주방/식당 — 트인 한 칸', 'data/pamphlets/290229_p6.jpg'],
   '푸르내|28.14': ['one', '거실/침실 · 주방 및 식당 — 트인 한 칸', 'data/pamphlets/256705_p6_L.jpg'],
   '고덕온빛채|29.46': ['one', '거실/침실 · 주방/식당 — 트인 한 칸', 'data/pamphlets/275456_p33.jpg'],
   '창경궁롯데캐슬시그니처|39.39': ['two', '침실1 · 침실2 · 주방/식당', 'data/pamphlets/309298_p4.jpg'],
@@ -2447,18 +2449,18 @@ var RM_PLAN = {
   '초행지붕-미아-2|26.87': ['one', '거실 · 주방 — 트인 한 칸', 'data/pamphlets/217510_p37_R.jpg'],
   '상도 청석채|28.81': ['one', '거실 · 주방 · 팬트리 — 트인 한 칸', 'data/pamphlets/290232_p8.jpg'],
   '방화스카이포레|29.09': ['one', '거실/침실 · 주방/식당 — 트인 한 칸', 'data/pamphlets/269197_p19.jpg'],
-  '마포더클래시|32.89': ['one', '거실 · 주방/식당 — 트인 한 칸', 'data/pamphlets/249616_p16.jpg'],
+  '마포더클래시|32.89': ['one', '거실 · 주방/식당 — 트인 한 칸', 'data/pamphlets/249616_p16_R.jpg'],
   '천왕이펜하우스7|29.96': ['one', '거실(부엌 포함) — 트인 한 칸', 'sh'],
   '천왕이펜하우스8단지|29.38': ['one', '거실/침실 · 주방/식당 — 트인 한 칸', 'sh'],
   '항동 하버라인|29.69': ['one', '거실/침실 · 주방/식당 — 트인 한 칸', 'data/pamphlets/191854_p28_L.jpg'],
-  '신정숲속마을|39': ['half', '침실 · 거실 · 주방/식당', 'sh'],
-  '천왕이펜하우스 1~6단지|39': ['half', '침실1 · 안방/거실 · 주방/식당', 'sh'],
-  '천왕이펜하우스 1~6단지|49': ['two', '안방 · 침실1 · 거실 · 주방/식당', 'sh'],
-  '천왕연지타운 1,2단지|39': ['two', '안방 · 침실1 · 거실 · 주방/식당', 'data/pamphlets/105_p6.jpg'],
-  '천왕연지타운 1,2단지|49': ['two', '안방 · 침실1 · 거실 · 주방/식당', 'sh'],
-  '항동하버라인 2·3·4·8단지|39': ['two', '침실1 · 침실2 · 거실 · 주방/식당', 'data/pamphlets/193300_p5.jpg'],
-  '항동하버라인 2·3·4·8단지|49': ['two', '침실1 · 침실2 · 거실 · 주방/식당', 'data/pamphlets/193300_p6.jpg'],
-  '항동하버라인 2·3·4·8단지|59': ['two', '침실1 · 침실2 · 침실3 · 거실 · 주방/식당', 'data/pamphlets/193300_p7.jpg']
+  '신정숲속마을|39': ['half', '침실1 · 거실 · 주방/식당', 'data/pamphlets/170823_p19_R.jpg'],
+  '천왕이펜하우스 1~6단지|39': ['half', '침실1 · 안방/거실 · 주방/식당', 'data/pamphlets/115_p10.jpg'],
+  '천왕이펜하우스 1~6단지|49': ['two', '안방 · 침실1 · 거실 · 주방/식당', 'data/pamphlets/171094_p8.jpg'],
+  '천왕연지타운 1,2단지|39': ['two', '안방 · 침실1 · 거실 · 주방/식당', 'data/pamphlets/105_p6_L.jpg'],
+  '천왕연지타운 1,2단지|49': ['two', '안방 · 침실1 · 거실 · 주방/식당', 'data/pamphlets/105_p12_R.jpg'],
+  '항동하버라인 2·3·4·8단지|39': ['two', '침실1 · 침실2 · 거실 · 주방/식당', 'data/pamphlets/193300_p5_L.jpg'],
+  '항동하버라인 2·3·4·8단지|49': ['two', '침실1 · 침실2 · 거실 · 주방/식당', 'data/pamphlets/193300_p6_L.jpg'],
+  '항동하버라인 2·3·4·8단지|59': ['two', '침실1 · 침실2 · 침실3 · 거실 · 주방/식당', 'data/pamphlets/199423_p10.jpg']
 };
 var RM_NAME = { one: '원룸', half: '1.5룸', two: '투룸 이상', unk: '구조 모름' };
 // 평면도 그림 링크: 'sh' = 그 형 SH 주택정보 평면도(FACT plan) · 팸플릿 = 쪽 그림(파일 이름의 _p6 = PDF 6쪽)
@@ -2676,8 +2678,8 @@ function pkHtml(p){   // 상세 '주차' 줄: 등급 · 세대당 대수 = 주�
     (r.cars && r.cars_per >= 30 ? '<br>등록 차량 ' + r.cars.toLocaleString() + '대 = 주차면의 <b>' + r.cars_per + '%</b>' + (r.cars_per < 100 ? ' → 빈 면 있음' : ' → 면보다 차가 많음') : (r.cars ? '<br><small class="k">K-apt 등록 차량 ' + r.cars.toLocaleString() + '대(주차면의 ' + r.cars_per + '%)는 다 안 채워진 값일 수 있어 판단에 안 씀</small>' : '')) +
     '<br><small class="k">근거: K-apt(공동주택관리정보시스템) 단지 주차대수 ÷ 세대수</small>' + pkmLine(p, true);
   var mech = r.mech || 0;
-  return pkBadge(p, 1) + ' 세대당 <b>' + pkNum(r.per) + '대</b> = 주차 ' + r.t + '면 ÷ ' + r.hh + (r.fm ? '가구' : r.floor ? '호(대장 층별 용도의 호수 합)' : '세대·호') + pkmLine(p, false) +
-    '<br><small class="k">근거(주차 대수·기계식·자주식·세대수): 건축물대장 ' + (r.src === 'recap' ? '총괄표제부' : '표제부' + (r.n > 1 ? ' ' + r.n + '동 합계' : '')) + ' — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (r.auto ? r.auto + ' 자동 조회' : (PARK.updated || '') + ' 조회') + ' · 고유번호 ' + r.pnu + (r.mixed ? ' · 주차면에 ' + hesc(r.mixed) + ' 몫도 들어 있음' : '') + '</small>';
+  return pkBadge(p, 1) + ' 세대당 <b>' + pkNum(r.per) + '대</b> = 주차 ' + r.t + '면 ÷ ' + r.hh + (r.fm ? '가구' : r.of ? '집(주택 ' + r.sd + ' + 오피스텔 ' + r.of + ')' : r.floor ? '호(대장 층별 용도의 호수 합)' : '세대·호') + pkmLine(p, false) +
+    '<br><small class="k">근거(주차 대수·기계식·자주식·세대수): 건축물대장 ' + (r.src === 'recap' ? '총괄표제부' : '표제부' + (r.n > 1 ? ' ' + r.n + '동 합계' : '')) + ' — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (r.auto ? r.auto + ' 자동 조회' : (PARK.updated || '') + ' 조회') + ' · 고유번호 ' + r.pnu + (r.of ? ' · 대장 총호수(' + r.sd + ')엔 오피스텔이 빠져 있어 ' + hesc(r.ofs || '층별 용도') + '의 ' + r.of + '호를 더함' : '') + (r.mixed ? ' · 주차면에 ' + hesc(r.mixed) + ' 몫도 들어 있음' : '') + '</small>';
 }
 // ===== 대출 쓰면 — 청년 버팀목 전세자금(주택도시기금): 보증금의 80%·최대 1.5억 · 기본금리 연 2.5%(연소득 2천만 초과~4천만 이하 구간, KB 2026.8.31 기준·변동) =====
 // LH·SH 공공임대는 서울시 청년 임차보증금 이자지원 대상이 아님(서울주거포털 "공공임대주택은 지원 불가") → 버팀목 기준. 청년안심 민간임대만 서울시 이자지원(90%·최대 2억·시 2.0%p 지원·본인 최저 1%)도 가능
@@ -2749,7 +2751,7 @@ function hhInfo(p){
   var f = factOf(p) || {};
   if (f.k && f.k.hh) return { n: f.k.hh, dong: f.k.dong, cnt: f.k.n, src: 'K-apt' };
   if (HH_EXTRA[p.name]) return HH_EXTRA[p.name];
-  var b0 = (PARK.items || {})[pkKey(p)], v0 = b0 && hhNum(b0.hh); if (v0) return { n: v0, src: '건축물대장', fm: !!b0.fm };
+  var b0 = (PARK.items || {})[pkKey(p)], v0 = b0 && hhNum(b0.hh); if (v0) return { n: v0, src: '건축물대장', fm: !!b0.fm, sd: b0.of ? b0.sd : 0, of: b0.of || 0, ofx: !!b0.ofx, ofs: b0.ofs || '' };
   if (f.types) { var t = 0; Object.keys(f.types).forEach(function(b){ t += f.types[b].hh || 0; }); if (t) return { n: t, src: 'SH 주택정보 — SH 임대분만' }; }
   return null;
 }
@@ -2766,10 +2768,10 @@ function uqArr(a){ return (a || []).filter(function(v, i, s){ return s.indexOf(v
 function hhHtml(p){
   var h = hhInfo(p), f = factOf(p) || {};
   var ft = factTy(p, f);
-  if (h) return '<b>총 ' + h.n.toLocaleString() + (h.fm ? '가구' : '세대') + '</b>' + (h.cnt > 1 ? ' · ' + h.cnt + '개 단지' : '') + (h.dong ? ' · ' + h.dong + '개 동' : '') + (ft && ft.hh ? ' · 이 형(' + ft.sp + '형) ' + ft.hh + '세대' : '') + ' <small class="k">(' + (h.url ? '<a href="' + h.url + '" target="_blank" rel="noopener">' + h.src + '</a>' : h.src) + ')</small>';
+  if (h) return '<b>총 ' + h.n.toLocaleString() + (h.fm ? '가구' : h.of ? '집' : '세대') + '</b>' + (h.of ? '(주택 ' + h.sd + '세대 + 오피스텔 ' + h.of + '호)' : h.ofx ? ' + 오피스텔(호수 모름)' : '') + (h.cnt > 1 ? ' · ' + h.cnt + '개 단지' : '') + (h.dong ? ' · ' + h.dong + '개 동' : '') + (ft && ft.hh ? ' · 이 형(' + ft.sp + '형) ' + ft.hh + '세대' : '') + ' <small class="k">(' + (h.url ? '<a href="' + h.url + '" target="_blank" rel="noopener">' + h.src + '</a>' : h.src) + ')</small>';
   return '<small class="k">총 세대수 자료 없음 — ' + (/도시형/.test(p.name) ? 'K-apt 미등록(도시형생활주택은 K-apt 대상 아님)' : '이 사이트가 모은 K-apt 자료에 없음') + (ft && ft.hh ? ', SH 주택정보엔 이 형(' + ft.sp + '형) ' + ft.hh + '세대만 실림' : ', SH 주택정보 수집분에도 없음') + '</small>';
 }
-function hhShort(p){ var n = hhOf(p); return n ? n.toLocaleString() + '세대' : '세대수 모름'; }   // 세대수 필터와 같은 값
+function hhShort(p){ var n = hhOf(p), h = hhInfo(p) || {}; return h.of ? h.sd.toLocaleString() + '세대 + 오피스텔 ' + h.of + '호' : n ? n.toLocaleString() + '세대' + (h.ofx ? ' + 오피스텔' : '') : '세대수 모름'; }   // 세대수 필터와 같은 값
 function areaTxt(lo, hi){ return '전용 ' + lo + (hi !== lo ? '~' + hi : '') + '㎡(' + (hi !== lo ? py(lo).replace('평', '') + '~' : '') + py(hi) + ')'; }
 function rowPx(r, d, m){ return '<b class="n1">월세 ' + r + (m ? '~' : '') + '</b>' + (d ? '<small class="n2">보증금 ' + d + (m ? '~' : '') + '</small>' : ''); }
 function kookInfo(p){ var rr = rankRest(p.rank), mm = rr.match(/^\((\d+형) · 전용 ([\d.]+)㎡ = ([\d.]+)평\)\s*(?:·\s*)?/), rest = (mm ? rr.slice(mm[0].length) : rr).replace(/(\d+형)\(([\d.]+)㎡ = ([\d.]+)평\)/g, '$1 전용 $2㎡($3평)').replace(/([\d.]+)㎡ = ([\d.]+)평/g, '$1㎡($2평)');
@@ -3577,6 +3579,8 @@ function myTys(p){
   if (p.kind === '국민임대') return (p.ok26 || []).map(function(a){ return parseFloat(a); }).filter(inSel).map(function(a){ return String(Math.floor(a)); });
   return null;
 }
+// 사진·평면도를 고를 때의 '내 형' — 이번 국민임대 공고에 일반공급이 없는 지구(마곡·상암8)는 공고 표에 적힌 면적의 형으로(전부 '내 형 아님'으로 빼고 '평면도 없음'이라고 나오던 것, 2026-12-27)
+function picTys(p){ var t = myTys(p); return p.kind === '국민임대' && t && !t.length ? (KOOK_ROWS[p.name] || []).map(function(r){ return parseFloat(r[0]); }).filter(inSel).map(function(a){ return String(Math.floor(a)); }) : t; }
 // SH 실내 사진 이름에 적힌 형(36형거실 · 거실(29) · 51타입 · (39A'-1) · 49 안방) — tools/facts.py _ty 와 같은 규칙
 function roomTy(t){ var pats = [/(\d{2})\s*형/, /(\d{2})\s*타입/, /\((\d{2})[A-Z]?'?-?\d?\)/, /(?:^|\s)(\d{2})[A-Z]?\d?(?=\s|$)/, /-\s*(\d{2})(?=\s|$)/];
   for (var i = 0; i < pats.length; i++) { var m = String(t || '').match(pats[i]); if (m && +m[1] >= 15 && +m[1] <= 90) return m[1]; } return null; }
@@ -3591,10 +3595,10 @@ function factParts(p){
   if (noFact) h += '<div class="iw-nophoto"><b>단지 정보 없음</b> — 이 사이트가 매달 받는 SH 주택정보(공가·퇴거·관리비·사진)·K-apt(동·세대·주차) 자료에 이 단지가 아직 안 잡힘</div>';
   // 사진 띠: 이 카드의 형(내 형)인 것만 넣음 — 다른 형·주거약자형(S)·고령자·신혼부부형 사진·평면도는 접어 두지도 않고 뺌
   // 실내(SH, 사진 이름에 형이 적혀 있으면 그 형만) → 전경(단지 전체) → SH 평면도(이 형일 때만) → 팸플릿 평면도(이 형만 · 펼침면은 이 형 반쪽만)·배치도(단지 전체)
-  var tiles = [], when = window.FACT_UPDATED ? ' (' + window.FACT_UPDATED.slice(0, 10) + ' 확인)' : '', hidSmall = 0, hidOther = 0, mine = myTys(p);
+  var tiles = [], when = window.FACT_UPDATED ? ' (' + window.FACT_UPDATED.slice(0, 10) + ' 확인)' : '', hidSmall = 0, hidOther = 0, mine = picTys(p);
   var tyOk = function(t){ var n = parseInt(t, 10); return !n || n < 10 || n > 200 || fitRange(n, n + 1) !== 0; };   // 형 번호(정수 ㎡)가 기준 미만이면 false
   var isMine = function(t){ return !mine || mine.indexOf(String(t)) >= 0; };
-  (f.rooms || []).forEach(function(r){ var ty = roomTy(r.t); if (ty && !isMine(ty)) { hidOther++; return; } if (ty && !tyOk(ty)) { hidSmall++; return; } tiles.push({ u: r.u, th: TH(r.u), t: r.t, cls: 'rm', ty: ty }); });
+  (f.rooms || []).forEach(function(r){ var ty = roomTy(r.t); if (ty && !isMine(ty)) { hidOther++; return; } if (ty && !(mine && mine.length) && !tyOk(ty)) { hidSmall++; return; } tiles.push({ u: r.u, th: TH(r.u), t: r.t, cls: 'rm', ty: ty }); });
   (f.photos || []).forEach(function(u){ tiles.push({ u: u, th: TH(u), t: '전경', cls: '' }); });
   var planTy = f.plan_ty || (f.type ? f.type.sp : '');   // 평면도 그림의 형 번호(SH 형 매칭과 다를 수 있음 — 꿈의숲아이파크 39형 그림·40형 통계)
   var shPlan = false;
@@ -3608,8 +3612,9 @@ function factParts(p){
     // 형 이름 끝의 S(29AS·39A-S) = 주거약자용 주택(2026년 2차 행복주택 공고 17쪽) — 고령자 몫이라 청년 신청 형이 아님
     var isS = function(c){ return /^\d{2,3}[A-Z]*-?S$/.test(c); };
     var supOf = function(x){
+      var t = tagOf(x); if (/일반형/.test(t)) return '';   // 신내3-3 의 29BS 는 좌우가 바뀐 일반형(팸플릿 43쪽 범례)
       if (x.code.length && x.code.every(isS)) return '주거약자형';
-      var t = tagOf(x); return /주거약자|고령자|장애인/.test(t) ? '주거약자형' : (/신혼부부/.test(t) ? '신혼부부형' : '');
+      return /주거약자|고령자|장애인/.test(t) ? '주거약자형' : (/신혼부부/.test(t) ? '신혼부부형' : '');
     };
     // 쪽에 실린 형 번호: 전용면적(29.09 → 29) → 형 이름(29A → 29). 둘 다 없으면 모름(null) — tys 는 치수 숫자가 섞여 형 판단에 안 씀
     var tyNums = function(x){
@@ -3627,7 +3632,7 @@ function factParts(p){
     };
     // 평면도 쪽에 실린 형이 전부 기준 미만이면 뺌. 판단은 전용면적(29.09) → 형 이름(29A) → 형 번호 순
     var pageOk = function(x){
-      if (x.kind !== 'plan') return true;
+      if (x.kind !== 'plan' || (mine && mine.length)) return true;   // 내 형을 알면 형으로만 고름 — 평형 필터보다 작은 단지 카드에서 제 평면도까지 빠지고 '없음'이라 나왔음(방화스카이포레 29형, 2026-12-27)
       if (x.ex.length) return x.ex.some(function(v){ return inSel(parseFloat(v)); });
       if (x.code.length) return x.code.some(function(c){ return tyOk(String(parseInt(c, 10))); });
       return !x.tys.length || x.tys.some(tyOk);
@@ -3635,19 +3640,19 @@ function factParts(p){
     // 펼침면(두 쪽이 한 그림)에 내 형과 다른 형·S형이 같이 실린 쪽은 내 형 반쪽 그림만(data/pamphlets/*_L·_R, 쪽 그림을 보고 나눈 것)
     pamPages = pamPages.map(function(x){
       if (!x.halves || x.halves.length !== 2) return x;
-      var hs = x.halves.map(function(hf){ return { img: hf.img, th: hf.th || hf.img, n: x.n, e: x.e, kind: hf.kind || 'plan', tys: [], ex: hf.ex || [], code: hf.code || [], tag: hf.tag || [] }; });
+      var hs = x.halves.map(function(hf){ return { img: hf.img, th: hf.th || hf.img, n: x.n, e: x.e, kind: hf.kind || 'plan', tys: [], ex: hf.ex || [], code: hf.code || [], tag: hf.tag || [] }; }).filter(function(h){ return h.kind !== 'other'; });   // other = 동호수표·빈 쪽
       var k = hs.filter(keep);
-      if (k.length === 2) return x;
-      hidOther += 2 - k.length;
-      return k.length ? k[0] : null;
-    }).filter(Boolean);
+      if (k.length === 2 && k[0].kind === 'plan' && k[1].kind === 'plan') return x;   // 둘 다 내 형이면 펼침면 그대로
+      hidOther += hs.length - k.length;
+      return k;   // 배치도 + 평면도가 나란한 쪽은 한 장씩(전에는 통째로 '배치도'가 되어 평면도가 없다고 나왔음, 2026-12-27)
+    }).reduce(function(a, x){ return a.concat(x); }, []);
     pamPages = pamPages.filter(function(x){ if (!pageOk(x)) { hidSmall++; return false; } if (!keep(x)) { hidOther++; return false; } return true; });
     pamPages.sort(function(a, b){ return (a.kind === 'plan' ? 0 : 1) - (b.kind === 'plan' ? 0 : 1) || a.n - b.n; });
     pamPlans = pamPages.filter(function(x){ return x.kind === 'plan'; }).length;
     var py1 = function(v){ return (parseFloat(v) / 3.3058).toFixed(1); };
     var cn = function(c){ return /^\d+$/.test(c) ? c + '형' : c; };   // 숫자만인 형 이름(이든채 31)은 '31형'
     pamPages.forEach(function(x){
-      if (x.kind !== 'plan') { tiles.push({ u: x.img, th: x.th, t: '팸플릿 배치도 · ' + x.n + '쪽', s: '배치도 · ' + x.n + '쪽', cls: 'pl' }); return; }
+      if (x.kind !== 'plan') { var dj = x.tag.length === 1 && /단지$/.test(x.tag[0]) ? x.tag[0] + ' ' : ''; tiles.push({ u: x.img, th: x.th, t: '팸플릿 ' + dj + '배치도 · ' + x.n + '쪽', s: dj + '배치도' + (dj ? '' : ' · ' + x.n + '쪽'), cls: 'pl' }); return; }
       var ty = (mine && x.tys.filter(isMine)[0]) || x.tys.filter(tyOk)[0] || x.tys[0] || '';
       var lab = x.code.length && x.code.length <= 2 ? x.code.map(cn).join('·') : (x.ex.length === 1 ? Math.floor(parseFloat(x.ex[0])) + '형' : (ty ? ty + '형' : ''));   // 전용면적이 하나면 그 정수부로(35.21㎡ → 35형)
       var exs = x.ex.length && x.ex.length <= 3 ? x.ex.map(function(v){ return (Math.round(parseFloat(v) * 100) / 100) + '㎡(' + py1(v) + '평)'; }).join('·') : '';
@@ -3664,7 +3669,7 @@ function factParts(p){
     parts.push(nRm ? (tiles.some(function(x){ return x.cls === 'rm' && x.ty; }) ? '이 형 실내 ' + nRm + '장' : '실내 ' + nRm + '장(SH 사진에 형 표시 없음)') : '이 형 실내 사진 없음');
     parts.push((f.photos || []).length ? '전경 ' + f.photos.length + '장' : '전경 없음');
     parts.push(shPlan ? 'SH 평면도 1장' : '이 형 SH 평면도 없음');
-    if (window.PAM) parts.push(pam && pam.length ? (pamPlans ? '팸플릿 평면도 ' + pamPlans + '장' : '팸플릿에 이 형 평면도 없음') + (pamPages.length > pamPlans ? ' · 배치도 ' + (pamPages.length - pamPlans) + '장' : '') : '팸플릿 없음');
+    if (window.PAM) parts.push(pam && pam.length ? (pamPlans ? '팸플릿 평면도 ' + pamPlans + '장' : pam.some(function(e){ return e.pages.some(function(g){ return g.kind === 'plan' || (g.halves || []).some(function(h){ return h.kind === 'plan'; }); }); }) ? '팸플릿엔 다른 형 평면도만 있음' : '팸플릿에서 평면도 쪽을 못 찾음 → PDF로 직접') + (pamPages.length > pamPlans ? ' · 배치도 ' + (pamPages.length - pamPlans) + '장' : '') : '팸플릿 없음');
     if (hidSmall + hidOther) parts.push('내 형이 아닌 사진·평면도 ' + (hidSmall + hidOther) + '장은 뺌');
     ph += '<small class="k iw-phn">' + tiles.length + '장 · 좌우로 넘김(마우스로 끌어도 됨) · 누르면 크게 보고 두 손가락으로 확대 — ' + parts.join(' · ') + (f.cyber && f.cyber.length ? ' · <a href="' + f.cyber[0][1] + '" target="_blank" rel="noopener">사이버 모델하우스' + (f.cyber[0][0] ? ' ' + f.cyber[0][0] + '형' : '') + '</a>' : '') + '</small>';
   }
@@ -5855,6 +5860,7 @@ function applyLive(){
   Promise.all([liveFetch('data/parking.json'), liveFetch('data/bldtype.json')]).then(function(rs){
     var pj = rs[0], bj = rs[1], ch = 0; PARK.items = PARK.items || {}; PARK.why = PARK.why || {}; BTYPE.items = BTYPE.items || {};
     if (pj && pj.items) Object.keys(pj.items).forEach(function(k){ var v = pj.items[k], cur = PARK.items[k]; if (v && v.auto && (!cur || cur.auto || cur.per == null)) { PARK.items[k] = v; if (v.per != null) delete PARK.why[k]; ch++; }
+      else if (v && cur && (v.of || v.ofx)) { PARK.items[k] = Object.assign({}, cur, v); ch++; }   // 주택+오피스텔 건물: 손으로 넣은 값도 오피스텔 호수를 더한 것으로(2026-12-27)
       else if (v && v.appr && cur && !cur.appr) { cur.appr = v.appr; ch++; } });   // 손으로 찾은 값에 없던 사용승인일(몇 년식)만 덧붙임 — 2026-12-27
     if (pj && pj.why) Object.keys(pj.why).forEach(function(k){ if (/^\[자동\]/.test(pj.why[k]) && !(PARK.items[k] && PARK.items[k].per != null)) PARK.why[k] = pj.why[k].replace(/^\[자동\]\s*/, ''); });
     if (bj && bj.items) Object.keys(bj.items).forEach(function(k){ var v = bj.items[k], cur = BTYPE.items[k]; if (v && v.auto && (!cur || cur.auto || !(cur.t || []).length)) { BTYPE.items[k] = v; ch++; } });
