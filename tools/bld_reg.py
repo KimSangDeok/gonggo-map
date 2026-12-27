@@ -416,6 +416,29 @@ def probe():
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
+def mixed_use(raw):   # 주택과 오피스텔이 한 건물에 있음 — 대장 '총호수'가 세대만 적고 오피스텔 호수를 빼는 곳
+    x = str(raw or ''); return '오피스텔' in x and bool(HOUSING.search(x.replace('오피스텔', '')))
+
+
+def probe_mixed():
+    """주택+오피스텔 건물의 대장 글자 그대로 → data/debug/bld_mixed.json"""
+    os.makedirs(DBG, exist_ok=True)
+    for f in os.listdir(DBG): os.remove(os.path.join(DBG, f))
+    P = json.load(open(os.path.join(DATA, 'parking.json'), encoding='utf-8'))['items']; B = json.load(open(os.path.join(DATA, 'bldtype.json'), encoding='utf-8'))['items']
+    s = sess(); csrf = kras_open(s); out = {}
+    for k, b in B.items():
+        pnu = (P.get(k) or {}).get('pnu') or b.get('pnu')
+        if not mixed_use(b.get('raw')) or not pnu: continue
+        try:
+            h = kras_list(s, csrf, pnu); rows = parse_list(h); time.sleep(0.8); o = {'hh': (P.get(k) or {}).get('hh'), 't': (P.get(k) or {}).get('t'), 'raw': b.get('raw'), 'rows': rows[:12], 'n': len(rows), 'title': []}
+            for r in rows[:6]:
+                h2 = kras_title(s, pnu, r); time.sleep(0.8); t = flat(h2); i = t.find('총호수'); o['title'].append({'kind': r['kind'], 'nm': r['nm'], 'dong': r['dong'], 'ho': t[max(0, i - 200):i + 200], 'floors': parse_title(h2).get('floors'), 'links': re.findall(r"(\w+Info\([^)]*\))", h2)[:8]})
+            out[k] = o
+        except Exception as e: out[k] = {'err': repr(e)[:200]}
+    json.dump(out, open(os.path.join(DBG, 'bld_mixed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(len(out))
+
+
 if __name__ == '__main__':
-    if len(sys.argv) > 1 and sys.argv[1] == 'probe': probe()
+    if len(sys.argv) > 1 and sys.argv[1] == 'probe-mixed': probe_mixed()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'probe': probe()
     else: main()

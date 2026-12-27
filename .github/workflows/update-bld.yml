@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run(수집) 또는 probe(응답 모양 확인 → data/debug)'
+        description: 'run(수집) · probe(손 값과 비교) · probe-mixed(주택+오피스텔 건물의 대장 글자) → data/debug'
         required: false
         default: 'run'
         type: string
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q requests beautifulsoup4
-      - run: python tools/bld_reg.py ${{ inputs.mode == 'probe' && 'probe' || '' }}
+      - run: python tools/bld_reg.py ${{ startsWith(inputs.mode, 'probe') && inputs.mode || '' }}
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
