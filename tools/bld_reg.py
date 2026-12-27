@@ -194,7 +194,7 @@ def parse_title(h):
 def bt_from_text(s):
     """사이트 btFromText 와 같은 규칙(index.html) — 오피스텔 > 도시형 > 다세대 > 다가구 > 연립 > 기숙사 > 아파트"""
     t = []
-    for x in re.split(r'[·,/]', str(s or '')):
+    for x in re.split(r'[·,/]|및', str(s or '')):   # '오피스텔 및 도시형생활주택'이 오피스텔 하나로만 잡히던 것(2026-12-27)
         k = 'opst' if '오피스텔' in x else 'dosi' if '도시형' in x else 'dase' if '다세대' in x else 'dagu' if '다가구' in x else 'yeon' if '연립' in x else 'gisuk' if '기숙사' in x else 'apt' if '아파트' in x else ''
         if k and k not in t: t.append(k)
     return t
@@ -353,7 +353,8 @@ def fill_mixed(s, csrf, PI, BI, PW, t0):
                 for r in [r for r in rows if r['kind'] != '1'][:12]: fl += parse_title(kras_title(s, v['pnu'], r)).get('floors') or []; time.sleep(0.8)
             except Exception as e: log('  실패', k[:50], repr(e)[:100]); continue
             if not fl: log('  층별 용도 없음', k[:60]); continue
-            of, hs = count_mixed(use, fl)
+            of, hs = count_mixed(use, fl); b = BI[k]; ty = [x for f in fl if re.search(r'\d+\s*(?:세대|호|실)', f) for x in bt_from_text(f)]   # 주용도에 안 적힌 종류(공동주택 → 도시형)도 층별 용도에서
+            if b.get('auto'): b['t'] = list(dict.fromkeys((b.get('t') or []) + ty))
         sd = v['hh']
         if of == 0: v['of'] = 0; log('  오피스텔 없음(업무시설 = 사무실 등)', k[:60]); continue
         if of and hs and hs + of == sd: v['sd'], v['of'] = hs, of   # 총호수가 이미 둘을 합친 수
