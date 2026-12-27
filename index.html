@@ -305,7 +305,8 @@ table.stack tr.dim td{color:#8a94a3}
 .iw-k tr.y th,.iw-k tr.y td{background:#fff7f7}
 .iw-lh th{width:auto;white-space:normal}
 .iw-ya{table-layout:fixed}
-.iw-ya tr:first-child th:first-child{width:18%}.iw-ya tr:first-child th:nth-child(2){width:40%}.iw-ya tr:first-child th:nth-child(3){width:12%}
+/* 네 칸을 전부 %로(합 100) — 마지막 칸을 비워 두면 아래 .iw-k th{width:34px}가 먹고, 사파리는 px 칸을 그대로 두고 % 칸만 늘려서 보증금·월세가 43px로 잘렸음(크롬은 남는 폭을 줘서 안 보였음, 2026-12-28) */
+.iw-ya tr:first-child th:first-child{width:18%}.iw-ya tr:first-child th:nth-child(2){width:38%}.iw-ya tr:first-child th:nth-child(3){width:11%}.iw-ya tr:first-child th:nth-child(4){width:33%}
 .iw-ya th{width:auto;white-space:normal;word-break:keep-all;line-height:1.3;overflow:hidden}
 .iw-ya th small{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .iw-m td small{white-space:normal;display:block;max-width:150px;line-height:1.25}
@@ -327,6 +328,7 @@ table.stack tr.dim td{color:#8a94a3}
 .iw-t{border-collapse:collapse;width:100%;font-size:13px;line-height:1.45}
 .iw-t th{color:#5f6b7a;font-weight:500;text-align:left;padding:5px 10px 5px 0;white-space:nowrap;vertical-align:top;width:50px}
 .iw-t td{padding:5px 0;vertical-align:top}
+.iw-t:not(.iw-k):not(.iw-m)>tbody>tr>td{overflow-wrap:anywhere}  /* '공동주택(아파트),판매시설(상점,백화점)…' 처럼 띄어쓰기 없는 긴 글: 사파리는 keep-all 이면 쉼표 뒤에서도 안 꺾어 오른쪽이 잘렸음(2026-12-28) */
 .iw-t td .pill{white-space:normal;line-height:1.35;padding:3px 9px}
 .iw-k th,.iw-k td{border-bottom:1px solid #eef1f5;padding:5px 8px 5px 0;font-size:12.5px;line-height:1.4;vertical-align:top}
 .iw-k th{width:34px;padding-right:6px}
@@ -355,7 +357,7 @@ table.stack tr.dim td{color:#8a94a3}
 .rate-lg .me-sw{display:inline-block;width:14px;height:14px;margin-right:5px;border-radius:3px;border:1.5px solid var(--sc,#1E5CA6);background:color-mix(in srgb,var(--sc,#1E5CA6) 14%,var(--surface));vertical-align:-2px}
 .iw-r a{color:inherit;text-decoration:none;border-bottom:1px dotted #9aa4b2}
 .iw-r td.k,.iw-r td .k{color:#8a94a3}
-.nm-iw{max-height:calc(100dvh - 150px);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;word-break:keep-all}
+.nm-iw{overflow-wrap:break-word;max-height:calc(100dvh - 150px);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;word-break:keep-all}
 .nm-iw table{max-width:100%}
 .iw-sec{margin-top:12px;padding-top:10px;border-top:2px solid color-mix(in srgb,var(--fg) 30%,transparent)}
 .iw-t tr+tr>th,.iw-t tr+tr>td{border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
@@ -547,7 +549,7 @@ td .bt-i,.iw-t .bt-i{width:20px;height:20px;line-height:18px;font-size:11.5px;ma
 .iw-loan tr.lb>th,.iw-loan tr.gh>th{white-space:normal;word-break:keep-all;line-height:1.4}.iw-loan tr.lb>th small{font-weight:500}
 .iw-loan tr.gh>th{text-align:left;padding:10px 0 2px;font-weight:700;color:var(--fg)}.iw-loan tr.gh>th small{font-weight:500}.iw-loan tr.gh+tr.lb>th{border-top:0!important;padding-top:2px}
 .iw-more{border-top:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}.iw-more>summary{cursor:pointer;padding:12px 0;font-size:14px;line-height:1.4;word-break:keep-all}.iw-more>summary small{color:var(--muted);font-size:12.5px;margin-left:2px}.iw-more[open]>summary{padding-bottom:4px}
-.iw-pair{width:100%}.iw-pair th{white-space:normal;word-break:keep-all;line-height:1.4}.iw-pair th small{color:var(--muted);font-weight:500}.iw-pair .tag{white-space:nowrap}
+.iw-pair{width:100%}.iw-pair th{white-space:normal;word-break:keep-all;line-height:1.4}.iw-pair th small{color:var(--muted);font-weight:500}.iw-pair .tag,.iw-pair td b{white-space:nowrap}.iw-pair td{white-space:normal}
 .iw-loan tr.lb>th{text-align:left;padding-top:8px;padding-bottom:0;font-weight:600}.iw-loan tr.v>td{border-top:0!important;padding-top:2px}.iw-loan tr.hd>th{font-size:12px;font-weight:600;color:var(--muted)}
 @media (max-width:480px){.iw-loan td{white-space:normal;word-break:keep-all}.iw-loan tr.v>td,.iw-loan tr.hd>th{padding-left:3px;padding-right:3px}}
 .pk-tag.ok{background:var(--ok-soft);color:var(--ok)}.pk-tag.mid{background:var(--warn-soft);color:var(--warn)}.pk-tag.low{background:var(--bad-soft);color:var(--bad)}
@@ -1885,7 +1887,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'df511329508f';
+var SITE_BUILD = '3f55acc0d056';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
