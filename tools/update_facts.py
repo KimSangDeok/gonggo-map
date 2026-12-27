@@ -25,6 +25,19 @@ for p in PLACES:
         facts.MAP[nm] = (sorted({x['cd'] for x in found}), None); src.log('auto-mapped', nm, [(x['cd'], x['nm'], x['addr']) for x in found][:6])
     else:
         src.log('no houseinfo match for', nm, 'key', key)
+# SH 장기전세 단지(data/jeon.json)도 같은 자료를 받음 — 카드에 준공·공가·관리비·역 거리·사진이 없던 것(2026-12-27 사용자 "몇년식인지 왜안나와")
+try: JEON = [x for x in json.load(open('data/jeon.json', encoding='utf-8')).get('items') or [] if x.get('units')]
+except Exception as e: JEON = []; src.log('jeon.json 못 읽음', repr(e))
+for x in JEON:
+    if x['name'] in facts.MAP: continue
+    cd = str(x.get('hi') or '')
+    if not cd:
+        nm = re.sub(r'\([^)]*\)', '', x['name'])
+        try: got = {str(r['cd']) for k in (nm, nm.split(' ')[0]) for r in src.hi_search(k) if (x.get('gu') or '-') in str(r.get('addr') or '')}
+        except Exception as e: got = set(); src.log('hi_search fail', nm, repr(e))
+        cd = got.pop() if len(got) == 1 else ''
+    facts.MAP[x['name']] = ([cd] if cd else [], None)
+    if not cd: src.log('장기전세 단지를 SH 주택정보에서 못 찾음', x['name'])
 cds = sorted({cd for cds, _ in facts.MAP.values() for cd in cds})
 for cd in cds:
     try: SH[cd] = src.hi_fetch(cd)
@@ -63,6 +76,8 @@ src.log('K-apt:', len(K), 'of', len(codes))
 facts.load(SH, K)
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M KST')
 F = {facts.fact_key(p): facts.facts_for(p['name'], p.get('m2'), p['kind']) for p in PLACES}   # 열쇠는 화면 factOf 와 같은 모양(39.0 → '39')
+for x in JEON:
+    for u in x['units']: F[facts.fact_key({'name': x['name'], 'm2': u['m2']})] = facts.facts_for(x['name'], u['m2'], '장기전세')
 ok = sum(1 for v in F.values() if v.get('k') or v.get('type') or v.get('types'))
 os.makedirs('data', exist_ok=True)
 if ok >= 40:   # 수집이 크게 실패한 날은 기존 파일을 덮어쓰지 않음

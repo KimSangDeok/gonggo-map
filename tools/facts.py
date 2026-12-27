@@ -160,9 +160,10 @@ def facts_for(name, m2=None, kind='행복주택'):
     if subs: o['subway'] = subs[:2]
     ks = kapt_summary(kcodes)
     if ks: o['k'] = ks
-    if kind == '행복주택' and shs and m2:
+    if kind in ('행복주택', '장기전세') and shs and m2:
         sh = shs[0]
-        cands = [t for t in sh['types'] if t[1] != '장기전세']
+        cands = [t for t in sh['types'] if (t[1] == '장기전세') == (kind == '장기전세')]
+        if kind == '장기전세': cands = [t for t in cands or sh['types'] if t[2]]   # 재개발임대로 적힌 단지(래미안길음)는 면적으로만
         exact = [t for t in cands if abs(t[2] - m2) < 0.6]
         pool = exact or cands
         if pool:

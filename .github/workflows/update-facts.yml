@@ -5,7 +5,7 @@ on:
     - cron: '41 1 15 * *'      # 매월 15일에도 한 번
   workflow_dispatch:
   push:
-    paths: ['tools/update_facts.py', 'tools/facts.py', '.github/workflows/update-facts.yml']
+    paths: ['data/jeon.json', 'tools/update_facts.py', 'tools/facts.py', '.github/workflows/update-facts.yml']
 permissions:
   contents: write
 concurrency:
