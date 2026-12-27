@@ -62,6 +62,16 @@ def ya_split(c):
             f = fit_area(r.get('ty'))
             if f in (1, 2): ok.append((r, f))
     return ok, anyrow
+def ya_range(n):
+    """청년안심 게시글 본문 '청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00' → '2026-12-28~2026-12-29'. 목록엔 첫날만 있어
+    알림·검사가 하루짜리로 보던 것(이틀째부터 '접수 끝'으로 침) — 2026-12-27"""
+    a = n.get('apply') or ''; m = re.search(r'청약 ?신청 ?[:：]([^■]{0,90})', re.sub(r'\s+', ' ', n.get('text') or ''))
+    if not a or not m: return a
+    out = []
+    for y, mo, d in re.findall(r"(?:(\d{2})\. ?)?(\d{1,2})\. ?(\d{1,2})\.", m.group(1))[:2]:
+        yr = 2000 + int(y) if y else (int(out[-1][:4]) + (int(mo) < int(out[-1][5:7])) if out else int(a[:4])); out.append(f'{yr:04d}-{int(mo):02d}-{int(d):02d}')
+    return f'{a}~{out[1]}' if len(out) > 1 and out[1] > a else a
+
 def apply_ya_fix(ya, fix=None):
     """data/ya_fix.json 의 types(형 이름 숫자 ≠ 전용면적인 단지 — 서울시 단지정보 평면도에서 사람이 읽은 전용면적)를 형 이름 뒤에 붙임.
     '30' → '30 25.35' 처럼 붙이면 ty_exact 가 전용면적으로 판정(지도 JS yaApplyFix 와 같은 규칙). 원본 파일은 안 바꿈(메모리에서만)"""
@@ -218,7 +228,7 @@ def collect():
         else:
             fit, why = ya_fit(n, comps); send = fit != '원룸뿐'; k = '' if send else 'small'
         out.append({'key': 'ya:' + str(n['id']), 'src': '청년안심 ' + (n.get('kind') or ''), 'title': n.get('title') or '', 'url': n.get('url'),
-                    'posted': n.get('posted') or '', 'apply': n.get('apply') or '', 'fit': fit, 'k': k, 'why': why, 'send': send, 'prio': 3, 'judge': YA_PRIV if n.get('kind') != '공공임대' else ''})
+                    'posted': n.get('posted') or '', 'apply': ya_range(n), 'fit': fit, 'k': k, 'why': why, 'send': send, 'prio': 3, 'judge': YA_PRIV if n.get('kind') != '공공임대' else ''})
     return out
 
 def mark_repeat(new, log_):

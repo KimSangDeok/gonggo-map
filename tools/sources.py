@@ -140,6 +140,17 @@ def extract_steps(text):
         if got: steps.append(got)
     return steps
 
+def apply_times(text, steps):
+    """'인터넷 접수: 2027. 1. 11.(월) 10:00 ~ 1. 13.(수) 17:00' → ['2027-01-11T10:00', '2027-01-13T17:00'] — 시각까지 적힌 때만.
+    날짜만 쓰면 마지막 날 17시에 끝난 공고가 자정까지 '접수 중'으로 나옴(2026-12-27 전체 대조)"""
+    ap = next((s for s in steps if s[0] == '접수'), None)
+    if not ap: return None
+    t = re.sub(r'\s*([.():~∼])\s*', r'\1', re.sub(r'\s+', ' ', text))
+    a, b = ap[1], (ap[2] if len(ap) > 2 else ap[1]); C = r'(\d{1,2})(?::(\d{2})|시)'
+    day = lambda s: rf'0?{int(s[5:7])}\.0?{int(s[8:10])}\.?(?:\([^)]*\))?\s*'
+    m = re.search(day(a) + C + r'\s*[~∼]\s*' + (rf'(?:20\d\d\.)?{day(b)}' if b != a else rf'(?:(?:20\d\d\.)?{day(b)})?') + C, t)
+    return [f'{a}T{int(m[1]):02d}:{m[2] or "00"}', f'{b}T{int(m[3]):02d}:{m[4] or "00"}'] if m else None
+
 def sh_view(seq):
     r = S.get(SH_VIEW.format(seq=seq), timeout=40); r.raise_for_status()
     soup = BeautifulSoup(r.text, 'html.parser')
@@ -147,7 +158,8 @@ def sh_view(seq):
     cont = soup.select_one('td.cont') or soup.select_one('.bbs_view, .board_view, .view_cont') or soup.body
     text = cont.get_text('\n', strip=True)
     files = re.findall(r'"oriFileNm"\s*:\s*"([^"]+)"', r.text)
-    return {'steps': extract_steps(text), 'files': files, 'excerpt': text[:1200]}
+    steps = extract_steps(text)
+    return {'steps': steps, 'apt': apply_times(text, steps), 'files': files, 'excerpt': text[:1200]}
 
 def sh_notices(known_seqs):
     rows = sh_list()

@@ -10,6 +10,7 @@
   note = 알림 대상으로 잡았는데 하루 넘게 공고문 확인(data/claude_notes.json)을 안 씀 → 형님한테 말이 안 간 공고
   ask  = 규칙으로 분류가 안 된 글(처음 보는 종류)을 아직 안 읽음 — 읽고 모집이 아니면 data/claude_notes.json 'read' 목록에 key 를 넣음
   unit = 접수 안 끝난 청년안심 공고인데 공고문 확인 글에 u 칸(이번에 나온 집의 평형·금액)이 없음 → 지도가 건물 전체 표로 셈(2026-12-27 노량진역 더써밋타워)
+  diff = 지도에 적은 금액·평형·모집 수가 공고문과 다르거나 공고문 단지표의 청년·8평↑ 줄이 지도에 없음(check_truth.py)
   src  = 공고를 가져오는 곳(SH·LH·청년안심·HUG·청약홈·서울주거포털)을 하루 넘게 못 읽음
 사용: python tools/check_gap.py   (공고 단지를 넣은 뒤 · 매일 공고 확인 뒤 · update-notices 워크플로)"""
 import datetime, json, os, re, sys
@@ -86,6 +87,9 @@ def main():
             elif gray(f): out.append({'k': 'plan', 'what': key, 'why': 'CAD 도면뿐 — 쉬운 평면도 없음 ' + os.path.relpath(f, ROOT)})
         m = re.search(r'(\d)차', p.get('notice') or '')
         if p['kind'] == '행복주택' and m and 'H26-' + m.group(1) in live and key not in rm: out.append({'k': 'room', 'what': key, 'why': '방 구조를 평면도로 안 봄'})
+    try:   # 지도에 적은 값 ↔ 공고문 글자(보증금·월세·평형·모집 수·빠진 단지) — 2026-12-27 사용자 "왜 해도해도 계속 틀렸다고만 하는거지"
+        sys.path.insert(0, os.path.join(ROOT, 'tools')); import check_truth; check_truth.check(out)
+    except Exception as ex: out.append({'k': 'src', 'what': '공고문 대조', 'why': f'검사가 멈춤: {ex}'[:200]})
     json.dump({'day': today, 'items': out}, open(os.path.join(ROOT, 'data/gaps.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for o in out: print(o['k'], '|', o['what'], '|', o['why'])
     print('빠진 것', len(out), '건'); return 1 if out else 0

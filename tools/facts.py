@@ -157,7 +157,7 @@ def facts_for(name, m2=None, kind='행복주택'):
     cyber = [c for s in shs for c in (s.get('cyber') or [])]
     if cyber: o['cyber'] = cyber[:4]
     subs = next((s['subway'] for s in shs if s.get('subway')), None)
-    if subs: o['subway'] = subs[:2]
+    if subs: o['subway'] = list(dict.fromkeys(subs))[:2]   # SH 자료에 같은 역이 두 번 든 단지가 있음(강동리엔파크11 강일 560m)
     ks = kapt_summary(kcodes)
     if ks: o['k'] = ks
     if kind in ('행복주택', '장기전세') and shs and m2:

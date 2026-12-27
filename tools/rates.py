@@ -7,7 +7,7 @@
 import re, io
 import pdfplumber
 
-PARSER_VER = 3   # 올리면 update_rates 가 캐시된 PDF 를 다시 파싱
+PARSER_VER = 4   # 올리면 update_rates 가 캐시된 PDF 를 다시 파싱
 
 def _n(s):
     return re.sub(r'\s+', ' ', (s or '').replace('\n', ' ')).strip()
@@ -33,6 +33,7 @@ def _field(label, kind):
     l = re.sub(r'[\s()\[\]㎡㎥]', '', label)
     if not l: return None
     if '자치구' in l: return 'gu'
+    if l.endswith('단지명'): return 'danji'   # 표 제목 '… 청약 경쟁률(…)' 줄이 머리글에 같이 붙은 2020 2차 양식
     if '경쟁률' in l:
         if '우선' in l: return 'pri_rate'
         if '단지' in l: return 'danji_rate'
@@ -41,7 +42,7 @@ def _field(label, kind):
     if '단지' in l or '지구' in l: return 'danji'
     has_m2 = ('㎡' in raw) or ('㎥' in raw) or ('면적' in l)
     if kind == 'happy':
-        if has_m2 or l in ('형', '주택형'): return 'ty'
+        if has_m2 or l in ('형', '주택형', '신청유형'): return 'ty'   # '신청유형' = 2020 2차 양식의 형 칸(신청자 계로 잘못 읽었음)
         if '자격' in l or '대상' in l or '계층' in l or l == '공급구분': return 'grp'
         if '우선/일반' in l or l in ('분류', '구분', '공급유형', '우선일반'): return 'kind'
         if '공가' in l: return 'vac'
@@ -141,7 +142,7 @@ def parse_happy(pdf_bytes):
             if m.get('gu'): gu = m['gu'].replace(' ', '')
             if m.get('danji'): danji = _n(m['danji'])
             if m.get('ty'): ty = m['ty'].replace(' ', '')
-            if m.get('grp'): grp = _grp_norm(m['grp'])
+            if m.get('grp') and _n(m['grp']).replace(' ', '') not in ('구분', '공급', '공급구분', '대상'): grp = _grp_norm(m['grp'])
             if kd not in ('우선', '일반', '예비자'):
                 continue
             vac, wait, tot, s = _num(m.get('vac')), _num(m.get('wait')), _num(m.get('total')), _num(m.get('sum'))
@@ -154,7 +155,12 @@ def parse_happy(pdf_bytes):
             else:
                 n = tot if tot is not None else (((vac or 0) + (wait or 0)) if (vac is not None or wait is not None) else None)
             rows.append({'gu': gu, 'danji': danji, 'ty': ty, 'grp': grp, 'kind': kd, 'n': n, 'total': tot, 'vac': vac, 'wait': wait,
-                         'net': _num(m.get('net')), 'visit': _num(m.get('visit')), 'sum': s, 'rate': rate, 'pri_rate': pri, 'danji_rate': dj})
+                         'net': _num(m.get('net')), 'visit': _num(m.get('visit')), 'sum': s, 'rate': rate, 'pri_rate': pri, 'danji_rate': dj, '_own': bool(m.get('ty') or m.get('grp'))})
+    # 세로로 합친 '형·계층' 칸 글자가 아랫줄(일반)에만 붙어 나온 표 — 윗줄(우선)이 앞 형 이름을 물려받아 남의 신청자가 됨
+    # (2025 2차 이든채: 44형 신혼부부 우선 2호·174명이 31형 청년으로 들어갔음, 2026-12-27 전체 대조). 우선·일반은 늘 같은 형의 두 줄이라 아랫줄 이름으로 맞춤
+    for a, b in zip(rows, rows[1:]):
+        if a['kind'] == '우선' and b['kind'] == '일반' and a['danji'] == b['danji'] and not a['_own'] and b['_own']: a['ty'], a['grp'] = b['ty'], b['grp']
+    for r in rows: r.pop('_own')
     return {'total': total, 'rows': rows}
 
 def kook_group(grp, target):
