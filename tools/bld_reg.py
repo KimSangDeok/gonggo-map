@@ -266,7 +266,45 @@ def targets():
     mi = json.load(open(os.path.join(DATA, 'mi_notice.json'), encoding='utf-8'))
     for g in mi.get('groups') or []:
         if g.get('addr'): T.setdefault('mi:' + g['addr'], {'addr': g['addr'], 'name': g.get('name') or ''})
+    try:   # SH 특화형 매입임대(접수 일정 있는 공고의 집)
+        for n in json.load(open(os.path.join(DATA, 'mi_special.json'), encoding='utf-8')).get('notices') or []:
+            for u in n.get('units') or []:
+                if u.get('addr'): T.setdefault('mi:' + u['addr'], {'addr': u['addr'], 'name': u.get('name') or ''})
+    except Exception as e: log('특화형 목록 못 읽음', repr(e)[:80])
     return T
+
+
+def fill_appr(s, csrf, PI, tried, t0, save):
+    """사용승인일(appr)만 비어 있는 곳 — PNU 로 대장을 바로 열어 그 칸만 채움(주차·세대 값은 그대로). 손으로 넣은 값(2026-11-02)엔 사용승인일이 없어서 '몇 년식'이 안 나오던 것(사용자 2026-12-27 "몇년식인지 왜안나와")"""
+    order = {'jn': 0, 'lhmi': 1, 'mi': 2, 'lh': 3, 'ya': 4, 'sh': 5}; d = today(); ok = no = 0
+    def due(k):
+        a = tried.get(k)
+        try: return not a or (datetime.date.fromisoformat(d) - datetime.date.fromisoformat(a)).days >= REDO_DAYS
+        except Exception: return True
+    todo = sorted((k for k, v in PI.items() if v.get('pnu') and not v.get('appr') and due(k)), key=lambda k: order.get(k.split(':')[0], 9))
+    log(f'사용승인일 비어 있는 곳 {len(todo)}')
+    for i, k in enumerate(todo):
+        if time.time() - t0 > BUDGET: log(f'  시간 상한 — 남은 {len(todo) - i}곳은 다음 번에'); break
+        if i and i % 20 == 0: save()
+        v = PI[k]
+        try:
+            rows = parse_list(kras_list(s, csrf, v['pnu'])); time.sleep(0.8)
+            recap = [r for r in rows if r['kind'] == '1']; titles = [r for r in rows if r['kind'] != '1']
+            nm = re.sub(r'\s', '', v.get('nm') or '')
+            titles.sort(key=lambda r: (0 if nm and nm in re.sub(r'\s', '', r['nm'] + r['dong']) else 1, 0 if HOUSING.search(r['use'] or '') else 1))
+            appr = ''
+            for r in recap[:1] + titles[:3]:
+                appr = parse_title(kras_title(s, v['pnu'], r)).get('appr') or ''; time.sleep(0.8)
+                if appr: break
+        except Exception as e:
+            log('  사용승인일 fail', k[:50], repr(e)[:100])
+            try: csrf = kras_open(s)
+            except Exception: pass
+            continue
+        tried[k] = d
+        if appr: v['appr'] = appr; ok += 1
+        else: no += 1; log('  사용승인일 없음', k[:60], f'(대장 {len(rows)}줄)')
+    log(f'사용승인일: 채움 {ok} · 대장에 없음 {no}')
 
 
 def stale(v):
@@ -350,6 +388,7 @@ def main():
                 if old and old.get('why') and not old.get('auto'): e['was'] = old['why'][:120]
                 if e['t'] or not old: BI[k] = e
         log(f"  {k[:60]} → 주차 {r['t']}(기계식 {r['mech']}) / {r['hh']}세대·호 · {r['use'][:30]} · {r['pnu']}")
+    fill_appr(s, csrf, PI, P.setdefault('appr_tried', {}), t0, save)
     save()
     log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - done)}')
 
