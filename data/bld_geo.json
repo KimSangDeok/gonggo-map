@@ -2578,5 +2578,117 @@
    "schKorRoadNm": "서울특별시 양천구 월정로 303 (신월동, 수명산 롯데캐슬)",
    "bdNm": "수명산 롯데캐슬"
   }
+ ],
+ "서울특별시 강북구 솔매로 36": [
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 791,
+   "lndnSbSn": 1614,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  791-1614 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로 36 (미아동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 791,
+   "lndnSbSn": 1612,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 2,
+   "schKorJibunNm": "서울특별시 강북구 미아동  791-1612 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로 36-2 (미아동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 791,
+   "lndnSbSn": 1613,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 4,
+   "schKorJibunNm": "서울특별시 강북구 미아동  791-1613 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로 36-4 (미아동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 791,
+   "lndnSbSn": 1446,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  791-1446 산수빌라",
+   "schKorRoadNm": "서울특별시 강북구 솔매로7가길 36 (미아동, 산수빌라)",
+   "bdNm": "산수빌라"
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 791,
+   "lndnSbSn": 1706,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  791-1706 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로22가길 36 (미아동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 791,
+   "lndnSbSn": 3591,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  791-3591 목화빌라",
+   "schKorRoadNm": "서울특별시 강북구 솔매로22길 36 (미아동, 목화빌라)",
+   "bdNm": "목화빌라"
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 300,
+   "lndnSbSn": 7,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  300-7 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로36길 36 (미아동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 307,
+   "lndnSbSn": 79,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  307-79 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로40길 36 (미아동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 223,
+   "lndnSbSn": 12,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  223-12 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로41길 36 (미아동)",
+   "bdNm": ""
+  },
+  {
+   "admCd": "1130510100",
+   "lndnMaSn": 214,
+   "lndnSbSn": 53,
+   "mtYn": "",
+   "bdMaSn": 36,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강북구 미아동  214-53 ",
+   "schKorRoadNm": "서울특별시 강북구 솔매로43길 36 (미아동)",
+   "bdNm": ""
+  }
  ]
 }
