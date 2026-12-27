@@ -1,0 +1,64 @@
+// 글자가 잘리거나 옆 칸과 겹치는 곳 찾기 — 단지 카드 전부 + 목록·공고·자격·내 조건 화면. 결과: data/layout.json {day, build, items:[{k:'layout', what, why}]} → tools/check_gap.py 가 data/gaps.json 에 합침
+// 왜: 2026-12-28 사용자 "잘리잖아" — 크롬으로만 보고 올려서, 아이폰(사파리)에서만 형별 물량 표의 보증금·월세가 43px 로 눌려 잘린 것을 59곳에서 놓침. 폰은 사파리라서 WebKit 으로 봐야 함
+// 쓰는 법: node tools/check_layout.js  (ENGINE=webkit|chromium, 기본 webkit)
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), ENGINE = process.env.ENGINE || 'webkit', pw = require('playwright');
+const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+const PREF = JSON.stringify({ v: 1, k: { pysel: { v: [8, 9, 10], t: 1 }, live: { v: false, t: 1 } } });   // 형이 많이 보이게 8평 이상 전부
+
+// 브라우저 안에서 도는 함수: 보이는 글자마다 (1) 담는 상자 밖으로 잘림 (2) 옆 칸과 겹침 (3) 칸이 좁아 몇 글자씩 꺾임
+function scan(sel) {
+  const root = document.querySelector(sel); if (!root) return [['화면이 없음', sel, '', '']];
+  const out = [], seen = {}, R = root.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const s = n.nodeValue.replace(/\s+/g, ' ').trim(), e = n.parentElement; if (!s || !e || !e.getClientRects().length) continue;
+    const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.opacity === '0') continue;
+    const r = document.createRange(); r.selectNodeContents(n); const rs = [...r.getClientRects()].filter(x => x.width > 0.5 && x.height > 0.5); if (!rs.length) continue;
+    const right = Math.max(...rs.map(x => x.right)), left = Math.min(...rs.map(x => x.left));
+    let a = e, why = '', scr = false, cell = null;
+    while (a && a !== document.documentElement) {
+      const c = getComputedStyle(a), b = a.getBoundingClientRect(), hid = /hidden|clip/.test(c.overflowX);
+      if (!cell && (a.tagName === 'TD' || a.tagName === 'TH')) cell = a;
+      if ((/auto|scroll/.test(c.overflowX) && a.scrollWidth > a.clientWidth + 1) || (hid && c.textOverflow === 'ellipsis')) { scr = true; break; }   // 옆으로 미는 줄·일부러 … 로 줄인 글
+      if (hid && b.width > 0 && (right > b.right + 1.5 || left < b.left - 1.5)) { why = '오른쪽 ' + Math.round(right - b.right) + 'px 잘림'; break; }
+      if (c.position === 'fixed' || a === root) break; a = a.parentElement;
+    }
+    if (!why && !scr && right > Math.min(R.right, vw) + 1.5) why = '화면 밖으로 ' + Math.round(right - Math.min(R.right, vw)) + 'px';
+    if (!why && cell) { const cb = cell.getBoundingClientRect(), L = new Set(rs.map(x => Math.round(x.top))).size;
+      if (right > cb.right + 1.5 && cell.nextElementSibling) why = '옆 칸과 ' + Math.round(right - cb.right) + 'px 겹침';
+      else if (L >= 3 && s.length / L < 4.2 && s.length < 40) why = '칸이 좁아(' + Math.round(cb.width) + 'px) ' + L + '줄로 꺾임'; }
+    if (!why) continue;
+    const sec = e.closest('.iw-sec'), h = sec && sec.querySelector('.iw-sh'), t = e.closest('table'), sc = h ? h.childNodes[0].textContent.trim() : '', k = why.replace(/\d+/g, '#') + sc + (t ? t.className : '');
+    if (!seen[k]) { seen[k] = 1; out.push([why, sc || '맨 위', t ? t.className : String(e.className || e.tagName).slice(0, 30), s.slice(0, 40)]); }
+  }
+  return out;
+}
+const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v.querySelectorAll('details').forEach(d => { d.open = true; }); v.querySelectorAll('.nc.fold').forEach(c => { c.classList.remove('fold'); c.classList.add('op'); }); v.querySelectorAll('.k-tg[aria-expanded=false],.k-tgl[aria-expanded=false]').forEach(b => b.click()); };
+
+(async () => {
+  const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+  await new Promise(ok => srv.on('listening', ok)); const base = 'http://127.0.0.1:' + srv.address().port, mock = fs.readFileSync(path.join(__dirname, 'map_mock.js'), 'utf8');
+  const b = await pw[ENGINE].launch(), found = {}, bad = [];
+  const add = (where, screen, r) => r.forEach(x => { const k = x[1] + '|' + x[2] + '|' + x[0].replace(/\d+/g, '#'), f = found[k] = found[k] || { n: 0, ex: '', scr: new Set() }; f.n++; f.scr.add(screen); if (!f.ex) f.ex = where + ' · ' + x[1] + ' "' + x[3] + '" ' + x[0]; });
+  const open = async (w, pc) => { const c = await b.newContext({ timezoneId: 'Asia/Seoul', locale: 'ko-KR', serviceWorkers: 'block', viewport: { width: w, height: pc ? 900 : 894 }, ...(pc ? {} : { isMobile: true, hasTouch: true, deviceScaleFactor: 2 }) });
+    await c.addInitScript(p => { try { localStorage.setItem('kkk-pref-v1', p); } catch (e) {} }, PREF);
+    await c.route('**/*', r => { const u = r.request().url(); return u.startsWith(base) ? r.continue() : /oapi\.map\.naver\.com/.test(u) ? r.fulfill({ status: 200, contentType: 'application/javascript', body: mock }) : r.abort(); });
+    const p = await c.newPage(); p.on('pageerror', e => bad.push('화면 오류: ' + e.message)); await p.goto(base + '/index.html#map', { waitUntil: 'load' }); await p.waitForFunction(() => typeof nmMarkers !== 'undefined' && nmMarkers.length > 150, null, { timeout: 60000 }); await p.waitForTimeout(6000); return { c, p }; };
+  // 검사기가 살아 있는지: 일부러 잘린 표를 넣어 잡는지 봄(늘 0 이 나오는 고장 막기)
+  { const { c, p } = await open(440, false); const t = await p.evaluate(() => { const d = document.createElement('div'); d.id = 'ztest'; d.style.cssText = 'position:absolute;left:0;top:0;width:200px;overflow:hidden'; d.innerHTML = '<table style="table-layout:fixed;width:200px"><tr><td style="width:160px">가</td><td style="white-space:nowrap">2억 2,537만 원 월 28만</td></tr></table>'; document.body.appendChild(d); }).then(() => p.evaluate(scan, '#ztest')); await p.evaluate(() => document.getElementById('ztest').remove()); if (!t.length) bad.push('검사기가 일부러 잘라 둔 글을 못 잡음');
+    // 목록·공고·자격·내 조건 화면
+    for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); add('지도 목록', '폰 ' + w, await p.evaluate(scan, '#nm-list')); }
+    for (const g of (await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-g]')].map(e => e.getAttribute('data-g')))])).filter(g => g !== 'map')) {
+      await p.evaluate(g => { const v = [...document.querySelectorAll('[data-g="' + g + '"]')]; (v.find(x => x.getClientRects().length) || v[0]).click(); }, g); await p.waitForTimeout(1500);
+      for (const s of await p.evaluate(() => [...document.querySelectorAll('[id^="view-"]')].filter(v => v.id !== 'view-map' && v.getClientRects().length).map(v => '#' + v.id))) for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(400); add('화면 ' + g, '폰 ' + w, await p.evaluate(scan, s)); if (w === 440) { await p.evaluate(unfold, s); await p.waitForTimeout(400); add('화면 ' + g + '(다 폄)', '폰 ' + w, await p.evaluate(scan, s)); } } }
+    await c.close(); }
+  let cards = 0;
+  for (const [w, pc, fold] of [[440, false, false], [440, false, true], [375, false, true], [1440, true, true]]) {   // 단지 카드 전부
+    const { c, p } = await open(w, pc), n = await p.evaluate(() => nmMarkers.length); cards = n;
+    for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
+    await c.close(); }
+  await b.close(); srv.close();
+  const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat([...new Set(bad)].slice(0, 5).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));
+  const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), build = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).build;
+  fs.writeFileSync(path.join(ROOT, 'data/layout.json'), JSON.stringify({ day, build, engine: ENGINE, cards, items }, null, 1)); items.forEach(x => console.log(x.what, '|', x.why)); console.log('엔진', ENGINE, '· 카드', cards, '· 잘리거나 겹친 무리', items.length);
+})().catch(e => { console.error(e); process.exit(1); });

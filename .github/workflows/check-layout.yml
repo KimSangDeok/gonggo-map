@@ -1,0 +1,39 @@
+name: check-layout
+# 아이폰(사파리 엔진)·PC 화면에서 글자가 잘리거나 겹치는 곳 검사 → data/layout.json → tools/check_gap.py 가 data/gaps.json 에 합침
+# 2026-12-28 사용자 "잘리잖아" — 크롬으로만 보고 올려 아이폰에서만 표가 잘린 것을 놓침
+on:
+  push:
+    branches: ['gh-pages']
+    paths: ['index.html', 'tools/check_layout.js', 'tools/map_mock.js', '.github/workflows/check-layout.yml']
+  schedule:
+    - cron: '41 5 * * *'       # 매일 14:41 KST — 새 단지·공고 자료로도 표가 달라짐. 15:23 update-notices 의 check_gap 보다 먼저
+  workflow_dispatch:
+    inputs:
+      html_ref: { description: '이 커밋의 index.html 로 검사만(저장 안 함) — 검사기가 예전 고장을 잡는지 볼 때', required: false, default: '' }
+permissions:
+  contents: write
+concurrency:
+  group: check-layout-${{ inputs.html_ref }}
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps webkit > /dev/null
+      - name: 예전 화면으로 바꿔 보기(검사만)
+        if: inputs.html_ref != ''
+        env: { REF: '${{ inputs.html_ref }}' }
+        run: git fetch -q --depth 1 origin "$REF" && git show "$REF:index.html" > index.html
+      - run: node tools/check_layout.js
+      - name: commit
+        if: inputs.html_ref == ''
+        run: |
+          git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
+          git add data/layout.json; git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -m "data: 화면 잘림 검사 $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
+          exit 1

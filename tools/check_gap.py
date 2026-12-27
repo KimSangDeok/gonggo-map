@@ -96,6 +96,10 @@ def main():
     try:   # 지도에 적은 값 ↔ 공고문 글자(보증금·월세·평형·모집 수·빠진 단지) — 2026-12-27 사용자 "왜 해도해도 계속 틀렸다고만 하는거지"
         sys.path.insert(0, os.path.join(ROOT, 'tools')); import check_truth; check_truth.check(out)
     except Exception as ex: out.append({'k': 'src', 'what': '공고문 대조', 'why': f'검사가 멈춤: {ex}'[:200]})
+    try:   # 아이폰(사파리)·PC 에서 글자가 잘리거나 겹치는 곳 — tools/check_layout.js 가 하루 한 번 + index.html 을 올릴 때마다 적음(2026-12-28 "잘리잖아")
+        out += load('data/layout.json').get('items') or []
+    except FileNotFoundError: pass
+    except Exception as ex: out.append({'k': 'src', 'what': '화면 잘림 검사', 'why': f'결과를 못 읽음: {ex}'[:200]})
     json.dump({'day': today, 'items': out}, open(os.path.join(ROOT, 'data/gaps.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for o in out: print(o['k'], '|', o['what'], '|', o['why'])
     print('빠진 것', len(out), '건'); return 1 if out else 0
