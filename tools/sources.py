@@ -541,7 +541,8 @@ def hug_notices():
     for day in sorted({h['date'] for h in houses if h['date']}):
         hs = [h for h in houses if h['date'] == day]; _seen('hug', 'h' + re.sub(r'\D', '', day)); ds = [x.replace('.', '-') for x in re.findall(r'\d{4}[.\-]\d{1,2}[.\-]\d{1,2}', hs[0]['apply'])]
         ds = [_iso(*x.split('-')) for x in ds]
-        out.append({'key': 'hug:h' + re.sub(r'\D', '', day), 'src': 'HUG 든든전세', 'cat': '든든전세', 'title': f'HUG 든든전세주택 입주자 모집공고({day}) — 서울 {len(hs)}호', 'posted': day, 'url': HUG_LIST, 'apply': (ds[0] + '~' + ds[-1]) if ds else '', 'kind': '공고', 'units': f'서울 {len(hs)}호'})
+        pre = next((x for x in out if x['key'].startswith('hug:b') and ds and (x.get('apply') or '').startswith(ds[0])), None); rd = re.search(r'제\s*\d+\s*차', pre['title']) if pre else None   # 사전안내 글의 '제13차'
+        out.append({'key': 'hug:h' + re.sub(r'\D', '', day), 'src': 'HUG 든든전세', 'cat': '든든전세', 'title': f"HUG 든든전세주택 {rd.group(0) + ' ' if rd else ''}입주자 모집공고({day}) — 서울 {len(hs)}호", 'posted': day, 'url': HUG_LIST, 'apply': (ds[0] + '~' + ds[-1]) if ds else '', 'kind': '공고', 'units': f'서울 {len(hs)}호'})
     return out, houses
 
 AH = 'https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do'   # 청약홈 '오피스텔/도시형/(공공지원)민간임대' 분양정보

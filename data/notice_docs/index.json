@@ -10,7 +10,8 @@
    "pdfs": [],
    "chars": 613,
    "tries": 6,
-   "err": ""
+   "err": "",
+   "one": null
   },
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
@@ -25,7 +26,8 @@
    ],
    "chars": 5795,
    "tries": 1,
-   "err": "공고문 ★서울삼전,강동천호,LH수서1,LH수서2,행복주택예비입주자모집공고(2026.11.19).pdf: 첨부가 너무 큼(46MB)"
+   "err": "공고문 ★서울삼전,강동천호,LH수서1,LH수서2,행복주택예비입주자모집공고(2026.11.19).pdf: 첨부가 너무 큼(46MB)",
+   "one": 0
   },
   "lh:2015122300021142": {
    "file": "data/notice_docs/lh-2015122300021142.txt",
@@ -44,7 +46,8 @@
    ],
    "chars": 77502,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 0
   },
   "lh:2015122300021145": {
    "file": "data/notice_docs/lh-2015122300021145.txt",
@@ -63,7 +66,8 @@
    ],
    "chars": 67421,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 0
   },
   "lh:2015122300021160": {
    "file": "data/notice_docs/lh-2015122300021160.txt",
@@ -83,7 +87,8 @@
    ],
    "chars": 104326,
    "tries": 3,
-   "err": ""
+   "err": "",
+   "one": 1
   },
   "lh:2015122300021163": {
    "file": "data/notice_docs/lh-2015122300021163.txt",
@@ -103,7 +108,8 @@
    ],
    "chars": 48862,
    "tries": 3,
-   "err": ""
+   "err": "",
+   "one": 0
   },
   "sh:312053": {
    "file": "data/notice_docs/sh-312053.txt",
@@ -118,7 +124,8 @@
    ],
    "chars": 24896,
    "tries": 2,
-   "err": ""
+   "err": "",
+   "one": null
   },
   "sh:312903": {
    "file": "data/notice_docs/sh-312903.txt",
@@ -137,7 +144,8 @@
    ],
    "chars": 49820,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 0
   },
   "sh:313481": {
    "file": "data/notice_docs/sh-313481.txt",
@@ -152,7 +160,8 @@
    ],
    "chars": 24996,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": null
   },
   "sh:313943": {
    "file": "data/notice_docs/sh-313943.txt",
@@ -167,7 +176,8 @@
    ],
    "chars": 22192,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 1
   },
   "sh:313947": {
    "file": "data/notice_docs/sh-313947.txt",
@@ -182,7 +192,8 @@
    ],
    "chars": 25259,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 1
   },
   "sh:314150": {
    "file": "data/notice_docs/sh-314150.txt",
@@ -201,7 +212,8 @@
    ],
    "chars": 22635,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 0
   },
   "sh:314336": {
    "file": "data/notice_docs/sh-314336.txt",
@@ -220,7 +232,8 @@
    ],
    "chars": 21378,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": null
   },
   "sh:314674": {
    "file": "data/notice_docs/sh-314674.txt",
@@ -235,7 +248,8 @@
    ],
    "chars": 25265,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 1
   },
   "sh:314905": {
    "file": "data/notice_docs/sh-314905.txt",
@@ -254,7 +268,8 @@
    ],
    "chars": 28733,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": null
   },
   "sh:315082": {
    "file": "data/notice_docs/sh-315082.txt",
@@ -269,7 +284,8 @@
    ],
    "chars": 11460,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": null
   },
   "sh:315155": {
    "file": "data/notice_docs/sh-315155.txt",
@@ -288,7 +304,8 @@
    ],
    "chars": 99441,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 5
   },
   "sh:315316": {
    "file": "data/notice_docs/sh-315316.txt",
@@ -307,7 +324,8 @@
    ],
    "chars": 90772,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 20
   },
   "ya:6708": {
    "file": "data/notice_docs/ya-6708.txt",
@@ -322,7 +340,8 @@
    ],
    "chars": 12679,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6714": {
    "file": "data/notice_docs/ya-6714.txt",
@@ -337,7 +356,8 @@
    ],
    "chars": 9669,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6717": {
    "file": "data/notice_docs/ya-6717.txt",
@@ -352,7 +372,8 @@
    ],
    "chars": 12906,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6718": {
    "file": "data/notice_docs/ya-6718.txt",
@@ -367,7 +388,8 @@
    ],
    "chars": 46303,
    "tries": 2,
-   "err": ""
+   "err": "",
+   "one": 4
   },
   "ya:6720": {
    "file": "data/notice_docs/ya-6720.txt",
@@ -382,7 +404,8 @@
    ],
    "chars": 10545,
    "tries": 2,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6721": {
    "file": "data/notice_docs/ya-6721.txt",
@@ -397,7 +420,8 @@
    ],
    "chars": 9267,
    "tries": 2,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6725": {
    "file": "data/notice_docs/ya-6725.txt",
@@ -412,7 +436,8 @@
    ],
    "chars": 9322,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6726": {
    "file": "data/notice_docs/ya-6726.txt",
@@ -427,7 +452,8 @@
    ],
    "chars": 9583,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6727": {
    "file": "data/notice_docs/ya-6727.txt",
@@ -442,7 +468,8 @@
    ],
    "chars": 9206,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6728": {
    "file": "data/notice_docs/ya-6728.txt",
@@ -457,7 +484,8 @@
    ],
    "chars": 9251,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6730": {
    "file": "data/notice_docs/ya-6730.txt",
@@ -472,7 +500,8 @@
    ],
    "chars": 9660,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6799": {
    "file": "data/notice_docs/ya-6799.txt",
@@ -487,7 +516,8 @@
    ],
    "chars": 11132,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6801": {
    "file": "data/notice_docs/ya-6801.txt",
@@ -502,7 +532,8 @@
    ],
    "chars": 12401,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6802": {
    "file": "data/notice_docs/ya-6802.txt",
@@ -517,7 +548,8 @@
    ],
    "chars": 9363,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6803": {
    "file": "data/notice_docs/ya-6803.txt",
@@ -532,7 +564,8 @@
    ],
    "chars": 12798,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6804": {
    "file": "data/notice_docs/ya-6804.txt",
@@ -547,7 +580,8 @@
    ],
    "chars": 9846,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6805": {
    "file": "data/notice_docs/ya-6805.txt",
@@ -562,7 +596,8 @@
    ],
    "chars": 9753,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6881": {
    "file": "data/notice_docs/ya-6881.txt",
@@ -577,7 +612,8 @@
    ],
    "chars": 9605,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6883": {
    "file": "data/notice_docs/ya-6883.txt",
@@ -592,7 +628,8 @@
    ],
    "chars": 10817,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6884": {
    "file": "data/notice_docs/ya-6884.txt",
@@ -607,7 +644,8 @@
    ],
    "chars": 9620,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6885": {
    "file": "data/notice_docs/ya-6885.txt",
@@ -622,7 +660,8 @@
    ],
    "chars": 9280,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6886": {
    "file": "data/notice_docs/ya-6886.txt",
@@ -637,7 +676,8 @@
    ],
    "chars": 9523,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6887": {
    "file": "data/notice_docs/ya-6887.txt",
@@ -647,7 +687,8 @@
    "pdfs": [],
    "chars": 950,
    "tries": 6,
-   "err": "민간_261126_청량리역_퀸즈W 청량리역_청년안심주택 추가모집공고문.pdf: Unexpected EOF"
+   "err": "민간_261126_청량리역_퀸즈W 청량리역_청년안심주택 추가모집공고문.pdf: Unexpected EOF",
+   "one": null
   },
   "ya:6917": {
    "file": "data/notice_docs/ya-6917.txt",
@@ -662,7 +703,8 @@
    ],
    "chars": 44686,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 4
   },
   "ya:6920": {
    "file": "data/notice_docs/ya-6920.txt",
@@ -677,7 +719,8 @@
    ],
    "chars": 9244,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6921": {
    "file": "data/notice_docs/ya-6921.txt",
@@ -692,7 +735,8 @@
    ],
    "chars": 13203,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6922": {
    "file": "data/notice_docs/ya-6922.txt",
@@ -707,7 +751,8 @@
    ],
    "chars": 9669,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6924": {
    "file": "data/notice_docs/ya-6924.txt",
@@ -722,7 +767,8 @@
    ],
    "chars": 9789,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6925": {
    "file": "data/notice_docs/ya-6925.txt",
@@ -737,7 +783,8 @@
    ],
    "chars": 9294,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6926": {
    "file": "data/notice_docs/ya-6926.txt",
@@ -752,7 +799,8 @@
    ],
    "chars": 9661,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6927": {
    "file": "data/notice_docs/ya-6927.txt",
@@ -767,7 +815,8 @@
    ],
    "chars": 9957,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6928": {
    "file": "data/notice_docs/ya-6928.txt",
@@ -782,7 +831,8 @@
    ],
    "chars": 10229,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6929": {
    "file": "data/notice_docs/ya-6929.txt",
@@ -797,7 +847,8 @@
    ],
    "chars": 9909,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6932": {
    "file": "data/notice_docs/ya-6932.txt",
@@ -812,7 +863,8 @@
    ],
    "chars": 11779,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6933": {
    "file": "data/notice_docs/ya-6933.txt",
@@ -827,7 +879,8 @@
    ],
    "chars": 13752,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6934": {
    "file": "data/notice_docs/ya-6934.txt",
@@ -842,7 +895,8 @@
    ],
    "chars": 14318,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6935": {
    "file": "data/notice_docs/ya-6935.txt",
@@ -857,7 +911,8 @@
    ],
    "chars": 8776,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6937": {
    "file": "data/notice_docs/ya-6937.txt",
@@ -872,7 +927,8 @@
    ],
    "chars": 10263,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6938": {
    "file": "data/notice_docs/ya-6938.txt",
@@ -887,7 +943,8 @@
    ],
    "chars": 9522,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6939": {
    "file": "data/notice_docs/ya-6939.txt",
@@ -902,7 +959,8 @@
    ],
    "chars": 8905,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6941": {
    "file": "data/notice_docs/ya-6941.txt",
@@ -917,7 +975,8 @@
    ],
    "chars": 9994,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6942": {
    "file": "data/notice_docs/ya-6942.txt",
@@ -932,7 +991,8 @@
    ],
    "chars": 13466,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6943": {
    "file": "data/notice_docs/ya-6943.txt",
@@ -947,7 +1007,8 @@
    ],
    "chars": 9067,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6944": {
    "file": "data/notice_docs/ya-6944.txt",
@@ -962,7 +1023,8 @@
    ],
    "chars": 9257,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6945": {
    "file": "data/notice_docs/ya-6945.txt",
@@ -977,7 +1039,8 @@
    ],
    "chars": 11209,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6947": {
    "file": "data/notice_docs/ya-6947.txt",
@@ -992,7 +1055,8 @@
    ],
    "chars": 12753,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6948": {
    "file": "data/notice_docs/ya-6948.txt",
@@ -1007,7 +1071,8 @@
    ],
    "chars": 12478,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6949": {
    "file": "data/notice_docs/ya-6949.txt",
@@ -1022,7 +1087,8 @@
    ],
    "chars": 12798,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6950": {
    "file": "data/notice_docs/ya-6950.txt",
@@ -1037,7 +1103,8 @@
    ],
    "chars": 11195,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   },
   "ya:6951": {
    "file": "data/notice_docs/ya-6951.txt",
@@ -1052,7 +1119,8 @@
    ],
    "chars": 9177,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 3
   },
   "ya:6952": {
    "file": "data/notice_docs/ya-6952.txt",
@@ -1067,7 +1135,8 @@
    ],
    "chars": 12608,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": null
   },
   "ya:6954": {
    "file": "data/notice_docs/ya-6954.txt",
@@ -1082,7 +1151,8 @@
    ],
    "chars": 9902,
    "tries": 1,
-   "err": ""
+   "err": "",
+   "one": 2
   }
  }
 }

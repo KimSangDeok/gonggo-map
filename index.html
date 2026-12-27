@@ -1150,6 +1150,22 @@ td.k-fold.k-on > .k-tg{margin-bottom:2px}
 .ls-bar button.on i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--chip-on-fg);color:var(--chip-on);font-size:11.5px;font-weight:800}
 .ls-bar button.on small{font-size:12px;font-weight:600;opacity:.85}
 .ls-bar .ls-clear{border-style:dashed;color:var(--muted)}
+/* 목록 '공고별' 묶기(2026-12-27 '이제 공고별로도 보고싶은데') — 켜면 종류 제목 대신 공고 제목(접수 날짜·몇 곳·1곳만 신청) */
+.ls-bar #ng-btn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));margin-right:6px}
+.ls-bar #ng-btn.on{color:var(--chip-on-fg);border-color:transparent}
+#nm-list.by-nt > .grp:not(.ng){display:none!important}
+.lst .grp.ng{display:flex;align-items:center;gap:10px;white-space:normal;overflow:visible;padding:13px 16px 11px 20px;color:var(--fg)}
+.lst .grp.ng .ng-x{flex:1;min-width:0}
+.lst .grp.ng b{display:block;font-size:15.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.lst .grp.ng b i{font-style:normal;color:var(--accent);margin-left:5px;white-space:nowrap}
+.lst .grp.ng small{display:block;margin-top:2px;font-size:13px;font-weight:600;line-height:1.4;color:var(--muted);word-break:keep-all}
+.lst .grp.ng small .nw{white-space:nowrap}
+.lst .grp.ng small em{font-style:normal;font-weight:700;color:var(--accent)}
+.lst .grp.ng .ng-go{flex:none;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.lst .grp.ng + .grp.ng{border-top:1px solid var(--line)}
+#nm-list.by-nt .it .nt-go{display:none}
+.ng-tail{display:block;width:calc(100% - 40px);margin:14px 20px 18px;min-height:44px;padding:8px 14px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+.ng-tail b{color:var(--fg)}
 .side.show-detail .ls-bar,.side.tab-notice .ls-bar,.side.flt-open .ls-bar,.side.lg-open .ls-bar{display:none!important}
 @media (max-width:760px){ .ls-bar{padding:6px 16px} }
 /* ===== 공고 화면(카드) ===== */
@@ -1525,7 +1541,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
       <div id="nm-msg" class="note warnbox" hidden style="margin:10px"></div>
       <div id="nm-selnote" class="selnote" hidden></div>
       <div id="nm-empty" class="note" hidden style="margin:10px 12px"></div>
-      <div class="ls-bar" id="ls-bar" role="group" aria-label="목록 정렬" title="누른 순서대로 1·2·3 우선 적용(묶음 안에서) · 다시 누르면 반대 방향 · 한 번 더 누르면 빠짐"><span class="ls-h">정렬</span><button type="button" data-ls="rank">내 순위</button><button type="button" data-ls="size">크기</button><button type="button" data-ls="burd">월부담</button><button type="button" data-ls="dep">보증금</button><button type="button" data-ls="rent">월세</button><button type="button" data-ls="hh">세대수</button><button type="button" data-ls="built">준공</button><button type="button" class="ls-clear" hidden>정렬 해제</button></div>
+      <div class="ls-bar" id="ls-bar" role="group" aria-label="목록 정렬" title="누른 순서대로 1·2·3 우선 적용(묶음 안에서) · 다시 누르면 반대 방향 · 한 번 더 누르면 빠짐"><button type="button" id="ng-btn" aria-pressed="false" title="목록을 공고별로 묶음(접수 빠른 공고부터) — 다시 누르면 종류별(행복주택·전세·청년안심 …)로">공고별</button><span class="ls-h">정렬</span><button type="button" data-ls="rank">내 순위</button><button type="button" data-ls="size">크기</button><button type="button" data-ls="burd">월부담</button><button type="button" data-ls="dep">보증금</button><button type="button" data-ls="rent">월세</button><button type="button" data-ls="hh">세대수</button><button type="button" data-ls="built">준공</button><button type="button" class="ls-clear" hidden>정렬 해제</button></div>
       <div class="lst" id="nm-list"></div>
       <div class="nlist" id="nm-notices" hidden></div>
       <div class="detail" id="nm-detail" hidden><div class="detail-bar"><button type="button" id="detail-back">← 목록</button><b id="detail-title"></b><button type="button" id="detail-list" aria-pressed="false" title="단지 목록을 상세 옆에 펼치기·접기">☰ 목록 보기</button><button type="button" id="detail-wide" title="패널을 화면 전체로(3단) — 다시 누르면 지도 보기">넓게 보기 ⤢</button></div><div class="det-nav" id="det-nav"></div><div id="nm-detail-body"></div></div>
@@ -1878,7 +1894,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '1038ac39d5a2';
+var SITE_BUILD = 'fe2f512e3bfc';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2862,9 +2878,58 @@ function lsVal(k, it){ var p = it.__mk && it.__mk.__p; if (!p) return null; var 
 function lsGroups(list, fn){ Array.prototype.slice.call(list.querySelectorAll(':scope > .grp')).forEach(function(g){ var its = [], n = g.nextElementSibling; while (n && !n.classList.contains('grp')) { if (n.classList.contains('it')) its.push(n); n = n.nextElementSibling; } if (its.length > 1) fn(its); }); }
 function lsReorder(list, its, srt){ if (srt.every(function(it, i){ return it === its[i]; })) return; var ref = its[its.length - 1].nextElementSibling; srt.forEach(function(it){ list.insertBefore(it, ref); }); }
 function lsRestore(){ var list = document.getElementById('nm-list'); if (!list) return; lsGroups(list, function(its){ lsReorder(list, its, its.slice().sort(function(a, b){ return (a.__seq || 0) - (b.__seq || 0); })); }); if (window.__sortGen) window.__sortGen(); }
+// ===== 목록 묶기: 종류별(기본) ↔ 공고별 — 2026-12-27 '이제 공고별로도 보고싶은데 … 지금도 괜찮기도한데 근거있는 방안 있나' =====
+// 까닭: 신청은 공고마다 1곳(1세대 1주택, 중복이면 전부 무효)이라 견줄 상대는 같은 공고 단지 · 묶음과 순서는 공고 탭 카드와 같은 목록(window.__nwMain)
+var NGRP = PREF.get('ngrp', false) === true, NGONE = null, NGLD = 0, NGT = 0;
+function ngSoon(){ if (!NGRP || NGT) return; NGT = setTimeout(function(){ NGT = 0; lsApply(); }, 0); }
+function ngLoad(){ if (NGONE || Date.now() - NGLD < 60000 || typeof liveFetch !== 'function') return; NGLD = Date.now(); liveFetch('data/notice_docs/index.json').then(function(j){ if (!j || !j.items) return; NGONE = {}; Object.keys(j.items).forEach(function(k){ if (j.items[k].one != null) NGONE[k] = j.items[k].one; }); ngSoon(); }); }   // 공고문 사본에서 찾은 '1세대 1주택' 쪽수
+function ngOf(p){   // 이 단지를 넣을 공고: 접수 중(마감 빠른) → 접수 예정(시작 빠른) → 예상 공고 → 가장 최근에 끝난 공고 → 없음
+  var F = window.__FOC, ids = (p.nids || []).filter(function(id){ return NREG[id] && nrOk(id); }); if (F && F.nid && (p.nids || []).indexOf(F.nid) >= 0) return F.nid;
+  var by = function(st, f, d){ return ids.filter(function(id){ return nrState(NREG[id]) === st; }).sort(function(a, b){ return ((NREG[a][f] || 0) - (NREG[b][f] || 0)) * d; })[0]; }, x = by('open', 'a1', 1) || by('soon', 'a0', 1); if (x) return x;
+  if (p.planOnly) return 'PLAN'; var e = p.cat !== 'na' ? expOf(p) : null; return e ? 'EXP:' + e.prog : by('ended', 'a1', -1) || ''; }
+function ngName(id, o){ if (!id) return '지금 공고 없음'; if (id === 'PLAN') return '공고 전 — SH·LH가 미리 발표한 공급계획';
+  var r = NREG[id] || (o && o.r) || {}, e = /^EXP:/.test(id) ? (o && o.e) || expActive().filter(function(x){ return 'EXP:' + x.prog === id; })[0] : null, t = e ? e.name : String(r.name || (o && o.title) || ''), s = String(r.src || '');
+  t = t.replace(/^(\[[^\]]*\]\s*)+/, '').replace(/\s*—\s*서울\s*[\d,]+호$/, '').replace(/\s*\(\d{4}[.\-]\s*\d{1,2}[.\-]\s*\d{1,2}\.?\s*(공고)?\)\s*$/, '').replace(/\s*(예비)?\s*(입주자)?\s*(추가|최초)?\s*모집(\s*공고)?(\s*사전안내)?$/, '').trim();
+  var ag = /^청년안심/.test(s) ? '청년안심' : (s.match(/^(SH|LH|HUG)/) || [])[1] || ''; return (ag && t.indexOf(ag + ' ') !== 0 ? ag + ' ' : '') + t; }
+function ngWhen(id, o){ if (!id || id === 'PLAN') return ''; if (/^EXP:/.test(id)) { var e = (o && o.e) || expActive().filter(function(x){ return 'EXP:' + x.prog === id; })[0]; return e ? '<em>' + hesc(e.when) + ' 예상</em> · 아직 공고 전(지난 날짜로 짐작)' : ''; }
+  var r = NREG[id] || (o && o.r); if (!r || !r.a1) return '접수 일정 모름'; var st = nrState(r), W = ['일', '월', '화', '수', '목', '금', '토'], md = function(d){ return nrMD(d) + '(' + W[d.getDay()] + ')'; }, t0 = new Date(), d = st === 'open' ? r.a1 : r.a0; t0.setHours(0, 0, 0, 0);
+  var dn = d ? Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - t0) / 864e5) : null, same = r.a0 && r.a0.toDateString() === r.a1.toDateString();
+  return '<em>' + (st === 'ended' ? '접수 끝' : st === 'open' ? (dn > 0 ? '접수 중 · 마감 D-' + dn : '오늘 마감') : dn > 0 ? 'D-' + dn : '오늘 시작') + '</em> · <span class="nw">' + (st === 'ended' ? '' : '접수 ') + (r.a0 ? md(r.a0) : '') + (same ? '' : '~' + md(r.a1)) + '</span>'; }
+function ngApply(list){
+  var kids = Array.prototype.slice.call(list.children), rows = kids.filter(function(e){ return e.classList.contains('it'); }), sep = kids.filter(function(e){ return e.classList.contains('ng-sep'); })[0], b = document.getElementById('ng-btn');
+  if (b) { b.classList.toggle('on', NGRP); b.setAttribute('aria-pressed', NGRP ? 'true' : 'false'); }
+  if (!NGRP && !sep) return;
+  if (!NGRP) {   // 종류별로 되돌림(처음 순서 그대로)
+    list.classList.remove('by-nt'); rows.sort(function(x, y){ return (x.__seq || 0) - (y.__seq || 0); }); kids.forEach(function(e){ if (e.classList.contains('it') || e.classList.contains('ng') || e.classList.contains('ng-sep') || e.classList.contains('ng-tail')) e.remove(); });
+    Array.prototype.slice.call(list.querySelectorAll(':scope > .grp')).forEach(function(g){ var fr = document.createDocumentFragment(); rows.forEach(function(it){ if (it.dataset.cat === g.dataset.cat) fr.appendChild(it); }); list.insertBefore(fr, g.nextSibling); });
+    if (!LSORT.length && window.__sortGen) window.__sortGen(); return; }
+  ngLoad(); list.classList.add('by-nt'); lsSeq(rows);
+  if (!sep) { sep = document.createElement('div'); sep.className = 'ng-sep'; sep.hidden = true; list.appendChild(sep); }
+  var F = window.__FOC, main = window.__nwMain || [], M = {}, G = {}, old = {}; main.forEach(function(o, i){ o.i = i; M[o.id] = o; }); kids.forEach(function(e){ if (e.classList.contains('ng')) old[e.dataset.ng] = e; });
+  rows.forEach(function(it){ var p = it.__mk && it.__mk.__p; if (!p || it.style.display === 'none') return; var id = ngOf(p); (G[id] = G[id] || []).push(it); });
+  var ids = Object.keys(G); if (!F && window.__placesDone) main.forEach(function(o){ if (!G[o.id] && o.st !== 'exp' && !nrMarkers(o.id).length) ids.push(o.id); });   // 공고 탭엔 있는데 지도에 올린 집이 없는 공고(HUG 사전안내 등)도 제목은 보이게
+  var rk = function(id){ var o = M[id], r = NREG[id], st = r ? nrState(r) : ''; return o ? (o.st === 'exp' ? 2e9 : 0) + o.i : st === 'open' || st === 'soon' ? 1e9 + (st === 'open' ? r.a1 : r.a0) / 1e6 : /^EXP:/.test(id) ? 2e9 + 99 : st === 'ended' ? 4e9 - r.a1 / 1e6 : id === 'PLAN' ? 5e9 : 6e9; };
+  var cmp = lsCmp(LSORT), want = [];
+  ids.sort(function(x, y){ return rk(x) - rk(y); }).forEach(function(id){ var its = (G[id] || []).sort(cmp), o = M[id], h = old[id] || document.createElement('div'), n = its.length, k = nrKeyOf(id), one = NGONE && k ? NGONE[k] : null, w = ngWhen(id, o);
+    var cn = !o && k && window.CNOTES && CNOTES.items && CNOTES.items[k], cv = cn && /^조건 밖/.test(String(cn.verdict || '')) ? String(cn.verdict).replace(/^조건 밖\s*—?\s*/, '') : '';   // 지도 필터는 지나도 Claude가 공고문 보고 뺀 공고
+    var html = '<div class="ng-x"><b>' + hesc(ngName(id, o)) + (n ? '<i>' + n + '곳</i>' : '') + '</b><small>' + [w, n > 1 && one != null ? '<span class="nw" title="공고문' + (one ? ' ' + one + '쪽' : '') + ' — 1세대 1주택, 중복 신청하면 무효">이 중 1곳만 신청</span>' : '', cv ? 'Claude 확인: ' + hesc(cv) : '', n ? '' : hesc((o && o.fit) || '지도에 올린 집 없음')].filter(Boolean).join(' · ') + '</small></div>' +
+      (F ? '<button type="button" class="ng-go" data-go="">전체 공고</button>' : n && id && id !== 'PLAN' ? '<button type="button" class="ng-go" data-go="' + hesc(id) + '">이 공고만 ›</button>' : '');
+    h.className = 'grp ng'; h.dataset.ng = id; if (h.__h !== html) { h.__h = html; h.innerHTML = html; } h.style.display = ''; want.push(h); its.forEach(function(it){ want.push(it); }); });
+  if (!F && window.__nwOffN) { var tl = kids.filter(function(e){ return e.classList.contains('ng-tail'); })[0] || document.createElement('button'); tl.type = 'button'; tl.className = 'ng-tail'; var th = '필터에 걸려 뺀 공고 <b>' + window.__nwOffN + '건</b> — 왜 빠졌는지 보기 ›'; if (tl.__h !== th) { tl.__h = th; tl.innerHTML = th; } want.push(tl); }
+  var cur = sep.nextElementSibling; want.forEach(function(el){ if (el === cur) cur = cur.nextElementSibling; else list.insertBefore(el, cur); });
+  while (cur) { var nx = cur.nextElementSibling; if (cur.classList.contains('it')) list.insertBefore(cur, sep); else cur.remove(); cur = nx; } }   // 이제 안 보이는 줄은 앞쪽(숨은 칸)으로
+function ngGo(id){ if (!id) { if (window.nmFocusEnd) window.nmFocusEnd(true); return; } crumb('공고별 이 공고만 ' + id); if (NREG[id]) { window.nmNoticeGo(id); return; }
+  nwGoMap(id, null, false, ngName(id, null)); if (window.sheet && sheet.mobile()) { sheet.go(1); setTimeout(function(){ if (window.nmFocusFit) window.nmFocusFit(); }, 380); } }
+function ngOff(){ window.__nfHidOpen = true; DOPEN.off = true; if (window.sheet && sheet.mobile()) location.hash = 'calendar'; else if (window.setSideTab) setSideTab('notice'); if (window.renderNoticePanel) window.renderNoticePanel();
+  setTimeout(function(){ var d = Array.prototype.filter.call(document.querySelectorAll('details.n2-off'), function(x){ return x.offsetParent; })[0]; if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }, 350); }
+document.addEventListener('click', function(e){ var g = e.target.closest && e.target.closest('#nm-list .ng-go, #nm-list .ng-tail'); if (!g) return; e.stopPropagation(); if (g.classList.contains('ng-tail')) ngOff(); else ngGo(g.dataset.go); });
+PREF.onApply('ngrp', function(){ NGRP = PREF.get('ngrp', false) === true; lsApply(); });
+function lsSeq(all){ var mx = 0; all.forEach(function(it){ if (it.__seq != null && it.__seq > mx) mx = it.__seq; }); all.forEach(function(it){ if (it.__seq == null) it.__seq = ++mx; }); }   // 정렬·묶기 전 순서 = 기본 순서(해제 때 되돌림)
+function lsCmp(keys){ return function(a, b){ for (var i = 0; i < keys.length; i++) { var k = keys[i][0], d = keys[i][1] === -1 ? -1 : 1, va = lsVal(k, a), vb = lsVal(k, b), na = va == null || isNaN(va), nb = vb == null || isNaN(vb); if (na && nb) continue; if (na) return 1; if (nb) return -1; if (va !== vb) return (va - vb) * LS_KEYS[k][3] * d; } return a.__seq - b.__seq; }; }
 function lsApply(){ var list = document.getElementById('nm-list'); if (!list) return;
+  ngApply(list);
   var keys = LSORT.slice();
-  if (keys.length) { var all = Array.prototype.slice.call(list.querySelectorAll(':scope > .it')), mx = 0; all.forEach(function(it){ if (it.__seq != null && it.__seq > mx) mx = it.__seq; }); all.forEach(function(it){ if (it.__seq == null) it.__seq = ++mx; }); }   // 정렬 전 순서 = 기본 순서(해제 때 되돌림)
+  if (keys.length) lsSeq(Array.prototype.slice.call(list.querySelectorAll(':scope > .it')));
   if (keys.length) lsGroups(list, function(its){ its.forEach(function(it){ it.__sv = {}; keys.forEach(function(x){ it.__sv[x[0]] = lsVal(x[0], it); }); });
     var srt = its.slice().sort(function(a, b){ for (var i = 0; i < keys.length; i++) { var k = keys[i][0], d = keys[i][1] === -1 ? -1 : 1, va = a.__sv[k], vb = b.__sv[k], na = va == null || isNaN(va), nb = vb == null || isNaN(vb); if (na && nb) continue; if (na) return 1; if (nb) return -1; if (va !== vb) return (va - vb) * LS_KEYS[k][3] * d; } return a.__seq - b.__seq; });
     lsReorder(list, its, srt); });
@@ -2896,6 +2961,7 @@ window.lsApply = lsApply;
   window.__hovOff = off;
 })();
 document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#ls-bar button'); if (!b) return; var bar = b.closest('#ls-bar'); if (bar.__noclick && Date.now() - bar.__noclick < 400) return;
+  if (b.id === 'ng-btn') { NGRP = !NGRP; PREF.set('ngrp', NGRP); crumb('목록 ' + (NGRP ? '공고별' : '종류별')); lsApply(); var nl = document.getElementById('nm-list'); if (nl) nl.scrollTop = 0; return; }
   if (b.classList.contains('ls-clear')) LSORT = []; else { var k = b.dataset.ls, i = -1; LSORT.forEach(function(x, j){ if (x[0] === k) i = j; }); if (i < 0) LSORT.push([k, 1]); else if (LSORT[i][1] === 1) LSORT[i] = [k, -1]; else LSORT.splice(i, 1); }
   var had = !!(b.closest('#ls-bar').querySelector('button.on')); PREF.set('lsort', LSORT.slice()); if (!LSORT.length && had) lsRestore(); lsApply(); });
 function rankPill(r){ var cls = /우선 1순위|거주 1순위|연접구/.test(r) ? 'ok' : (/2순위|예비만/.test(r) ? 'warn' : 'info'); return '<span class="pill ' + cls + '">' + r + '</span>'; }
@@ -4322,7 +4388,8 @@ function noticeListHtml(){
   var by = { open: [], soon: [], ended: [], none: [] }, outN = 0;
   Object.keys(NREG).forEach(function(id){ var r = NREG[id]; if (!nrOk(id)) return; if (!nrRelevant(id) && !aBy[id]) { outN++; return; } by[nrState(r)].push(r); });
   var apR = function(v){ var a = String(v || '').split('~'); return a.length < 2 ? [nrDate(v), nrDate(v, true)] : [nrDate(a[0]), nrDate(a[1], true)]; };
-  extra.forEach(function(e){ var ap = apR(e.apply), r = { id: 'AL:' + e.key, src: e.src, name: e.title, url: e.url, posted: e.posted || '', a0: ap[0], a1: ap[1], alert: e }; by[nrState(r)].push(r); });   // 알림은 갔는데 지도 공고 목록엔 아직 없는 새 공고
+  extra.forEach(function(e){ var ap = apR(e.apply); if (/^hug:b/.test(e.key) && ap[0] && Object.keys(NREG).some(function(id){ return /^HUG:h/.test(id) && nrOk(id) && NREG[id].a0 && NREG[id].a0.toDateString() === ap[0].toDateString(); })) return;   // 집 목록이 뜬 HUG 회차 = 사전안내 글과 같은 공고 → 한 번만
+    var r = { id: 'AL:' + e.key, src: e.src, name: e.title, url: e.url, posted: e.posted || '', a0: ap[0], a1: ap[1], alert: e }; by[nrState(r)].push(r); });   // 알림은 갔는데 지도 공고 목록엔 아직 없는 새 공고
   by.open.sort(function(a, b){ return a.a1 - b.a1; }); by.soon.sort(function(a, b){ return a.a0 - b.a0; }); by.ended.sort(function(a, b){ return (b.a1 || 0) - (a.a1 || 0); });
   var seen = A.seen || {}, unseen = (A.items || []).filter(function(e){ return !seen[e.key]; }).length;
   var DOW = ['일', '월', '화', '수', '목', '금', '토'], md = function(d){ return d ? (d.getMonth() + 1) + '.' + ('0' + d.getDate()).slice(-2) + '(' + DOW[d.getDay()] + ')' : ''; };
@@ -4474,6 +4541,8 @@ function noticeListHtml(){
   var restN = restParts.reduce(function(a, x){ return a + x[2].length; }, 0);
   var secHtml = sect('지금 신청 가능', 'open', oIn) + sect('곧 접수 시작', 'soon', sIn), visNewN = Object.keys(visNew).length;   // 0건 칸은 안 그림
   window.__nwVisNew = visNewN;   // 공고 탭 배지 = 보이는 카드 중 새 알림만(ALERTS.badge)
+  window.__nwMain = oIn.concat(sIn, eIn).filter(function(o){ return !outOf(o); }).map(function(o){ return { id: o.id, st: o.st, title: o.title, r: o.r, e: o.e, fit: (o.w && o.w.fit) || '' }; });   // 지도 목록 '공고별' 묶음 = 이 탭 카드와 같은 공고·순서(2026-12-27)
+  window.__nwOffN = oHid.length + sHid.length + offBy.open.length + offBy.soon.length;
   // 안 맞는 항목 개수별 단지(2026-12-15 '1개 안 맞는 목록 2개 안 맞는 목록 3개 안 맞는 목록 분리해' · '목록에서 뺀 목록 말고 별도 목록으로')
   // 지금·곧·다음 공고(위 목록 + 뺀 공고, Claude가 공고문 보고 조건 밖이라 한 공고는 뺌)의 단지를 내 지도 필터에 안 맞는 항목 개수로 — 같은 단지·같은 항목은 ×n, 여러 공고면 공고 같이
   var nearFold = function(list, ttl, st){ if (!ready || FOFF) return ''; var seen = {}, g = {}, tot = 0;
@@ -4566,6 +4635,7 @@ window.renderNoticePanel = function(){
     var fb = box.querySelector('.n2-flt'); if (fb) fb.onclick = function(e){ e.stopPropagation(); var openF = function(){ if (window.setSideTab) setSideTab('list'); var q = document.getElementById('qf-more'); if (q) q.click(); }; if (cal) { location.hash = 'map'; setTimeout(openF, 250); } else openF(); };
   });
   if (window.ALERTS && window.ALERTS.badge) window.ALERTS.badge();   // 필터를 바꿔 다시 그려도 배지가 같이(보이는 카드 중 새 알림)
+  ngSoon();   // 지도 목록 '공고별' 묶음도 새 공고 목록으로
   if (window.vscAfterRender) setTimeout(window.vscAfterRender, 0);   // 공고 화면: 목록이 그려진 뒤 보던 자리로(새로 열었을 때)
 };
 function nmHtml(p, approx){
@@ -5049,8 +5119,8 @@ function nmInit(){
     var it = document.createElement('div'); it.className = 'it'; it.setAttribute('data-key', k); it.setAttribute('data-nid', p.nid);
     it.__render = function(){ it.dataset.cat = p.cat; var ok = jnOk(p), us = ok.length ? ok : p.jus, r = NREG[p.nid], live = nrLive(p), a = us.map(function(u){ return u.m2; }), d = us.map(function(u){ return u.dep; }), lo = Math.min.apply(null, d), many = Math.max.apply(null, d) !== lo;
       it.dataset.pr = 0; it.dataset.pd = Math.round(lo / 10000); it.dataset.pm = many ? '1' : '';
-      it.innerHTML = '<span class="dot lh" style="--c:' + colOf() + ';margin-top:3px">전</span><div><b>' + hesc(p.name) + guTag(p) + ' <span class="pill ' + (p.cat === 'na' ? 'warn' : (live ? 'ok' : 'info')) + '" style="font-size:11px;padding:0 7px">' + (p.cat === 'na' ? '내 조건 밖' : (r ? nrStateTxt(r) + (live ? ' · ' + nrApplyTxt(r).replace(/^접수 /, '') : '') : '')) + '</span>' + (p.cat !== 'na' ? rankChip(p.rank) : '') + '</b><small>' + areaTxt(Math.min.apply(null, a), Math.max.apply(null, a)) + ' · ' + hesc(p.kind) + (us.length > 1 && /^HUG/.test(p.kind) ? ' ' + us.length + '채' : '') + ' · ' + hhShort(p) + rmTag(p) + btTag(p) + pkTag(p) + stTag(p) + '</small></div><div class="num"><b class="n1">전세 ' + bMan(lo) + (many ? '~' : '') + '</b><small class="n2">내 돈 ' + bMan(jnOwn(lo)) + (many ? '~' : '') + '</small></div>'; };
-    rowRender(it); it.__mk = mk; it.addEventListener('click', function(e){ nmRowClick(e, mk); });
+      it.innerHTML = '<span class="dot lh" style="--c:' + colOf() + ';margin-top:3px">전</span><div><b>' + hesc(p.name) + guTag(p) + ' ' + (live && p.cat !== 'na' ? '<span class="pill info nt-go" role="button" data-nid="' + hesc(p.nid) + '" title="이 공고의 단지를 지도에서 보기" style="font-size:11px;padding:0 7px">' + hesc(((String(r && r.name || '').match(/(\d+)차/) || [])[0] ? String(r.name).match(/(\d+)차/)[0] + ' ' : '') + (/^HUG/.test(p.kind) ? '든든전세' : '장기전세')) + ' <span aria-hidden="true">›</span></span>' : '<span class="pill ' + (p.cat === 'na' ? 'warn' : 'info') + '" style="font-size:11px;padding:0 7px">' + (p.cat === 'na' ? '내 조건 밖' : (r ? nrStateTxt(r) : '')) + '</span>') + (p.cat !== 'na' ? rankChip(p.rank) : '') + '</b><small>' + areaTxt(Math.min.apply(null, a), Math.max.apply(null, a)) + ' · ' + hesc(p.kind) + (us.length > 1 && /^HUG/.test(p.kind) ? ' ' + us.length + '채' : '') + ' · ' + hhShort(p) + rmTag(p) + btTag(p) + pkTag(p) + stTag(p) + '</small></div><div class="num"><b class="n1">전세 ' + bMan(lo) + (many ? '~' : '') + '</b><small class="n2">내 돈 ' + bMan(jnOwn(lo)) + (many ? '~' : '') + '</small></div>'; };
+    rowRender(it); it.__mk = mk; it.addEventListener('click', function(e){ var ng = e.target.closest && e.target.closest('.nt-go'); if (ng) { e.stopPropagation(); window.nmNoticeGo(ng.getAttribute('data-nid')); return; } nmRowClick(e, mk); });
     var g = groupEl[p.cat], ref = g.nextSibling; while (ref && ref.className === 'it') ref = ref.nextSibling; list.insertBefore(it, ref);
   }
   function jnPump(){ while (jnBusy < 3 && jnQ.length) { var x = jnQ.shift(); jnBusy++;

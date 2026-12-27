@@ -3,7 +3,7 @@
 왜: 매일 17:30 Claude 요약이 공고 사이트(SH·서울시 청년안심·LH)를 직접 열면 사용자가 매번 '웹사이트 허용'을 눌러야 함(2026-11-05).
     GitHub 러너가 받아 두면 Claude 는 저장소만 읽고 확인함 → 허용 창 없음. 공개 공고만 담음 — 개인정보 없음.
 파일: data/notice_docs/<출처>-<번호>.txt (예: ya-6721.txt) — 머리말(제목·주소·게시·접수·받은 시각) → 게시글 본문 → 첨부 공고문(쪽마다 [p.N] = 공고문 N쪽)
-      data/notice_docs/index.json — 공고마다 {file, title, url, fetched, pdfs:[{name, pages}], chars, err}
+      data/notice_docs/index.json — 공고마다 {file, title, url, fetched, pdfs:[{name, pages}], chars, err, one: '1세대 1주택만 신청' 규정이 적힌 쪽(0 본문 · null 못 찾음)}
 첨부 고르기: 이름에 '공고문'이 든 PDF 먼저(없으면 첫 PDF), 최대 2개 · hwp/hwpx 는 글자를 못 꺼내 이름만 적음
       + 엑셀 '주택목록·주택내역'(LH 매입임대: 주택별 주소·전용면적·임대조건이 공고문 PDF엔 없고 이 엑셀에만 있음, 2026-12-14)은 표 글자로 붙임
 사용: python tools/notice_docs.py [--days 45] [--force] [--key ya:6721 ...]"""
@@ -183,6 +183,15 @@ def fetch(e):
     if len(txt) > MAX_CHARS: txt = txt[:MAX_CHARS] + '\n\n(… 15만 자에서 자름)'
     return txt, pdfs, errs
 
+# 한 공고에서 몇 곳까지 신청할 수 있는지 — '1세대(1인) 1주택 … 신청 … 중복이면 무효·탈락'이 적힌 쪽(0 = 게시글 본문). 지도 목록 '공고별' 묶음 제목의 '이 중 1곳만 신청'(2026-12-27)
+ONE = re.compile(r'\[p\.(\d+)\]|1\s*(?:세대|인|가구)\s*(?:\([^)\n]{0,40}\))?\s*(?:당\s*)?1\s*(?:주택형|주택|호|채)(?:\([^)\n]{0,12}\))?[^.\n]{0,40}?(?:신청|청약)')
+def one_rule(t):
+    pg = 0
+    for m in ONE.finditer(t):
+        if m.group(1): pg = int(m.group(1)); continue
+        if re.search(r'무효|탈락|불가|만\s*(?:신청|청약)', t[max(0, m.start() - 60):m.end() + 140]): return pg
+    return None
+
 def main():
     days = 45; force = '--force' in sys.argv; keys = []
     a = sys.argv[1:]
@@ -225,6 +234,10 @@ def main():
         f = os.path.join(ROOT, idx[key].get('file') or '')
         if idx[key].get('file') and os.path.exists(f): os.remove(f)
         del idx[key]
+    for key, v in idx.items():   # 1곳만 신청 규정의 쪽수(못 찾으면 null)
+        if 'one' in v or not v.get('file'): continue
+        try: v['one'] = one_rule(open(os.path.join(ROOT, v['file']), encoding='utf-8').read())
+        except OSError: pass
     idx = dict(sorted(idx.items()))
     json.dump({'about': '알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽',
                'updated': NOW.strftime('%Y-%m-%d %H:%M KST'), 'items': idx}, open(INDEX, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
