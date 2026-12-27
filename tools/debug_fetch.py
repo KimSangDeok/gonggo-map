@@ -25,7 +25,19 @@ for spec in os.environ.get('URLS', '').split():
         ct = (r.headers.get('content-type') or '').lower()
         ext = '.json' if 'json' in ct else ('.pdf' if ('pdf' in ct or r.content[:5] == b'%PDF-') else ('.js' if url.endswith('.js') else '.html'))
         img = ct.startswith('image/') or r.content[:3] == b'\xff\xd8\xff' or r.content[:8] == b'\x89PNG\r\n\x1a\n'
-        if not img: open(os.path.join(OUT, name + ext), 'wb').write(r.content[:12_000_000])   # 공고문 PDF 도 받을 수 있게 12MB(그림은 저장 안 하고 크기·첫 바이트만)
+        if ext == '.pdf' and len(r.content) > 6_000_000:   # 큰 PDF(전자팸플릿)는 원본 대신 쪽 모음 그림으로 — 12MB에서 잘려 못 열던 것(2026-12-27)
+            import fitz, io
+            from PIL import Image
+            d = fitz.open(stream=r.content, filetype='pdf'); W = 460
+            for k in range(0, len(d), 12):
+                ims = []
+                for pg in list(d)[k:k + 12]:
+                    pm = pg.get_pixmap(matrix=fitz.Matrix(W / pg.rect.width, W / pg.rect.width)); ims.append(Image.frombytes('RGB', (pm.width, pm.height), pm.samples))
+                H = max(i.height for i in ims); s = Image.new('RGB', (W * min(4, len(ims)), H * ((len(ims) + 3) // 4)), 'white')
+                for n, i in enumerate(ims): s.paste(i, ((n % 4) * W, (n // 4) * H))
+                s.save(os.path.join(OUT, f'{name}_p{k + 1}-{k + len(ims)}.jpg'), 'JPEG', quality=70)
+            open(os.path.join(OUT, name + '.txt'), 'w', encoding='utf-8').write('\n'.join(f'[p.{i + 1}] ' + ' '.join(pg.get_text().split())[:300] for i, pg in enumerate(d)))
+        elif not img: open(os.path.join(OUT, name + ext), 'wb').write(r.content[:12_000_000])   # 공고문 PDF 도 받을 수 있게 12MB(그림은 저장 안 하고 크기·첫 바이트만)
         index.append({'url': url, 'post': post, 'referer': ref or hdr.get('Referer'), 'status': r.status_code, 'type': r.headers.get('content-type'), 'bytes': len(r.content), 'head': r.content[:12].hex(), 'image': img, 'file': None if img else name + ext,
                       'resp_headers': {k: v for k, v in r.headers.items() if k.lower() in ('content-disposition', 'cache-control', 'x-frame-options', 'cross-origin-resource-policy', 'access-control-allow-origin', 'content-security-policy')}})
     except Exception as e:
