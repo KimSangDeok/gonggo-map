@@ -544,6 +544,7 @@ td .bt-i,.iw-t .bt-i{width:20px;height:20px;line-height:18px;font-size:11.5px;ma
 .nm-sel b .pk-s.ok{background:#2E7D32}.nm-sel b .pk-s.mid{background:#F9A825;color:#1b1b1b}.nm-sel b .pk-s.low{background:#C62828}
 .iw-loan td{white-space:nowrap}.iw-loan tr.best th,.iw-loan tr.best td{background:var(--ok-soft)}.iw-loan tr.best th{font-weight:700}
 .iw-loan tr.sub2 td small{max-width:none}
+.iw-t.iw-mi{table-layout:fixed}.iw-t.iw-mi tr:first-child>th:nth-child(1){width:20%}.iw-t.iw-mi tr:first-child>th:nth-child(2){width:48%}.iw-t.iw-mi tr:first-child>th:nth-child(3){width:32%}.iw-t.iw-mi th{white-space:normal;word-break:keep-all}
 .iw-lh th{width:auto;white-space:normal;word-break:keep-all}.iw-lh th small{color:var(--muted);font-weight:500}.iw-lh td:nth-child(2){white-space:nowrap}
 .iw-loan{width:100%;table-layout:fixed}.iw-loan tr.hd>th:nth-child(1){width:23%}.iw-loan tr.hd>th:nth-child(2){width:21%}.iw-loan tr.hd>th:nth-child(3){width:17%}.iw-loan tr.hd>th:nth-child(4){width:18%}
 .iw-loan tr.lb>th,.iw-loan tr.gh>th{white-space:normal;word-break:keep-all;line-height:1.4}.iw-loan tr.lb>th small{font-weight:500}
@@ -1887,7 +1888,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '3f55acc0d056';
+var SITE_BUILD = '673773bbf084';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -4239,7 +4240,7 @@ function miHtml(p){
       '<tr><th>건물 종류</th><td>' + btHtml(p) + '</td></tr>' + builtTr(p) + '<tr><th>방 구조</th><td>' + rmHtml(p) + '</td></tr>' +
       '<tr><th>주차</th><td>' + pkHtml(p) + '</td></tr>' +
       '<tr><th>건물</th><td>' + (g0.tot ? '건물 총 ' + g0.tot : '총 세대수 미기재') + '<br><small>' + (g0.lift ? '승강기 ' + g0.lift : '승강기 미기재') + ' · ' + (g0.park ? '주차 ' + g0.park.replace(/\s+/g, ' ') : '주차 미기재') + ' <span class="k">(공고문 "1. 공급주택" 표)</span></small></td></tr></table>';
-    body += '<div class="iw-sec"><div class="iw-sh">임대조건 · 형별 물량 <small class="k">내 조건(' + selLabel() + ') 주택형 ' + ok.length + '개 · 주택목록 호실별 전용면적</small></div>' + (ok.length ? '<table class="iw-t iw-k"><tr><th>주택형</th><th>전용 · 호수</th><th>2~3순위 보증금 · 월세</th></tr>' + ok.map(function(g){ return '<tr><th>' + hesc(miNm(g)) + (g.sex && g.sex !== '-' ? '<br><small class="k">' + g.sex + '</small>' : '') + '</th><td>' + areaTxt(g.m2_min, g.m2_max).replace('전용 ', '') + ' · ' + g.n + '호<br><small>' + g.struct + (g.bld ? ' · ' + g.bld : '') + '</small></td><td>' + (g.p23 ? won(g.p23.dep) + '<br><small>월 ' + rentT(g.p23.rent) + '</small>' : '<small class="k">미기재</small>') + '</td></tr>'; }).join('') + '</table>' : '<div class="iw-nophoto">내 조건 주택형 없음</div>') +
+    body += '<div class="iw-sec"><div class="iw-sh">임대조건 · 형별 물량 <small class="k">내 조건(' + selLabel() + ') 주택형 ' + ok.length + '개 · 주택목록 호실별 전용면적</small></div>' + (ok.length ? '<table class="iw-t iw-k iw-mi"><tr><th>주택형</th><th>전용 · 호수</th><th>2~3순위 보증금 · 월세</th></tr>' + ok.map(function(g){ return '<tr><th>' + hesc(miNm(g)) + (g.sex && g.sex !== '-' ? '<br><small class="k">' + g.sex + '</small>' : '') + '</th><td>' + areaTxt(g.m2_min, g.m2_max).replace('전용 ', '') + ' · ' + g.n + '호<br><small>' + g.struct + (g.bld ? ' · ' + g.bld : '') + '</small></td><td>' + (g.p23 ? won(g.p23.dep) + '<br><small>월 ' + rentT(g.p23.rent) + '</small>' : '<small class="k">미기재</small>') + '</td></tr>'; }).join('') + '</table>' : '<div class="iw-nophoto">내 조건 주택형 없음</div>') +
       notes('신청은 주택형 단위, 호실은 무작위 배정(공고문 32·38쪽) → 주택형 안 호실이 전부 기준 이상인 것만 넣음' + (p.groups.length > ok.length ? ' — 이 집의 다른 주택형 ' + (p.groups.length - ok.length) + '개는 기준 미만 호실이 섞여 뺌' : '') + '. 2~3순위 = 시세 50%, 1순위(수급자·차상위·한부모) = 시세 30%(공고문 2쪽).') + '</div>';
     body += miLoan(ok);
     var rr = ok.filter(function(g){ return g.rate; });
