@@ -9,6 +9,7 @@
   miss = 서울주거포털(서울시가 따로 정리한 목록)이 '모집중'이라는 SH 공고가 우리 기록(data/alerts.json — 알림 또는 이유와 함께 뺀 것)에 없음
   note = 알림 대상으로 잡았는데 하루 넘게 공고문 확인(data/claude_notes.json)을 안 씀 → 형님한테 말이 안 간 공고
   ask  = 규칙으로 분류가 안 된 글(처음 보는 종류)을 아직 안 읽음 — 읽고 모집이 아니면 data/claude_notes.json 'read' 목록에 key 를 넣음
+  unit = 접수 안 끝난 청년안심 공고인데 공고문 확인 글에 u 칸(이번에 나온 집의 평형·금액)이 없음 → 지도가 건물 전체 표로 셈(2026-12-27 노량진역 더써밋타워)
   src  = 공고를 가져오는 곳(SH·LH·청년안심·HUG·청약홈·서울주거포털)을 하루 넘게 못 읽음
 사용: python tools/check_gap.py   (공고 단지를 넣은 뒤 · 매일 공고 확인 뒤 · update-notices 워크플로)"""
 import datetime, json, os, re, sys
@@ -45,6 +46,7 @@ def notices(out, now):
         if not 26 < age < 24 * 30: continue
         end = (e.get('apply') or '').split('~')[-1][:10]
         if e.get('send') and e['key'] not in notes and (not end or end >= today): out.append({'k': 'note', 'what': e.get('title') or '', 'why': e['key'] + ' 알림 대상인데 공고문 확인을 안 씀(접수 ~' + (end or '?') + ')'})
+        if e['key'].startswith('ya:') and e['key'] in notes and not notes[e['key']].get('u') and end and end >= today and '확인 필요' not in str(notes[e['key']].get('verdict')): out.append({'k': 'unit', 'what': e.get('title') or '', 'why': e['key'] + ' 이번에 나온 집(u 칸: 평형·보증금·월세)을 안 적음(접수 ~' + end + ')'})
         if e.get('k') == 'ask' and e['key'] not in notes and e['key'] not in read: out.append({'k': 'ask', 'what': e.get('title') or '', 'why': e['key'] + ' 처음 보는 종류의 글 — 아직 안 읽음'})
     name = {'sh': 'SH 게시판', 'lh': 'LH 청약플러스', 'ya': '서울시 청년안심 게시판', 'hug': 'HUG 든든전세', 'ah': '청약홈 민간임대', 'portal': '서울주거포털'}
     for k, n in name.items():

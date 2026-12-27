@@ -178,6 +178,8 @@ def fetch(e):
         head += '\n[할 일] 전세금 3억 이하(청년 버팀목 대상) · 8평↑ 단지를 data/jeon.json 에 새 회차로 바꿔 넣고(칸은 지금 파일 그대로: 단지·주소·순위·형·전용·전세금·모집·쪽 + SH 직전 회차 커트라인 PDF + 전자팸플릿 평면도) → update-bld 로 주차·건물 → python tools/check_gap.py 0건까지. 내 배점과 지난 커트라인을 꼭 견줘 보고 말할 것(52차 때 안 보고 추천했다가 틀림)'
     elif key.startswith('sh:') and '모집' in (e.get('title') or '') and '특화형' not in e['title']:
         head += '\n[할 일] 지도에 자동으로 안 올라가는 종류 — 조건에 맞는 집이 있으면 단지를 지도에 넣고 python tools/check_gap.py 가 0건이 될 때까지. 안 맞으면 어느 칸이 왜 안 맞는지 공고문 확인 글에 적고 형님께 말할 것(말 없이 빼지 않음 — 사용자 2026-12-25)'
+    elif key.startswith('ya:'):   # 2026-12-27 '공고 예상 체크해제했는데 이건 뭐지?' — 건물 표엔 10평대가 있는데 이번 공고엔 5.9평 1세대뿐이었음
+        head += '\n[할 일] data/claude_notes.json 의 이 공고에 u 칸(공급표를 옮긴 것 — 청년이 넣을 수 있는 집만)을 꼭 적음: "u": [{"k": "일반" 또는 "특별", "ty": 형, "m2": 전용㎡, "ho": 호수(적혀 있으면), "n": 세대(예비자면 뺌), "pg": 공고문 쪽, "p": [[보증금 만원, 월세 만원], …전환 비율마다]}] — 지도가 이 칸으로 이번에 나온 집의 평형·월부담을 셈(없으면 건물 전체 표로 셈)'
     txt = clean(head) + '\n(가구원수별 월평균소득 표의 금액은 ○,○○○,○○○ 로 가림 — 공고문 원문 참고)\n\n== 게시글 본문 ==\n' + clean(body)[:20000] + ('\n\n' + '\n\n'.join(parts) if parts else '\n\n(첨부 공고문 PDF 없음 — 본문만)')
     txt = mask_income(txt)
     if len(txt) > MAX_CHARS: txt = txt[:MAX_CHARS] + '\n\n(… 15만 자에서 자름)'
