@@ -7,6 +7,7 @@ html = open('index.html', encoding='utf-8').read()
 PLACES = json.loads(re.search(r"var PLACES = (\[.*?\]);\n", html, re.S).group(1))
 src.hi_init(); SH = {}
 # MAP 에 없는 PLACES 단지는 주택정보 검색으로 biznsCd 를 찾아 자동 매핑(신정숲속마을처럼 나중에 넣은 단지). K-apt 코드는 관리비 응답의 kaptCode 로 따라옴
+ALIAS = {'상도 청석채': '청석'}   # 자료마다 이름이 다른 곳(전자팸플릿엔 '청석 거주자우선주차장 복합화사업', 경쟁률표엔 '청석 행복주택 건설사업')
 def _norm(x): return re.sub(r'[\s()\[\]_·,.\-~]', '', x or '')
 for p in PLACES:
     nm = p['name']
@@ -14,11 +15,14 @@ for p in PLACES:
     key = _norm(re.sub(r'\d+(?:~\d+)?단지|\d+(?:,\d+)*단지|지구', '', nm))
     found = []
     addr_kw = _norm(re.sub(r'^서울특별시\s*\S+구\s*', '', p.get('addr') or ''))   # '신정로 110' 처럼 주소로도 찾아짐(주택정보 이름이 '신정4지구 보금자리주택'인 경우)
-    for kw in [key, key[:6], key[:4], addr_kw]:
+    for kw in [key, key[:6], key[:4], addr_kw] + ([ALIAS[nm]] if nm in ALIAS else []):
         if len(kw) < 3: continue
         try: res = src.hi_search(kw)
         except Exception as e: src.log('hi_search fail', kw, repr(e)); res = []
         found = [x for x in res if kw in _norm(x['nm'])] or ([x for x in res] if kw == addr_kw else [])
+        # 이름이 똑같은 것(괄호 안 주소는 떼고)이 있으면 그것만 — '초행지붕 미아'를 찾으면 미아-2·미아-3 까지 세 곳이 합쳐져 역 거리·형별 자료가 남의 것이었음(2026-12-27)
+        same = [x for x in found if _norm(re.sub(r'\([^)]*\)', '', x['nm'])) == _norm(nm)]
+        if same: found = same
         if found: break
         time.sleep(0.3)
     if found:
