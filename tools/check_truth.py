@@ -2,7 +2,7 @@
 """지도에 적은 값이 공고문 글자와 같은지 대조 — 2026-12-27 사용자 "왜 해도해도 계속 틀렸다고만 하는거지"
 (형님이 누른 곳만 그때그때 고치다 보니 누를 때마다 하나씩 나왔음 → 사람이 누르기 전에 전부 걸리게 함).
   행복주택 : 공고문 단지표의 '청년' 줄(전용 8평↑)이 전부 PLACES 에 있고, 공가(우선+일반)·예비·보증금·월세·최대 전환 금액이 같은지
-  장기전세 : 전세금 3억 이하·8평↑ '일반' 줄이 전부 data/jeon.json 에 있고, 모집 수·전세금·전용이 같은지
+  장기전세 : 전세금 3억 이하·8평↑ '일반' 줄이 전부 data/jeon.json 에 있고, 모집 수·전세금·전용이 같은지 · 내 순위의 접수일(ap)이 공고문 '인터넷 청약 신청 기간'과 같은지
   청년안심 : data/claude_notes.json 의 u 칸(이번에 나온 집) 금액·면적·호수가 공고문 그 쪽에 그대로 있는지
 다른 것이 있으면 [{k:'diff', what, why}] 를 돌려줌 — check_gap.py 가 data/gaps.json 에 넣고, 매일 공고를 정리하는 Claude 가 그걸 봄.
 사용: python tools/check_truth.py            (접수 안 끝난 공고 — data/notice_docs 사본)
@@ -52,6 +52,12 @@ def jeon(out, t, J):   # 장기전세 공고문 글자 t ↔ data/jeon.json
         elif hit[0][1].get('n') != mo: out.append({'k': 'diff', 'what': f'{hit[0][0]} {m2}㎡', 'why': f"모집 {hit[0][1].get('n')}명으로 적었는데 공고문은 {mo}명"})
     for nm, u in U:
         if f"{u['dep'] // 1000:,}" not in t or f"{u['m2']:.2f}" not in t: out.append({'k': 'diff', 'what': f"{nm} {u['m2']}㎡", 'why': '전세금이나 전용면적이 공고문에 없음'})
+    for x in J['items']:   # 순위마다 접수일이 다름(1순위 1.14~15 · 2순위 1.18 · 3·4순위 1.19) — 3순위 단지에 1순위 날짜가 적혀 있던 것(2026-12-27)
+        r = re.match(r'(\d)순위', x.get('rank') or '')
+        m = r and re.search(rf'(?:\d·)?{r.group(1)}(?:·\d)?순위 ?: ?(\d{{4}})\.(\d\d)\.(\d\d)\.\([^)]\) (\d\d:\d\d) ?~ ?(?:(?:\d{{4}}\.)?(\d\d)\.(\d\d)\.\([^)]\) )?(\d\d:\d\d)', t)
+        want = [f'{m[1]}-{m[2]}-{m[3]}T{m[4]}', f'{m[1]}-{m[5] or m[2]}-{m[6] or m[3]}T{m[7]}'] if m else None
+        if want and x.get('ap') != want: out.append({'k': 'diff', 'what': f"{x['name']} {r.group(0)} 접수일", 'why': f"jeon.json ap 이 {x.get('ap') or '없음'} — 공고문은 {want}"})
+        elif not want and not x.get('ap'): out.append({'k': 'diff', 'what': x['name'], 'why': 'jeon.json 에 내 순위 접수일(ap: [시작, 끝])이 없음 — 순위마다 날짜가 다르니 공고문에서 확인'})
     return n, len(U)
 
 
