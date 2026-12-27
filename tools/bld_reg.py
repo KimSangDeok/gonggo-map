@@ -117,7 +117,12 @@ def jibun_of(addr):
 
 # ---------- 서울시 부동산 통합열람(kras) ----------
 def kras_open(s):
-    r = s.get(KRAS, timeout=30); r.encoding = 'euc-kr'
+    for i in range(4):   # 접속이 늦어 통째로 실패하던 것(2026-12-27 ConnectTimeout) → 잠깐 쉬고 다시
+        try: r = s.get(KRAS, timeout=30); r.raise_for_status(); break
+        except Exception as e:
+            if i == 3: raise
+            print('일사편리 접속 실패', i + 1, repr(e)[:120]); time.sleep(20 * (i + 1))
+    r.encoding = 'euc-kr'
     m = re.search(r'name="_csrf" value="([^"]+)"', r.text)
     s.cookies.set('landuse', 'landuse', domain='kras.seoul.go.kr', path='/land_info/info/baseInfo/')   # 페이지 스크립트가 검색 때 심는 쿠키
     return m.group(1) if m else ''
