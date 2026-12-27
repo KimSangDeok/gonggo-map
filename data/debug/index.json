@@ -1,59 +1,14 @@
 [
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/version.json?t=1798205582",
+  "url": "https://kimsangdeok.github.io/gonggo-map/version.json?t=1798351793",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "application/json; charset=utf-8",
   "bytes": 25,
-  "head": "7b226275696c64223a202231",
+  "head": "7b226275696c64223a202266",
   "image": false,
-  "file": "kimsangdeok_github_io_gonggo_map_version_json_t_1798205582_baf66c.json",
-  "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-Control": "max-age=600"
-  }
- },
- {
-  "url": "https://kimsangdeok.github.io/gonggo-map/data/jeon.json?t=1798205582",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 6523,
-  "head": "7b0a20227570646174656422",
-  "image": false,
-  "file": "kimsangdeok_github_io_gonggo_map_data_jeon_json_t_1798205582_2d4179.json",
-  "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-Control": "max-age=600"
-  }
- },
- {
-  "url": "https://kimsangdeok.github.io/gonggo-map/data/jeon/wangsimni_38.jpg",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 227363,
-  "head": "ffd8ffe000104a4649460001",
-  "image": true,
-  "file": null,
-  "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-Control": "max-age=600"
-  }
- },
- {
-  "url": "https://kimsangdeok.github.io/gonggo-map/?t=1798205582",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 1179228,
-  "head": "3c21646f6374797065206874",
-  "image": false,
-  "file": "kimsangdeok_github_io_gonggo_map_t_1798205582_de103a.html",
+  "file": "kimsangdeok_github_io_gonggo_map_version_json_t_1798351793_270e8f.json",
   "resp_headers": {
    "Access-Control-Allow-Origin": "*",
    "Cache-Control": "max-age=600"
