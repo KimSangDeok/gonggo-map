@@ -656,24 +656,6 @@ td .bt-i,.iw-t .bt-i{width:20px;height:20px;line-height:18px;font-size:11.5px;ma
 .pl-note{margin:0 0 10px;padding:8px 10px;border:1.5px solid #EF6C00;border-radius:10px;background:color-mix(in srgb,#FFE0B2 30%,transparent);font-size:13px;line-height:1.5}
 .lst .it.out{opacity:.62}
 .lst .it.out:not([data-cat="na"]) > div:not(.num) > b::after{content:"지금 필터 밖";margin-left:6px;padding:0 6px;border:1px dashed var(--line);border-radius:999px;font-size:11px;font-weight:700;color:var(--muted);vertical-align:middle}
-@media (min-width:761px){
-  /* 상세 필터를 펼치면: 패널을 넓게(단지 상세 75vw보다 조금 좁은 64vw) + [상세 필터 | 단지 목록] 두 단 — 필터·목록 둘 다 패널 높이 전부를 써서 작은 칸 안 스크롤이 없음 */
-  #view-map.active.flt-open:not(.detail-open){grid-template-columns:minmax(360px,1fr) min(1150px,64vw,calc(100vw - 360px))}
-  .side.flt-open:not(.show-detail):not(.tab-notice){display:grid;grid-template-columns:minmax(400px,44%) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto minmax(0,1fr);grid-template-areas:"tabs tabs" "qf qf" "sum sum" "body msg" "body sel" "body empty" "body list"}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > *{grid-column:1/-1}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > .side-tabs{grid-area:tabs}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > .qf-row{grid-area:qf}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > .lg-sum{grid-area:sum}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > .lg-body{grid-area:body;min-height:0;max-height:none;overflow-y:auto;border-bottom:0;border-right:2px solid var(--line);background:color-mix(in srgb,var(--accent-soft) 35%,var(--surface))}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > #nm-msg{grid-area:msg}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > #nm-selnote{grid-area:sel}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > #nm-empty{grid-area:empty}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > .lst{grid-area:list;min-height:0;overflow-y:auto}
-  .side.flt-open .lg-body .nmbar{font-size:14px;row-gap:3px;padding:6px 16px 8px}
-  .side.flt-open .lg-body .lg-h{font-size:14.5px;margin-top:5px}
-  .side.flt-open .lg-body .lg-h.inl{flex-basis:auto;margin-right:6px}
-  .side.flt-open .lg-body #lh-brief:not(:empty){flex-basis:100%}   /* 준공·그 밖: 제목 옆에 바로 칸 — 노트북에서 필터 단이 스크롤 없이 들어가게 */
-}
 .af-c button{border:0;background:none;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:2px 6px}
 .af-reset{border:0;background:none;color:var(--accent);text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer;padding:2px 4px}
 .lg-hide{display:none!important}
@@ -697,9 +679,7 @@ td .bt-i,.iw-t .bt-i{width:20px;height:20px;line-height:18px;font-size:11.5px;ma
   .lg-sum #lg-sum-txt{flex:1;min-width:0}
   .lg-sum #lg-toggle{flex:none;min-height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
   .side.show-detail .lg-sum{display:none}
-  .side .lg-body{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-bottom:2px solid var(--line)}   /* 가로 스크롤바 없앰(2026-11-02) */
-  .side .lg-body .nmbar{min-width:0;overflow-wrap:anywhere}
-  .side.lg-closed .lg-body{display:none}
+  .side .lg-body{display:none}   /* PC 필터는 오른쪽 #flt-pop 에(스크립트가 옮기기 전 잠깐 보이지 않게) */
   .side .lst{flex:1 0 45%;min-height:0}
 }
 @media (max-width:760px){
@@ -934,7 +914,6 @@ details.cal-ref > details.cal-more{margin:8px 0}
   #view-map.active{grid-template-columns:var(--list-w,400px) minmax(0,1fr)}
   #view-map .side{order:-1;border-left:0;box-shadow:1px 0 0 var(--line);z-index:2}
   #view-map.active.detail-open{grid-template-columns:minmax(340px,400px) minmax(0,1fr)}
-  #view-map.active.flt-open:not(.detail-open){grid-template-columns:min(1150px,64vw,calc(100vw - 360px)) minmax(360px,1fr)}
 }
 /* 목록 줄: 왼쪽 44px 칸(종류 색) · 이름 16px · 둘째 줄 14px(두 줄까지) · 오른쪽 월세 굵게 */
 .lst .grp{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--muted);font-size:13px;font-weight:700;letter-spacing:0;padding:10px 20px 8px;line-height:1.4}
@@ -1017,53 +996,52 @@ details.cal-ref > details.cal-more{margin:8px 0}
 .pr-off{display:block;width:max-content;min-height:36px;margin:6px 0 0;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.96);color:#1E5AA8;font:700 13px/36px var(--font-body);box-shadow:0 1px 4px rgba(21,24,29,.22);pointer-events:auto;cursor:pointer}
 .pr-off[hidden]{display:none}
 @media (max-width:760px){.pr-off{margin-left:12px}}
-/* 넓은 PC(1600px 이상): 상세 필터 글자·체크·단추 크게 — 2200px 이상은 필터 칸도 넓게 */
-@media (min-width:1600px){
-  .side.flt-open .lg-body .nmbar{font-size:16px;row-gap:10px;column-gap:4px;padding:12px 24px 16px}
-  .side.flt-open .lg-body .lg-h{font-size:17px;margin-top:16px}
-  .side.flt-open .lg-body .lg-h small,.side.flt-open .lg-body small.k,.side.flt-open .lg-body .src{font-size:14px}
-  .side.flt-open .lg-body input[type=checkbox],.side.flt-open .lg-body input[type=radio]{width:19px;height:19px;margin:0 7px 0 0;flex:none}
-  .side.flt-open .lg-body label{line-height:1.5}
-  .side.flt-open .lg-body .lg-all button{font-size:14px;padding:4px 13px}
-  .side.flt-open .lg-body .bt-i{width:26px;height:26px;line-height:24px;font-size:14px}
-  .side.flt-open .lg-body select{font-size:16px!important;min-height:40px;padding:4px 10px!important;border-radius:10px!important}
-  .side.flt-open .lg-body .bt-row{gap:8px 6px}
-  .side.flt-open .lg-body .burd-q{gap:8px}
-  .side.flt-open .lg-body .burd-q button{min-height:78px;padding:10px 14px;font-size:14px}
-  .side.flt-open .lg-body .burd-q button b{font-size:15px}
-  .side.flt-open .lg-body .burd-q button span{font-size:17px}
-  .side.flt-open .lg-body .sync-bar,.side.flt-open .lg-body .sync-bar *{font-size:15px}
-  .side.flt-open .lg-body .bt-n,.side.flt-open .lg-body #lh-brief,.side.flt-open .lg-body .minpy-note{font-size:14px!important}
-}
 /* 단지 상세 카드는 늘 밝은 카드(흰 바탕·짙은 글자) — 어두운 모드에서도 카드 안 색 변수는 밝은 값으로(전엔 '제일 쌈' 줄이 어두운 초록 바탕에 짙은 글자라 안 보였음) */
 .nm-iw{--bg:#F3F5F8;--surface:#FFFFFF;--fg:#1B2330;--muted:#5E6A78;--line:#D8DEE6;--accent:#1E5CA6;--accent-soft:#E4ECF8;--accent-ink:#163F72;--on-accent:#FFFFFF;--ok:#1E7F4F;--ok-soft:#E1F2E8;--warn:#A46A14;--warn-soft:#FBF0DA;--bad:#B23A3A;--bad-soft:#F8E2E2;color-scheme:light}
-/* ===== PC 상세 필터(2026-11-03): 필터 칸 + 지도 — 목록은 숨김(필터 고르는 동안 지도 핀이 바로 바뀜), 아래 'n곳 보기'로 닫고 목록 ===== */
+/* 목록 칸 폭(2026-11-03 실측: 노트북 720 · 큰 화면 800, 지도는 폰 화면 폭 360 만큼은 남김) */
 @media (min-width:761px){
-  #view-map.active.flt-open:not(.detail-open){grid-template-columns:var(--list-w,400px) minmax(0,1fr)!important}   /* 목록 칸과 같은 폭 — 열고 닫아도 지도 칸 그대로(흔들림 없음) */
-  .side.flt-open:not(.show-detail):not(.tab-notice){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto auto auto minmax(0,1fr)!important;grid-template-areas:"tabs" "qf" "sum" "msg" "sel" "empty" "body"!important}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > .lst,.side.flt-open:not(.show-detail):not(.tab-notice) > #nm-empty,.side.flt-open:not(.show-detail):not(.tab-notice) > .side-tabs{display:none!important}
-  .side.flt-open:not(.show-detail):not(.tab-notice) > .lg-body{border-right:0!important;background:var(--surface)!important}
-  .side.flt-open .lg-apply{display:block;position:sticky;bottom:0;z-index:3;margin:0 -2px;padding:14px 18px 16px;background:linear-gradient(color-mix(in srgb,var(--surface) 0%,transparent),var(--surface) 34%)}
-  .side.flt-open .lg-apply button{width:100%;height:52px;border:0;border-radius:14px;background:#1E5CA6;color:#fff;font:700 16px/1 var(--font-body);cursor:pointer}
-  .side.flt-open .lg-apply button:hover{background:#174C8C}
-  /* 필터 폭(2026-11-03): 목록 칸(400)에 묶지 않고 지도 위로 넓게 펼침 — 지도 칸은 그대로라 열고 닫아도 지도·핀이 안 움직임.
-     폭 = 필터 내용 높이가 더 줄지 않는 지점(노트북 글자 720 · 큰 화면 글자 800, 실측) · 단 지도는 폰 화면 폭(360)만큼은 남김 */
-  #view-map{--flt-k:720px;--flt-w:max(400px,min(var(--flt-k),calc(100vw - var(--rail-w) - 360px)));--list-w:var(--flt-w)}
+  #view-map{--flt-k:720px;--list-w:max(400px,min(var(--flt-k),calc(100vw - var(--rail-w) - 360px)))}
   .mapbox{isolation:isolate}
-  #view-map.flt-open:not(.detail-open) .side.flt-open:not(.show-detail):not(.tab-notice){width:max(100%,var(--flt-w));box-shadow:8px 0 28px rgba(21,24,29,.16)}
-  #view-map.flt-open:not(.detail-open) .mapchips{left:calc(12px + var(--flt-w) - var(--list-w))}
 }
 @media (min-width:1600px){ #view-map{--flt-k:800px} }
-/* 필터가 지도 위에 펼쳐져 오른쪽 지도 폭이 700 미만일 때: 위 빠른 필터 칩은 한 줄(옆으로 끌어서 넘김) — 여러 줄로 쌓여 지도를 가리지 않게 */
+/* 오른쪽 지도 폭이 700 미만일 때: 위 빠른 필터 칩은 한 줄(옆으로 끌어서 넘김) — 여러 줄로 쌓여 지도를 가리지 않게 */
 @media (min-width:761px) and (max-width:1491px){ #view-map:not(.detail-open) .mapchips .qf-row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none} #view-map:not(.detail-open) .mapchips .qf-row::-webkit-scrollbar{display:none} }
+/* ===== PC 상세 필터(2026-12-27 '왼쪽에 묶이지 말고 오른쪽 지도 가리더라도 따로'): 목록·상세는 왼쪽에 그대로 두고, 필터는 오른쪽 지도 위에 따로 뜨는 창 — 폰은 시트 안 그대로 ===== */
+.flt-pop{display:none}
+@media (min-width:761px){
+  #view-map{--fp-left:var(--list-w)}   /* 왼쪽 칸 폭 — 필터 창은 그 오른쪽(지도)만 덮고 목록·상세는 안 가림 */
+  #view-map.list-fold{--fp-left:0px}
+  #view-map.detail-open{--fp-left:var(--det-w)}
+  #view-map.detail-open.list-open{--fp-left:calc(400px + var(--det-w))}
+  #view-map.active.flt-on:not(.detail-wide) > .flt-pop{display:flex;flex-direction:column;position:absolute;z-index:9;top:12px;right:12px;bottom:12px;width:max(340px,min(640px,calc(100vw - var(--rail-w) - var(--fp-left) - 42px)));box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 6px rgba(21,24,29,.12),0 14px 40px rgba(21,24,29,.24);overflow:hidden}
+  .flt-pop .fp-h{flex:none;display:flex;align-items:center;gap:10px;padding:12px 10px 10px 22px;border-bottom:1px solid var(--line)}
+  .flt-pop .fp-h b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .flt-pop .fp-h span{flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--accent)}
+  .flt-pop .fp-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--fg);font-size:18px;line-height:1;cursor:pointer}
+  .flt-pop .fp-x:hover{background:color-mix(in srgb,var(--fg) 8%,var(--surface))}
+  .flt-pop .lg-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+  .flt-pop .lg-body .nmbar{margin:0;padding:6px 22px 4px;border:0;font-size:14px;row-gap:3px;overflow-wrap:anywhere}
+  .flt-pop .lg-body .nmbar .lg-h{margin-top:14px;margin-bottom:3px}
+  .flt-pop .lg-body .bt-row{row-gap:5px}
+  .flt-pop .lg-body .nmbar label{min-width:0;max-width:100%;white-space:normal;word-break:keep-all}
+  .flt-pop .lg-body .pin-help{margin:12px 22px 0}
+  .flt-pop .lg-body #lh-brief:not(:empty){flex-basis:100%}
+  .flt-pop .lg-apply{display:block;position:sticky;bottom:0;z-index:3;padding:14px 22px 16px;background:linear-gradient(color-mix(in srgb,var(--surface) 0%,transparent),var(--surface) 34%)}
+  .flt-pop .lg-apply button{width:100%;height:52px;border:0;border-radius:14px;background:#1E5CA6;color:#fff;font:700 16px/1 var(--font-body);cursor:pointer}
+  .flt-pop .lg-apply button:hover{background:#174C8C}
+}
+/* 넓은 PC(1600px 이상): 상세 필터 글자·체크·단추 크게 */
 @media (min-width:1600px){
-  #view-map.active.detail-open.flt-open:not(.detail-wide){grid-template-columns:calc(400px + var(--det-w)) minmax(0,1fr)!important}   /* 필터 400 + 상세 */
-  #view-map.detail-open:not(.detail-wide) .side.show-detail.flt-open{display:grid!important;grid-template-columns:400px var(--det-w)!important;grid-template-rows:auto auto auto auto minmax(0,1fr)!important}
-  #view-map.detail-open:not(.detail-wide) .side.show-detail.flt-open > *{grid-column:1!important}
-  #view-map.detail-open:not(.detail-wide) .side.show-detail.flt-open > .lg-sum{display:flex!important;grid-row:2!important}
-  #view-map.detail-open:not(.detail-wide) .side.show-detail.flt-open > #nm-list,#view-map.detail-open:not(.detail-wide) .side.show-detail.flt-open > .side-tabs{display:none!important}
-  #view-map.detail-open:not(.detail-wide) .side.show-detail.flt-open > .lg-body{display:block!important;grid-row:3/-1!important;min-height:0;max-height:none;overflow-y:auto;border:0}
-  #view-map.detail-open:not(.detail-wide) .side.show-detail.flt-open > #nm-detail{grid-column:2!important;grid-row:1/-1!important;min-height:0;box-shadow:inset 1px 0 0 var(--line)}
+  .flt-pop .lg-body .nmbar{font-size:15.5px;row-gap:6px}
+  .flt-pop .lg-body .nmbar .lg-h{font-size:17px}
+  .flt-pop .lg-body .lg-h small,.flt-pop .lg-body small.k,.flt-pop .lg-body .src{font-size:14px}
+  .flt-pop .lg-body .lg-all button{font-size:14px;padding:4px 13px}
+  .flt-pop .lg-body select{font-size:16px!important}
+  .flt-pop .lg-body .burd-q{gap:8px}
+  .flt-pop .lg-body .burd-q button{min-height:78px;font-size:14px}
+  .flt-pop .lg-body .burd-q button span{font-size:17px}
+  .flt-pop .lg-body .sync-bar,.flt-pop .lg-body .sync-bar *{font-size:15px}
+  .flt-pop .lg-body .bt-n,.flt-pop .lg-body #lh-brief,.flt-pop .lg-body .minpy-note{font-size:14px!important}
 }
 /* ===== 필터 고르기: 체크 항목 = 큰 알약 단추(켜면 파란 테두리·✓) · 제목은 한 줄 위로 · ⓘ 는 옅게 ===== */
 .lg-body .nmbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px}
@@ -1097,15 +1075,15 @@ details.cal-ref > details.cal-more{margin:8px 0}
   #detail-list{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:0 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
   #detail-list[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
   #view-map.detail-wide #detail-list{display:none}
-  #view-map.active.detail-open:not(.detail-wide):not(.list-open):not(.flt-open){grid-template-columns:var(--det-w) minmax(0,1fr)!important}   /* 상세만(목록 접힘) */
-  #view-map.active.detail-open.list-open:not(.detail-wide):not(.flt-open){grid-template-columns:calc(400px + var(--det-w)) minmax(0,1fr)!important}   /* 목록 + 상세 */
-  #view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail{display:grid!important;grid-template-columns:400px var(--det-w)!important;grid-template-rows:auto auto auto auto minmax(0,1fr)!important}
-  #view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail > *{grid-column:1}
-  #view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail > .side-tabs{display:none!important}
-  #view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail > .lg-sum{display:flex!important;grid-row:2}
-  #view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail > #nm-selnote{grid-row:3}
-  #view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail > #nm-list,#view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail > #nm-list[hidden]{display:block!important;grid-row:5;min-height:0;overflow:auto}
-  #view-map.detail-open.list-open:not(.detail-wide):not(.flt-open) .side.show-detail > #nm-detail{grid-column:2;grid-row:1/-1;min-height:0;box-shadow:inset 1px 0 0 var(--line)}
+  #view-map.active.detail-open:not(.detail-wide):not(.list-open){grid-template-columns:var(--det-w) minmax(0,1fr)!important}   /* 상세만(목록 접힘) */
+  #view-map.active.detail-open.list-open:not(.detail-wide){grid-template-columns:calc(400px + var(--det-w)) minmax(0,1fr)!important}   /* 목록 + 상세 */
+  #view-map.detail-open.list-open:not(.detail-wide) .side.show-detail{display:grid!important;grid-template-columns:400px var(--det-w)!important;grid-template-rows:auto auto auto auto minmax(0,1fr)!important}
+  #view-map.detail-open.list-open:not(.detail-wide) .side.show-detail > *{grid-column:1}
+  #view-map.detail-open.list-open:not(.detail-wide) .side.show-detail > .side-tabs{display:none!important}
+  #view-map.detail-open.list-open:not(.detail-wide) .side.show-detail > .lg-sum{display:flex!important;grid-row:2}
+  #view-map.detail-open.list-open:not(.detail-wide) .side.show-detail > #nm-selnote{grid-row:3}
+  #view-map.detail-open.list-open:not(.detail-wide) .side.show-detail > #nm-list,#view-map.detail-open.list-open:not(.detail-wide) .side.show-detail > #nm-list[hidden]{display:block!important;grid-row:5;min-height:0;overflow:auto}
+  #view-map.detail-open.list-open:not(.detail-wide) .side.show-detail > #nm-detail{grid-column:2;grid-row:1/-1;min-height:0;box-shadow:inset 1px 0 0 var(--line)}
 }
 @media (min-width:1600px){ #view-map{--det-w:600px} }
 @media (min-width:2200px){ #view-map{--det-w:680px} }
@@ -1125,11 +1103,11 @@ td.k-fold.k-on > .k-tg{margin-bottom:2px}
 .side-fold{display:none}
 @media (min-width:761px){
   #view-map.active{position:relative}
-  #view-map.active:not(.detail-open):not(.flt-open) > .side-fold{display:flex;align-items:center;justify-content:center;gap:4px;position:absolute;z-index:8;top:50%;left:var(--list-w,400px);transform:translateY(-50%);width:24px;height:64px;padding:0;border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;background:var(--surface);color:var(--muted);font:700 20px/1 var(--font-body);cursor:pointer;box-shadow:3px 0 10px rgba(21,24,29,.14)}
+  #view-map.active:not(.detail-open) > .side-fold{display:flex;align-items:center;justify-content:center;gap:4px;position:absolute;z-index:8;top:50%;left:var(--list-w,400px);transform:translateY(-50%);width:24px;height:64px;padding:0;border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;background:var(--surface);color:var(--muted);font:700 20px/1 var(--font-body);cursor:pointer;box-shadow:3px 0 10px rgba(21,24,29,.14)}
   #view-map.active > .side-fold:hover{color:var(--accent);background:var(--accent-soft)}
-  #view-map.active.list-fold:not(.detail-open):not(.flt-open){grid-template-columns:0 minmax(0,1fr)!important}
-  #view-map.active.list-fold:not(.detail-open):not(.flt-open) .side{visibility:hidden;overflow:hidden;box-shadow:none}
-  #view-map.active.list-fold:not(.detail-open):not(.flt-open) > .side-fold{left:0;width:auto;height:48px;padding:0 14px 0 10px;border-radius:0 14px 14px 0;color:var(--fg)}
+  #view-map.active.list-fold:not(.detail-open){grid-template-columns:0 minmax(0,1fr)!important}
+  #view-map.active.list-fold:not(.detail-open) .side{visibility:hidden;overflow:hidden;box-shadow:none}
+  #view-map.active.list-fold:not(.detail-open) > .side-fold{left:0;width:auto;height:48px;padding:0 14px 0 10px;border-radius:0 14px 14px 0;color:var(--fg)}
   #view-map.active.list-fold > .side-fold b{font-size:14px;font-weight:700}
 }
 /* 목록 줄에 마우스를 올리면 지도에서 그 핀(묶음 안이면 묶음 핀)을 크게·테두리 */
@@ -1166,7 +1144,7 @@ td.k-fold.k-on > .k-tg{margin-bottom:2px}
 #nm-list.by-nt .it .nt-go{display:none}
 .ng-tail{display:block;width:calc(100% - 40px);margin:14px 20px 18px;min-height:44px;padding:8px 14px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
 .ng-tail b{color:var(--fg)}
-.side.show-detail .ls-bar,.side.tab-notice .ls-bar,.side.flt-open .ls-bar,.side.lg-open .ls-bar{display:none!important}
+.side.show-detail .ls-bar,.side.tab-notice .ls-bar,.side.lg-open .ls-bar{display:none!important}
 @media (max-width:760px){ .ls-bar{padding:6px 16px} }
 /* ===== 공고 화면(카드) ===== */
 .side:not(.tab-notice) > .side-tabs{display:none!important}
@@ -1485,6 +1463,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
         <button type="button" class="qf-c qf-off" id="qf-off" aria-pressed="false" hidden title="저장된 필터는 그대로 두고 잠깐 전부 보기 — 다시 누르면 원래 필터">필터 잠깐 끄기</button><button type="button" class="qf-c qf-more" id="qf-more" title="상세 필터 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg>필터</button>
       </div>
     </div></div>
+    <div class="flt-pop" id="flt-pop" role="dialog" aria-label="상세 필터"><div class="fp-h"><b>상세 필터</b><span id="fp-n"></span><button type="button" class="fp-x" id="fp-x" aria-label="상세 필터 닫기" title="닫기(Esc)">✕</button></div></div>
     <aside class="side" id="side">
       <div class="handle" id="sheet-handle"><i></i><button type="button" id="sheet-max" aria-label="목록 화면 위까지 펼치기">펼치기 ▲</button><div class="hb"><button type="button" id="sheet-btn" aria-label="시트 펼치기/접기">목록 펼치기 ▲</button><button type="button" id="sheet-hide" aria-label="시트 숨기기(지도만 보기)">숨기기 ▼</button></div></div>
       <div class="side-tabs" id="side-tabs" role="tablist"><button type="button" data-tab="list" class="on" role="tab" aria-selected="true">단지 목록</button><button type="button" data-tab="notice" role="tab" aria-selected="false">공고 <span id="st-live" class="pill ok" hidden></span></button></div>
@@ -1894,7 +1873,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'fe2f512e3bfc';
+var SITE_BUILD = '9576e136bc20';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2590,7 +2569,7 @@ function nmFitAll(){
   try { var b = new naver.maps.LatLngBounds(ms[0].getPosition(), ms[0].getPosition()); ms.forEach(function(mk){ b.extend(mk.getPosition()); });
     var nm = document.getElementById('nmap').getBoundingClientRect(), mc = document.getElementById('mapchips').getBoundingClientRect();
     var top = Math.max(60, Math.round(mc.bottom - nm.top) + 24), bot = (window.sheet && sheet.mobile && sheet.mobile() && sheet.visH) ? Math.round(sheet.visH()) + 40 : 60;
-    nmMap.fitBounds(b, { top: top, right: 40, bottom: bot, left: 40 + mapPadL() }); } catch(e) {}
+    nmMap.fitBounds(b, { top: top, right: 40 + mapPadR(), bottom: bot, left: 40 }); } catch(e) {}
 }
 function prCompute(z, key){
   var sc = 256 * Math.pow(2, z), px = function(lat, lng){ var s = Math.sin(lat * Math.PI / 180); return [(lng + 180) / 360 * sc, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * sc]; };
@@ -4632,7 +4611,7 @@ window.renderNoticePanel = function(){
     box.querySelectorAll('input[data-key]').forEach(function(c){ c.addEventListener('click', function(e){ e.stopPropagation(); }); c.addEventListener('change', function(){ if (window.ALERTS) window.ALERTS.mark(c.dataset.key, c.checked); }); });
     box.querySelectorAll('a.nc-link').forEach(function(a){ a.addEventListener('click', function(e){ e.stopPropagation(); var el = a.closest('.nc'); if (el && el.dataset.key && window.ALERTS) window.ALERTS.mark(el.dataset.key, true); }); });
     var all = box.querySelector('.al-all'); if (all) all.onclick = function(e){ e.stopPropagation(); if (window.ALERTS) window.ALERTS.markAll(); };
-    var fb = box.querySelector('.n2-flt'); if (fb) fb.onclick = function(e){ e.stopPropagation(); var openF = function(){ if (window.setSideTab) setSideTab('list'); var q = document.getElementById('qf-more'); if (q) q.click(); }; if (cal) { location.hash = 'map'; setTimeout(openF, 250); } else openF(); };
+    var fb = box.querySelector('.n2-flt'); if (fb) fb.onclick = function(e){ e.stopPropagation(); var openF = function(){ if (window.sheet && sheet.mobile() && window.setSideTab) setSideTab('list'); if (window.fltOpen) window.fltOpen(true); };   /* PC: 필터 창이 따로 떠서 공고 목록을 그대로 두고 바꿈 */ if (cal) { location.hash = 'map'; setTimeout(openF, 250); } else openF(); };
   });
   if (window.ALERTS && window.ALERTS.badge) window.ALERTS.badge();   // 필터를 바꿔 다시 그려도 배지가 같이(보이는 카드 중 새 알림)
   ngSoon();   // 지도 목록 '공고별' 묶음도 새 공고 목록으로
@@ -4856,9 +4835,9 @@ function mapSnap(){ try { var r = document.getElementById('nmap').getBoundingCli
 function mapKeep(s0){ if (!s0) return; try { var r = document.getElementById('nmap').getBoundingClientRect(), z = nmMap.getZoom(); if (z !== s0.z || !r.width || !s0.r.width) return;
   var tx = s0.w[0] + (r.left + r.width / 2) - (s0.r.left + s0.r.width / 2), ty = s0.w[1] + (r.top + r.height / 2) - (s0.r.top + s0.r.height / 2), c = nmMap.getCenter(), w = wPx(c.lat(), c.lng(), z);
   if (Math.abs(tx - w[0]) < 0.5 && Math.abs(ty - w[1]) < 0.5) return; nmMap.setCenter(wLL(tx, ty, z)); } catch(e) {} }
-function mapPadL(){ try { var sd = document.getElementById('side'), m = document.getElementById('nmap'); if (!sd || !m || !sd.classList.contains('flt-open') || sd.classList.contains('show-detail')) return 0; var d = sd.getBoundingClientRect().right - m.getBoundingClientRect().left; return d > 0 ? Math.round(d) : 0; } catch(e) { return 0; } }   // 필터가 지도 위를 덮은 폭
+function mapPadR(){ try { var f = document.getElementById('flt-pop'), m = document.getElementById('nmap'); if (!f || !m || !f.offsetParent) return 0; var r = m.getBoundingClientRect(), d = r.right - f.getBoundingClientRect().left; return d > 0 && r.width - d >= 240 ? Math.round(d) : 0; } catch(e) { return 0; } }   // 상세 필터 창이 지도 오른쪽을 가린 폭(남는 지도가 240 미만이면 어차피 다 가려져 0)
 function mapSees(pos){ try { var el = document.getElementById('nmap'), W = el.clientWidth, H = el.clientHeight, z = nmMap.getZoom(), c = nmMap.getCenter(), a = wPx(c.lat(), c.lng(), z), m = wPx(pos.lat(), pos.lng(), z);
-  var x = W / 2 + m[0] - a[0], y = H / 2 + m[1] - a[1]; return x >= 60 + mapPadL() && x <= W - 60 && y >= 130 && y <= H - 50; } catch(e) { return false; } }   // 위 130px = 지도 위 칩 줄
+  var x = W / 2 + m[0] - a[0], y = H / 2 + m[1] - a[1]; return x >= 60 && x <= W - 60 - mapPadR() && y >= 130 && y <= H - 50; } catch(e) { return false; } }   // 위 130px = 지도 위 칩 줄
 // 화면 픽셀 → 위도 변환(웹 메르카토르, 타일 256px). dyPx>0 이면 남쪽(화면 아래). 지도 중심을 마커보다 아래에 두어 팝업이 위로 다 보이게 하는 데 씀
 function latPlusPx(lat, dyPx, zoom){
   var scale = 256 * Math.pow(2, zoom), rad = lat * Math.PI / 180;
@@ -4873,7 +4852,7 @@ function nmMeasure(html){   // 팝업 HTML을 화면 밖에서 그려 높이만 
 // 목록 줄 누르기 = 지도에서 그 단지 보기(상세 안 엶) · 상세는 줄 오른쪽 '상세 ›' 버튼(사용자 요청 2026-11-11).
 // 버튼은 줄 오른쪽 따로 된 칸(머티리얼: 보조 동작은 오른쪽 별도 대상) · 높이 44px(애플 HIG 최소 44pt)
 function lsDet(it){ if (!it || it.querySelector('.ls-det')) return; var n = null; for (var c = it.firstElementChild; c; c = c.nextElementSibling) if (c.classList.contains('num')) n = c; if (!n) { n = document.createElement('div'); n.className = 'num'; it.appendChild(n); } var b = document.createElement('button'); b.type = 'button'; b.className = 'ls-det'; b.textContent = '상세 ›'; b.setAttribute('aria-label', '이 단지 상세 보기'); n.appendChild(b); }
-function rowRender(it){ it.__render(); lsDet(it); }
+function rowRender(it){ it.__render(); delete it.dataset.sup; lsDet(it); }   // sup 표시를 지워야 '청년 일반 추첨' 이름표가 다시 붙음(평형 필터를 바꾸면 사라지던 것 — 2026-12-27)
 function nmRowClick(e, mk){ if (e && e.target && e.target.closest && e.target.closest('.ls-det')) { e.stopPropagation(); return nmFocusMarker(mk); } return nmPeek(mk); }
 function nmPeek(mk){
   nmSelect(mk); try { nmInfo.close(); } catch(e) {}
@@ -5321,7 +5300,7 @@ function nmInit(){
     var gNvScale = function(el, inn){ var W = el.clientWidth || 340, H = el.clientHeight || 286, kz = Math.min(1.3, W / 620, H / 512), z11 = kz >= 0.85, k = z11 ? kz : Math.max(1, Math.min(1.3, W / 310, H / 256)), w = W / k, h = H / k; inn.style.setProperty('--gk', k);   // 줌 11은 0.85~1.3배(줄이면 또렷)
       inn.style.width = w + 'px'; inn.style.height = h + 'px'; inn.style.transform = 'scale(' + k + ')'; return [w, h, k]; };
     var gNvFit = function(){ if (!gNv) return; try { var sz = gNvScale(gNv.el, gNv.inn); if (gNv.map.setSize) gNv.map.setSize(new naver.maps.Size(sz[0], sz[1])); gNv.map.fitBounds(gNv.bd, { top: 1, right: 1, bottom: 1, left: 1 }); } catch (e) {} };
-    var gClose = function(){ if (!gOpen) return; gOpen = false; gpop.hidden = true; if (GU_ON.join() !== gStart && GU_ON.length && GU_ON[0] !== '-') { var ms = nmMarkers.filter(function(m){ return m.__vis; }); if (ms.length) { try { var bd = new naver.maps.LatLngBounds(ms[0].getPosition(), ms[0].getPosition()); ms.forEach(function(m){ bd.extend(m.getPosition()); }); nmMap.fitBounds(bd, { top: 60, right: 60, bottom: 60, left: 60 + mapPadL() }); } catch(e) {} } } };
+    var gClose = function(){ if (!gOpen) return; gOpen = false; gpop.hidden = true; if (GU_ON.join() !== gStart && GU_ON.length && GU_ON[0] !== '-') { var ms = nmMarkers.filter(function(m){ return m.__vis; }); if (ms.length) { try { var bd = new naver.maps.LatLngBounds(ms[0].getPosition(), ms[0].getPosition()); ms.forEach(function(m){ bd.extend(m.getPosition()); }); nmMap.fitBounds(bd, { top: 60, right: 60 + mapPadR(), bottom: 60, left: 60 }); } catch(e) {} } } };
     window.guPopRefresh = function(){ if (!gOpen) return; var by = qfCount({ gu: [], byGu: true }), tot = qfCount({});
       gpop.querySelectorAll('[data-g]').forEach(function(el){ var g = el.dataset.g, n = by[g] || 0, on = guIsOn(g); el.classList.toggle('on', on); el.classList.toggle('off', !on);
         if (el.classList.contains('gu-n')) el.textContent = n;
@@ -5397,22 +5376,22 @@ function nmInit(){
   var lgBtn = document.getElementById('lg-toggle');
   if (lgBtn) {
     var MQ = window.matchMedia('(max-width:760px)'), sideEl = document.getElementById('side');
-    // PC: 범례는 기본 펼침(목록 자리 45%는 늘 남김), '필터 접기'로 통째로 접음 — 이 기기에 기억. 폰: 시트 안에서 기본 접힘(lg-open 일 때만 펼침)
-    // 처음엔 화면 세로가 짧으면(노트북 — 사이드바 800px 미만) 접어서 목록부터 보이게, 한 번 누르면 그 선택을 기억
-    var lgPref = null; try { lgPref = localStorage.getItem('kkk-lg-pc2'); } catch(e) {}
-    if (lgPref !== 'open') sideEl.classList.add('lg-closed');   // 2026-11-03: 빠른 필터가 늘 보이므로 상세 필터는 기본 접힘
-    var W3 = window.matchMedia('(min-width:1600px)'), fltShown = function(){ if (!sideEl.classList.contains('show-detail')) return true; var vm = document.getElementById('view-map'); return W3.matches && vm.classList.contains('detail-open') && !vm.classList.contains('detail-wide'); };
-    var lgSync = function(){ var open = MQ.matches ? sideEl.classList.contains('lg-open') : !sideEl.classList.contains('lg-closed'), wide = !MQ.matches && open, vmEl = document.getElementById('view-map'), was = sideEl.classList.contains('flt-open');
-      var s0 = (was !== wide && window.nmMap) ? mapSnap() : null; sideEl.classList.toggle('flt-open', wide); if (vmEl) vmEl.classList.toggle('flt-open', wide); if (was !== wide) { try { if (window.nmMap) { nmMap.autoResize(); mapKeep(s0); } } catch(e3) {} } var vis = open && (MQ.matches || fltShown()); lgBtn.textContent = vis ? '상세 필터 접기 ▴' : '상세 필터 ▾'; lgBtn.setAttribute('aria-expanded', vis ? 'true' : 'false'); };
+    // PC: 오른쪽 지도 위에 따로 뜨는 창(왼쪽 목록·상세는 그대로 · 새로 열면 닫힌 채로 시작). 폰: 시트 안에서 기본 접힘(lg-open 일 때만 펼침) — 2026-12-27 전엔 PC도 왼쪽 칸 안에 펼쳐져 목록이 가려졌음
+    var fpEl = document.getElementById('flt-pop'), fpBd = document.getElementById('lg-body'), fpOn = false, vmEl = document.getElementById('view-map');
+    var lgSync = function(){ var mob = MQ.matches, open = mob ? sideEl.classList.contains('lg-open') : fpOn;
+      if (mob) { if (fpBd.parentNode !== sideEl) sideEl.insertBefore(fpBd, document.getElementById('lg-sum').nextSibling); } else if (fpBd.parentNode !== fpEl) fpEl.appendChild(fpBd);   // 필터 칸 자체는 하나 — 화면 폭에 따라 자리만 옮김
+      vmEl.classList.toggle('flt-on', !mob && open); lgBtn.textContent = open ? '상세 필터 접기 ▴' : '상세 필터 ▾'; lgBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
     window.__lgSync = function(){ lgSync(); };
+    window.fltOpen = function(on){ if (MQ.matches) { if (sideEl.classList.contains('lg-open') !== on) lgBtn.click(); return; } if (fpOn === on) return; fpOn = on; crumb('상세 필터 ' + (on ? '열기' : '닫기')); lgSync(); };
+    document.getElementById('fp-x').addEventListener('click', function(e){ e.stopPropagation(); window.fltOpen(false); });
+    document.addEventListener('keydown', function(e){ if (e.key !== 'Escape' || !fpOn || MQ.matches) return; if (document.querySelector('.bt-pop,.gu-pop:not([hidden]),#lb:not([hidden]),#pano-ov.on,dialog[open]')) return; window.fltOpen(false); }, true);   // 위에 뜬 작은 창이 있으면 그것부터 닫힘
     lgBtn.addEventListener('click', function(e){ e.stopPropagation();
-      if (!MQ.matches && sideEl.classList.contains('show-detail') && !fltShown()) { hideDetail(); if (sideEl.classList.contains('lg-closed')) { sideEl.classList.remove('lg-closed'); try { localStorage.setItem('kkk-lg-pc2', 'open'); } catch(e2) {} } lgSync(); return; }   // 상세가 필터 자리를 가리고 있으면: 상세 닫고 필터
-      if (!MQ.matches) { var closed = !sideEl.classList.contains('lg-closed'); sideEl.classList.toggle('lg-closed', closed); try { localStorage.setItem('kkk-lg-pc2', closed ? 'closed' : 'open'); } catch(e2) {} lgSync(); return; }
+      if (!MQ.matches) { window.fltOpen(!fpOn); return; }
       var open = !sideEl.classList.contains('lg-open'); if (open && sideEl.classList.contains('show-detail')) hideDetail(); sideEl.classList.toggle('lg-open', open); lgSync(); if (open) sheet.go(3); else sheet.refit(); });   // 필터를 펼치면 늘 시트 전체로(반 높이면 필터 아래쪽이 화면 밖이라 못 닿음)
-    if (MQ.addEventListener) MQ.addEventListener('change', lgSync); if (W3.addEventListener) W3.addEventListener('change', lgSync); lgSync();
+    if (MQ.addEventListener) MQ.addEventListener('change', lgSync); lgSync();
     var qfMore = document.getElementById('qf-more'); if (qfMore) qfMore.addEventListener('click', function(e){ e.stopPropagation(); lgBtn.click(); });
     var lgBody = document.getElementById('lg-body'); if (lgBody && !document.getElementById('lg-apply')) { var la = document.createElement('div'); la.className = 'lg-apply'; la.innerHTML = '<button type="button" id="lg-apply">결과 보기</button>'; lgBody.appendChild(la);
-      la.querySelector('button').addEventListener('click', function(e){ e.stopPropagation(); if (sheet.mobile()) { if (sideEl.classList.contains('lg-open')) lgBtn.click(); sheet.go(2); } else if (!sideEl.classList.contains('lg-closed')) lgBtn.click(); }); }
+      la.querySelector('button').addEventListener('click', function(e){ e.stopPropagation(); window.fltOpen(false); if (sheet.mobile()) sheet.go(2); }); }
     var mch = document.getElementById('mapchips'); if (mch && !document.getElementById('nm-focus')) {   // 핀 설명은 지도 위가 아니라 상세 필터 맨 위(#pin-help) — 2026-11-18 '필터 아래가 좁다'
       var fb0 = document.createElement('div'); fb0.id = 'nm-focus'; fb0.className = 'nm-focus'; fb0.hidden = true; mch.insertBefore(fb0, mch.firstChild); focBanner();
       var ob = document.createElement('button'); ob.type = 'button'; ob.id = 'nm-offs'; ob.className = 'pr-off'; ob.hidden = true; mch.appendChild(ob); ob.addEventListener('click', function(e){ e.stopPropagation(); nmFitAll(); }); }
@@ -5452,7 +5431,7 @@ function nmInit(){
     try { supTags(); } catch(e) {}
     lgSummary(); if (window.renderNoticePanel) window.renderNoticePanel();   // 공고 화면도 같은 필터로(필터 이름표는 lgSummary 뒤라 최신)
     if (window.prRefresh) prRefresh(); if (window.__burdDone) window.__burdDone();
-  var lab = document.getElementById('lg-apply'), lsb = document.querySelector('#lg-sum-txt > b'); if (lab && lsb) lab.textContent = lsb.textContent + ' 보기';
+  var lab = document.getElementById('lg-apply'), lsb = document.querySelector('#lg-sum-txt > b'); if (lab && lsb) lab.textContent = lsb.textContent + ' 보기'; var fpn = document.getElementById('fp-n'); if (fpn && lsb) fpn.textContent = '지금 ' + lsb.textContent;
     if (window.lsApply) window.lsApply();
   }
   // 고른 공고 띠: 무슨 공고인지·접수 상태·지도에 몇 곳 · ✕로 해제
@@ -5477,7 +5456,7 @@ function nmInit(){
   window.nmFocusFit = function(){ var ms = nmMarkers.filter(function(m){ return m.__vis; }); if (!ms.length) return; if (ms.length === 1) return nmFocusMarker(ms[0]);
     try { var b = new naver.maps.LatLngBounds(ms[0].getPosition(), ms[0].getPosition()); ms.forEach(function(m){ b.extend(m.getPosition()); });
       var nm = document.getElementById('nmap').getBoundingClientRect(), mc = document.getElementById('mapchips').getBoundingClientRect();
-      nmMap.fitBounds(b, { top: Math.max(60, Math.round(mc.bottom - nm.top) + 20), right: 40, bottom: sheet.mobile() ? Math.round(sheet.visH()) + 40 : 60, left: 40 + mapPadL() }); } catch(e) {} };
+      nmMap.fitBounds(b, { top: Math.max(60, Math.round(mc.bottom - nm.top) + 20), right: 40 + mapPadR(), bottom: sheet.mobile() ? Math.round(sheet.visH()) + 40 : 60, left: 40 }); } catch(e) {} };
   window.nmFocusEnd = function(restore){ var F = window.__FOC; if (!F) return; window.__FOC = null; window.__pinMk = null; var sel = document.getElementById('nm-notice'); if (sel && sel.value) sel.value = ''; applyFilter();
     if (restore && F.prev) { try { nmMap.setZoom(F.prev.z); nmMap.setCenter(F.prev.c); } catch(e) {} } };
   window.mapNotice = function(id){
@@ -5489,7 +5468,7 @@ function nmInit(){
     setSideTab('list'); applyFilter();
     var ms = nrMarkers(id).filter(function(mk){ return mk.__vis; });
     if (ms.length === 1) nmFocusMarker(ms[0]);
-    else if (ms.length > 1) { try { var b = new naver.maps.LatLngBounds(ms[0].getPosition(), ms[0].getPosition()); ms.forEach(function(mk){ b.extend(mk.getPosition()); }); nmMap.fitBounds(b, { top: 60, right: 60, bottom: 60, left: 60 + mapPadL() }); } catch(e) {} if (sheet.mobile() && sheet.state() < 2) sheet.go(2); }
+    else if (ms.length > 1) { try { var b = new naver.maps.LatLngBounds(ms[0].getPosition(), ms[0].getPosition()); ms.forEach(function(mk){ b.extend(mk.getPosition()); }); nmMap.fitBounds(b, { top: 60, right: 60 + mapPadR(), bottom: 60, left: 60 }); } catch(e) {} if (sheet.mobile() && sheet.state() < 2) sheet.go(2); }
     else if (sheet.mobile() && sheet.state() < 2) sheet.go(2);
     return ms.length;
   };
@@ -5793,7 +5772,9 @@ function applyLive(){
     if (pj && pj.auto_updated) PARK.auto_updated = pj.auto_updated;
     if (!ch) return;
     (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; if (p) { delete p.__bt; delete p.__by; } });
+    document.querySelectorAll('#nm-list .it').forEach(function(it){ if (it.__render) { try { rowRender(it); } catch (e) {} } });   // 건축물대장 자료가 목록보다 늦게 오면 줄이 '세대수 모름·종류 모름'으로 남던 것(2026-12-27)
     try { if (window.applyFilter) window.applyFilter(); } catch (e) {}
+    try { pkRefreshIcons(); } catch (e) {}
     if (window.renderNoticePanel) window.renderNoticePanel();
   });
   var addJn = function(a){ if (!a.length) return; if (window.nmAddJeon && window.nmMap) { try { window.nmAddJeon(a); } catch(e) { console.error(e); } } else (window.__jnPending = window.__jnPending || []).push(a); };
