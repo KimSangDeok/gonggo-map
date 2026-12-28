@@ -24,16 +24,28 @@ def board(code, year, bjd=''):
     return r.json()
 
 
+def detail(code):
+    r = src.S.post(src.KAPT + '/kaptinfo/getKaptInfo_detail.do', data={'kaptCode': code, '_csrf': src._kapt_tok}, timeout=40, headers=HDR); time.sleep(0.7)
+    return r.json().get('resultMap_kapt') or {}
+
+
 def probe():
-    src.kapt_init(); y = datetime.date.today().year; out = {'search': {}, 'board': {}}
-    for kw in ('신정숲속마을', '신정로 110', '왕십리모노퍼스', '하니움', 'SKY-L65', '공릉', '양원', '어반허브', '이든채'):
-        try: out['search'][kw] = search(kw)[:12]
-        except Exception as e: out['search'][kw] = repr(e)[:300]
-    for c in ('A10025649', 'A15809502', 'A10023959'):
-        for yy in (y, y - 1):
+    src.kapt_init(); y = datetime.date.today().year; out = {'search': {}, 'detail': {}, 'board': {}}
+    for kw in ('신정숲속마을', '신정로 110', '이든채'):
+        for m in ('get', 'post'):
             try:
-                j = board(c, yy); out['board'][f'{c}|{yy}'] = {k: (v if len(json.dumps(v, ensure_ascii=False)) < 6000 else str(v)[:1500]) for k, v in j.items()}
-            except Exception as e: out['board'][f'{c}|{yy}'] = repr(e)[:300]
+                h = dict(HDR, Accept='application/json, text/javascript, */*; q=0.01')
+                r = src.S.get(src.KAPT + '/cmmn/getMinViewAptInfo.do', params={'keyword': kw}, timeout=40, headers=h) if m == 'get' else src.S.post(src.KAPT + '/cmmn/getMinViewAptInfo.do', data={'keyword': kw, '_csrf': src._kapt_tok}, timeout=40, headers=h)
+                out['search'][m + ' ' + kw] = [r.status_code, r.headers.get('content-type'), r.text[:900]]
+            except Exception as e: out['search'][m + ' ' + kw] = repr(e)[:300]
+            time.sleep(0.7)
+    for c in ('A10025649', 'A15809502', 'A10023959'):
+        try: k = detail(c)
+        except Exception as e: out['detail'][c] = repr(e)[:300]; continue
+        out['detail'][c] = k; bjd = str(k.get('bjdCode') or '')
+        try:
+            j = board(c, y, bjd); out['board'][f'{c}|{bjd}'] = {'searchType': j.get('searchType'), 'aptFeeList': j.get('aptFeeList'), 'cost': (j.get('aptMarketCostList') or [])[:3], 'keys': list(j)}
+        except Exception as e: out['board'][f'{c}|{bjd}'] = repr(e)[:300]
     os.makedirs(os.path.join(ROOT, 'data/debug'), exist_ok=True)
     json.dump(out, open(os.path.join(ROOT, 'data/debug/kapt_probe.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
