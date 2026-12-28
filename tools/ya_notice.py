@@ -35,7 +35,7 @@ def parse(path):
                     else: col['grade'] = (c[0], c[2])
                 elif t == '계': col['dep'] = (c[0], c[2])
                 elif re.match(r'월\s*임\s*대\s*료', t): col['rent'] = (c[0], c[2])
-                elif t.startswith('임대료') and '구분' in t: col['grade'] = (c[0], c[2])
+                elif re.match(r'임대료구분', re.sub(r'\s', '', t)): col['grade'] = (c[0], c[2])   # 재공급 표는 좁은 칸이라 '임 대 료 구 분' 처럼 한 글자씩 줄이 바뀜(2026-12-28)
             if 'n' not in col:
                 for c, t in heads:
                     if '호수' in t or '세대' in t: col['n'] = (c[0], c[2]); break
@@ -56,10 +56,15 @@ def parse(path):
                 for w in ws: lines.setdefault(round(w['top'] / 4), []).append(w['text'])
                 ls = [' '.join(v) for _, v in sorted(lines.items())]
                 return ls
+            sub = []   # 공급유형 한 칸 안에 호수 칸이 여럿이면(리스트강남 14형 = 14A·14B-1·14B-2·14C) 호수 칸마다 한 줄 — 전엔 첫 칸만 세어 8호가 빠졌음(2026-12-28)
             for b in bands:
+                ns = sorted([c for c in cells if abs(c[0] - col['n'][0]) < 2 and c[1] >= b[1] - 1 and c[3] <= b[3] + 1], key=lambda c: c[1])
+                sub += [(b, c) for c in ns] if len(ns) > 1 else [(b, b)]
+            for tb_, b in sub:
                 y0, y1 = b[1], b[3]
                 def cell(k): return ' '.join(w['text'] for w in sorted([w for w in words if inx(w, k) and w['top'] >= y0 - 1 and w['bottom'] <= y1 + 1], key=lambda w: (round(w['top']), w['x0'])))
                 ty, m2, who, n = cell('ty'), cell('m2'), cell('who'), cell('n')
+                if tb_ is not b: ty = ' '.join(w['text'] for w in sorted([w for w in words if inx(w, 'ty') and w['top'] >= tb_[1] - 1 and w['bottom'] <= tb_[3] + 1], key=lambda w: (round(w['top']), w['x0']))) + ' ' + m2
                 if not m2 or not re.search(r'\d', m2): continue
                 row = {'sec': sec, 'page': pi + 1, 'ty': ty, 'm2': num(re.search(r'[\d.]+', m2).group(0)), 'who': who, 'n': num(re.search(r'\d+', n).group(0)) if re.search(r'\d+', n) else None}
                 ls = danji_for((y0 + y1) / 2); row['danji'] = ls[0] if ls else ''; row['addr'] = ' '.join(ls[1:]) if len(ls) > 1 else ''

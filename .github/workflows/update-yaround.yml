@@ -1,0 +1,30 @@
+name: update-yaround
+# SH 청년안심주택(공공임대) 새 회차(data/ya_round.json): 8평 이상 청년형이 나온 단지의 방 수·평면도·실내 사진을 SH 주택정보에서 받아 붙임. 새 회차 자체는 update-notices 가 매번 확인
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'hi = SH 주택정보만 다시 · auto = 새 회차 확인', required: false, default: 'hi', type: string }
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests beautifulsoup4 pdfplumber
+      - run: python tools/ya_round.py --${{ inputs.mode }}
+      - name: commit
+        run: |
+          git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
+          git add data/ya_round.json
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -m "data: 청년안심 공공임대 새 회차 $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
+          exit 1
