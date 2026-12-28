@@ -1,14 +1,30 @@
 [
  {
-  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10",
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054561",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 258088,
-  "head": "0d0a0d0a0d0a0d0a0d0a3c21",
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 13940349,
+  "head": "255044462d312e340d25e2e3",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectWrtancInfo_do_mi_1026_panId_2015122_447544.html",
-  "resp_headers": {}
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_70054561_ecdfb4.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"ìì¸ê³µë¦íë³µì£¼íí¸íë¦¿.pdf\""
+  }
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054562",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "application/octet-stream;charset=utf-8",
+  "bytes": 3187771,
+  "head": "255044462d312e370d25e2e3",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_70054562_eb0040.pdf",
+  "resp_headers": {
+   "Content-disposition": "attachment;filename=\"ìì¸ììS1BLíë³µì£¼íí¸íë¦¿.pdf\""
+  }
  }
 ]
