@@ -63,6 +63,14 @@ def parse(text, ks):
             if (kind == 'e' and abs(x - v) <= 0.06) or (kind == 'i' and int(x) == v): out.append(x); break
     return (sorted(set(out)), 'known') if out else ([], '')
 
+def real_area(m2, nums):
+    """표 안의 수끼리 '전용 + 주거공용 = 공급'이 맞아떨어지면 그 전용만 남김 — 실사용·공급·계약면적을 전용으로 잘못 고르던 것(2026-12-28: 해링턴 용산 35형을 35.07㎡로 읽었는데 전용은 29.51㎡)"""
+    ns = list(dict.fromkeys(nums or [])); rel = [(a, s) for a in ns for b in ns for s in ns if a > b and a > 12 and s > a and abs(a + b - s) < 0.03]
+    S = {s for _, s in rel}; A = sorted({a for a, _ in rel if a not in S})
+    if not m2 or not A or len(m2) > 3: return m2   # 넷 이상 = 여러 형이 한 장에 든 그림(사람이 data/ya_fix.json plans 에 칸을 나눠 적음)
+    both = [m for m in m2 if any(abs(m - a) < 0.02 for a in A)]
+    return both or [min(m2 + A)]
+
 def ocr(path, psm):
     try:
         return subprocess.run(['tesseract', path, 'stdout', '-l', LANG, '--psm', str(psm)], capture_output=True, text=True, timeout=120).stdout
@@ -81,8 +89,8 @@ def read_one(url, ks):
         texts = [ocr(p, 6)]   # 블록 판독 한 번이면 도면 제목('17.84 A Type')이 대개 다 나옴
         if parse(texts[0], ks)[1] not in ('type', '전용'): texts.append(ocr(p, 11))   # 못 찾았을 때만 흩어진 글자 판독을 한 번 더
         os.unlink(p)
-        m2, how = parse('\n'.join(texts), ks)
-        return {'m2': m2, 'how': how, 'nums': [x for x in nums_in('\n'.join(texts)) if 10 <= x <= 200][:30], 'w': r.headers.get('content-length')}
+        m2, how = parse('\n'.join(texts), ks); ns = [x for x in nums_in('\n'.join(texts)) if 10 <= x <= 200][:30]
+        return {'m2': real_area(m2, ns), 'how': how, 'nums': ns, 'w': r.headers.get('content-length')}
     except Exception as e:
         return {'m2': [], 'how': '', 'err': repr(e)[:120]}
 

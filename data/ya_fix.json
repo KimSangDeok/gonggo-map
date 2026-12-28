@@ -66,7 +66,9 @@
    "31": 31.13,
    "32": 32.35,
    "34": 34.44,
-   "42": 41.98
+   "42": 41.98,
+   "16A": 15.38,
+   "16B": 15.54
   },
   "천호역 천호한강청년주택(한강리슈빌)": {
    "33D": 32.72,
@@ -80,7 +82,11 @@
    "36F": 36.25
   },
   "강변역 센텀힐스한강": {
-   "31E": 31.13
+   "31E": 31.13,
+   "16A": 16.39,
+   "18B": 18.04,
+   "30C": 30.33,
+   "32D": 32.51
   },
   "개봉역 세이지움 개봉": {
    "18A": 18.89,
@@ -116,6 +122,42 @@
    "24A": 18.53,
    "40A": 36.12,
    "51A": 38.75
+  },
+  "효창공원앞역 해링턴 플레이스 용산 리버뷰": {
+   "25형": 22.53,
+   "35형": 29.51,
+   "56형": 47.37,
+   "61형": 45.51
+  },
+  "상수역 홍대 크리원": {
+   "17": 16.9,
+   "19": 18.83,
+   "30": 30.07,
+   "31": 30.81
+  },
+  "선릉역 삼성동 마에스트로": {
+   "29(A~C)": 29.25,
+   "33A": 33.24,
+   "34A": 34.87,
+   "37A": 37.17,
+   "38A": 38.61,
+   "39A": 39.73,
+   "43A": 43.76
+  },
+  "구의역 리마크빌 구의": {
+   "19A": 19.66,
+   "39A": 39.48,
+   "39B": 39.48
+  },
+  "건대입구역 더포디엄 830": {
+   "25A": 20.17,
+   "25B": 20.4,
+   "52A": 41.25,
+   "52B": 42.17
+  },
+  "등촌역 아르체움 등촌 청년주택": {
+   "31F": 25.03,
+   "57G": 40.51
   }
  },
  "plans": {
@@ -2283,6 +2325,325 @@
    "label": "51A",
    "how": "확인",
    "why": "그림에 형 이름·전용면적 — 앞 장과 같은 그림"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=8f39c996b3b040e199872ac3679fea04&fileSn=3": {
+   "name": "효창공원앞역 해링턴 플레이스 용산 리버뷰",
+   "m2": [
+    22.53
+   ],
+   "label": "25형",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름은 실사용면적(25.98㎡) 기준"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=8f39c996b3b040e199872ac3679fea04&fileSn=4": {
+   "name": "효창공원앞역 해링턴 플레이스 용산 리버뷰",
+   "m2": [
+    29.51
+   ],
+   "label": "35형",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름은 실사용면적(35.07㎡) 기준"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=8f39c996b3b040e199872ac3679fea04&fileSn=5": {
+   "name": "효창공원앞역 해링턴 플레이스 용산 리버뷰",
+   "m2": [
+    47.37
+   ],
+   "label": "56형",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름은 실사용면적(56.88㎡) 기준"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=8f39c996b3b040e199872ac3679fea04&fileSn=6": {
+   "name": "효창공원앞역 해링턴 플레이스 용산 리버뷰",
+   "m2": [
+    45.51
+   ],
+   "label": "61형",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름은 실사용면적(61.89㎡) 기준"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d12f8b8e84544d0f900b1377969d124b&fileSn=3": {
+   "name": "총신대입구(이수)역 브릭스 방배",
+   "m2": [
+    20
+   ],
+   "label": "20A",
+   "how": "형",
+   "why": "20A 도면(전용 칸을 글자로 못 읽음 · 계약 39.88㎡)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d12f8b8e84544d0f900b1377969d124b&fileSn=4": {
+   "name": "총신대입구(이수)역 브릭스 방배",
+   "m2": [
+    20.08
+   ],
+   "label": "20B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 글자 판독 40.66 은 계약면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d12f8b8e84544d0f900b1377969d124b&fileSn=5": {
+   "name": "총신대입구(이수)역 브릭스 방배",
+   "m2": [
+    34.64
+   ],
+   "label": "34A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d12f8b8e84544d0f900b1377969d124b&fileSn=6": {
+   "name": "총신대입구(이수)역 브릭스 방배",
+   "m2": [
+    34.64
+   ],
+   "label": "34B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d12f8b8e84544d0f900b1377969d124b&fileSn=7": {
+   "name": "총신대입구(이수)역 브릭스 방배",
+   "m2": [
+    40.95
+   ],
+   "label": "40",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dcefca12204c4200ad7ac9151f9cf6f3&fileSn=12": {
+   "name": "상수역 홍대 크리원",
+   "m2": [
+    16.9
+   ],
+   "label": "17",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dcefca12204c4200ad7ac9151f9cf6f3&fileSn=13": {
+   "name": "상수역 홍대 크리원",
+   "m2": [
+    18.83
+   ],
+   "label": "19",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 글자 판독 30.7 은 계약면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dcefca12204c4200ad7ac9151f9cf6f3&fileSn=14": {
+   "name": "상수역 홍대 크리원",
+   "m2": [
+    30.07
+   ],
+   "label": "30",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dcefca12204c4200ad7ac9151f9cf6f3&fileSn=15": {
+   "name": "상수역 홍대 크리원",
+   "m2": [
+    30.81
+   ],
+   "label": "31",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=685e1d2231764e87bc9286eaf0171225&fileSn=3": {
+   "name": "강변역 센텀힐스한강",
+   "m2": [
+    16.39
+   ],
+   "label": "16A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=685e1d2231764e87bc9286eaf0171225&fileSn=4": {
+   "name": "강변역 센텀힐스한강",
+   "m2": [
+    18.04
+   ],
+   "label": "18B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=685e1d2231764e87bc9286eaf0171225&fileSn=5": {
+   "name": "강변역 센텀힐스한강",
+   "m2": [
+    30.33
+   ],
+   "label": "30C",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=685e1d2231764e87bc9286eaf0171225&fileSn=6": {
+   "name": "강변역 센텀힐스한강",
+   "m2": [
+    32.51
+   ],
+   "label": "32D",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=4": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    18.04
+   ],
+   "label": "18(A~C)",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=5": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    20.41
+   ],
+   "label": "20A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=6": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    22.87
+   ],
+   "label": "22(A~H)",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=7": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    29.25
+   ],
+   "label": "29(A~C)",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 글자 판독 19.727 은 기타공용"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=8": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    33.24
+   ],
+   "label": "33A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=9": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    34.87
+   ],
+   "label": "34A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=10": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    37.17
+   ],
+   "label": "37A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=11": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    38.61
+   ],
+   "label": "38A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=12": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    39.73
+   ],
+   "label": "39A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e8f8fb0c634840af85454a0923537b57&fileSn=13": {
+   "name": "선릉역 삼성동 마에스트로",
+   "m2": [
+    43.76
+   ],
+   "label": "43A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ef80e3fa2720470d8e94cd02ef8ef8c4&fileSn=3": {
+   "name": "구의역 리마크빌 구의",
+   "m2": [
+    19.66
+   ],
+   "label": "19A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ef80e3fa2720470d8e94cd02ef8ef8c4&fileSn=4": {
+   "name": "구의역 리마크빌 구의",
+   "m2": [
+    39.48
+   ],
+   "label": "39A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ef80e3fa2720470d8e94cd02ef8ef8c4&fileSn=5": {
+   "name": "구의역 리마크빌 구의",
+   "m2": [
+    39.48
+   ],
+   "label": "39B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=7a66d47aece6435b83b9eb103a8a90e3&fileSn=13": {
+   "name": "선정릉역 모아엘가 퍼스트홈",
+   "m2": [
+    14.16
+   ],
+   "label": "14A·14A-1",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적(기본형·복층형 한 장)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=7a66d47aece6435b83b9eb103a8a90e3&fileSn=14": {
+   "name": "선정릉역 모아엘가 퍼스트홈",
+   "m2": [
+    18.94
+   ],
+   "label": "18B·18B-1",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적(기본형·복층형 한 장)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=7a66d47aece6435b83b9eb103a8a90e3&fileSn=15": {
+   "name": "선정릉역 모아엘가 퍼스트홈",
+   "m2": [
+    20.06
+   ],
+   "label": "20C·20C-1",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적(기본형·복층형 한 장)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=7a66d47aece6435b83b9eb103a8a90e3&fileSn=16": {
+   "name": "선정릉역 모아엘가 퍼스트홈",
+   "m2": [
+    22.65
+   ],
+   "label": "22D·22D-1",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적(기본형·복층형 한 장)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=342da583357244c199518640545aca4c&fileSn=5": {
+   "name": "화곡역 포르투나 블루",
+   "m2": [
+    20.08,
+    20.54,
+    27.04,
+    39.78,
+    39.87
+   ],
+   "label": "모든 형",
+   "how": "확인",
+   "why": "여러 형 도면이 세로로 길게 이어진 안내 화면 한 장"
   }
  },
  "ll": {

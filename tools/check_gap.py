@@ -73,6 +73,18 @@ def main():
                 if r['w'] != '청년' or r['m2'] < 26.44 or r.get('c') and r.get('rm'): continue
                 out.append({'k': 'yr', 'what': f"{r['d']} {r['ty']}형 {r['m2']}㎡", 'why': ('방 구조 모름 — 도면을 보고 tools/ya_round.py ROOM 에' if r.get('c') else '서울시 단지 목록에서 못 찾음 — tools/ya_round.py SAME 에 이름을 적거나 좌표를 넣을 것') + f" (SH {yr['label']} 청년안심 공공임대)"})
     except Exception as ex: print('못 읽음 ya_round', ex)
+    try:   # 청년안심: 서울시 형 이름의 숫자와 도면의 전용면적이 다른 단지(해링턴 용산 35형 = 전용 29.51㎡) — 평형 필터가 틀리게 됨 → 도면을 보고 data/ya_fix.json types·plans
+        FX, OC = load('data/ya_fix.json'), load('data/ya_plans.json')['items']
+        for c in load('data/ya.json')['complexes']:
+            fx = FX['types'].get(c['name']) or {}; R = [q for g in ('special', 'general') for q in (c.get('rows') or {}).get(g) or []]; bad = []
+            ar = [(fx.get(t) or next(iter(map(float, re.findall(r'\d{2,3}\.\d{1,2}', t))), None), int((re.findall(r'\d{2}', t) or ['0'])[0])) for t in {(q.get('ty') or '').strip() for q in R}]
+            for x in c.get('photos') or []:
+                if x['k'] != 'plan' or not ar: continue
+                o = FX['plans'].get(x['u']); y = OC.get(x['u']) or {}
+                for m in (o['m2'] if o else y.get('m2') if y.get('how') in ('type', '전용') else []) or []:
+                    if not any((e and abs(e - m) < 0.6) or (not e and n - 0.5 <= m < n + 1) for e, n in ar): bad.append(m)
+            if bad: out.append({'k': 'ya', 'what': c['name'], 'why': '도면의 전용면적 ' + '·'.join(f'{m}㎡' for m in dict.fromkeys(bad)) + '이 서울시 형 이름(' + '·'.join(sorted({(q.get('ty') or '').strip() for q in R})[:8]) + ')과 안 맞음 — data/ya_fix.json types 에 진짜 전용면적을 적을 것'})
+    except Exception as ex: print('못 읽음 ya 형 면적', ex)
     cn = load('data/claude_notes.json').get('items') or {}
     notices(out, (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).replace(tzinfo=None))
     for e in load('data/alerts.json')['log']:
