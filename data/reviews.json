@@ -1,0 +1,10 @@
+{
+ "_": "입주자 후기를 직접 열어 보고 적은 요지(Claude) — 단지 카드 '후기' 줄. 나머지 단지는 검색 링크만 나옴. 이름 = 지도 단지 이름",
+ "updated": "2026-12-28",
+ "items": {
+  "이든채": {"links": [["당근 38개", "https://realty.daangn.com/lived-reviews/buildings/10305250"], ["집품", "https://zippoom.com/%EB%A6%AC%EB%B7%B0/%EC%84%9C%EC%9A%B8-%EC%96%91%EC%B2%9C%EA%B5%AC-%EC%8B%A0%EC%A0%95%EB%8F%99-%EC%9D%B4%EB%93%A0%EC%B1%84/s4b96e"]], "good": "조용함 · 관리 잘됨 · 공원과 산책로가 가까움", "bad": "층간·벽간 소음 · 지하철이 멀어 버스를 탐 · 분리수거 주 1회"},
+  "홍제역 해링턴플레이스": {"links": [["당근 40개", "https://realty.daangn.com/complexes/10910808/reviews"]], "good": "지하철역이 가까움 · 단지 안이 평지", "bad": "층간소음 얘기 3건 · 주차는 편하다와 자리 없다로 갈림"},
+  "서울역 어반허브 서울스테이션": {"links": [["당근 3개", "https://realty.daangn.com/buildings/10006899"], ["집품 9개(평균 4.2점)", "https://zippoom.com/%EB%A6%AC%EB%B7%B0/%EC%84%9C%EC%9A%B8-%EC%9A%A9%EC%82%B0%EA%B5%AC-%EC%84%9C%EA%B3%84%EB%8F%99-%EC%96%B4%EB%B0%98%ED%97%88%EB%B8%8C%EC%84%9C%EC%9A%B8%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98/zqgidy"]], "good": "채광이 좋음", "bad": "오르막길(가장 많음) · 방음 · 창문 결로", "cost": "입주자 후기에 월 13만 · 15만쯤이라고 적힘"},
+  "유니버설디자인하우스 창동": {"links": [["당근 2개", "https://realty.daangn.com/buildings/10199571"], ["집품 2개", "https://zippoom.com/%EB%A6%AC%EB%B7%B0/%EC%84%9C%EC%9A%B8-%EB%8F%84%EB%B4%89%EA%B5%AC-%EC%B0%BD%EB%8F%99-%EC%9C%A0%EB%8B%88%EB%B2%84%EC%85%9C%EB%94%94%EC%9E%90%EC%9D%B8%ED%95%98%EC%9A%B0%EC%8A%A4_%EC%B0%BD%EB%8F%99/qz8ays"]], "good": "깨끗하고 관리 잘됨 · 역 두 곳을 씀", "bad": "큰길 소음(306호는 남향 = 노해로 쪽)", "cost": "입주자 후기에 생활요금까지 월 10만쯤이라고 적힘"}
+ }
+}

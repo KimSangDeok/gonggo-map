@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['gh-pages']   # 작업용 갈래(audit-wip 등)에 올려도 알림이 돌지 않게(2026-12-27)
-    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', 'tools/notify_new.py', 'tools/check_gap.py', 'tools/lh_promo.py', '.github/workflows/update-notices.yml']
+    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', 'tools/notify_new.py', 'tools/check_gap.py', 'tools/lh_promo.py', 'tools/notice_facts.py', 'data/sched_fix.json', '.github/workflows/update-notices.yml']
 permissions:
   contents: write
 concurrency:
@@ -35,6 +35,9 @@ jobs:
       - name: notice docs (알림 대상 공고의 공고문 사본 → data/notice_docs — Claude 요약이 공고 사이트를 안 열고 확인, 사용자 '웹사이트 허용' 창 없음)
         run: python tools/notice_docs.py
         continue-on-error: true
+      - name: 일정·신청하는 곳·보증금 보험(공고문 사본 → data/sched.json — 카드의 '일정'·'신청' 줄, 2026-12-28 '내가 물어봐야지만 뭘 수정하는거야?')
+        run: python tools/notice_facts.py
+        continue-on-error: true
       - name: OCR 도구(스캔한 LH 평면도 PDF에서 그 집 호수·층이 나온 쪽 고르기 — 2026-12-15 '사진 내 순위에 해당하는 사진 맞아?')
         run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor > /dev/null
         continue-on-error: true
@@ -50,6 +53,7 @@ jobs:
           git add data/notices.json data/lh.json data/ya.json data/rates.json data/sh_files data/alerts.json data/plans.json
           [ -f data/etc.json ] && git add data/etc.json
           [ -f data/gaps.json ] && git add data/gaps.json
+          [ -f data/sched.json ] && git add data/sched.json
           git add -A data/push; [ -d data/notice_docs ] && git add -A data/notice_docs
           [ -d data/lh_promo ] && git add -A data/lh_promo; [ -f data/lh_promo.json ] && git add data/lh_promo.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }

@@ -1,6 +1,8 @@
 // 글자가 잘리거나 옆 칸과 겹치는 곳 찾기 — 단지 카드 전부 + 목록·공고·자격·내 조건 화면. 결과: data/layout.json {day, build, items:[{k:'layout', what, why}]} → tools/check_gap.py 가 data/gaps.json 에 합침
 // 왜: 2026-12-28 사용자 "잘리잖아" — 크롬으로만 보고 올려서, 아이폰(사파리)에서만 형별 물량 표의 보증금·월세가 43px 로 눌려 잘린 것을 59곳에서 놓침. 폰은 사파리라서 WebKit 으로 봐야 함
-// 카드마다 건물 다섯 줄(준공·세대·건물 종류·방 구조·주차)이 '단지 정보' 맨 앞에 있는지, 목록·맨 위 한 줄에 몇 년식이 있는지도 봄 — 2026-12-27·28 사용자 "몇년식인지 왜 안나오는데"(장기전세만 다른 자리에 있어 '단지 정보'엔 없었음)
+// 카드마다 집 고를 때 볼 것이 빠졌는지도 봄 — 2026-12-28 사용자 "내가 물어봐야지만 뭘 수정하는거야? 알아서 체크 도저히 불가능해?"(그 전엔 글자가 잘리는지·오류가 나는지만 봤고, 빠진 정보는 사용자가 찾아냄)
+//   건물: '단지 정보' 맨 앞 여덟 줄(준공·세대·건물 종류·방 구조·주차·지하철·관리비·후기) · 목록·맨 위 한 줄에 몇 년식·역 · 역까지 거리
+//   지금 넣을 수 있는 곳(접수 전·접수 중): 맨 위 표에 접수 날짜·일정(발표·계약·입주)·신청하는 곳 · 맨 위 한 줄에 '모름'이 없음(찾아봐도 없는 것은 아래 NONE 에 날짜와 함께 적음 — 30일 뒤 다시 물음)
 // 쓰는 법: node tools/check_layout.js  (ENGINE=webkit|chromium, 기본 webkit)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), ENGINE = process.env.ENGINE || 'webkit', pw = require('playwright');
@@ -34,11 +36,24 @@ function scan(sel) {
   }
   return out;
 }
-// 카드에 꼭 있어야 하는 건물 줄이 빠졌나
+// 찾아봤는데 아직 없는 값: '단지 이름|값' → 본 날. 30일이 지나면 다시 찾아보라고 나옴
+const NONE = {
+  '상도 청석채|종류': '2026-12-28', '상도 청석채|주차': '2026-12-28',   // 새 건물이라 건축물대장에 아직 없음(bld_reg 가 자동으로 다시 찾음) · 공고문·검색에도 없음
+};
+// 카드에 꼭 있어야 하는 것이 빠졌나
 function rowsMiss(i) {
-  const p = nmMarkers[i].__p, d = document.querySelector('#nm-detail'), it = [...document.querySelectorAll('#nm-list .it')].find(x => x.__mk === nmMarkers[i]); if (p.planOnly) return [];
-  const s = [...d.querySelectorAll('.iw-sec')].find(x => /^단지 정보/.test((x.querySelector('.iw-sh') || {}).textContent || '')), five = '준공·세대·건물 종류·방 구조·주차', got = s ? [...s.querySelectorAll('th')].slice(0, 5).map(x => x.textContent.trim()).join('·') : '칸 없음', yr = e => /\d{4}년식|입주 예정/.test((e || {}).textContent || ''), r = [];
-  if (got !== five) r.push("'단지 정보' 앞 다섯 줄이 " + got); if (!builtInfo(p)) r.push('몇 년식인지 모름 — 자료를 찾아 BUILT_FIX 에 적을 것'); else { if (!yr(d.querySelector('.det-bld'))) r.push('상세 맨 위 한 줄에 몇 년식 없음'); if (it && !yr(it.querySelector('.yr-tag'))) r.push('목록 줄에 몇 년식 없음'); if (s && !yr(s.querySelector('td'))) r.push("'단지 정보' 준공 줄에 몇 년식 없음"); }
+  const m = nmMarkers[i], p = m.__p, d = document.querySelector('#nm-detail'), it = [...document.querySelectorAll('#nm-list .it')].find(x => x.__mk === m); if (p.planOnly) return [];
+  const T = e => ((e || {}).textContent || '').replace(/\s+/g, ' ').trim(), s = [...d.querySelectorAll('.iw-sec')].find(x => /^단지 정보/.test(T(x.querySelector('.iw-sh')))), want = '준공·세대·건물 종류·방 구조·주차·지하철·관리비·후기', got = s ? [...s.querySelectorAll('th')].slice(0, 8).map(T).join('·') : '칸 없음', yr = e => /\d{4}년식|입주 예정/.test(T(e)), r = [], bar = d.querySelector('.det-bld'), tag = it && it.querySelector('.yr-tag');
+  if (got !== want) r.push("'단지 정보' 앞 여덟 줄이 " + got);
+  if (!builtInfo(p)) r.push('몇 년식인지 모름 — 자료를 찾아 BUILT_FIX 에 적을 것'); else { if (!yr(bar)) r.push('상세 맨 위 한 줄에 몇 년식 없음'); if (it && !yr(tag)) r.push('목록 줄에 몇 년식 없음'); if (s && !yr(s.querySelector('td'))) r.push("'단지 정보' 준공 줄에 몇 년식 없음"); }
+  if (!stnOf(p).L.length) r.push('역까지 거리 모름'); else { if (!/역[^·]* \d/.test(T(bar))) r.push('상세 맨 위 한 줄에 역 없음'); if (it && !/역[^·]* \d/.test(T(it))) r.push('목록 줄에 역 없음'); }
+  if (liveIds(p).length) {
+    const top = [...d.querySelectorAll('table.iw-t')].filter(t => !t.closest('.iw-sec')), row = n => { const h = top.flatMap(t => [...t.querySelectorAll('th')]).find(x => T(x) === n); return h ? T(h.nextElementSibling) : ''; }, a = row('일정'), b = row('신청');
+    if (!/접수\D*\d/.test(row('공고'))) r.push('접수 전·중인 곳인데 공고 줄에 접수 날짜 없음');
+    if (!a || /공고문에서 확인$/.test(a)) r.push('접수 전·중인 곳인데 발표·계약·입주 날짜가 없음 — 공고문을 읽고 data/sched_fix.json 에 적을 것');
+    if (!b || /공고문에서 확인$/.test(b)) r.push('접수 전·중인 곳인데 신청하는 곳이 없음 — 공고문을 읽고 data/sched_fix.json 에 적을 것');
+    T(bar).split(' · ').filter(x => /모름/.test(x)).forEach(x => r.push('접수 전·중인 곳인데 ' + x + ' — 찾아서 적을 것'));
+  }
   return r;
 }
 const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v.querySelectorAll('details').forEach(d => { d.open = true; }); v.querySelectorAll('.nc.fold').forEach(c => { c.classList.remove('fold'); c.classList.add('op'); }); v.querySelectorAll('.k-tg[aria-expanded=false],.k-tgl[aria-expanded=false]').forEach(b => b.click()); };
@@ -64,7 +79,7 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
   let cards = 0;
   for (const [w, pc, fold] of [[440, false, false], [440, false, true], [375, false, true], [1440, true, true]]) {   // 단지 카드 전부
     const { c, p } = await open(w, pc), n = await p.evaluate(() => nmMarkers.length); cards = n;
-    for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); if (!pc && !fold) (await p.evaluate(rowsMiss, i)).forEach(x => { (miss[x] = miss[x] || []).push(nm); }); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
+    for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); if (!pc && !fold) (await p.evaluate(rowsMiss, i)).forEach(x => { const o = NONE[nm + '|' + ((x.match(/인데 (.+?) 모름/) || [])[1] || x)]; if (o && Date.now() - Date.parse(o) < 30 * 864e5) return; (miss[x] = miss[x] || []).push(nm); }); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
     await c.close(); }
   await b.close(); srv.close();
   const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat(Object.keys(miss).map(x => ({ k: 'layout', what: miss[x].slice(0, 6).join(' · ') + (miss[x].length > 6 ? ' 외 ' + (miss[x].length - 6) + '곳' : ''), why: x }))).concat([...new Set(bad)].slice(0, 5).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));

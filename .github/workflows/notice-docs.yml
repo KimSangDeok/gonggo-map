@@ -37,10 +37,11 @@ jobs:
           k=$(printf '%s' "$KEYS" | tr -cd 'a-z0-9:,')
           [ -n "$k" ] && set -- "$@" --key "$k"
           python tools/notice_docs.py "$@"
+          python tools/notice_facts.py || true   # 일정·신청하는 곳 → data/sched.json
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
-          git add -A data/notice_docs
+          git add -A data/notice_docs; [ -f data/sched.json ] && git add data/sched.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: 공고문 사본 $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
