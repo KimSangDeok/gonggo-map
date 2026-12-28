@@ -38,6 +38,9 @@ jobs:
       - name: 일정·신청하는 곳·보증금 보험(공고문 사본 → data/sched.json — 카드의 '일정'·'신청' 줄, 2026-12-28 '내가 물어봐야지만 뭘 수정하는거야?')
         run: python tools/notice_facts.py
         continue-on-error: true
+      - name: SH 청년 매입임대 새 회차(첨부 주택목록 PDF → data/mi_round.json — 뜬 날 바로 지도에, 2026-12-28)
+        run: python tools/mi_round.py --auto
+        continue-on-error: true
       - name: OCR 도구(스캔한 LH 평면도 PDF에서 그 집 호수·층이 나온 쪽 고르기 — 2026-12-15 '사진 내 순위에 해당하는 사진 맞아?')
         run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor > /dev/null
         continue-on-error: true
@@ -54,6 +57,7 @@ jobs:
           [ -f data/etc.json ] && git add data/etc.json
           [ -f data/gaps.json ] && git add data/gaps.json
           [ -f data/sched.json ] && git add data/sched.json
+          [ -f data/mi_round.json ] && git add data/mi_round.json
           git add -A data/push; [ -d data/notice_docs ] && git add -A data/notice_docs
           [ -d data/lh_promo ] && git add -A data/lh_promo; [ -f data/lh_promo.json ] && git add data/lh_promo.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }

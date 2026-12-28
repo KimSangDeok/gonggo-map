@@ -156,11 +156,13 @@ def fetch(e):
     xls = [f for f in files if is_list_xls(f[0])][:1]
     use, other = pick(files)
     other = [n for n in other if not any(n == f[0] for f in xls)]
-    parts, pdfs, errs = [], [], []
+    parts, pdfs, errs, free = [], [], [], 0
     for name, get in use:
         try:
             pages = pdf_text(get()); time.sleep(0.6)
-            parts.append(f'== 첨부 공고문: {name} ({len(pages)}쪽 — [p.N] = 이 파일 N쪽) ==\n' + '\n'.join(pages)); pdfs.append({'name': name, 'pages': len(pages)})
+            t = '\n'.join(pages); lst = bool(re.search(r'주택\s*목록', name))   # 주택목록 = 집마다 보증금·월세 — 소득 표가 아니니 가리지도 자르지도 않음(2026-12-28 매입임대 2차: 보증금이 ○로 가려지고 뒤쪽 45호가 잘렸음)
+            if lst: free += len(t)
+            parts.append(f'== 첨부 공고문: {name} ({len(pages)}쪽 — [p.N] = 이 파일 N쪽) ==\n' + (t if lst else mask_income(t))); pdfs.append({'name': name, 'pages': len(pages)})
         except Exception as ex:
             errs.append(f'{name}: {ex}'[:200])
     for name, get in xls:
@@ -176,13 +178,15 @@ def fetch(e):
         head += '\n[할 일] 이 회차의 청년 8평↑ 단지를 지도 단지표(index.html PLACES·NOTICES, update_notices.py KNOWN)에 넣고 → update-facts·update-bld·update-pamphlets·update-thumbs 를 돌린 뒤 → python tools/check_gap.py 가 0건이 될 때까지(CAD 도면뿐이면 data/plan_easy.json 에 쉬운 평면도를 그림) — 사용자 2026-12-23 "재발 안하게 해라"'
     elif key.startswith('sh:') and '장기전세' in (e.get('title') or '') and '모집' in e['title']:   # 2026-12-25 52차 때 지도에 없던 것
         head += '\n[할 일] 전세금 3억 이하(청년 버팀목 대상) · 8평↑ 단지를 data/jeon.json 에 새 회차로 바꿔 넣고(칸은 지금 파일 그대로: 단지·주소·순위·형·전용·전세금·모집·쪽 + SH 직전 회차 커트라인 PDF + 전자팸플릿 평면도) → update-bld 로 주차·건물 → python tools/check_gap.py 0건까지. 내 배점과 지난 커트라인을 꼭 견줘 보고 말할 것(52차 때 안 보고 추천했다가 틀림)'
+    elif key.startswith('sh:') and re.search(r'차\s*청년\s*매입임대주택\s*입주자\s*모집공고', e.get('title') or '') and '여성' not in e['title']:   # 2026-12-28 2차부터 자동
+        head += '\n[할 일] 집은 tools/mi_round.py --auto 가 자동으로 지도에 넣음(data/mi_round.json) — 확인 글(claude_notes)에 접수·물량(8평↑·10평↑)·금액 기준·1인 1주택을 적고, data/sched_fix.json 에 발표·계약·입주 날짜, 그다음 gh workflow run update-bld.yml -f mode=run(준공·주차) · update-miphotos.yml(사진·평면도)을 돌릴 것. 새 주소 좌표는 data/mi_geo.json 에(없으면 화면이 그때그때 찾음)'
     elif key.startswith('sh:') and '모집' in (e.get('title') or '') and '특화형' not in e['title']:
         head += '\n[할 일] 지도에 자동으로 안 올라가는 종류 — 조건에 맞는 집이 있으면 단지를 지도에 넣고 python tools/check_gap.py 가 0건이 될 때까지. 안 맞으면 어느 칸이 왜 안 맞는지 공고문 확인 글에 적고 형님께 말할 것(말 없이 빼지 않음 — 사용자 2026-12-25)'
     elif key.startswith('ya:'):   # 2026-12-27 '공고 예상 체크해제했는데 이건 뭐지?' — 건물 표엔 10평대가 있는데 이번 공고엔 5.9평 1세대뿐이었음
         head += '\n[할 일] data/claude_notes.json 의 이 공고에 u 칸(공급표를 옮긴 것 — 청년이 넣을 수 있는 집만)을 꼭 적음: "u": [{"k": "일반" 또는 "특별", "ty": 형, "m2": 전용㎡, "ho": 호수(적혀 있으면), "n": 세대(예비자면 뺌), "pg": 공고문 쪽, "p": [[보증금 만원, 월세 만원], …전환 비율마다]}] — 지도가 이 칸으로 이번에 나온 집의 평형·월부담을 셈(없으면 건물 전체 표로 셈)'
-    txt = clean(head) + '\n(가구원수별 월평균소득 표의 금액은 ○,○○○,○○○ 로 가림 — 공고문 원문 참고)\n\n== 게시글 본문 ==\n' + clean(body)[:20000] + ('\n\n' + '\n\n'.join(parts) if parts else '\n\n(첨부 공고문 PDF 없음 — 본문만)')
-    txt = mask_income(txt)
-    if len(txt) > MAX_CHARS: txt = txt[:MAX_CHARS] + '\n\n(… 15만 자에서 자름)'
+    txt = clean(head) + '\n(가구원수별 월평균소득 표의 금액은 ○,○○○,○○○ 로 가림 — 공고문 원문 참고)\n\n== 게시글 본문 ==\n' + clean(body)[:20000]
+    txt = mask_income(txt) + ('\n\n' + '\n\n'.join(parts) if parts else '\n\n(첨부 공고문 PDF 없음 — 본문만)')
+    if len(txt) > MAX_CHARS + free: txt = txt[:MAX_CHARS + free] + '\n\n(… 15만 자에서 자름)'
     return txt, pdfs, errs
 
 # 한 공고에서 몇 곳까지 신청할 수 있는지 — '1세대(1인) 1주택 … 신청 … 중복이면 무효·탈락'이 적힌 쪽(0 = 게시글 본문). 지도 목록 '공고별' 묶음 제목의 '이 중 1곳만 신청'(2026-12-27)

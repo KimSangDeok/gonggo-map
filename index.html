@@ -1893,7 +1893,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'f23b3646f4a4';
+var SITE_BUILD = 'c0a863505292';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2388,11 +2388,11 @@ function burdInfo(p){
   try {
     if (p.planOnly || p.lh) return null;
     if (p.ya) { var nx = ntPx(p); if (nx.length) { nx.forEach(function(x){ f(x.dep, x.rent, false, x); }); if (best) best.nt = true; }   // 접수 중·예정이면 그 공고에 나온 집 금액(건물 전체 표가 아니라)
-      else if (p.comp) yaSplit(p.comp).ok.forEach(function(x){ if (x.dep != null && x.rent != null) f(x.dep, x.rent, false, x); }); }
+      else if (p.comp) yaPick(p).forEach(function(x){ if (x.dep != null && x.rent != null) f(x.dep, x.rent, false, x); }); }
     else if (p.mi) { miFit(p).forEach(function(x){ if (x.dep_max && x.rent_min != null && !nl) f(x.dep_max, x.rent_min, true, x); else if (x.rent != null && x.dep != null) f(x.dep, x.rent, false, x); else if (x.p23 && x.p23.dep) { var cv = miConv(x); f(cv.dep, cv.rent, true, x); } }); }
     else if (p.jeon) jnOk(p).forEach(function(u){ f(u.dep, 0, false, u); });   // 월세 없음 → 월부담 = 대출 이자만
     else if (p.kind === '행복주택') { var c = p.conv; if (c && c.up && c.up[0]) f(c.up[0] * 1000, c.up[1], true); else if (p.dep && p.rent) f(manwon(p.dep) * 10000, parseFloat(p.rent) * 10000, false); }
-    else { var kc = KOOK_CONV.items && KOOK_CONV.items[p.name], mine = myTys(p) || []; if (kc) Object.keys(kc).forEach(function(t){ var x = kc[t]; if (mine.indexOf(String(t)) < 0) return; if (x.plus && x.plus.dep && x.plus.dep[0]) f(x.plus.dep[0], x.plus.rent[0], true, t); else if (x.base) f(x.base.dep[0], x.base.rent[0], false, t); }); }
+    else { var kc = KOOK_CONV.items && KOOK_CONV.items[p.name], mine = kookPick(p); if (kc) Object.keys(kc).forEach(function(t){ var x = kc[t]; if (mine.indexOf(String(t)) < 0) return; if (x.plus && x.plus.dep && x.plus.dep[0]) f(x.plus.dep[0], x.plus.rent[0], true, t); else if (x.base) f(x.base.dep[0], x.base.rent[0], false, t); }); }
   } catch(e) { return null; }
   if (best) best.hi = hi;
   return best;
@@ -2401,10 +2401,10 @@ function burdInfo(p){
 function prTy(p){
   var b = burdInfo(p), s = b && b.src; if (p.kind === '행복주택') return p.m2 ? { l: Math.floor(p.m2) + '형 · ' + areaTxt(p.m2, p.m2), sh: '', n: 1 } : null; if (!s) return null;
   if (p.ya && b.nt) return { l: hesc(ntNm(s.x)), sh: tyNm(s.x).s || s.x.m2 + '㎡', n: uqArr(ntMine(p).map(function(x){ return ntNm(x); })).length, k: s.x.k };
-  if (p.ya) { var ok = yaSplit(p.comp).ok, q = tyJoin(ok.filter(function(r){ return r.kind === s.kind && r.dep === s.dep && r.rent === s.rent; })); return { l: hesc(q.l), sh: q.sh, n: uqArr(ok.map(function(r){ return tyJoin([r]).l; })).length, same: ok.every(function(r){ return r.dep === s.dep && r.rent === s.rent; }), k: s.kind, kk: yaKinds(p.comp).length > 1 ? s.kind + '공급' : '' }; }
+  if (p.ya) { var ok = yaPick(p), q = tyJoin(ok.filter(function(r){ return r.kind === s.kind && r.dep === s.dep && r.rent === s.rent; })); return { l: hesc(q.l), sh: q.sh, n: uqArr(ok.map(function(r){ return tyJoin([r]).l; })).length, same: ok.every(function(r){ return r.dep === s.dep && r.rent === s.rent; }), k: s.kind, kk: yaKinds(p.comp).length > 1 ? s.kind + '공급' : '' }; }
   if (p.mi) return p.units ? { l: hoTy(s), sh: s.ho || '', n: miOkOf(p).length } : { l: miTy(s), sh: miNm(s).split('(')[0], n: miFit(p).length };
   if (p.jeon) return { l: jnTy(s), sh: tyNm({ ty: s.ty }).s, n: jnOk(p).length };
-  return { l: kookTy(p, s), sh: s + '형', n: (myTys(p) || []).length }; }
+  return { l: kookTy(p, s), sh: s + '형', n: kookPick(p).length }; }
 // 월부담 계산을 말로 — 공고 카드·단지 상세가 같은 숫자(burdInfo)를 씀 (2026-11-05)
 function noLoan(p){ return !!(p && p.sp && (p.sp.no_loan || /대출\s*대상\s*아님|대출\s*(?:불가|안\s*됨)/.test(p.sp.loan || ''))); }   // 특화형 매입임대: 공고문 1쪽 '시중은행 전세자금대출 대상 아님'(운영기관이 전대하는 주택)
 var BURD_DL = '<dl class="bp-def"><div><dt>대출</dt><dd>청년 버팀목 — 보증금의 80%(최대 1.5억), 연 2.5% · <b>모든 공고 똑같이</b></dd></div><div><dt>보증금</dt><dd>행복·국민임대·매입임대: 최대로 올린 금액(월세 가장 낮음) · 청년안심: 공고 금액 · 특화형 매입임대: 대출 안 됨(공고문) → 월세만</dd></div></dl>';
@@ -2448,6 +2448,9 @@ function btOf(p){
 function btSort(t){ var o = BT_KINDS.map(function(x){ return x.k; }); return t.slice().sort(function(a, b){ return o.indexOf(a) - o.indexOf(b); }); }
 // 매입임대는 주택형(신청 단위)마다 방 구조·건물 종류가 다를 수 있음(한 건물에 원룸+1.5룸, 다세대+오피스텔 등) → 내 조건 주택형 하나하나로 봄
 // 2026-12-28 원룸 형은 싸고 1.5룸 형은 비싼 건물이 '방 1.5룸 · 월부담 80만 이하'에 걸리지 않고 나오던 것 → 켠 방 구조의 형만 놓고 종류·월부담을 봄
+function rmPick(L, ksOf){ if (FOFF) return L; var a = L.filter(function(x){ return (ksOf(x) || ['unk']).some(function(k){ return RM_ON[k]; }); }); return a.length ? a : L; }   // 형 목록 → 켠 방 구조의 형만(하나도 없으면 그대로)
+function yaPick(p){ return rmPick(yaSplit(p.comp).ok, function(r){ return rmOfTxt(r.room); }); }
+function kookPick(p){ var T = {}; rmTypes(p).forEach(function(t){ T[String(t.ty).replace(/형$/, '')] = t.ks; }); return rmPick(myTys(p) || [], function(t){ return T[t]; }); }
 function miRmOk(g){ return (rmOfTxt(g.struct) || ['unk']).some(function(k){ return RM_ON[k]; }); }
 function miFit(p){ var gs = miOkOf(p), a, b; if (FOFF || !p.groups) return gs; a = gs.filter(miRmOk); if (!a.length) return gs; b = a.filter(function(g){ return btGroupKeys(g, p).every(function(k){ return BT_ON[k]; }); }); return b.length ? b : a; }
 function btMiGroups(p){ var gs = miOkOf(p); return gs.length ? gs : (p.groups || []); }
@@ -5674,7 +5677,7 @@ function nmInit(){
     var btAll = {}; nmMarkers.forEach(function(mk){ if (mk.__p.cat !== 'na') btKeys(mk.__p).forEach(function(k){ btAll[k] = (btAll[k] || 0) + 1; }); });   // 내 조건 단지에 한 곳도 없는 종류(기숙사 등)는 칸을 숨김(켜져 있을 때만)
     document.querySelectorAll('#nm-bt .bt-it').forEach(function(it){ var c = it.querySelector('input[data-bt]'); if (c) it.classList.toggle('none', nmMarkers.length > 0 && !btAll[c.dataset.bt] && c.checked); });
     document.querySelectorAll('#nm-bt .bt-n').forEach(function(el){ var n = btN[el.dataset.n] || 0; el.textContent = n; (el.closest('.bt-it') || el.parentNode).classList.toggle('zero', !n); });   // 다른 필터를 통과한 단지 중 그 종류가 들어간 곳 수
-    var shown = {}, rk = JSON.stringify([FOFF, RM_ON, BT_ON]); if (window.__miRk !== rk) { window.__miRk = rk; document.querySelectorAll('.lst .it').forEach(function(el){ var q = el.__mk && el.__mk.__p; if (q && q.mi && q.groups && q.groups.length > 1 && el.__render) rowRender(el); }); }
+    var shown = {}, rk = JSON.stringify([FOFF, RM_ON, BT_ON]); if (window.__miRk !== rk) { window.__miRk = rk; document.querySelectorAll('.lst .it').forEach(function(el){ var q = el.__mk && el.__mk.__p; if (q && el.__render && (q.ya || q.kind === '국민임대' || (q.mi && q.groups && q.groups.length > 1)) && (q.mi || rmKinds(q).length > 1)) rowRender(el); }); }
     document.querySelectorAll('.lst .it').forEach(function(el){ var v = el.__mk ? el.__mk.__vis : !!on[el.dataset.cat]; el.style.display = v ? '' : 'none'; el.classList.toggle('out', !!(el.__mk && el.__mk.__p.__out)); if (v) shown[el.dataset.cat] = (shown[el.dataset.cat] || 0) + 1; });
     document.querySelectorAll('.lst .grp').forEach(function(el){ el.style.display = shown[el.dataset.cat] ? '' : 'none'; });   // 보이는 단지가 없는 묶음 제목은 숨김
     selNote(nid); focBanner();

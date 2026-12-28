@@ -50,8 +50,38 @@ def zips(links_pdf):   # '도면 및 사진(링크)' PDF → {구: 웹하드 번
     return z
 
 
-if __name__ == '__main__':
-    L, N, seq, nm, posted, a0, a1, res = sys.argv[1:9]; rows, bad, gs, no = groups(L, N); K = sys.argv[9] if len(sys.argv) > 9 else ''
+def build(L, N, seq, nm, posted, a0, a1, res, K=''):
+    rows, bad, gs, no = groups(L, N)
     url = 'https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=' + seq
-    json.dump({'updated': posted, 'source': f'SH {nm} 청년 매입임대주택 입주자 모집공고({seq}) 첨부 주택목록(홈페이지 공개용) + 공고문 1. 공급주택 표 — pdfplumber 로 읽음', 'id': 'S' + seq, 'seq': seq, 'label': nm, 'notice_url': url, 'posted': posted, 'apply': [a0, a1], 'result': res, 'total': len(rows), 'zips': zips(K) if K else {}, 'pg': pages(N), 'groups': gs}, open(os.path.join(ROOT, 'data/mi_round.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('집', len(rows), '· 못 읽은 줄', len(bad), '· 주택형', len(gs), '· 건물 표에 없는 주택형', no)
+    j = {'updated': posted, 'source': f'SH {nm} 청년 매입임대주택 입주자 모집공고({seq}) 첨부 주택목록(홈페이지 공개용) + 공고문 1. 공급주택 표 — pdfplumber 로 읽음', 'id': 'S' + seq, 'seq': seq, 'label': nm, 'notice_url': url, 'posted': posted, 'apply': [a0, a1], 'result': res, 'total': len(rows), 'zips': zips(K) if K else {}, 'pg': pages(N), 'groups': gs}
+    print('집', len(rows), '· 못 읽은 줄', len(bad), '· 주택형', len(gs), '· 건물 표에 없는 주택형', no); return j, bad
+
+
+def save(j): json.dump(j, open(os.path.join(ROOT, 'data/mi_round.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+
+def auto():
+    """update-notices 가 매번 부름: 새 회차 모집공고가 게시판에 뜨면 첨부 세 PDF 를 받아 바로 지도에(2026-12-28 2차 — 손으로 넣기 전까지 지도에 없던 것). 접수일은 data/sched.json(tools/notice_facts.py)"""
+    import tempfile
+    load = lambda f: json.load(open(os.path.join(ROOT, 'data', f), encoding='utf-8'))
+    try: cur = load('mi_round.json')
+    except Exception: cur = {}
+    hit = [(x, m) for x in load('notices.json').get('items') or [] for m in [re.search(r'(20\d\d)년\s*(\d)차\s*청년\s*매입임대주택\s*입주자\s*모집공고', x.get('title') or '')] if m and '여성' not in x['title'] and int(x['seq']) > int(cur.get('seq') or 0)]
+    if not hit: print('새 매입임대 회차 없음'); return
+    x, m = max(hit, key=lambda q: int(q[0]['seq'])); st = {s[0]: s for s in (load('sched.json').get('items') or {}).get('sh:' + x['seq'], {}).get('steps') or []}; a = st.get('접수')
+    if not a or not a[1]: print('접수일을 아직 못 읽음 — 다음 수집 때', x['seq']); return
+    sys.path.insert(0, D); import notice_docs as nd
+    _, files = nd.sh_page(x['seq'], x.get('url')); pick = lambda rx: next((get for n, get in files if n.lower().endswith('.pdf') and re.search(rx, n)), None)
+    got = {}
+    for k, rx in (('L', r'주택\s*목록'), ('N', r'공고문'), ('K', r'도면|링크')):
+        get = pick(rx)
+        if get: f = tempfile.NamedTemporaryFile(suffix='.pdf', delete=False); f.write(get()); f.close(); got[k] = f.name
+    if 'L' not in got or 'N' not in got: print('첨부를 못 찾음', [n for n, _ in files]); return
+    j, bad = build(got['L'], got['N'], x['seq'], f'{m.group(1)}년 {m.group(2)}차', (x.get('date') or '')[:10], a[1], a[2] or a[1], (st.get('당첨 발표') or [0, ''])[1][:10], got.get('K') or '')
+    if len(j['groups']) < 10 or len(bad) > len(j['groups']) / 10: print('표를 제대로 못 읽음 — 안 바꿈'); return
+    save(j)
+
+
+if __name__ == '__main__':
+    if '--auto' in sys.argv: auto(); sys.exit(0)
+    a = sys.argv[1:]; save(build(a[0], a[1], *a[2:8], a[8] if len(a) > 8 else '')[0])
