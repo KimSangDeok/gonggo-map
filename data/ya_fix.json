@@ -1,5 +1,5 @@
 {
- "updated": "2026-10-28",
+ "updated": "2026-12-28",
  "source": "서울시 청년안심주택 단지정보 평면도 이미지를 사람이(Claude) 한 장씩 열어 확인한 값 — tools/ya_plan_ocr.py 글자 판독(OCR)이 틀리거나 못 읽은 것, 형 이름 숫자가 전용면적이 아닌 단지",
  "how": {
   "확인": "도면 표의 전용면적을 읽음",
@@ -1534,6 +1534,60 @@
    "label": "30B",
    "how": "확인",
    "why": "\"30B type\" 화면 — 주거전용 30.22㎡/9.14PY — 판독은 면적만 읽어 같은 ㎡대 형(청년·신혼부부)을 못 가른 것"
+  },
+  "https://cdn.imweb.me/thumbnail/20260319/ec73bda37f936.png": {
+   "name": "상봉역 상봉생활",
+   "m2": [
+    20.2
+   ],
+   "label": "25타입",
+   "how": "확인",
+   "why": "단지 공식 홈페이지 세대평면도 — 25타입 전용면적 20.20㎡"
+  },
+  "https://cdn.imweb.me/thumbnail/20260319/970f7d895eddf.png": {
+   "name": "상봉역 상봉생활",
+   "m2": [
+    43.61
+   ],
+   "label": "54타입",
+   "how": "확인",
+   "why": "단지 공식 홈페이지 세대평면도 — 54타입 전용면적 43.61㎡"
+  },
+  "https://cdn.imweb.me/thumbnail/20260319/aee7777499d83.png": {
+   "name": "상봉역 상봉생활",
+   "m2": [
+    39.66
+   ],
+   "label": "57타입",
+   "how": "확인",
+   "why": "단지 공식 홈페이지 세대평면도 — 57타입 전용면적 39.66㎡"
+  },
+  "https://cdn.imweb.me/thumbnail/20260319/2a126a6bd74ed.png": {
+   "name": "상봉역 상봉생활",
+   "m2": [
+    44.46
+   ],
+   "label": "65타입",
+   "how": "확인",
+   "why": "단지 공식 홈페이지 세대평면도 — 65타입 전용면적 44.46㎡"
+  },
+  "https://cdn.imweb.me/thumbnail/20260319/6f1002338082f.png": {
+   "name": "상봉역 상봉생활",
+   "m2": [
+    59.97
+   ],
+   "label": "84A타입",
+   "how": "확인",
+   "why": "단지 공식 홈페이지 세대평면도 — 84A타입 전용면적 59.97㎡"
+  },
+  "https://cdn.imweb.me/thumbnail/20260319/86d24bfab4939.png": {
+   "name": "상봉역 상봉생활",
+   "m2": [
+    59.77
+   ],
+   "label": "84B타입",
+   "how": "확인",
+   "why": "단지 공식 홈페이지 세대평면도 — 84B타입 전용면적 59.77㎡"
   }
  },
  "ll": {
@@ -1546,5 +1600,19 @@
    127.0676471
   ]
  },
- "ll_source": "서울시 단지정보 좌표가 주소와 다른 곳(불광역 호반베르디움 589m · 장안동 하트리움 200m) — 2026-12-28 단지 101곳 주소를 네이버 지도로 바꿔 견줌, 180m 넘게 다른 곳만"
+ "ll_source": "서울시 단지정보 좌표가 주소와 다른 곳(불광역 호반베르디움 589m · 장안동 하트리움 200m) — 2026-12-28 단지 101곳 주소를 네이버 지도로 바꿔 견줌, 180m 넘게 다른 곳만",
+ "extra": {
+  "20000603": {
+   "name": "상봉역 상봉생활",
+   "src": "단지 공식 홈페이지(sangbonglife.co.kr) 세대평면도",
+   "plans": [
+    "https://cdn.imweb.me/thumbnail/20260319/ec73bda37f936.png",
+    "https://cdn.imweb.me/thumbnail/20260319/970f7d895eddf.png",
+    "https://cdn.imweb.me/thumbnail/20260319/aee7777499d83.png",
+    "https://cdn.imweb.me/thumbnail/20260319/2a126a6bd74ed.png",
+    "https://cdn.imweb.me/thumbnail/20260319/6f1002338082f.png",
+    "https://cdn.imweb.me/thumbnail/20260319/86d24bfab4939.png"
+   ]
+  }
+ }
 }

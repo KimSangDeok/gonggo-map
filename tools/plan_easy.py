@@ -69,8 +69,11 @@ def svg(it):
     body = [r for r in rooms if r['k'] not in ('out', 'fix')]
     X0 = min(r['x'] for r in body); X1 = max(r['x'] + r['w'] for r in body)
     Y0 = min(r['y'] for r in rooms); Y1 = max(r['y'] + r['h'] for r in body)
-    W = X1 - X0
     pad = 520
+    for d in it.get('doors') or []:   # 바깥으로 열리는 현관문도 그림 안에(잘리거나 제목·설명 글자와 겹치지 않게)
+        wdt = math.hypot(d['dx'], d['dy']); ax, ay = [d['x'], d['x'] + d['dx'], d['x'] + d['sx'] * wdt], [d['y'], d['y'] + d['dy'], d['y'] + d['sy'] * wdt]
+        X0, X1, Y0, Y1 = min(X0, min(ax) + 370), max(X1, max(ax) - 370), min(Y0, min(ay) + 400), max(Y1, max(ay) - 100)
+    W = X1 - X0
     maxw = W + 2 * pad - 2 * 200
     sumL = wrap(it.get('sum', ''), 210, maxw)
     noteL = [l for n in (it.get('notes') or []) for l in wrap(n, 175, maxw)]
@@ -143,8 +146,13 @@ def svg(it):
         cx, cy = x + w / 2 + r.get('dx', 0), y + h / 2 + r.get('dy', 0)
         small = min(w, h) < 1300
         big = 330 if not small else 230
-        if r['k'] == 'fix':
-            o.append(text(cx, cy + 55, r['t'], 150, 700, '#6B5E4A'))
+        if r['k'] == 'fix':   # 칸보다 긴 이름: 좁고 길면 세로로 한 자씩, 아니면 글자를 줄임
+            tw = sum(cw(c, 150) for c in r['t'])
+            if tw > w - 100 and h > len(r['t']) * 160 + 60 and ' ' not in r['t']:
+                for i_, c in enumerate(r['t']):
+                    o.append(text(cx + 22, cy + 22 + 160 * (i_ - (len(r['t']) - 1) / 2) + 50, c, 140, 700, '#6B5E4A'))
+            else:
+                o.append(text(cx + 22, cy + 75, r['t'], max(90, min(150, 150 * (w - 100) / tw)), 700, '#6B5E4A'))
             continue
         sz = r.get('sz') or ([w, h] if r['k'] not in ('out',) else None)
         lines = [(r['t'], big, 800, INK)]

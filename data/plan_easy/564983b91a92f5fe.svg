@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-520 -1580 8591 9307" width="859" height="931">
-<rect x="-520" y="-1580" width="8591" height="9307" fill="#FFFFFF"/>
-<text x="-320" y="-1220" font-size="300" font-weight="800" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">송파시그니처롯데캐슬 39B형 — 쉬운 평면도</text>
-<text x="-320" y="-860" font-size="210" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">전용 39.9㎡(12.1평) · 방 1(비스듬한 방) + 거실 겸 침실 · 주방 트임 · 욕실</text>
-<text x="-320" y="-570" font-size="210" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">1(샤워부스) · 발코니</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-716 -1580 8787 9307" width="879" height="931">
+<rect x="-716" y="-1580" width="8787" height="9307" fill="#FFFFFF"/>
+<text x="-516" y="-1220" font-size="300" font-weight="800" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">송파시그니처롯데캐슬 39B형 — 쉬운 평면도</text>
+<text x="-516" y="-860" font-size="210" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">전용 39.9㎡(12.1평) · 방 1(비스듬한 방) + 거실 겸 침실 · 주방 트임 · 욕실</text>
+<text x="-516" y="-570" font-size="210" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">1(샤워부스) · 발코니</text>
 <polygon points="0,0 956,0 956,771 0,771" fill="#F1F1F1"/>
 <polygon points="956,0 3824,0 5405,1786 3990,3200 3600,2810 2556,2810 2556,1688 956,1688" fill="#FCE9CC"/>
 <polygon points="0,771 956,771 956,1688 0,1688" fill="#E6E9ED"/>
@@ -60,19 +60,19 @@
 <text x="3808" y="4159" font-size="230" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif"></text>
 <text x="6044" y="4290" font-size="330" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">발코니</text>
 <text x="7142" y="4022" font-size="230" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">실외기</text>
-<text x="1320" y="319" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">가스</text>
-<text x="1950" y="319" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">싱크대</text>
-<text x="3225" y="358" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">냉장고</text>
-<line x1="0" y1="5717" x2="600" y2="5717" stroke="#1F2328" stroke-width="40"/>
-<line x1="0" y1="5637" x2="0" y2="5797" stroke="#1F2328" stroke-width="30"/><line x1="600" y1="5637" x2="600" y2="5797" stroke="#1F2328" stroke-width="30"/>
-<text x="1150" y="5787" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">1m</text>
-<line x1="1800" y1="5717" x2="2500" y2="5717" stroke="#FFFFFF" stroke-width="150"/><line x1="1800" y1="5717" x2="2500" y2="5717" stroke="#2E9BE6" stroke-width="130"/><line x1="1800" y1="5717" x2="2500" y2="5717" stroke="#FFFFFF" stroke-width="40"/>
-<text x="2620" y="5787" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">창</text>
-<path d="M3300 5807 A350 350 0 0 1 3650 5457" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/><line x1="3300" y1="5807" x2="3300" y2="5457" stroke="#2B3036" stroke-width="40"/>
-<text x="3780" y="5787" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">문</text>
-<text x="-320" y="6147" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">원본: SH 주택정보 &#x27;39㎡B 단위세대평면도&#x27; — 방 크기는 벽 안쪽(안목) 치수</text>
-<text x="-320" y="6417" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">건물 모서리 집이라 침실·발코니가 45도로 꺾여 있음 — 네모 가구를 놓으면 모서리가 남음</text>
-<text x="-320" y="6687" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">창: 주방(작은 창) · 거실 · 침실 발코니 쪽</text>
-<text x="-320" y="6957" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">같은 39㎡라도 A형은 모양이 다를 수 있음 — SH 주택정보엔 B형 도면만 있음</text>
-<text x="-320" y="7227" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">가구·벽 두께는 뺐음 — 정확한 모양은 원본 도면으로 확인</text>
+<text x="1342" y="339" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">가스</text>
+<text x="1972" y="339" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">싱크대</text>
+<text x="3247" y="378" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">냉장고</text>
+<line x1="-196.0" y1="5717" x2="404" y2="5717" stroke="#1F2328" stroke-width="40"/>
+<line x1="-196.0" y1="5637" x2="-196.0" y2="5797" stroke="#1F2328" stroke-width="30"/><line x1="404" y1="5637" x2="404" y2="5797" stroke="#1F2328" stroke-width="30"/>
+<text x="954" y="5787" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">1m</text>
+<line x1="1604.0" y1="5717" x2="2304.0" y2="5717" stroke="#FFFFFF" stroke-width="150"/><line x1="1604.0" y1="5717" x2="2304.0" y2="5717" stroke="#2E9BE6" stroke-width="130"/><line x1="1604.0" y1="5717" x2="2304.0" y2="5717" stroke="#FFFFFF" stroke-width="40"/>
+<text x="2424" y="5787" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">창</text>
+<path d="M3104.0 5807 A350 350 0 0 1 3454.0 5457" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/><line x1="3104.0" y1="5807" x2="3104.0" y2="5457" stroke="#2B3036" stroke-width="40"/>
+<text x="3584" y="5787" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">문</text>
+<text x="-516" y="6147" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">원본: SH 주택정보 &#x27;39㎡B 단위세대평면도&#x27; — 방 크기는 벽 안쪽(안목) 치수</text>
+<text x="-516" y="6417" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">건물 모서리 집이라 침실·발코니가 45도로 꺾여 있음 — 네모 가구를 놓으면 모서리가 남음</text>
+<text x="-516" y="6687" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">창: 주방(작은 창) · 거실 · 침실 발코니 쪽</text>
+<text x="-516" y="6957" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">같은 39㎡라도 A형은 모양이 다를 수 있음 — SH 주택정보엔 B형 도면만 있음</text>
+<text x="-516" y="7227" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">가구·벽 두께는 뺐음 — 정확한 모양은 원본 도면으로 확인</text>
 </svg>

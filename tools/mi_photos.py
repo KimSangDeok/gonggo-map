@@ -16,7 +16,7 @@ DL = 'https://www.i-sh.co.kr/app/com/file/innoFD.do'
 OUT = os.path.join(ROOT, 'audit_out', 'mi')
 MAXP, MAXI = 30, 12   # 집 하나에서 PDF 쪽(신규 도면은 15쪽 뒤에 '단위세대 평면도'가 있음) · (호수 이름이 없는) 사진 몇 장까지
 HOP, EXP = 6, 3        # 이번 공고 호실 하나에서 사진 몇 장 · 건물 겉모습 몇 장
-EXT = re.compile(r'(?<!내부)(?<!내부 )(?:전경|외관|외부|정면|배면|본건|건물)'); SUR = re.compile(r'주위|주변|도로|환경|접면'); BAD = re.compile(r'출입|옥탑|옥상|계단|승강|엘리|엘레|주차|기계|전기|소방|우편|택배|무인|복도|CCTV|태양|현판|간판|명판|분리수거|쓰레기|계량|보일러실?$', re.I)
+EXT = re.compile(r'(?<!내부)(?<!내부 )(?:전경|외관|외부|정면|배면|본건|건물)'); SUR = re.compile(r'주위|주변|도로|환경|접면'); BAD = re.compile(r'베란다|테라스|발코니|출입|옥탑|옥상|계단|승강|엘리|엘레|주차|기계|전기|소방|우편|택배|무인|복도|CCTV|태양|현판|간판|명판|분리수거|쓰레기|계량|보일러실?$', re.I)
 
 
 def load(f): return json.load(open(os.path.join(ROOT, 'data', f), encoding='utf-8'))
