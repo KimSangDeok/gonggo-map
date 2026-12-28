@@ -13,184 +13,226 @@
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=마에스트로",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 248,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_b73fc9.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=하트리움",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 242,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_f0f5fa.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=구산",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 36664,
-  "head": "7b22726573756c7436223a5b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_bae310.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=맹그로브",
+  "post": "keyword=구산주택",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
   "bytes": 13,
   "head": "7b2267624c697374223a5b5d",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_b0b043.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_b9cbf2.json",
   "resp_headers": {
    "Cache-Control": "no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=루미니",
+  "post": "keyword=구산역",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 261,
+  "bytes": 180,
   "head": "7b2267624c697374223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_8cbf49.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_b25a77.json",
   "resp_headers": {
    "Cache-Control": "no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=준타워",
+  "post": "keyword=신길역",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b2267624c697374223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_dab61f.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=한강리슈빌",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 253,
+  "bytes": 1174,
   "head": "7b2267624c697374223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_84c1e1.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_7564c8.json",
   "resp_headers": {
    "Cache-Control": "no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=천호역",
+  "post": "keyword=신길동",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 477,
+  "bytes": 14090,
   "head": "7b2267624c697374223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_e4db0a.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_3400d9.json",
   "resp_headers": {
    "Cache-Control": "no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=포레나",
+  "post": "keyword=창천",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 675,
-  "head": "7b2267624c697374223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_f26a61.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=문정",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 37187,
+  "bytes": 3999,
   "head": "7b22726573756c7436223a5b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_81d672.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_05058a.json",
   "resp_headers": {
    "Cache-Control": "no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=회기",
+  "post": "keyword=은평구",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 4278,
-  "head": "7b22726573756c7436223a5b",
+  "bytes": 78857,
+  "head": "7b22726573756c7437223a5b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_430a4c.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_7fd3c4.json",
   "resp_headers": {
    "Cache-Control": "no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=청년안심",
+  "post": "keyword=영등포구",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b2267624c697374223a5b5d",
+  "bytes": 39583,
+  "head": "7b22726573756c7437223a5b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_7e4d6d.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_75fc7e.json",
   "resp_headers": {
    "Cache-Control": "no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
-  "post": "keyword=역세권",
+  "post": "keyword=서대문구",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 266,
+  "bytes": 49627,
+  "head": "7b22726573756c7437223a5b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_778871.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
+  "post": "keyword=타워",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 4031,
   "head": "7b2267624c697374223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_13fa0e.json",
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_8b0aeb.json",
   "resp_headers": {
    "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
+  "post": "keyword=주택",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 140778,
+  "head": "7b2267624c697374223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_f32ac9.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/main/selectSearchList.do",
+  "post": "keyword=청년",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 265,
+  "head": "7b2267624c697374223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_main_selectSearchList_do_60c4f0.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
+  "post": "biznsCd=74049",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 188,
+  "head": "7b22726573756c74223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_c2f9e7.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
+  "post": "biznsCd=74032",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 44,
+  "head": "7b22726573756c74223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_7c013d.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
+  "post": "biznsCd=74027",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 78,
+  "head": "7b22726573756c74223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_9b3ad4.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
+  "post": "biznsCd=74017",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 44,
+  "head": "7b22726573756c74223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_d7d483.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
+  "post": "biznsCd=74033",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 92,
+  "head": "7b22726573756c74223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_11a7d4.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
   }
  }
 ]
