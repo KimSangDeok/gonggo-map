@@ -1,16 +1,146 @@
 [
  {
-  "url": "https://www.sangbonglife.co.kr/floorplan",
+  "url": "https://cdn.imweb.me/thumbnail/20260319/ec73bda37f936.png",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 597701,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "www_sangbonglife_co_kr_floorplan_f7c1e3.html",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
-  }
+  "type": "image/png; charset=utf-8",
+  "bytes": 406031,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/ead9a53969262.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 364579,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/970f7d895eddf.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 802387,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/f70fdf751c697.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 546606,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/aee7777499d83.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 782890,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/b01005aced1e5.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 497421,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/2a126a6bd74ed.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 929322,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/4b27710e4a954.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 599568,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/6f1002338082f.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 1175563,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/5999662478610.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 613787,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/86d24bfab4939.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 1161543,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
+ },
+ {
+  "url": "https://cdn.imweb.me/thumbnail/20260319/3b665f3d174de.png",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/png; charset=utf-8",
+  "bytes": 609226,
+  "head": "89504e470d0a1a0a0000000d",
+  "image": true,
+  "file": null,
+  "resp_headers": {}
  }
 ]
