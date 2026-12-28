@@ -1,0 +1,29 @@
+name: update-stations
+# 지하철역 좌표(data/stations.json) — 새 노선·새 역이 생기면 따라가게 달마다 한 번. 카드의 '역까지' 칸이 씀
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 3 * *'
+  push:
+    branches: [gh-pages]
+    paths: ['tools/stations.py', '.github/workflows/update-stations.yml']
+permissions:
+  contents: write
+concurrency:
+  group: gonggo-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests
+      - run: python tools/stations.py
+      - name: commit
+        run: |
+          git config user.name "gonggo-bot"; git config user.email "gonggo-bot@users.noreply.github.com"
+          git add data/stations.json; git diff --cached --quiet && exit 0
+          git commit -qm "data: 지하철역 좌표"; for i in 1 2 3; do git pull -q --rebase origin gh-pages && git push -q origin HEAD:gh-pages && break; sleep 5; done
