@@ -12,351 +12,141 @@
   "resp_headers": {}
  },
  {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
-  "post": "biznsCd=74028",
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
+  "post": "biznsCd=74049&imgTy=08",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 46,
+  "bytes": 294,
   "head": "7b22726573756c74223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_b8615c.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
-  "post": "biznsCd=74054",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 44,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_7e1645.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
-  "post": "biznsCd=74042",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 92,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_f12fa2.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyInfo.do",
-  "post": "biznsCd=74015",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 60,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyInfo_do_2e4732.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectHouseHsTyTagInfo.do",
-  "post": "biznsCd=74049&splyTy=34C1",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 109,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectHouseHsTyTagInfo_do_66b9ab.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyImgInfo.do",
-  "post": "biznsCd=74049&splyTy=34C1",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyImgInfo_do_6d2d8d.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectHouseHsTyTagInfo.do",
-  "post": "biznsCd=74049&splyTy=33E",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 108,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectHouseHsTyTagInfo_do_bb80de.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyImgInfo.do",
-  "post": "biznsCd=74049&splyTy=33E",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyImgInfo_do_6fc88e.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectHouseHsTyTagInfo.do",
-  "post": "biznsCd=74032&splyTy=33",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 107,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectHouseHsTyTagInfo_do_f5d558.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyImgInfo.do",
-  "post": "biznsCd=74032&splyTy=33",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyImgInfo_do_5b623c.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectHouseHsTyTagInfo.do",
-  "post": "biznsCd=74027&splyTy=29",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 107,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectHouseHsTyTagInfo_do_362dc4.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyImgInfo.do",
-  "post": "biznsCd=74027&splyTy=29",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyImgInfo_do_6f6325.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectHouseHsTyTagInfo.do",
-  "post": "biznsCd=74033&splyTy=26",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 107,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectHouseHsTyTagInfo_do_3081e0.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyImgInfo.do",
-  "post": "biznsCd=74033&splyTy=26",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyImgInfo_do_884687.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectHouseHsTyTagInfo.do",
-  "post": "biznsCd=74017&splyTy=19",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 107,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectHouseHsTyTagInfo_do_e1c25a.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectSplyTyImgInfo.do",
-  "post": "biznsCd=74017&splyTy=19",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 206,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectSplyTyImgInfo_do_a72313.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectCmmCdList.do",
-  "post": "biznsCd=74028&cateId=SH0175",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 228,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectCmmCdList_do_89a05c.json",
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_cd9053.json",
   "resp_headers": {
    "Cache-Control": "no-store, no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
-  "post": "biznsCd=74028&imgTy=01",
+  "post": "biznsCd=74032&imgTy=08",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 245,
+  "bytes": 276,
   "head": "7b22726573756c74223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_004335.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectManaCostInfo.do",
-  "post": "biznsCd=74028",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 640,
-  "head": "7b22726573756c74223a5b7b",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectManaCostInfo_do_f9fb89.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectCmmCdList.do",
-  "post": "biznsCd=74054&cateId=SH0175",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectCmmCdList_do_01afef.json",
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_17f1d0.json",
   "resp_headers": {
    "Cache-Control": "no-store, no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
-  "post": "biznsCd=74054&imgTy=01",
+  "post": "biznsCd=74042&imgTy=08",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_fe1b35.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectManaCostInfo.do",
-  "post": "biznsCd=74054",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
-  "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectManaCostInfo_do_06b0d3.json",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-store"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectCmmCdList.do",
-  "post": "biznsCd=74042&cateId=SH0175",
-  "referer": null,
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 40,
+  "bytes": 276,
   "head": "7b22726573756c74223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectCmmCdList_do_2203cc.json",
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_f0c0d6.json",
   "resp_headers": {
    "Cache-Control": "no-store, no-store"
   }
  },
  {
   "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
-  "post": "biznsCd=74042&imgTy=01",
+  "post": "biznsCd=74033&imgTy=08",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
-  "bytes": 13,
-  "head": "7b22726573756c74223a5b5d",
+  "bytes": 276,
+  "head": "7b22726573756c74223a5b7b",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_1981dd.json",
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_179ce6.json",
   "resp_headers": {
    "Cache-Control": "no-store, no-store"
   }
  },
  {
-  "url": "https://www.i-sh.co.kr/houseinfo/map/selectManaCostInfo.do",
-  "post": "biznsCd=74042",
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
+  "post": "biznsCd=74017&imgTy=08",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 922,
+  "head": "7b22726573756c74223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_ff19b0.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
+  "post": "biznsCd=74028&imgTy=08",
   "referer": null,
   "status": 200,
   "type": "application/json;charset=UTF-8",
   "bytes": 13,
   "head": "7b22726573756c74223a5b5d",
   "image": false,
-  "file": "www_i_sh_co_kr_houseinfo_map_selectManaCostInfo_do_fdc618.json",
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_4e2031.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
+  "post": "biznsCd=74028&imgTy=07",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 13,
+  "head": "7b22726573756c74223a5b5d",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_880d1b.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectImgList.do",
+  "post": "biznsCd=74028&imgTy=04",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 255,
+  "head": "7b22726573756c74223a5b7b",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectImgList_do_ab0850.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectCyberMhInfo.do",
+  "post": "biznsCd=74049&hsCl=",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 13,
+  "head": "7b22726573756c74223a5b5d",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectCyberMhInfo_do_dac4b2.json",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-store"
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/houseinfo/map/selectCyberMhInfo.do",
+  "post": "biznsCd=74032&hsCl=",
+  "referer": null,
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 13,
+  "head": "7b22726573756c74223a5b5d",
+  "image": false,
+  "file": "www_i_sh_co_kr_houseinfo_map_selectCyberMhInfo_do_c256b5.json",
   "resp_headers": {
    "Cache-Control": "no-store, no-store"
   }
