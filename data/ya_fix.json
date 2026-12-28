@@ -1588,6 +1588,60 @@
    "label": "84B타입",
    "how": "확인",
    "why": "단지 공식 홈페이지 세대평면도 — 84B타입 전용면적 59.77㎡"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=82a1c6e473694529b4e871415b1db5fa&fileSn=3": {
+   "name": "장한평역 유니트125(UNIT125)",
+   "m2": [
+    18
+   ],
+   "label": "18A",
+   "how": "형",
+   "why": "그림 위 탭 이름이 18A — 면적 글자는 없음"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=82a1c6e473694529b4e871415b1db5fa&fileSn=4": {
+   "name": "장한평역 유니트125(UNIT125)",
+   "m2": [
+    18
+   ],
+   "label": "18B",
+   "how": "형",
+   "why": "그림 위 탭 이름이 18B — 면적 글자는 없음"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=82a1c6e473694529b4e871415b1db5fa&fileSn=5": {
+   "name": "장한평역 유니트125(UNIT125)",
+   "m2": [
+    22
+   ],
+   "label": "22A",
+   "how": "형",
+   "why": "그림 위 탭 이름이 22A — 면적 글자는 없음"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=82a1c6e473694529b4e871415b1db5fa&fileSn=6": {
+   "name": "장한평역 유니트125(UNIT125)",
+   "m2": [
+    37
+   ],
+   "label": "37A",
+   "how": "형",
+   "why": "그림 위 탭 이름이 37A — 면적 글자는 없음"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=82a1c6e473694529b4e871415b1db5fa&fileSn=7": {
+   "name": "장한평역 유니트125(UNIT125)",
+   "m2": [
+    48
+   ],
+   "label": "48A 1층",
+   "how": "복층",
+   "why": "그림 위 탭 이름이 48A — 면적 글자는 없음"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=82a1c6e473694529b4e871415b1db5fa&fileSn=8": {
+   "name": "장한평역 유니트125(UNIT125)",
+   "m2": [
+    48
+   ],
+   "label": "48A 2층",
+   "how": "복층",
+   "why": "그림 위 탭 이름이 48A — 면적 글자는 없음"
   }
  },
  "ll": {
