@@ -27,7 +27,7 @@ def fetch():
     return None
 
 LINES = [(r'GTX[- ]?A|수도권 광역급행철도 ?A|광역급행철도', 'GTX-A'), (r'신분당', '신분당선'), (r'수인|분당선', '수인분당선'), (r'경의|중앙선', '경의중앙선'), (r'경춘', '경춘선'), (r'공항철도|AREX', '공항철도'), (r'우이신설', '우이신설선'), (r'신림선', '신림선'),
-         (r'김포골드|김포 도시철도|김포도시철도', '김포골드라인'), (r'서해선', '서해선'), (r'경강', '경강선'), (r'의정부', '의정부경전철'), (r'에버라인|용인', '용인에버라인'), (r'인천.*?1호선', '인천1호선'), (r'인천.*?2호선', '인천2호선'), (r'위례', '위례선'), (r'동북선', '동북선')]
+         (r'김포\s*골드|김포\s*도시철도', '김포골드라인'), (r'서해선', '서해선'), (r'경강', '경강선'), (r'의정부\s*경전철', '의정부경전철'), (r'에버라인|용인\s*경전철', '용인에버라인'), (r'인천\s*(?:도시철도|지하철)?\s*1호선', '인천1호선'), (r'인천\s*(?:도시철도|지하철)?\s*2호선', '인천2호선'), (r'위례', '위례선'), (r'동북선', '동북선')]
 def line(tags):
     n = ' '.join(str(tags.get(k, '')) for k in ('name', 'name:ko', 'official_name', 'network'))
     if re.search(r'KTX|ITX|SRT|무궁화|새마을|누리로|관광|화물|TEMU|고속철도|동해선|강릉선|경부선 ', n) and not re.search(r'광역급행철도|GTX', n): return ''
@@ -72,5 +72,6 @@ def main():
     cnt = {}
     for x in out:
         for l in x[3]: cnt[l] = cnt.get(l, 0) + 1
+    names = sorted({(line(r.get('tags', {})), r.get('tags', {}).get('name', '?')) for r in rels if line(r.get('tags', {}))}); print('쓴 노선', names[:120])
     print(len(out), '역', cnt); print('안 쓴 노선', list(skip)[:40])
 if __name__ == '__main__': main()
