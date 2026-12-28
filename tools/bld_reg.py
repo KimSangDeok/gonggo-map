@@ -415,6 +415,8 @@ def main():
         done = i + 1
         try:
             r, why = lookup(s, csrf, v['addr'], bjd)
+            if r and not r['t'] and not r['hh']:   # 같은 건물이 한 번은 '5면·15호', 다음엔 빈칸으로 온 적 있음(2026-12-28 아트라움) → 한 번 더
+                time.sleep(4); r2 = lookup(s, csrf, v['addr'], bjd)[0]; r = r2 if r2 and (r2['t'] or r2['hh']) else r
         except Exception as e:
             r, why = None, repr(e)[:160]
             try: csrf = kras_open(s)   # 세션이 끊겼을 수 있음
@@ -424,7 +426,8 @@ def main():
             fail += 1; log('  못 찾음', k, '—', why)
             if need_p and k not in PI: PW[k] = '[자동] ' + why + f' ({d})'
             continue
-        ok += 1
+        ok += 1; was = PI.get(k) or {}
+        if need_p and (was.get('t') or was.get('hh')) and not r['t'] and not r['hh']: was['auto'] = d; need_p = False   # 있던 값을 빈칸으로 덮지 않음
         if need_p:
             per = round(r['t'] / r['hh'], 3) if r['t'] > 0 and r['hh'] > 0 else None
             e = {'t': r['t'], 'mech': r['mech'], 'hh': r['hh'], 'per': per, 'src': r['src'], 'n': r['n'], 'pnu': r['pnu'], 'nm': r['nm'], 'auto': d, 'v': VER, 'jibun': r['jibun']}
