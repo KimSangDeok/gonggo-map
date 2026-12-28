@@ -46,6 +46,7 @@ function rowsMiss(i) {
   const T = e => ((e || {}).textContent || '').replace(/\s+/g, ' ').trim(), s = [...d.querySelectorAll('.iw-sec')].find(x => /^단지 정보/.test(T(x.querySelector('.iw-sh')))), want = '준공·세대·건물 종류·방 구조·주차·지하철·관리비·후기', got = s ? [...s.querySelectorAll('th')].slice(0, 8).map(T).join('·') : '칸 없음', yr = e => /\d{4}년식|입주 예정/.test(T(e)), r = [], bar = d.querySelector('.det-bld'), tag = it && it.querySelector('.yr-tag');
   if (got !== want) r.push("'단지 정보' 앞 여덟 줄이 " + got);
   if (!builtInfo(p)) r.push('몇 년식인지 모름 — 자료를 찾아 BUILT_FIX 에 적을 것'); else { if (!yr(bar)) r.push('상세 맨 위 한 줄에 몇 년식 없음'); if (it && !yr(tag)) r.push('목록 줄에 몇 년식 없음'); if (s && !yr(s.querySelector('td'))) r.push("'단지 정보' 준공 줄에 몇 년식 없음"); }
+  const st = stnOf(p).L[0]; if (p.ya && st && st.ln && !st.g && st.ln > st.d + 400) r.push('지도 위치가 서울시 글과 안 맞음(역까지 글 ' + st.d + 'm · 지도 ' + Math.round(st.ln) + 'm) — 주소로 좌표를 확인해 data/ya_fix.json ll 에');
   if (!stnOf(p).L.length) r.push('역까지 거리 모름'); else { if (!/역[^·]* \d/.test(T(bar))) r.push('상세 맨 위 한 줄에 역 없음'); if (it && !/역[^·]* \d/.test(T(it))) r.push('목록 줄에 역 없음'); }
   if (liveIds(p).length) {
     const top = [...d.querySelectorAll('table.iw-t')].filter(t => !t.closest('.iw-sec')), row = n => { const h = top.flatMap(t => [...t.querySelectorAll('th')]).find(x => T(x) === n); return h ? T(h.nextElementSibling) : ''; }, a = row('일정'), b = row('신청');

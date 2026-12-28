@@ -73,6 +73,20 @@ def keywords(names):
     return seen[:5]
 
 
+def mark(items, mp):
+    """㎡당 값을 전용이 아니라 계약면적으로 나눠 올린 단지 표시(bad) — 그대로 곱하면 절반쯤으로 나옴(홍제센트럴아이파크 906세대인데 세대당 150㎡). 카드엔 세대당 평균만 적음"""
+    big = {}
+    for c in load('data/ya.json')['complexes']:
+        n = [float(m.group(1)) for g in ('special', 'general') for r in ((c.get('rows') or {}).get(g) or []) for m in [re.search(r'(\d{2}(?:\.\d+)?)', str(r.get('ty') or ''))] if m]
+        if n: big['ya:' + c['code']] = max(max(n) + 1, sum(n) / len(n) * 1.3)   # 평균이 가장 큰 형보다 클 수는 없음(형 번호 15 = 전용 15.9㎡ 같은 차이는 봐줌)
+    for k, cs in mp.items():
+        for c in cs:
+            x = items.get(c)
+            if not x: continue
+            x.pop('bad', None)
+            if x.get('hh') and x.get('ar') and x['ar'] / x['hh'] > (big.get(k, 60) if k.startswith('ya:') else 130): x['bad'] = 1; log('계약면적으로 나눈 듯', x['nm'], round(x['ar'] / x['hh'], 1), '㎡/세대')
+
+
 def main():
     only = [a for a in sys.argv[1:] if a.strip()]; src.kapt_init(); C, K = cards(); old = load('data/fees.json', {}) or {}
     if only: C = {k: v for k, v in C.items() if k in only}
@@ -109,6 +123,7 @@ def main():
         if got: mp[k] = got
     if not items: raise SystemExit('하나도 못 받음 — 지난 것을 그대로 둠')
     if only: items = dict(old.get('items') or {}, **items); mp = dict(om, **mp)
+    mark(items, mp)
     json.dump({'updated': TODAY.isoformat(), 'source': 'K-apt 공동주택관리정보시스템 월별 관리비(원/㎡) — m: [연월, 공용관리비, 개별사용료] · ar: 나눈 면적(㎡) · hh: 세대수 · b: 법정동', 'rule': RULE if not only else old.get('rule'), 'items': items, 'map': mp, 'none': none}, open(os.path.join(ROOT, 'data/fees.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log('관리비', len(items), '단지 · 카드', len(mp), '· K-apt 에 없는 카드', len(none))
 
