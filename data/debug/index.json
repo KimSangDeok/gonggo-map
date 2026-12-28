@@ -1,44 +1,16 @@
 [
  {
-  "url": "https://webhard.i-sh.co.kr/pm/linkdown.htm?lid=6b2cd2936ac9b016f801",
+  "url": "https://www.sangbonglife.co.kr/floorplan",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 3395,
+  "type": "text/html; charset=utf-8",
+  "bytes": 597701,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "webhard_i_sh_co_kr_pm_linkdown_htm_lid_6b2cd2936ac9b016f801_f2610e.html",
+  "file": "www_sangbonglife_co_kr_floorplan_f7c1e3.html",
   "resp_headers": {
-   "X-Frame-Options": "SAMEORIGIN",
-   "Cache-Control": "no-store, no-cache, must-revalidate"
+   "Cache-Control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
   }
- },
- {
-  "url": "https://webhard.i-sh.co.kr/pm/linkdown.htm?lid=6b2c9c542e443016f801",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 3416,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "webhard_i_sh_co_kr_pm_linkdown_htm_lid_6b2c9c542e443016f801_152c9c.html",
-  "resp_headers": {
-   "X-Frame-Options": "SAMEORIGIN",
-   "Cache-Control": "no-store, no-cache, must-revalidate"
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/lay2/program/S48T582C583/www/brd/m_134/list.do",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 121734,
-  "head": "0d0a0d0a0d0a0d0a3c21444f",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_lay2_program_S48T582C583_www_brd_m_134_list_do_e556f7.html",
-  "resp_headers": {}
  }
 ]
