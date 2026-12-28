@@ -34,11 +34,17 @@ def name_of(i):   # zip 안 한글 이름: UTF-8 표시가 없으면 cp949
 
 
 def fetch(lid):
-    f = tempfile.NamedTemporaryFile(suffix='.zip', delete=False); n = 0
-    with S.post(HOST + '?lid=' + lid, data={'lid': lid, 'act': 'down', 'linkpwd': ''}, headers={'Referer': HOST + '?lid=' + lid}, timeout=600, stream=True) as r:
-        r.raise_for_status()
-        for b in r.iter_content(1 << 20): f.write(b); n += len(b)
-    f.close(); return f.name, n, r.headers.get('content-type')
+    for k in range(4):   # 웹하드가 가끔 502 를 냄(2026-12-28 영등포구가 통째 빠짐) → 쉬었다 다시
+        f = tempfile.NamedTemporaryFile(suffix='.zip', delete=False); n = 0
+        try:
+            with S.post(HOST + '?lid=' + lid, data={'lid': lid, 'act': 'down', 'linkpwd': ''}, headers={'Referer': HOST + '?lid=' + lid}, timeout=600, stream=True) as r:
+                r.raise_for_status()
+                for b in r.iter_content(1 << 20): f.write(b); n += len(b)
+            f.close(); return f.name, n, r.headers.get('content-type')
+        except Exception as e:
+            f.close(); os.remove(f.name); log('다시', lid, k, repr(e)[:120])
+            if k == 3: raise
+            time.sleep(20 * (k + 1))
 
 
 def names():
