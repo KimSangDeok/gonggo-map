@@ -1,76 +1,14 @@
 [
  {
-  "url": "https://www.data.go.kr/data/15171250/fileData.do",
+  "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 168813,
-  "head": "0a0a0a0a0a0a0a200a0a0a0a",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 258088,
+  "head": "0d0a0d0a0d0a0d0a0d0a3c21",
   "image": false,
-  "file": "www_data_go_kr_data_15171250_fileData_do_455063.html",
-  "resp_headers": {
-   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
-   "X-Frame-Options": "DENY"
-  }
- },
- {
-  "url": "https://www.data.go.kr/data/15099316/fileData.do",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 210856,
-  "head": "0a0a0a0a0a0a0a200a0a0a0a",
-  "image": false,
-  "file": "www_data_go_kr_data_15099316_fileData_do_8c10fb.html",
-  "resp_headers": {
-   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
-   "X-Frame-Options": "DENY"
-  }
- },
- {
-  "url": "https://realty.daangn.com/robots.txt",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/plain; charset=utf-8",
-  "bytes": 848,
-  "head": "557365722d6167656e743a20",
-  "image": false,
-  "file": "realty_daangn_com_robots_txt_9ecf19.html",
-  "resp_headers": {
-   "cache-control": "public, max-age=3600",
-   "x-frame-options": "SAMEORIGIN"
-  }
- },
- {
-  "url": "https://zippoom.com/robots.txt",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/plain; charset=UTF-8",
-  "bytes": 5289,
-  "head": "536974656d61703a20687474",
-  "image": false,
-  "file": "zippoom_com_robots_txt_f82f02.html",
-  "resp_headers": {
-   "Cache-Control": "public, max-age=0"
-  }
- },
- {
-  "url": "https://www.data.go.kr/robots.txt",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/plain; charset=UTF-8",
-  "bytes": 177,
-  "head": "557365722d6167656e743a20",
-  "image": false,
-  "file": "www_data_go_kr_robots_txt_8c0107.html",
-  "resp_headers": {
-   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
-   "X-Frame-Options": "DENY"
-  }
+  "file": "apply_lh_or_kr_lhapply_apply_wt_wrtanc_selectWrtancInfo_do_mi_1026_panId_2015122_447544.html",
+  "resp_headers": {}
  }
 ]
