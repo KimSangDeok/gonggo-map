@@ -1,5 +1,6 @@
 // 글자가 잘리거나 옆 칸과 겹치는 곳 찾기 — 단지 카드 전부 + 목록·공고·자격·내 조건 화면. 결과: data/layout.json {day, build, items:[{k:'layout', what, why}]} → tools/check_gap.py 가 data/gaps.json 에 합침
 // 왜: 2026-12-28 사용자 "잘리잖아" — 크롬으로만 보고 올려서, 아이폰(사파리)에서만 형별 물량 표의 보증금·월세가 43px 로 눌려 잘린 것을 59곳에서 놓침. 폰은 사파리라서 WebKit 으로 봐야 함
+// 카드마다 건물 다섯 줄(준공·세대·건물 종류·방 구조·주차)이 '단지 정보' 맨 앞에 있는지, 목록·맨 위 한 줄에 몇 년식이 있는지도 봄 — 2026-12-27·28 사용자 "몇년식인지 왜 안나오는데"(장기전세만 다른 자리에 있어 '단지 정보'엔 없었음)
 // 쓰는 법: node tools/check_layout.js  (ENGINE=webkit|chromium, 기본 webkit)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), ENGINE = process.env.ENGINE || 'webkit', pw = require('playwright');
@@ -33,13 +34,20 @@ function scan(sel) {
   }
   return out;
 }
+// 카드에 꼭 있어야 하는 건물 줄이 빠졌나
+function rowsMiss(i) {
+  const p = nmMarkers[i].__p, d = document.querySelector('#nm-detail'), it = [...document.querySelectorAll('#nm-list .it')].find(x => x.__mk === nmMarkers[i]); if (p.planOnly) return [];
+  const s = [...d.querySelectorAll('.iw-sec')].find(x => /^단지 정보/.test((x.querySelector('.iw-sh') || {}).textContent || '')), five = '준공·세대·건물 종류·방 구조·주차', got = s ? [...s.querySelectorAll('th')].slice(0, 5).map(x => x.textContent.trim()).join('·') : '칸 없음', yr = e => /\d{4}년식|입주 예정/.test((e || {}).textContent || ''), r = [];
+  if (got !== five) r.push("'단지 정보' 앞 다섯 줄이 " + got); if (!builtInfo(p)) r.push('몇 년식인지 모름 — 자료를 찾아 BUILT_FIX 에 적을 것'); else { if (!yr(d.querySelector('.det-bld'))) r.push('상세 맨 위 한 줄에 몇 년식 없음'); if (it && !yr(it.querySelector('.yr-tag'))) r.push('목록 줄에 몇 년식 없음'); if (s && !yr(s.querySelector('td'))) r.push("'단지 정보' 준공 줄에 몇 년식 없음"); }
+  return r;
+}
 const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v.querySelectorAll('details').forEach(d => { d.open = true; }); v.querySelectorAll('.nc.fold').forEach(c => { c.classList.remove('fold'); c.classList.add('op'); }); v.querySelectorAll('.k-tg[aria-expanded=false],.k-tgl[aria-expanded=false]').forEach(b => b.click()); };
 
 (async () => {
   const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; if (u === '/version.json') { r.writeHead(200, { 'content-type': MT['.json'] }); return r.end(JSON.stringify({ build: (/SITE_BUILD = '(\w+)'/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1] })); }   // 새 판이 나온 줄 알고 저절로 새로고침하지 않게
     const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
   await new Promise(ok => srv.on('listening', ok)); const base = 'http://127.0.0.1:' + srv.address().port, mock = fs.readFileSync(path.join(__dirname, 'map_mock.js'), 'utf8');
-  const b = await pw[ENGINE].launch(), found = {}, bad = [];
+  const b = await pw[ENGINE].launch(), found = {}, bad = [], miss = {};
   const add = (where, screen, r) => r.forEach(x => { const k = x[1] + '|' + x[2] + '|' + x[0].replace(/\d+/g, '#'), f = found[k] = found[k] || { n: 0, ex: '', scr: new Set() }; f.n++; f.scr.add(screen); if (!f.ex) f.ex = where + ' · ' + x[1] + ' "' + x[3] + '" ' + x[0]; });
   const open = async (w, pc) => { const c = await b.newContext({ timezoneId: 'Asia/Seoul', locale: 'ko-KR', serviceWorkers: 'block', viewport: { width: w, height: pc ? 900 : 894 }, ...(pc ? {} : { isMobile: true, hasTouch: true, deviceScaleFactor: 2 }) });
     await c.addInitScript(p => { try { localStorage.setItem('kkk-pref-v1', p); } catch (e) {} }, PREF);
@@ -56,10 +64,10 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
   let cards = 0;
   for (const [w, pc, fold] of [[440, false, false], [440, false, true], [375, false, true], [1440, true, true]]) {   // 단지 카드 전부
     const { c, p } = await open(w, pc), n = await p.evaluate(() => nmMarkers.length); cards = n;
-    for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
+    for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); if (!pc && !fold) (await p.evaluate(rowsMiss, i)).forEach(x => { (miss[x] = miss[x] || []).push(nm); }); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
     await c.close(); }
   await b.close(); srv.close();
-  const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat([...new Set(bad)].slice(0, 5).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));
+  const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat(Object.keys(miss).map(x => ({ k: 'layout', what: miss[x].slice(0, 6).join(' · ') + (miss[x].length > 6 ? ' 외 ' + (miss[x].length - 6) + '곳' : ''), why: x }))).concat([...new Set(bad)].slice(0, 5).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), build = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).build;
-  fs.writeFileSync(path.join(ROOT, 'data/layout.json'), JSON.stringify({ day, build, engine: ENGINE, cards, items }, null, 1)); items.forEach(x => console.log(x.what, '|', x.why)); console.log('엔진', ENGINE, '· 카드', cards, '· 잘리거나 겹친 무리', items.length);
+  fs.writeFileSync(path.join(ROOT, 'data/layout.json'), JSON.stringify({ day, build, engine: ENGINE, cards, items }, null, 1)); items.forEach(x => console.log(x.what, '|', x.why)); console.log('엔진', ENGINE, '· 카드', cards, '· 잘리거나 겹치거나 빠진 무리', items.length);
 })().catch(e => { console.error(e); process.exit(1); });
