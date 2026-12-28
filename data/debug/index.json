@@ -1,166 +1,76 @@
 [
  {
-  "url": "https://photon.komoot.io/reverse?lon=127.03961&lat=37.65178&limit=15&radius=0.12&osm_tag=highway",
+  "url": "https://www.data.go.kr/data/15171250/fileData.do",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json",
-  "bytes": 2325,
-  "head": "7b2274797065223a22466561",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 168813,
+  "head": "0a0a0a0a0a0a0a200a0a0a0a",
   "image": false,
-  "file": "photon_komoot_io_reverse_lon_127_03961_lat_37_65178_limit_15_radius_0_12_osm_tag_73c369.json",
+  "file": "www_data_go_kr_data_15171250_fileData_do_455063.html",
   "resp_headers": {
-   "Cache-Control": "max-age=3600"
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+   "X-Frame-Options": "DENY"
   }
  },
  {
-  "url": "https://photon.komoot.io/reverse?lon=127.03961&lat=37.6514&limit=8&radius=0.06",
+  "url": "https://www.data.go.kr/data/15099316/fileData.do",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json",
-  "bytes": 1249,
-  "head": "7b2274797065223a22466561",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 210856,
+  "head": "0a0a0a0a0a0a0a200a0a0a0a",
   "image": false,
-  "file": "photon_komoot_io_reverse_lon_127_03961_lat_37_6514_limit_8_radius_0_06_115928.json",
+  "file": "www_data_go_kr_data_15099316_fileData_do_8c10fb.html",
   "resp_headers": {
-   "Cache-Control": "max-age=3600"
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+   "X-Frame-Options": "DENY"
   }
  },
  {
-  "url": "https://photon.komoot.io/reverse?lon=127.03961&lat=37.6521&limit=8&radius=0.06",
+  "url": "https://realty.daangn.com/robots.txt",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json",
-  "bytes": 2866,
-  "head": "7b2274797065223a22466561",
+  "type": "text/plain; charset=utf-8",
+  "bytes": 848,
+  "head": "557365722d6167656e743a20",
   "image": false,
-  "file": "photon_komoot_io_reverse_lon_127_03961_lat_37_6521_limit_8_radius_0_06_81683d.json",
+  "file": "realty_daangn_com_robots_txt_9ecf19.html",
   "resp_headers": {
-   "Cache-Control": "max-age=3600"
+   "cache-control": "public, max-age=3600",
+   "x-frame-options": "SAMEORIGIN"
   }
  },
  {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20278",
+  "url": "https://zippoom.com/robots.txt",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json",
-  "bytes": 42,
-  "head": "7b2274797065223a22466561",
+  "type": "text/plain; charset=UTF-8",
+  "bytes": 5289,
+  "head": "536974656d61703a20687474",
   "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__1ea3b1.json",
+  "file": "zippoom_com_robots_txt_f82f02.html",
   "resp_headers": {
-   "Cache-Control": "max-age=3600"
+   "Cache-Control": "public, max-age=0"
   }
  },
  {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20280",
+  "url": "https://www.data.go.kr/robots.txt",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json",
-  "bytes": 42,
-  "head": "7b2274797065223a22466561",
+  "type": "text/plain; charset=UTF-8",
+  "bytes": 177,
+  "head": "557365722d6167656e743a20",
   "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__1d5767.json",
+  "file": "www_data_go_kr_robots_txt_8c0107.html",
   "resp_headers": {
-   "Cache-Control": "max-age=3600"
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+   "X-Frame-Options": "DENY"
   }
- },
- {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20282",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 42,
-  "head": "7b2274797065223a22466561",
-  "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__eff9de.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=3600"
-  }
- },
- {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20284",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 42,
-  "head": "7b2274797065223a22466561",
-  "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__febb5c.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=3600"
-  }
- },
- {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20286",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 42,
-  "head": "7b2274797065223a22466561",
-  "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__368530.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=3600"
-  }
- },
- {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20288",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 42,
-  "head": "7b2274797065223a22466561",
-  "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__5180ca.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=3600"
-  }
- },
- {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20279",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 1593,
-  "head": "7b2274797065223a22466561",
-  "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__2f9d88.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=3600"
-  }
- },
- {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20283",
-  "post": "",
-  "referer": null,
-  "status": 503,
-  "type": "text/html",
-  "bytes": 592,
-  "head": "3c68746d6c3e0d0a3c686561",
-  "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__c73645.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://photon.komoot.io/api/?limit=4&lat=37.6518&lon=127.0396&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20285",
-  "post": "",
-  "referer": null,
-  "status": 503,
-  "type": "text/html",
-  "bytes": 592,
-  "head": "3c68746d6c3e0d0a3c686561",
-  "image": false,
-  "file": "photon_komoot_io_api_limit_4_lat_37_6518_lon_127_0396_q_EB_85_B8_ED_95_B4_EB_A1__0513ca.html",
-  "resp_headers": {}
  }
 ]
