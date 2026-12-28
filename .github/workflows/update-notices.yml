@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['gh-pages']   # 작업용 갈래(audit-wip 등)에 올려도 알림이 돌지 않게(2026-12-27)
-    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', 'tools/notify_new.py', 'tools/check_gap.py', 'tools/lh_promo.py', 'tools/notice_facts.py', 'data/sched_fix.json', '.github/workflows/update-notices.yml']
+    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', 'tools/notify_new.py', 'tools/check_gap.py', 'tools/lh_promo.py', 'tools/lh_plans.py', 'tools/notice_facts.py', 'data/sched_fix.json', '.github/workflows/update-notices.yml']
 permissions:
   contents: write
 concurrency:
@@ -51,6 +51,9 @@ jobs:
       - name: LH 매입임대 홍보물 사진(호실사진·평면도 PDF → 그 집이 나온 쪽만 JPG, data/lh_promo — 2026-12-14 '홍보물 있는데 왜 사진 안 해놨어')
         run: python tools/lh_promo.py
         continue-on-error: true
+      - name: LH 단지 평면도·조감도(공고 페이지에 형마다 있는 그림 → data/lh_plans — 2026-12-28 카드에 '팸플릿 PDF 에만 있음'이라고 잘못 적혀 있던 것)
+        run: python tools/lh_plans.py
+        continue-on-error: true
       - name: 빠뜨린 것 검사(새 회차 단지가 지도에 없음 · CAD 도면뿐인데 쉬운 평면도 없음 → data/gaps.json — 2026-12-23 '재발 안하게 해라')
         run: python tools/check_gap.py
         continue-on-error: true
@@ -65,6 +68,7 @@ jobs:
           [ -f data/ya_round.json ] && git add data/ya_round.json
           git add -A data/push; [ -d data/notice_docs ] && git add -A data/notice_docs
           [ -d data/lh_promo ] && git add -A data/lh_promo; [ -f data/lh_promo.json ] && git add data/lh_promo.json
+          [ -d data/lh_plans ] && git add -A data/lh_plans; [ -f data/lh_plans.json ] && git add data/lh_plans.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: 공고 갱신 $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done

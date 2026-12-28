@@ -201,6 +201,25 @@ def lh_drop(x):   # 신청 대상이 아닌 LH 공고의 이유('' = 알림) —
     return drop_reason(ti + ' ' + ty)
 def lh_home(x):   # 집을 빌려주는 공고인지(어린이집·운영기관 모집 등은 아님)
     return not NOT_HOME.search((x.get('title') or '') + ' ' + (x.get('type') or ''))
+def lh_pics(html, comps):
+    """LH 공고 상세 페이지에 든 단지 그림을 단지(comps)에 붙임 — 2026-12-28: 카드에 '평면도는 팸플릿 PDF 에만 있음'이라고 적어 뒀는데, 페이지에 형마다 평면도가 있었음(방 구조도 LH 가 글로 적어 둠).
+    pl = 형마다 평면도 [{ty 주택형(표와 같은 글자), id 그림 번호, id3 투시도, d LH 가 적은 설명}] · im = 조감도·전경·배치도 [{k, id}] (지역 지도·교통망·동호배치도는 뺌)"""
+    m = re.search(r"^\s*var wrtancFloorplan\s*=\s*JSON\.parse\('(.*)'\);", html, re.M); sn = {}
+    if m:
+        try: J = json.loads(m.group(1).replace("\\'", "'"), strict=False)
+        except Exception as e: log('LH 평면도 목록 못 읽음', repr(e)); J = []
+        for i, g in enumerate(J if len(J) == len(comps) else []):   # 단지 탭과 같은 순서
+            pl = [{'ty': (x.get('htyNna') or '').strip(), 'id': str(x['cmnAhflSn']), 'id3': str(x['persCmnAhflSn']) if x.get('persCmnAhflSn') else '', 'd': re.sub(r'\s+', ' ', x.get('imgAhflDesc') or '').strip()} for x in g if x.get('cmnAhflSn')]
+            if pl: comps[i]['pl'] = pl
+            if g and g[0].get('sn') is not None: sn[str(g[0]['sn'])] = i
+    im = {}
+    for a, k, c, nm in re.findall(r'list\.push\("\{cmnAhflSn=(\d+), sbdLgoNo=\w*, sn=(\d+), lsSplInfUplFlDsCd=(\d+),.*?lsSplInfUplFlDsCdNm=([^,}]*)', html):
+        L = im.setdefault(k, [])
+        if c in ('05', '11', '06') and a not in [x['id'] for x in L]: L.append({'k': nm.strip(), 'id': a})
+    ks = list(im)   # 평면도가 없는 단지는 나온 순서로
+    for i, c in enumerate(comps):
+        k = next((k for k, j in sn.items() if j == i and k in im), ks[i] if len(ks) == len(comps) else None)   # 평면도와 그림의 묶음 번호가 다른 단지도 있음(서울삼전)
+        if k and im.get(k) and not any(im[k] is o.get('im') for o in comps): c['im'] = im[k]
 LH_DROPPED = []   # 신청 대상이 아니라 뺀 서울 공고(이유 포함) — update_notices.py 가 data/lh.json 'dropped' 로 남김
 def lh_detail(url):
     """LH 공고 상세 페이지: 단지별 소재지·좌표(var lat_N/lng_N)·세대수·주택형 표·공급일정."""
@@ -229,6 +248,8 @@ def lh_detail(url):
                     rows.append({'ty': th.get_text(' ', strip=True), 'm2': vals[0], 'n': vals[1], 'dep': vals[2], 'rent': vals[3], 'net': vals[4]})
         comps.append({'name': name, 'addr': info.get('소재지', ''), 'm2': info.get('전용면적(㎡)', ''), 'hh': info.get('총 세대수', ''), 'heat': info.get('난방방식', ''),
                       'movein': info.get('입주예정월', ''), 'lat': float(lat[idx]) if idx in lat else None, 'lng': float(lng[idx]) if idx in lng else None, 'rows': rows})
+    try: lh_pics(html, comps)
+    except Exception as e: log('LH 단지 그림 fail', url, repr(e))
     text = soup.get_text('\n', strip=True)
     sched = {}
     # '(?<!서류)': 매입임대 페이지엔 '접수기간' 없이 '서류접수기간'만 있어 그걸 접수로 잡던 것 막음(2026-12-14)
