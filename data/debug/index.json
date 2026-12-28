@@ -1,30 +1,39 @@
 [
  {
-  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054561",
+  "url": "https://www.k-apt.go.kr/kaptinfo/openkaptinfo.do",
   "post": "",
   "referer": null,
-  "status": 200,
-  "type": "application/octet-stream;charset=utf-8",
-  "bytes": 13940349,
-  "head": "255044462d312e340d25e2e3",
+  "status": 404,
+  "type": "text/html;charset=utf-8",
+  "bytes": 1725,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_70054561_ecdfb4.pdf",
+  "file": "www_k_apt_go_kr_kaptinfo_openkaptinfo_do_b9e122.html",
   "resp_headers": {
-   "Content-disposition": "attachment;filename=\"ìì¸ê³µë¦íë³µì£¼íí¸íë¦¿.pdf\""
+   "Cache-Control": "no-store, no-cache, must-revalidate",
+   "X-Frame-Options": "SAMEORIGIN",
+   "Access-Control-Allow-Origin": "https://app1.reb.or.kr:4443"
   }
  },
  {
-  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054562",
+  "url": "https://www.k-apt.go.kr/web/main/index.do",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/octet-stream;charset=utf-8",
-  "bytes": 3187771,
-  "head": "255044462d312e370d25e2e3",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 222336,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_lhFile_do_fileid_70054562_eb0040.pdf",
+  "file": "www_k_apt_go_kr_web_main_index_do_5ba9ff.html",
   "resp_headers": {
-   "Content-disposition": "attachment;filename=\"ìì¸ììS1BLíë³µì£¼íí¸íë¦¿.pdf\""
+   "Cache-Control": "no-store, no-cache, must-revalidate",
+   "X-Frame-Options": "SAMEORIGIN",
+   "Access-Control-Allow-Origin": "https://app1.reb.or.kr:4443"
   }
+ },
+ {
+  "url": "https://www.k-apt.go.kr/robots.txt",
+  "post": "",
+  "error": "ChunkedEncodingError(ProtocolError('Connection broken: IncompleteRead(1751 bytes read, 67 more expected)', IncompleteRead(1751 bytes read, 67 more expected)))"
  }
 ]
