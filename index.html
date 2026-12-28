@@ -1893,7 +1893,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'c0a863505292';
+var SITE_BUILD = 'bcf29acb4663';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2266,6 +2266,7 @@ var BUILT_FIX = {
   '고려대역 리스트 안암(List anam)': { d: '2024-08-19', how: '사용승인', src: '세이프홈즈(건축물대장 표제부 기준)', url: 'https://safehomes.kr/risk-map/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C/%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC/%EC%A0%9C%EA%B8%B0%EB%8F%99/%EC%95%84%ED%8C%8C%ED%8A%B8/building/%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%95%88%EC%95%94/1000000000000004202974', more: '299세대 1개동' },
   '정목빌': { d: '2022-01-14', how: '사용승인', src: '집품 건물 정보(장월로28길 49)', url: 'https://zippoom.com/review/_b9dPwvUg0_zjwHaC-pAOB', more: '19세대 — 공고문의 19호와 같음' },
   '상도 청석채': { d: '2026', how: '준공', src: '아시아경제 2026.12.18 "올해 준공한 두 건물"', url: 'https://view.asiae.co.kr/article/2026121808111965393', more: '정확한 사용승인일은 못 찾음' },
+  '초행지붕-역촌': { d: '2027-06', how: '입주', mv: true, src: 'SH 2026년 2차 청년 매입임대 공고문 18쪽 "현재 사용승인 전" · 입주 2027.6.28~8.26', url: 'https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315686' },
   '강변역 센텀힐스한강': { d: '2023-04-24', how: '최초 입주 예정', src: '한국청년주택협회(2023.01.27 최초모집공고: 입주예정 2023.04.24~05.08)', url: 'https://www.youthnest.or.kr/housing/190b62da-e42d-4fc0-9ba7-51ef02245744', more: '사용승인일 자체는 못 찾음' }
 };
 // 준공 자료 한 곳에서 — K-apt 사용승인일 → 직접 찾은 값 → 건축물대장 사용승인일(tools/bld_reg.py) → 입주(예정)일. 2026-12-27 사용자 "몇년식인지 왜안나와": 장기전세·매입임대 카드엔 준공 줄이 아예 없었음
@@ -2274,7 +2275,7 @@ function builtInfo(p){
   var f = factOf(p), k = f && f.k, mv = (p.ya || p.lh) && p.comp && p.comp.movein ? ymd(p.comp.movein) : null, x;
   if (!k && p.jeon && /^sh:/.test(p.jx.pk || '')) { var nm = p.jx.pk.slice(3), q = Object.keys(FACT).filter(function(z){ return z.split('|')[0] === nm && FACT[z].k && FACT[z].k.built; })[0]; if (q) k = FACT[q].k; }   // 같은 단지의 행복주택·국민임대 자료
   if (k && k.built) { var ys = (String(k.built).match(/(?:19|20)\d{2}/g) || []).map(Number); if (ys.length) return { y: Math.min.apply(null, ys), d: String(k.built), how: '사용승인', src: 'K-apt', many: String(k.built).indexOf('~') >= 0 }; }
-  if (BUILT_FIX[p.name]) return { y: +BUILT_FIX[p.name].d.slice(0, 4), d: BUILT_FIX[p.name].d.replace(/-/g, '.'), how: BUILT_FIX[p.name].how, src: BUILT_FIX[p.name].src, fix: true };
+  if (BUILT_FIX[p.name]) return { y: +BUILT_FIX[p.name].d.slice(0, 4), d: BUILT_FIX[p.name].d.replace(/-/g, '.'), how: BUILT_FIX[p.name].how, src: BUILT_FIX[p.name].src, fix: true, mv: !!BUILT_FIX[p.name].mv, m: +BUILT_FIX[p.name].d.slice(5, 7) || 0 };
   var pa = (PARK.items || {})[pkKey(p)]; x = pa && ymd(pa.appr);
   if (x && !(mv && mv.y - x.y > 10)) return { y: x.y, m: x.m, d: x.d, how: '사용승인', src: '건축물대장' };   // 입주보다 10년 넘게 앞서면 옛 단지 안에 새로 지은 동(번동3 등) → 입주로
   if (mv) return { y: mv.y, m: mv.m, d: mv.d, how: '입주', src: p.ya ? '서울시 단지정보' : 'LH 공고 페이지', mv: true };
@@ -2490,10 +2491,13 @@ function jnTy(u){ var s = tyNm({ ty: u.ty }).s; return hesc((s ? s + ' · ' : ''
 function jnOwn(dep){ return loanCalc(dep, 0).own; }   // 내 돈 = 전세금 − 버팀목(80%·최대 1.5억)
 function jnOk(p){ return (p.jus || []).filter(function(u){ return inSel(u.m2) && u.dep > 0 && u.dep <= JN_MAX; }); }
 function pkKey(p){ return p.jeon ? (p.jx.pk || 'jn:' + p.addr) : p.lhmi ? 'lhmi:' + p.addr : p.mi ? 'mi:' + p.addr : p.ya ? 'ya:' + ((p.comp && p.comp.code) || '') : p.lh ? 'lh:' + p.name : 'sh:' + p.name; }
+// 매입임대 공고문 '1. 공급주택' 표의 총세대수(동마다 따로 적힌 것은 더함) — 건축물대장에 호수가 비었거나 오피스텔 호수가 빠진 건물에 씀(2026-12-28)
+function miTot(p){ if (!p.mi || !p.groups) return null; var s = {}, n = 0; p.groups.forEach(function(g){ if (!s[g.name]) { s[g.name] = 1; n += hhNum(g.tot) || 0; } }); return n || null; }
 function pkOf(p){
   var f = factOf(p), kp = f && f.k && f.k.park;
   if (kp && kp.per != null) return { s: 'kapt', per: kp.per, t: kp.t, rng: kp.per_rng, under: kp.under, cars: kp.cars, cars_per: kp.cars_per, ev: kp.ev, hh: f.k.hh };
-  var b = (PARK.items || {})[pkKey(p)];
+  var b = (PARK.items || {})[pkKey(p)], gt = b && b.per == null && b.t > 0 ? miTot(p) : null;
+  if (gt) return Object.assign({ s: 'bld' }, b, { per: Math.round(b.t / gt * 1000) / 1000, hh: gt, of: 0, fm: false, floor: false, nt: 1 });
   return b && b.per != null ? Object.assign({ s: 'bld' }, b) : null;
 }
 function pkLevel(p){ var r = pkOf(p); return !r ? 'unk' : r.per >= 1 ? 'ok' : r.per >= 0.7 ? 'mid' : 'low'; }
@@ -2812,7 +2816,7 @@ function pkHtml(p){   // 상세 '주차' 줄: 등급 · 세대당 대수 = 주�
     (r.cars && r.cars_per >= 30 ? '<br>등록 차량 ' + r.cars.toLocaleString() + '대 = 주차면의 <b>' + r.cars_per + '%</b>' + (r.cars_per < 100 ? ' → 빈 면 있음' : ' → 면보다 차가 많음') : (r.cars ? '<br><small class="k">K-apt 등록 차량 ' + r.cars.toLocaleString() + '대(주차면의 ' + r.cars_per + '%)는 다 안 채워진 값일 수 있어 판단에 안 씀</small>' : '')) +
     '<br><small class="k">근거: K-apt(공동주택관리정보시스템) 단지 주차대수 ÷ 세대수</small>' + pkmLine(p, true);
   var mech = r.mech || 0;
-  return pkBadge(p, 1) + ' 세대당 <b>' + pkNum(r.per) + '대</b> = 주차 ' + r.t + '면 ÷ ' + r.hh + (r.fm ? '가구' : r.of ? '집(주택 ' + r.sd + ' + 오피스텔 ' + r.of + ')' : r.floor ? '호(대장 층별 용도의 호수 합)' : '세대·호') + pkmLine(p, false) +
+  return pkBadge(p, 1) + ' 세대당 <b>' + pkNum(r.per) + '대</b> = 주차 ' + r.t + '면 ÷ ' + r.hh + (r.nt ? '호(공고문 표의 총 호수 — 대장엔 비어 있음)' : r.fm ? '가구' : r.of ? '집(주택 ' + r.sd + ' + 오피스텔 ' + r.of + ')' : r.floor ? '호(대장 층별 용도의 호수 합)' : '세대·호') + pkmLine(p, false) +
     '<br><small class="k">근거(주차 대수·기계식·자주식·세대수): 건축물대장 ' + (r.src === 'recap' ? '총괄표제부' : '표제부' + (r.n > 1 ? ' ' + r.n + '동 합계' : '')) + ' — <a href="https://kras.seoul.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener">서울시 부동산정보조회(일사편리)</a> ' + (r.auto ? r.auto + ' 자동 조회' : (PARK.updated || '') + ' 조회') + ' · 고유번호 ' + r.pnu + (r.of ? ' · 대장 총호수(' + r.sd + ')엔 오피스텔이 빠져 있어 ' + hesc(r.ofs || '층별 용도') + '의 ' + r.of + '호를 더함' : '') + (r.mixed ? ' · 주차면에 ' + hesc(r.mixed) + ' 몫도 들어 있음' : '') + '</small>';
 }
 // ===== 대출 쓰면 — 청년 버팀목 전세자금(주택도시기금): 보증금의 80%·최대 1.5억 · 기본금리 연 2.5%(연소득 2천만 초과~4천만 이하 구간, KB 2026.8.31 기준·변동) =====
@@ -2919,9 +2923,9 @@ function hhInfo(p){
   var f = factOf(p) || {};
   if (f.k && f.k.hh) return { n: f.k.hh, dong: f.k.dong, cnt: f.k.n, src: 'K-apt' };
   if (HH_EXTRA[p.name]) return HH_EXTRA[p.name];
-  var b0 = (PARK.items || {})[pkKey(p)], v0 = b0 && hhNum(b0.hh); if (v0) return { n: v0, src: '건축물대장', fm: !!b0.fm, sd: b0.of ? b0.sd : 0, of: b0.of || 0, ofx: !!b0.ofx, ofs: b0.ofs || '' };
+  var b0 = (PARK.items || {})[pkKey(p)], v0 = b0 && hhNum(b0.hh), gt = miTot(p); if (v0 && !(gt && b0.ofx)) return { n: v0, src: '건축물대장', fm: !!b0.fm, sd: b0.of ? b0.sd : 0, of: b0.of || 0, ofx: !!b0.ofx, ofs: b0.ofs || '' };
   if (f.types) { var t = 0; Object.keys(f.types).forEach(function(b){ t += f.types[b].hh || 0; }); if (t) return { n: t, src: 'SH 주택정보 — SH 임대분만' }; }
-  var gt = p.mi && p.groups && hhNum(p.groups[0].tot); if (gt) return { n: gt, src: 'SH ' + miRd(p) + ' 청년 매입임대 공고문 "1. 공급주택" 표의 총세대수' };   // 대장을 아직 못 찾은 집(2026-12-28 — 공고문에 적혀 있는데 '세대수 모름'이었음)
+  if (gt) return { n: gt, src: 'SH ' + miRd(p) + ' 청년 매입임대 공고문 "1. 공급주택" 표의 총세대수' };   // 대장을 아직 못 찾은 집(2026-12-28 — 공고문에 적혀 있는데 '세대수 모름'이었음)
   return null;
 }
 // SH 주택정보 형별 줄은 임대 종류(행복주택·장기전세·재개발임대…)마다 따로 — 같은 크기라도 종류가 다르면 남의 집 숫자(홍제역 해링턴 39형 '공가 0/31세대'는 재개발임대였고 행복주택 공고는 공가 3, 2026-12-27)
