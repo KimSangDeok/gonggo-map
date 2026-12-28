@@ -18,8 +18,8 @@ def search(kw):
     return ((r.json().get('data') or {}).get('list')) or []
 
 
-def board(code, year, bjd=''):
-    d = {'searchYYYY': str(year), 'searchDate': f'{year}01', 'kaptCode': code, 'comboKaptCode': code, 'bjdCode': bjd, 'kaptDuty': 'ALL', 'type': 'BOTTOM', '_csrf': src._kapt_tok}
+def board(code, year, bjd):
+    d = {'searchYYYY': str(year), 'searchDate': f'{year}01', 'bjdCode': bjd, 'kaptCode': code, 'kaptDuty': 'ALL', 'searchAjaxYn': 'Y', '_csrf': src._kapt_tok}   # K-apt 첫 화면의 단지 검색과 같은 요청
     r = src.S.post(src.KAPT + '/cmmn/getMainBoard.do', data=d, timeout=40, headers=HDR); r.raise_for_status(); time.sleep(0.7)
     return r.json()
 
@@ -34,7 +34,7 @@ def probe():
     for c, b in (('A10025649', '1147010100'), ('A10027396', '1147010100'), ('A15809502', ''), ('A10023959', '')):
         if not b:
             nm = detail(c).get('kaptName') or ''; b = next((x.get('bjdCode') or '' for x in search(nm) if x.get('kaptCode') == c), '')
-        for bb in (b, b[:5] + '00000'):
+        for bb in (b, b[:8]):
             try:
                 j = board(c, y, bb); out[f'{c}|{bb}'] = {'searchType': j.get('searchType'), 'fee': [[x.get('occuDate'), x.get('publicTot'), x.get('privateTot'), x.get('sLevy')] for x in j.get('aptFeeList') or []], 'mk': [[x.get('occuDate'), x.get('publicTot'), x.get('privateTot'), x.get('sLevy')] for x in j.get('aptMarketCostList') or []]}
             except Exception as e: out[f'{c}|{bb}'] = repr(e)[:300]
