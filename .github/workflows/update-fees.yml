@@ -4,9 +4,8 @@ on:
   schedule:
     - cron: '17 2 3 * *'       # 매월 3일 11:17 KST
   workflow_dispatch:
-  push:
-    branches: ['gh-pages']
-    paths: ['tools/kapt_fee.py', '.github/workflows/update-fees.yml']
+    inputs:
+      only: { description: '카드 열쇠(쉼표로) — 비우면 전부. 예: sh:신정숲속마을', required: false, default: '' }
 permissions:
   contents: write
 concurrency:
@@ -21,7 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q requests beautifulsoup4
-      - run: python tools/kapt_fee.py
+      - name: 관리비 받기
+        env: { ONLY: '${{ inputs.only }}' }
+        run: |
+          IFS=, read -r -a A <<< "$ONLY"; python tools/kapt_fee.py "${A[@]}"
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'

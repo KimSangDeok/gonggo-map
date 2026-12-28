@@ -3,13 +3,15 @@
 왜: SH 주택정보는 한 달 값만 줘서 덜 채워진 달이면 '월 2,580원'처럼 나와 카드에 '모름'이 됐고, 장기전세·LH·청년안심 단지는 아예 없었음(2026-12-28 "내가 물어봐야지만 뭘 수정하는거야?")
 값: 원/㎡(주거전용면적) — 공용관리비(publicTot) · 개별사용료(privateTot: 전기·수도·난방·급탕 등 단지 평균). 장기수선충당금은 집주인이 내는 돈이라 안 씀
 단지 찾기: 건축물대장 고유번호(PNU, data/parking.json)의 법정동·번지가 K-apt 주소와 같은 곳만 — 이름만 비슷한 남의 단지를 안 붙이려고
-사용: python tools/kapt_fee.py   (한 달에 한 번 · update-fees 워크플로)"""
+사용: python tools/kapt_fee.py   (한 달에 한 번 · update-fees 워크플로)
+      python tools/kapt_fee.py 'sh:신정숲속마을'   그 카드만 다시 받아 지난 것에 더함"""
 import datetime, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import facts, sources as src
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HDR = {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json, text/javascript, */*; q=0.01', 'Referer': src.KAPT + '/web/main/index.do'}
 log = src.log
+RULE = 2   # 단지 찾는 법이 바뀌면 올림 → '없음'으로 적어 둔 것도 다시 찾음
 TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
 
 
@@ -72,7 +74,9 @@ def keywords(names):
 
 
 def main():
-    src.kapt_init(); C, K = cards(); old = load('data/fees.json', {}) or {}; none = {k: d for k, d in (old.get('none') or {}).items() if (TODAY - datetime.date.fromisoformat(d)).days < 80}
+    only = [a for a in sys.argv[1:] if a.strip()]; src.kapt_init(); C, K = cards(); old = load('data/fees.json', {}) or {}
+    if only: C = {k: v for k, v in C.items() if k in only}
+    none = {} if old.get('rule') != RULE and not only else {k: d for k, d in (old.get('none') or {}).items() if (TODAY - datetime.date.fromisoformat(d)).days < 80 and k not in only}
     items, mp, bjds = {}, {}, {c: x['b'] for c, x in (old.get('items') or {}).items() if x.get('b')}; fail = 0; om = old.get('map') or {}
     for k, o in C.items():
         codes = list(o['codes']) or list(om.get(k) or [])
@@ -104,7 +108,8 @@ def main():
             if c in items: got.append(c)
         if got: mp[k] = got
     if not items: raise SystemExit('하나도 못 받음 — 지난 것을 그대로 둠')
-    json.dump({'updated': TODAY.isoformat(), 'source': 'K-apt 공동주택관리정보시스템 월별 관리비(원/㎡) — m: [연월, 공용관리비, 개별사용료] · ar: 나눈 면적(㎡) · hh: 세대수 · b: 법정동', 'items': items, 'map': mp, 'none': none}, open(os.path.join(ROOT, 'data/fees.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if only: items = dict(old.get('items') or {}, **items); mp = dict(om, **mp)
+    json.dump({'updated': TODAY.isoformat(), 'source': 'K-apt 공동주택관리정보시스템 월별 관리비(원/㎡) — m: [연월, 공용관리비, 개별사용료] · ar: 나눈 면적(㎡) · hh: 세대수 · b: 법정동', 'rule': RULE if not only else old.get('rule'), 'items': items, 'map': mp, 'none': none}, open(os.path.join(ROOT, 'data/fees.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log('관리비', len(items), '단지 · 카드', len(mp), '· K-apt 에 없는 카드', len(none))
 
 
