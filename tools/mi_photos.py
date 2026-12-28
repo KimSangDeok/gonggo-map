@@ -14,7 +14,9 @@ HOST = 'https://webhard.i-sh.co.kr/pm/linkdown.htm'
 PAM = 'https://www.i-sh.co.kr/app/lay2/program/S48T582C583/www/brd/m_134/list.do'
 DL = 'https://www.i-sh.co.kr/app/com/file/innoFD.do'
 OUT = os.path.join(ROOT, 'audit_out', 'mi')
-MAXP, MAXI = 14, 18   # 집 하나에서 PDF 쪽·사진 몇 장까지
+MAXP, MAXI = 14, 12   # 집 하나에서 PDF 쪽 · (호수 이름이 없는) 사진 몇 장까지
+HOP, EXP = 6, 3        # 이번 공고 호실 하나에서 사진 몇 장 · 건물 겉모습 몇 장
+EXT = re.compile(r'전경|외관|외부|정면|배면|본건|건물'); SUR = re.compile(r'주위|주변|도로|환경|접면'); BAD = re.compile(r'출입|옥탑|옥상|계단|승강|엘리|엘레|주차|기계|전기|소방|우편|택배|무인|복도|CCTV|태양|현판|간판|명판|분리수거|쓰레기|계량|보일러실?$', re.I)
 
 
 def load(f): return json.load(open(os.path.join(ROOT, 'data', f), encoding='utf-8'))
@@ -59,7 +61,7 @@ def targets():   # 지도에 올리는 건물: 호실이 전부 8평 이상인 �
         if g['addr'] not in by:
             m = re.match(r'서울특별시 (\S+구) (.+?)\s*\((.+)\)$', g['addr']); road = m.group(2).split(',')[0]
             by[g['addr']] = {'id': '%03d' % len(T), 'gu': g['gu'], 'name': g['name'], 'addr': g['addr'], 'road': sq(road), 'lot': sq(m.group(3)), 'tys': []}; T.append(by[g['addr']])
-        by[g['addr']]['tys'].append([g['ty'], g['m2s'], g['struct']])
+        by[g['addr']]['tys'].append([g['ty'], g['m2s'], g['struct'], [int(re.sub(r'\D', '', h) or 0) for h in g['hos']]])
     return T
 
 
@@ -80,6 +82,56 @@ def add(t, kind, src, data, size, extra=None):
     open(os.path.join(d, f), 'wb').write(data); L.append(dict({'f': f, 'k': kind, 'src': src, 'w': size[0], 'h': size[1]}, **(extra or {})))
 
 
+def hos_of(s, H):   # 파일 이름·사진 설명에 적힌 호수 가운데 이번 공고에 나온 호
+    return sorted({int(x) for x in re.findall(r'(?<!\d)0?(\d{3,4})(?!\d)', s)} & H)
+
+
+def choose(t, L):   # [(이름, 여는 함수)] 에서 고르기: 주택형마다 두 호실까지 호수가 적힌 사진 + 겉모습 + 둘레. 호수가 하나도 안 적혀 있으면 골고루
+    H = {h for x in t['tys'] for h in x[3]}; by = {}; out = []
+    for i, (n, _) in enumerate(L):
+        for h in hos_of(n, H): by.setdefault(h, []).append(i)
+    for x in t['tys']:
+        for h in [h for h in dict.fromkeys(x[3]) if h in by][:2]:
+            out += [(i, h) for i in by[h][:HOP]]
+    used = {i for i, _ in out}; rest = [i for i in range(len(L)) if i not in used and not any(i in v for v in by.values())]
+    ex = [i for i in rest if EXT.search(L[i][0]) and not BAD.search(L[i][0])][:EXP]; su = [i for i in rest if SUR.search(L[i][0]) and not BAD.search(L[i][0]) and i not in ex][:1]
+    out += [(i, 0) for i in ex + su]
+    if not by:
+        oth = [i for i in rest if i not in ex and i not in su and not BAD.search(L[i][0])]; k = min(MAXI, len(oth))
+        out += [(oth[round(j * (len(oth) - 1) / max(1, k - 1))], 0) for j in range(k)]
+    seen = set(); return [(i, h) for i, h in out if not (i in seen or seen.add(i))]
+
+
+def pics_in(pg):   # PDF 쪽 안의 사진 낱장 + 바로 아래(없으면 위) 글: 사진대장·전자팸플릿용 → [(네모, 설명)]
+    W, H = pg.rect.width, pg.rect.height; R = []; ln = []
+    for b in pg.get_text('dict')['blocks']:
+        for l in b.get('lines') or []:
+            tx = ''.join(s['text'] for s in l['spans']).strip()
+            if tx: ln.append((l['bbox'], tx))
+    for im in pg.get_image_info():
+        x0, y0, x1, y1 = im['bbox']; w, h = x1 - x0, y1 - y0
+        if w < W * .18 or h < H * .1 or w * h > W * H * .8 or im['width'] < 300: continue
+        if any(abs(x0 - a[0]) < 4 and abs(y0 - a[1]) < 4 for a, _ in R): continue
+        ov = [(b, t) for b, t in ln if min(b[2], x1) - max(b[0], x0) > 0]; under = [(b[1] - y1, t) for b, t in ov if -4 <= b[1] - y1 < 45]; over = [(y0 - b[3], t) for b, t in ov if -4 <= y0 - b[3] < 45]
+        R.append(((x0, y0, x1, y1), ' '.join(t for _, t in sorted(under)[:2]) or ' '.join(t for _, t in sorted(over)[:2])))
+    return R
+
+
+def photo_like(im):   # 흰 바탕 도면이 아니라 사진인지
+    s = im.convert('RGB').resize((60, 60)); px = list(s.getdata()); return sum(1 for p in px if min(p) > 235) < 0.45 * len(px)
+
+
+def hwpx(z):   # 한글 문서 안 사진: 문서에 나온 차례대로 (이름 = '앞 글 | 뒤 글')
+    ids = dict(re.findall(r'<opf:item[^>]*?id="([^"]+)"[^>]*?href="([^"]+)"', z.read('Contents/content.hpf').decode('utf-8', 'replace'))); L = []; names = set(z.namelist())
+    for f in sorted(n for n in names if re.match(r'Contents/section\d+\.xml$', n)):
+        tok = [(a.strip(), b) for a, b in re.findall(r'<hp:t>([^<]*)</hp:t>|binaryItemIDRef="([^"]+)"', z.read(f).decode('utf-8', 'replace')) if a.strip() or b]
+        for i, (a, b) in enumerate(tok):
+            if not b or b not in ids: continue
+            p = next((x for x, y in reversed(tok[:i]) if x), ''); q = next((x for x, y in tok[i + 1:] if x), ''); h = ids[b] if ids[b] in names else 'Contents/' + ids[b]
+            if h in names: L.append((p[:40] + ' | ' + q[:40], h))
+    return L
+
+
 def take(t, kind, fn, raw):
     from PIL import Image
     low = fn.lower(); Image.MAX_IMAGE_PIXELS = None
@@ -90,15 +142,20 @@ def take(t, kind, fn, raw):
             if i >= MAXP: t.setdefault('more', []).append([fn, len(d)]); break
             z = 1700 / max(pg.rect.width, pg.rect.height); pm = pg.get_pixmap(matrix=fitz.Matrix(z, z)); im = Image.frombytes('RGB', (pm.width, pm.height), pm.samples)
             b, sz = shrink(im, 1700, 70); add(t, kind, fn, b, sz, {'pg': i + 1, 'of': len(d), 'txt': ' '.join(pg.get_text().split())[:260]})
-    elif low.endswith('.zip'):
-        z = zipfile.ZipFile(io.BytesIO(raw)); L = sorted((i for i in z.infolist() if not i.is_dir()), key=lambda i: name_of(i)); im = [i for i in L if re.search(r'\.(jpe?g|png|bmp|webp)$', name_of(i), re.I)]
-        t.setdefault('names', []).extend(name_of(i) for i in L[:80])
-        pick = im if len(im) <= MAXI else [im[round(k * (len(im) - 1) / (MAXI - 1))] for k in range(MAXI)]
-        for i in pick:
-            try: b, sz = shrink(Image.open(io.BytesIO(z.read(i))), 1200, 68); add(t, kind, fn, b, sz, {'n': name_of(i)})
-            except Exception as e: t.setdefault('err', []).append(name_of(i) + ' ' + repr(e)[:80])
+        if kind != '도면':   # 사진대장·전자팸플릿 쪽에서 사진만 낱장으로 + 설명
+            P = [(cap, (n, r)) for n, pg in enumerate(d) for r, cap in pics_in(pg)]; t.setdefault('names', []).extend('%d쪽 %s' % (v[0] + 1, c) for c, v in P)
+            for i, h in choose(t, P):
+                n, r = P[i][1]; z = min(4, 1200 / max(r[2] - r[0], r[3] - r[1])); pm = d[n].get_pixmap(matrix=fitz.Matrix(z, z), clip=fitz.Rect(r)); im = Image.frombytes('RGB', (pm.width, pm.height), pm.samples)
+                if photo_like(im): b, sz = shrink(im, 1200, 68); add(t, '사진', fn, b, sz, {'pg': n + 1, 'n': P[i][0], 'ho': h})
+    elif low.endswith(('.zip', '.hwpx')):
+        z = zipfile.ZipFile(io.BytesIO(raw)); L = sorted((i for i in z.infolist() if not i.is_dir()), key=lambda i: name_of(i))
+        im = hwpx(z) if low.endswith('.hwpx') else [(name_of(i), i) for i in L if re.search(r'\.(jpe?g|png|bmp|webp)$', name_of(i), re.I)]
+        t.setdefault('names', []).extend(n for n, _ in im[:400])
+        for i, h in choose(t, im):
+            try: b, sz = shrink(Image.open(io.BytesIO(z.read(im[i][1]))), 1200, 68); add(t, kind, fn, b, sz, {'n': im[i][0], 'ho': h})
+            except Exception as e: t.setdefault('err', []).append(im[i][0] + ' ' + repr(e)[:80])
         for i in L:
-            if name_of(i).lower().endswith('.pdf'): take(t, kind, name_of(i), z.read(i))
+            if low.endswith('.zip') and name_of(i).lower().endswith(('.pdf', '.zip')): take(t, kind, name_of(i), z.read(i))
     else: t.setdefault('err', []).append('못 여는 형식 ' + fn)
 
 
@@ -116,7 +173,6 @@ def cand():
                 time.sleep(1)
         except Exception as e: log('팸플릿 실패', page, repr(e)[:160])
     for gu, lid in links().items():
-        if gu == '신규': continue   # 2GB — 신규는 전자팸플릿에 평면도·사진이 다 있음
         try:
             p, n, ct = fetch(lid); z = zipfile.ZipFile(p)
             for i in sorted((i for i in z.infolist() if not i.is_dir()), key=lambda i: ('전자' not in name_of(i), name_of(i))):
