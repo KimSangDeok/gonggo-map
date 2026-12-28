@@ -1,39 +1,44 @@
 [
  {
-  "url": "https://www.k-apt.go.kr/kaptinfo/openkaptinfo.do",
+  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315686&fileTp=A&fileSeq=1",
   "post": "",
-  "referer": null,
-  "status": 404,
-  "type": "text/html;charset=utf-8",
-  "bytes": 1725,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
-  "image": false,
-  "file": "www_k_apt_go_kr_kaptinfo_openkaptinfo_do_b9e122.html",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate",
-   "X-Frame-Options": "SAMEORIGIN",
-   "Access-Control-Allow-Origin": "https://app1.reb.or.kr:4443"
-  }
- },
- {
-  "url": "https://www.k-apt.go.kr/web/main/index.do",
-  "post": "",
-  "referer": null,
+  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315686",
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 222336,
-  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
+  "type": "application/octet-stream;charset=UTF-8",
+  "bytes": 684929,
+  "head": "255044462d312e360d25ffff",
   "image": false,
-  "file": "www_k_apt_go_kr_web_main_index_do_5ba9ff.html",
+  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315686_fileTp_A_fileSeq_1_b64c81.pdf",
   "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate",
-   "X-Frame-Options": "SAMEORIGIN",
-   "Access-Control-Allow-Origin": "https://app1.reb.or.kr:4443"
+   "Content-Disposition": "attachment; filename=\"1_%20%5B%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%EB%AC%B8%5D%202026%EB%85%84%202%EC%B0%A8%20%EC%B2%AD%EB%85%84%20%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf\""
   }
  },
  {
-  "url": "https://www.k-apt.go.kr/robots.txt",
+  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315686&fileTp=A&fileSeq=2",
   "post": "",
-  "error": "ChunkedEncodingError(ProtocolError('Connection broken: IncompleteRead(1751 bytes read, 67 more expected)', IncompleteRead(1751 bytes read, 67 more expected)))"
+  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315686",
+  "status": 200,
+  "type": "application/octet-stream;charset=UTF-8",
+  "bytes": 1283478,
+  "head": "255044462d312e370d0a25b5",
+  "image": false,
+  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315686_fileTp_A_fileSeq_2_854b0c.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment; filename=\"2_%28%EC%A3%BC%ED%83%9D%EB%AA%A9%EB%A1%9D%292026%EB%85%84%202%EC%B0%A8%20%EC%B2%AD%EB%85%84%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%2826_12_28%29-%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EA%B3%B5%EA%B3%A0%EC%9A%A9.pdf\""
+  }
+ },
+ {
+  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315686&fileTp=A&fileSeq=3",
+  "post": "",
+  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315686",
+  "status": 200,
+  "type": "application/octet-stream;charset=UTF-8",
+  "bytes": 75520,
+  "head": "255044462d312e370a0a3420",
+  "image": false,
+  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315686_fileTp_A_fileSeq_3_a7fd5c.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment; filename=\"3_%5B%EC%B2%A8%EB%B6%80%5D%20%EB%8F%84%EB%A9%B4%20%EB%B0%8F%20%EC%82%AC%EC%A7%84%28%EB%A7%81%ED%81%AC%29.pdf\""
+  }
  }
 ]
