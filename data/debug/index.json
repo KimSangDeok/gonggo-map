@@ -1,28 +1,32 @@
 [
  {
-  "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=45756520",
+  "url": "https://www.k-apt.go.kr/cmmn/getMinViewAptInfo.do?keyword=%EC%88%98%EC%84%9C",
   "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/octet-stream;charset=utf-8",
-  "bytes": 144696,
-  "head": "89504e470d0a1a0a0000000d",
-  "image": true,
-  "file": null,
-  "resp_headers": {
-   "Content-disposition": "attachment;filename=\"44Aíë©´ë.png\""
-  }
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.k-apt.go.kr', port=443): Max retries exceeded with url: /cmmn/getMinViewAptInfo.do?keyword=%EC%88%98%EC%84%9C (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.k-apt.go.kr', port=443) at 0x7fde67ed4b60>, 'Connection to www.k-apt.go.kr timed out. (connect timeout=90)'))\"))"
  },
  {
-  "url": "https://apply.lh.or.kr/lhapply/lhImageView.do?fileid=45756520",
+  "url": "https://www.k-apt.go.kr/cmmn/getMinViewAptInfo.do?keyword=%EC%9E%90%EA%B3%A1",
   "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/plain",
-  "bytes": 144696,
-  "head": "89504e470d0a1a0a0000000d",
-  "image": true,
-  "file": null,
-  "resp_headers": {}
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.k-apt.go.kr', port=443): Max retries exceeded with url: /cmmn/getMinViewAptInfo.do?keyword=%EC%9E%90%EA%B3%A1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.k-apt.go.kr', port=443) at 0x7fde669f42c0>, 'Connection to www.k-apt.go.kr timed out. (connect timeout=90)'))\"))"
+ },
+ {
+  "url": "https://www.k-apt.go.kr/cmmn/getMinViewAptInfo.do?keyword=LH%EC%88%98%EC%84%9C",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.k-apt.go.kr', port=443): Max retries exceeded with url: /cmmn/getMinViewAptInfo.do?keyword=LH%EC%88%98%EC%84%9C (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.k-apt.go.kr', port=443) at 0x7fde669f4980>, 'Connection to www.k-apt.go.kr timed out. (connect timeout=90)'))\"))"
+ },
+ {
+  "url": "https://www.k-apt.go.kr/cmmn/getMinViewAptInfo.do?keyword=%EA%B0%95%EB%82%A8%EC%88%98%EC%84%9C",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.k-apt.go.kr', port=443): Max retries exceeded with url: /cmmn/getMinViewAptInfo.do?keyword=%EA%B0%95%EB%82%A8%EC%88%98%EC%84%9C (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.k-apt.go.kr', port=443) at 0x7fde669f4440>, 'Connection to www.k-apt.go.kr timed out. (connect timeout=90)'))\"))"
+ },
+ {
+  "url": "https://www.k-apt.go.kr/cmmn/getMinViewAptInfo.do?keyword=%EA%B0%95%EB%8F%99%EC%B2%9C%ED%98%B8",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.k-apt.go.kr', port=443): Max retries exceeded with url: /cmmn/getMinViewAptInfo.do?keyword=%EA%B0%95%EB%8F%99%EC%B2%9C%ED%98%B8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.k-apt.go.kr', port=443) at 0x7fde669f5070>, 'Connection to www.k-apt.go.kr timed out. (connect timeout=90)'))\"))"
+ },
+ {
+  "url": "https://www.k-apt.go.kr/cmmn/getMinViewAptInfo.do?keyword=%EC%B2%9C%ED%98%B8",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.k-apt.go.kr', port=443): Max retries exceeded with url: /cmmn/getMinViewAptInfo.do?keyword=%EC%B2%9C%ED%98%B8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.k-apt.go.kr', port=443) at 0x7fde669f52e0>, 'Connection to www.k-apt.go.kr timed out. (connect timeout=90)'))\"))"
  }
 ]
