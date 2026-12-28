@@ -16,7 +16,7 @@ DL = 'https://www.i-sh.co.kr/app/com/file/innoFD.do'
 OUT = os.path.join(ROOT, 'audit_out', 'mi')
 MAXP, MAXI = 30, 12   # 집 하나에서 PDF 쪽(신규 도면은 15쪽 뒤에 '단위세대 평면도'가 있음) · (호수 이름이 없는) 사진 몇 장까지
 HOP, EXP = 6, 3        # 이번 공고 호실 하나에서 사진 몇 장 · 건물 겉모습 몇 장
-EXT = re.compile(r'전경|외관|외부|정면|배면|본건|건물'); SUR = re.compile(r'주위|주변|도로|환경|접면'); BAD = re.compile(r'출입|옥탑|옥상|계단|승강|엘리|엘레|주차|기계|전기|소방|우편|택배|무인|복도|CCTV|태양|현판|간판|명판|분리수거|쓰레기|계량|보일러실?$', re.I)
+EXT = re.compile(r'(?<!내부)(?<!내부 )(?:전경|외관|외부|정면|배면|본건|건물)'); SUR = re.compile(r'주위|주변|도로|환경|접면'); BAD = re.compile(r'출입|옥탑|옥상|계단|승강|엘리|엘레|주차|기계|전기|소방|우편|택배|무인|복도|CCTV|태양|현판|간판|명판|분리수거|쓰레기|계량|보일러실?$', re.I)
 
 
 def load(f): return json.load(open(os.path.join(ROOT, 'data', f), encoding='utf-8'))
@@ -92,12 +92,13 @@ def hos_of(s, H):   # 파일 이름·사진 설명에 적힌 호수 가운데 �
     return sorted({int(x) for x in re.findall(r'(?<!\d)0?(\d{3,4})(?!\d)', s)} & H)
 
 
-def choose(t, L):   # [(이름, 여는 함수)] 에서 고르기: 주택형마다 두 호실까지 호수가 적힌 사진 + 겉모습 + 둘레. 호수가 하나도 안 적혀 있으면 골고루
-    H = {h for x in t['tys'] for h in x[3]}; by = {}; out = []
+def choose(t, L):   # [(이름, 여는 함수)] 에서 고르기: 주택형마다 두 호실까지 호수(또는 '38.44㎡' 폴더 = 전용면적)가 적힌 사진 + 겉모습 + 둘레. 아무것도 안 적혀 있으면 골고루
+    H = {h for x in t['tys'] for h in x[3]}; A = {a for x in t['tys'] for a in x[1]}; by = {}; out = []
     for i, (n, _) in enumerate(L):
-        for h in hos_of(n, H): by.setdefault(h, []).append(i)
+        for h in hos_of(re.sub(r'[\d.]+\s*㎡', '', n), H): by.setdefault(h, []).append(i)
+        for a in {float(q) for q in re.findall(r'(\d+\.\d+)\s*㎡', n)} & A: by.setdefault(a, []).append(i)
     for x in t['tys']:
-        for h in [h for h in dict.fromkeys(x[3]) if h in by][:2]:
+        for h in [h for h in dict.fromkeys(list(x[3]) + list(x[1])) if h in by][:3 if any(isinstance(h, float) for h in by) else 2]:
             out += [(i, h) for i in by[h][:HOP]]
     used = {i for i, _ in out}; rest = [i for i in range(len(L)) if i not in used and not any(i in v for v in by.values())]
     ex = [i for i in rest if EXT.search(L[i][0]) and not BAD.search(L[i][0])][:EXP]; su = [i for i in rest if SUR.search(L[i][0]) and not BAD.search(L[i][0]) and i not in ex][:1]
@@ -108,7 +109,7 @@ def choose(t, L):   # [(이름, 여는 함수)] 에서 고르기: 주택형마�
     seen = set(); return [(i, h) for i, h in out if not (i in seen or seen.add(i))]
 
 
-def pics_in(pg):   # PDF 쪽 안의 사진 낱장 + 바로 아래(없으면 위) 글: 사진대장·전자팸플릿용 → [(네모, 설명)]
+def pics_in(pg):   # PDF 쪽 안의 사진 낱장 + 설명(사진 안 위쪽 이름표 — 전자팸플릿 — 없으면 바로 아래, 없으면 위): 사진대장·전자팸플릿용 → [(네모, 설명)]
     W, H = pg.rect.width, pg.rect.height; R = []; ln = []
     for b in pg.get_text('dict')['blocks']:
         for l in b.get('lines') or []:
@@ -118,8 +119,8 @@ def pics_in(pg):   # PDF 쪽 안의 사진 낱장 + 바로 아래(없으면 위)
         x0, y0, x1, y1 = im['bbox']; w, h = x1 - x0, y1 - y0
         if w < W * .18 or h < H * .1 or w * h > W * H * .8 or im['width'] < 300: continue
         if any(abs(x0 - a[0]) < 4 and abs(y0 - a[1]) < 4 for a, _ in R): continue
-        ov = [(b, t) for b, t in ln if min(b[2], x1) - max(b[0], x0) > 0]; under = [(b[1] - y1, t) for b, t in ov if -4 <= b[1] - y1 < 45]; over = [(y0 - b[3], t) for b, t in ov if -4 <= y0 - b[3] < 45]
-        R.append(((x0, y0, x1, y1), ' '.join(t for _, t in sorted(under)[:2]) or ' '.join(t for _, t in sorted(over)[:2])))
+        ov = [(b, t) for b, t in ln if min(b[2], x1) - max(b[0], x0) > 0]; inn = [t for b, t in ov if b[1] >= y0 - 2 and b[3] < y0 + (y1 - y0) * .3]; under = [(b[1] - y1, t) for b, t in ov if -4 <= b[1] - y1 < 45]; over = [(y0 - b[3], t) for b, t in ov if -4 <= y0 - b[3] < 45]
+        R.append(((x0, y0, x1, y1), ' '.join(inn[:2]) or ' '.join(t for _, t in sorted(under)[:2]) or ' '.join(t for _, t in sorted(over)[:2])))
     return R
 
 
@@ -127,14 +128,14 @@ def photo_like(im):   # 흰 바탕 도면이 아니라 사진인지
     s = im.convert('RGB').resize((60, 60)); px = list(s.getdata()); return sum(1 for p in px if min(p) > 235) < 0.45 * len(px)
 
 
-def hwpx(z):   # 한글 문서 안 사진: 문서에 나온 차례대로 (이름 = '앞 글 | 뒤 글')
+def hwpx(z):   # 한글 문서 안 사진: 문서에 나온 차례대로 (이름 = 사진 바로 뒤 글 — 사진대장은 설명이 사진 아래. 없으면 앞 글)
     ids = dict(re.findall(r'<opf:item[^>]*?id="([^"]+)"[^>]*?href="([^"]+)"', z.read('Contents/content.hpf').decode('utf-8', 'replace'))); L = []; names = set(z.namelist())
     for f in sorted(n for n in names if re.match(r'Contents/section\d+\.xml$', n)):
         tok = [(a.strip(), b) for a, b in re.findall(r'<hp:t>([^<]*)</hp:t>|binaryItemIDRef="([^"]+)"', z.read(f).decode('utf-8', 'replace')) if a.strip() or b]
         for i, (a, b) in enumerate(tok):
             if not b or b not in ids: continue
             p = next((x for x, y in reversed(tok[:i]) if x), ''); q = next((x for x, y in tok[i + 1:] if x), ''); h = ids[b] if ids[b] in names else 'Contents/' + ids[b]
-            if h in names: L.append((p[:40] + ' | ' + q[:40], h))
+            if h in names: L.append(((q or p)[:40], h))
     return L
 
 
