@@ -1893,7 +1893,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '418c3476d3df';
+var SITE_BUILD = 'fe787ccce659';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2330,7 +2330,8 @@ function schSteps(id, p){ var o = schOf(id, p), yr = new Date().getFullYear(); i
 function schText(id, p){ return schSteps(id, p).map(function(x){ return x[0] + ' ' + x[1]; }).join(' → '); }
 function applyOf(id, p){ id = alId(id); var o = schOf(id, p) || {}, sh = /^(H|K|S)\d/.test(id) && !o.raw, lh = /^LH:/.test(id), hug = /^HUG:/.test(id);
   return o.apply ? { u: o.apply, t: o.an || (/naver\.me|form/.test(o.apply) ? '네이버 폼에서 신청' : '단지 홈페이지에서 신청'), how: o.how || '', tel: o.tel, hours: o.hours } : sh ? { u: 'https://www.i-sh.co.kr/app/index.do', t: 'SH 인터넷청약에서 신청', tel: '1600-3456', how: o.how || '' } : lh ? { u: 'https://apply.lh.or.kr', t: 'LH청약플러스에서 신청', tel: '1600-1004' } : hug ? { u: 'https://www.khug.or.kr/jeonse/index.jsp', t: '안심전세포털에서 신청', how: 'PC로만 신청됨 — 폰 앱 안 됨(HUG 12차 공고문)', tel: '1566-9009' } : null; }
-function liveIds(p){ return (p.jeon || p.mi ? [p.nid] : (p.nids || [p.nid])).filter(function(id){ return id && nrLiveId(id); }); }
+function liveKey(id){ var r = NREG[id] || {}, o = nrState(r) === 'open'; return (o ? 0 : 1e14) + +((o ? r.a1 : r.a0) || 0); }   // 접수 중(마감 빠른 순) → 접수 예정(시작 빠른 순)
+function liveIds(p){ var a = (p.jeon || p.mi ? [p.nid] : (p.nids || [p.nid])).filter(function(id){ return id && nrLiveId(id); }), f = a.filter(function(id){ return ntFit(id, p); }); return (f.length ? f : a).sort(function(x, y){ return liveKey(x) - liveKey(y); }); }   // 내 평형이 나온 공고가 있으면 그것만(어반허브: SH 3차는 6~8평뿐인데 SH 신청 줄이 먼저 나오던 것, 2026-12-28)
 function nowRows(p){ return liveIds(p).slice(0, 2).map(function(id, i, a){ var st = schSteps(id, p), ap = applyOf(id, p), o = schOf(id, p) || {}, nm = a.length > 1 ? '<small>' + hesc(String((NREG[id] || {}).name || '').slice(0, 30)) + '</small><br>' : '';
     return '<tr class="nw-s"><th>일정</th><td>' + nm + (st.length ? st.map(function(x){ var b = /입주|당첨/.test(x[0]); return (b ? '<b>' : '') + hesc(x[0]) + ' ' + hesc(x[1]) + (b ? '</b>' : ''); }).join(' → ') : '발표·입주 날짜는 공고문에서 확인') + (o.wait ? '<br><small>' + hesc(o.wait) + '</small>' : '') + '</td></tr>' +
       '<tr class="nw-a"><th>신청</th><td>' + (ap ? '<a href="' + hesc(ap.u) + '" target="_blank" rel="noopener">' + hesc(ap.t) + ' ↗</a>' + (ap.tel ? ' · 문의 <a href="tel:' + hesc(ap.tel) + '">' + hesc(ap.tel) + '</a>' : '') + (ap.how ? '<br><small>' + hesc(ap.how) + '</small>' : '') + (ap.hours ? ' <small class="k">상담 ' + hesc(ap.hours) + '</small>' : '') : '신청하는 곳은 공고문에서 확인') + '</td></tr>' +
@@ -4149,7 +4150,7 @@ function yrHi(p, my, id){ var R = yrRd(id), h = R && R.hi && p.comp && R.hi[p.co
   return '<br><span class="yn-u">이 건물 SH ' + hesc(ntNm(my[0]).split(' · ')[0]) + ' 모두 ' + t[3] + '집 · 지금 빈집 ' + (t[5] || 0) + ' · 기다리는 사람 ' + (t[6] || 0) + ' · 최근 1년에 나간 집 ' + (t[7] || 0) + ' <small>(SH 주택정보 ' + hesc(t[10] || '') + ')</small></span>'; }
 // 상세 '공고' 칸(청년안심): 접수 중·예정 공고 먼저 — 상태·날짜·이번에 나온 집. 끝난 공고는 한 줄
 function yaNts(c){ var R = yrRd(), a = yaNoticesFor(c); return yrHas(c) ? [{ nid: R.id, title: 'SH ' + R.name, url: R.url }].concat(a) : a; }   // 이 단지의 공고: 서울시 게시판 + SH 새 회차
-function yaNtHtml(ns, p){ var id = function(n){ return n.nid || 'YA:' + n.id; }, a = function(n){ return '<a href="' + n.url + '" target="_blank" rel="noopener">' + hesc(n.title) + ' ↗</a>'; }, lv = ns.filter(function(n){ return nrLiveId(id(n)); }), rest = ns.filter(function(n){ return lv.indexOf(n) < 0; });
+function yaNtHtml(ns, p){ var id = function(n){ return n.nid || 'YA:' + n.id; }, a = function(n){ return '<a href="' + n.url + '" target="_blank" rel="noopener">' + hesc(n.title) + ' ↗</a>'; }, lv = ns.filter(function(n){ return nrLiveId(id(n)); }).sort(function(x, y){ return ntFit(id(y), p) - ntFit(id(x), p) || liveKey(id(x)) - liveKey(id(y)); }), rest = ns.filter(function(n){ return lv.indexOf(n) < 0; });
   return lv.map(function(n){ var i = id(n), r = NREG[i], c = ntNote(i), ok = ntFit(i, p), us = ntUs(i, p), seg = c && !us.length && !yrRd(i) ? String(c.chk || '').split(' · ').filter(function(x){ return /㎡|세대|보증금|예비/.test(x) && !/^(신청|접수)\s/.test(x); }).join(' · ') : '';
       var my = us.filter(function(x){ return inSel(+x.m2); }), ot = us.filter(function(x){ return my.indexOf(x) < 0; });
       var um = my.length ? '<div class="yn-t"><b>이번에 나온 내 조건 집</b>' + my.map(function(x){ var P = (x.p || []).map(function(q){ var L = loanCalc(q[0] * 10000, q[1] * 10000); return { d: q[0], r: q[1], t: L.tot, mx: q[2] }; }), bt = P.length ? Math.min.apply(null, P.map(function(q){ return q.t; })) : 0;
