@@ -1,0 +1,98 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="robots" content="noindex,nofollow" />
+<title>웹하드 서울주택도시개발공사</title>
+<link rel="stylesheet" type="text/css" href="/css/common.css" />
+<link rel="stylesheet" type="text/css" href="/css/button.css" />
+<link rel="stylesheet" type="text/css" href="/css/selectbox.css"/>
+<script type="text/javascript" src="/js/common.js?20131031"></script>
+<script type="text/javascript" src="/js/jquery.min.js"></script>
+<script type="text/javascript" src="/js/selectbox/jquery.selectbox.js"></script>
+</head>
+<body >
+<div id="container">
+	<div align="center" id="centerWrapper">
+		<div style="height:28px;">
+			<div style="width:150px;float:right;">
+				<select id="sellang" onChange="chgLang(this);">
+					<option value="ko" selected>한국어(Korean)</option>
+					<option value="en">영어(English)</option>
+				</select>
+			</div>
+		</div>
+		<div id="linkdown">
+			<div id="top_menu_bar">
+				<div>
+					<div style="float:left"><img width="250px" height="30px" src="/images/logo/logo_w.png" border="0"></div>
+					<div class="mainTitle" style="float:right;text-align:right;">Link File Download</div>
+				</div>
+			</div>
+<div style="background-color:#FFFFFF;">
+<form method="post" onSubmit="return false;" autocomplete="off">
+	<div class="subTitle info">파일 정보</div>
+	<div>
+		<ul class="fileinfo">
+			<li>
+				<div class="title">파일명</div>
+				<div style="font-weight:bold;color:#3B8FE3;word-break:break-all;word-wrap:break-word;">신규공급(26-2차) 사진 및 도면.Zip</div>
+			</li>
+			<li>
+				<div class="title">파일크기</div>
+				<div>1.8 GB <span>(1,971,994,509 Byte)</span></div>
+			</li>
+			<li>
+				<div class="title">만료기한</div>
+				<div>무제한</div>
+			</li>
+			<li class="last">
+				<div class="title">다운로드 제약</div>
+				<div>무제한 <span>('다운로드' 버튼 클릭 시 카운트가 올라갑니다.)</span></div>
+			</li>
+		</ul>
+	</div>
+<input type="hidden" name="lid" value="6b2c9c542e443016f801">
+<input type="hidden" name="act" value="down">
+<input type="hidden" name="linkpwd" value=""/>
+</form>
+</div>
+		</div>
+		<div style="padding-top:10px;text-align:right;"><span class="button common blue_5_23"><button type="button" onClick="chkPwd(document.forms[0]);"><span class="icon_button wcheck">다운로드</span></button></span></div>
+	</div>
+</div>
+<script type="text/javascript">
+function chkPwd(objForm)
+{
+	if( objForm.nLinkpwd ) {
+		if( objForm.nLinkpwd.value == "" ) {
+			alert( "비밀번호를 입력해 주세요." );
+			objForm.nLinkpwd.focus();
+			return;
+		}
+	}
+	if( objForm.rcvemail ) {
+		if( objForm.rcvemail.value == "" ) {
+			alert( "수신 이메일을 입력해 주세요." );
+            objForm.rcvemail.focus();
+            return;
+		}
+		if( !chkEmail(objForm.rcvemail.value) ) {
+			alert( "유효하지 않은 이메일 주소입니다." );
+            objForm.rcvemail.focus();
+            return;
+		}
+	}
+	
+	if( $("[name='nLinkpwd']").get(0) ) {
+		objForm.linkpwd.value = objForm.nLinkpwd.value;
+	}
+	objForm.submit();
+}
+$('#sellang').selectbox();
+
+</script>
+</body>
+</html>

@@ -1,44 +1,44 @@
 [
  {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315686&fileTp=A&fileSeq=1",
+  "url": "https://webhard.i-sh.co.kr/pm/linkdown.htm?lid=6b2cd2936ac9b016f801",
   "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315686",
+  "referer": null,
   "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 684929,
-  "head": "255044462d312e360d25ffff",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 3395,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315686_fileTp_A_fileSeq_1_b64c81.pdf",
+  "file": "webhard_i_sh_co_kr_pm_linkdown_htm_lid_6b2cd2936ac9b016f801_f2610e.html",
   "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"1_%20%5B%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%EB%AC%B8%5D%202026%EB%85%84%202%EC%B0%A8%20%EC%B2%AD%EB%85%84%20%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf\""
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-store, no-cache, must-revalidate"
   }
  },
  {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315686&fileTp=A&fileSeq=2",
+  "url": "https://webhard.i-sh.co.kr/pm/linkdown.htm?lid=6b2c9c542e443016f801",
   "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315686",
+  "referer": null,
   "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 1283478,
-  "head": "255044462d312e370d0a25b5",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 3416,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315686_fileTp_A_fileSeq_2_854b0c.pdf",
+  "file": "webhard_i_sh_co_kr_pm_linkdown_htm_lid_6b2c9c542e443016f801_152c9c.html",
   "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"2_%28%EC%A3%BC%ED%83%9D%EB%AA%A9%EB%A1%9D%292026%EB%85%84%202%EC%B0%A8%20%EC%B2%AD%EB%85%84%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%2826_12_28%29-%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EA%B3%B5%EA%B3%A0%EC%9A%A9.pdf\""
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-store, no-cache, must-revalidate"
   }
  },
  {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315686&fileTp=A&fileSeq=3",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S48T582C583/www/brd/m_134/list.do",
   "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315686",
+  "referer": null,
   "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 75520,
-  "head": "255044462d312e370a0a3420",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 121734,
+  "head": "0d0a0d0a0d0a0d0a3c21444f",
   "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315686_fileTp_A_fileSeq_3_a7fd5c.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"3_%5B%EC%B2%A8%EB%B6%80%5D%20%EB%8F%84%EB%A9%B4%20%EB%B0%8F%20%EC%82%AC%EC%A7%84%28%EB%A7%81%ED%81%AC%29.pdf\""
-  }
+  "file": "www_i_sh_co_kr_app_lay2_program_S48T582C583_www_brd_m_134_list_do_e556f7.html",
+  "resp_headers": {}
  }
 ]
