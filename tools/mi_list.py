@@ -3,7 +3,7 @@
 {no, sec, gu, ho, name, addr, ty(주택형 공개코드), struct, sex, m2(전용), p1:{dep,rent}(1순위 청년), p1s(대학생·취준), p23:{dep,rent}(2~3순위 청년), p23s}"""
 import pdfplumber, re, sys, json
 MONEY = r'(?:[\d,]+|-)'
-LINE = re.compile(r'^(?P<no>\d+)\s+(?P<sec>신규공급|재공급)\s+(?P<gu>\S+?구)\s+(?P<ho>\S+)\s+(?P<name>.+?)\s+(?P<addr>서울특별시\s.+?)\s+(?P<ty>[\dA-Z]+[A-Z]?|-)\s+(?P<struct>[^\d\s]+(?:\s[^\d\s]+)?)\s+(?P<sex>남성|여성|-)\s+(?P<m2>\d+(?:\.\d+)?)\s+(?P<m1>' + MONEY + r')\s+(?P<m2r>' + MONEY + r')\s+(?P<m3>' + MONEY + r')\s+(?P<m4>' + MONEY + r')\s+(?P<m5>' + MONEY + r')\s+(?P<m6>' + MONEY + r')\s+(?P<m7>' + MONEY + r')\s+(?P<m8>' + MONEY + r')$')
+LINE = re.compile(r'^(?P<no>\d+)\s+(?P<sec>신규공급|재공급)\s+(?P<gu>\S+?구)\s+(?P<ho>\S+)\s+(?P<name>.+?)\s+(?P<addr>서울특별시\s.+?)\s+(?P<ty>[\dA-Z]+[A-Z]?|-)\s+(?P<struct>\d룸|[^\d\s]+(?:\s[^\d\s]+)?)\s+(?P<sex>남성|여성|-)\s+(?P<m2>\d+(?:\.\d+)?)\s+(?P<m1>' + MONEY + r')\s+(?P<m2r>' + MONEY + r')\s+(?P<m3>' + MONEY + r')\s+(?P<m4>' + MONEY + r')\s+(?P<m5>' + MONEY + r')\s+(?P<m6>' + MONEY + r')\s+(?P<m7>' + MONEY + r')\s+(?P<m8>' + MONEY + r')$')
 def num(s):
     s = (s or '').replace(',', '')
     return int(s) if s.isdigit() else None

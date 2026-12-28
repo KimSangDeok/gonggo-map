@@ -272,6 +272,10 @@ def targets():
     mi = json.load(open(os.path.join(DATA, 'mi_notice.json'), encoding='utf-8'))
     for g in mi.get('groups') or []:
         if g.get('addr'): T.setdefault('mi:' + g['addr'], {'addr': g['addr'], 'name': g.get('name') or ''})
+    try:   # 접수 전·중인 새 회차(tools/mi_round.py) — 지도에 올라가는 집(호실이 전부 8평 이상인 주택형이 있는 건물)만
+        for g in json.load(open(os.path.join(DATA, 'mi_round.json'), encoding='utf-8'))['groups']:
+            if g.get('addr') and g.get('sex') != '여성' and all(m >= 26.4 for m in g['m2s']): T.setdefault('mi:' + g['addr'], {'addr': g['addr'], 'name': g.get('name') or ''})
+    except FileNotFoundError: pass
     try:   # SH 특화형 매입임대(접수 일정 있는 공고의 집)
         for n in json.load(open(os.path.join(DATA, 'mi_special.json'), encoding='utf-8')).get('notices') or []:
             for u in n.get('units') or []:
