@@ -31,7 +31,10 @@ def board(code, year, bjd):   # K-apt 첫 화면 '주소 검색'으로 단지 �
     r = src.S.post(src.KAPT + '/cmmn/getMainBoard.do', data=d, timeout=40, headers=HDR); r.raise_for_status(); time.sleep(0.6)
     j = r.json()
     if j.get('searchType') != 'SOME': raise ValueError('전국 평균이 옴')
-    return [[x['occuDate'], int(x.get('publicTot') or 0), int(x.get('privateTot') or 0)] for x in j.get('aptFeeList') or [] if (x.get('publicTot') or 0) > 0]
+    m = [[x['occuDate'], int(x.get('publicTot') or 0), int(x.get('privateTot') or 0)] for x in j.get('aptFeeList') or [] if (x.get('publicTot') or 0) > 0]
+    won = {x['occuDate']: (x.get('publicTot') or 0) * 1000 for x in j.get('aptMarketCostList') or []}   # 단지 전체 금액(천원)
+    ar = sorted(won[x[0]] / x[1] for x in m if won.get(x[0]) and x[1])
+    return m, round(ar[len(ar) // 2]) if ar else 0   # 나눈 면적(㎡) = 단지 전체 ÷ ㎡당 — 전용면적 합이 맞는지 보려고
 
 
 def lot(pnu): return pnu[:10], str(int(pnu[11:15])) + (f'-{int(pnu[15:19])}' if int(pnu[15:19]) else '')
@@ -40,20 +43,24 @@ def lot(pnu): return pnu[:10], str(int(pnu[11:15])) + (f'-{int(pnu[15:19])}' if 
 def cards():
     """카드 열쇠(index.html pkKey 와 같음) → {names, pnu, codes}"""
     P = load('data/parking.json')['items']; ya = {c['code']: c['name'] for c in load('data/ya.json')['complexes']}; jn = {'jn:' + x['addr']: x['name'] for x in load('data/jeon.json')['items']}; raw = load('data/raw.json'); out = {}
+    byn = {v.get('nm'): c for c, v in raw['kapt'].items() if v.get('nm')}
     for k, v in P.items():
         if not v.get('pnu') or not v.get('hh') or v['hh'] < 90: continue   # K-apt 에 관리비를 내는 곳은 100세대 이상
         kd, _, nm = k.partition(':'); nm = ya.get(nm, nm) if kd == 'ya' else jn.get(k, nm) if kd == 'jn' else re.sub(r'^.*?\(|\).*$', '', nm) if kd in ('mi', 'lhmi') else nm
-        out[k] = {'names': [x for x in (v.get('nm'), nm) if x], 'pnu': v['pnu'], 'codes': []}
+        out[k] = {'names': [x for x in (nm, v.get('nm')) if x], 'pnu': v['pnu'], 'codes': [], 'hh': v['hh']}
     for nm, (cds, kapts) in facts.MAP.items():
         cs = kapts if kapts is not None else [raw['sh'].get(c, {}).get('kapt') for c in cds]
         cs = [c for c in cs if c and c not in facts.BAD_KAPT]
         o = out.setdefault('sh:' + nm, {'names': [nm], 'pnu': '', 'codes': []}); o['codes'] = cs
+    for key, v in (load('data/fact.json').get('fact') or {}).items():   # update_facts 가 주택정보 검색으로 저절로 이어 준 단지(홍제역 해링턴플레이스 등)
+        o = out.get('sh:' + key.split('|')[0]); cs = [byn[n] for n in ((v.get('k') or {}).get('names') or []) if n in byn]
+        if o and not o['codes'] and cs: o['codes'] = cs
     # 주차가 SH 카드 값인 장기전세 단지(pk)는 'sh:이름' 열쇠를 같이 씀
     return out, raw['kapt']
 
 
 def keywords(names):
-    ks = []
+    ks = [n for n in names if len(n) >= 3][:2]
     for n in names:
         n = re.sub(r'\([^)]*\)', ' ', n); n = re.sub(r'(행복주택|통합공공임대주택|주상복합|아파트|청년주택|[A-Z]?\d*BL)', ' ', n)
         t = [x for x in re.split(r'\s+', n) if len(x) >= 2 and not re.search(r'역$', x)]
@@ -61,14 +68,14 @@ def keywords(names):
     seen = []
     for k in ks:
         if len(k) >= 2 and k not in seen: seen.append(k)
-    return seen[:4]
+    return seen[:5]
 
 
 def main():
     src.kapt_init(); C, K = cards(); old = load('data/fees.json', {}) or {}; none = {k: d for k, d in (old.get('none') or {}).items() if (TODAY - datetime.date.fromisoformat(d)).days < 80}
-    items, mp, bjds = {}, {}, {}; fail = 0
+    items, mp, bjds = {}, {}, {c: x['b'] for c, x in (old.get('items') or {}).items() if x.get('b')}; fail = 0; om = old.get('map') or {}
     for k, o in C.items():
-        codes = list(o['codes'])
+        codes = list(o['codes']) or list(om.get(k) or [])
         for c in codes:   # 코드를 아는 단지: 법정동 코드만 찾으면 됨
             if c in bjds: continue
             nm = (K.get(c) or {}).get('nm') or ''
@@ -80,21 +87,24 @@ def main():
             for kw in keywords(o['names']):
                 try: rs = search(kw)
                 except Exception as e: log('찾기 실패', kw, repr(e)[:80]); fail += 1; continue
-                hit = next((x for x in rs if x.get('bjdCode') == bjd and re.search(r'(?:^|\s)' + re.escape(no) + r'\s*$', (x.get('addr') or '').strip())), None)
+                same = [x for x in rs if x.get('bjdCode') == bjd]; me = [norm(n) for n in o['names'] if len(norm(n)) >= 4]
+                hit = next((x for x in same if re.search(r'(?:^|\s)' + re.escape(no) + r'\s*$', (x.get('addr') or '').strip())), None) or next((x for x in same if norm(x['kaptName']) in me), None)   # 번지가 다르게 올라온 곳은 이름이 똑같고 같은 동일 때만(신정숲속마을 831 ↔ 1324)
                 if hit: break
             if hit: codes = [hit['kaptCode']]; bjds[hit['kaptCode']] = bjd; log('찾음', k[:60], '→', hit['kaptName'], hit['addr'])
             elif not fail: none[k] = TODAY.isoformat()
         got = []
         for c in codes:
             if c not in items:
-                try: m = board(c, TODAY.year - 1, bjds.get(c) or '') + board(c, TODAY.year, bjds.get(c) or '')
+                try:
+                    m, ar = board(c, TODAY.year, bjds.get(c) or '')
+                    if len(m) < 10: m0, a0 = board(c, TODAY.year - 1, bjds.get(c) or ''); m = m0 + m; ar = ar or a0
                 except Exception as e: log('관리비 실패', c, repr(e)[:90]); m = []
                 if not m and c in (old.get('items') or {}): items[c] = old['items'][c]
-                elif m: items[c] = {'nm': (K.get(c) or {}).get('nm') or '', 'm': m[-12:]}
+                elif m: items[c] = {'nm': (K.get(c) or {}).get('nm') or o['names'][0], 'b': bjds.get(c) or '', 'ar': ar, 'hh': (K.get(c) or {}).get('hh') or o.get('hh') or 0, 'm': m[-12:]}
             if c in items: got.append(c)
         if got: mp[k] = got
     if not items: raise SystemExit('하나도 못 받음 — 지난 것을 그대로 둠')
-    json.dump({'updated': TODAY.isoformat(), 'source': 'K-apt 공동주택관리정보시스템 월별 관리비(원/㎡, 주거전용면적) — m: [연월, 공용관리비, 개별사용료]', 'items': items, 'map': mp, 'none': none}, open(os.path.join(ROOT, 'data/fees.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'updated': TODAY.isoformat(), 'source': 'K-apt 공동주택관리정보시스템 월별 관리비(원/㎡) — m: [연월, 공용관리비, 개별사용료] · ar: 나눈 면적(㎡) · hh: 세대수 · b: 법정동', 'items': items, 'map': mp, 'none': none}, open(os.path.join(ROOT, 'data/fees.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log('관리비', len(items), '단지 · 카드', len(mp), '· K-apt 에 없는 카드', len(none))
 
 
