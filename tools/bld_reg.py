@@ -528,8 +528,18 @@ def probe_mixed():
     json.dump(out, open(os.path.join(DBG, 'bld_mixed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(len(out))
 
 
+def probe_pnu(arg):
+    """probe-pnu=<PNU 19자리>[,…] : 그 지번의 대장 목록·주용도·층별 용도를 로그로만 봄(저장 안 함) — '건물 종류 모름'을 채울 때"""
+    s = sess(); csrf = kras_open(s)
+    for pnu in re.findall(r'\d{19}', arg):
+        rows = parse_list(kras_list(s, csrf, pnu)); time.sleep(0.8); log('##', pnu, len(rows), '줄'); [log('  ', json.dumps({k: r.get(k) for k in ('kind', 'nm', 'dong', 'use')}, ensure_ascii=False)) for r in rows]
+        for r in rows[:8]:
+            t = parse_title(kras_title(s, pnu, r)); time.sleep(0.8); log('  >', r['nm'], r['dong'], '|', t.get('use'), '|', {k: t.get(k) for k in ('ho', 'ga', 'appr', 'nm')}, '|', list(dict.fromkeys(t.get('floors') or []))[:20])
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'probe-mixed': probe_mixed()
+    elif len(sys.argv) > 1 and sys.argv[1].startswith('probe-pnu='): probe_pnu(sys.argv[1])
     elif len(sys.argv) > 1 and sys.argv[1] == 'probe': probe()
     elif len(sys.argv) > 1 and sys.argv[1] == 'juso': juso_all()
     else: main()
