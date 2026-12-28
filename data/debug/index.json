@@ -1,56 +1,76 @@
 [
  {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315392&fileTp=A&fileSeq=1",
+  "url": "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=kr&limit=5&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20281%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
   "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315392",
-  "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 2429308,
-  "head": "255044462d312e340a25aaab",
-  "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315392_fileTp_A_fileSeq_1_6b77af.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment; filename=\"01_%EC%B0%BD%EB%8F%99%20%EB%AA%A8%EC%A7%91%20%EA%B3%B5%EA%B3%A0_20261228.pdf\""
-  }
- },
- {
-  "url": "https://www.i-sh.co.kr/app/com/file/innoFD.do?brdId=GS0401&seq=315392&fileTp=A&fileSeq=2",
-  "post": "",
-  "referer": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315392",
-  "status": 500,
+  "referer": null,
+  "status": 629,
   "type": "text/html; charset=utf-8",
-  "bytes": 1596,
-  "head": "0a0a0a0a0a0a0a3c21444f43",
+  "bytes": 436,
+  "head": "0a3c3f786d6c207665727369",
   "image": false,
-  "file": "www_i_sh_co_kr_app_com_file_innoFD_do_brdId_GS0401_seq_315392_fileTp_A_fileSeq_2_4fc05b.html",
+  "file": "nominatim_openstreetmap_org_search_format_jsonv2_addressdetails_1_countrycodes_k_ff7e01.html",
   "resp_headers": {}
  },
  {
-  "url": "https://udhouse.co.kr/notice/?uid=109&mod=document&pageid=1",
+  "url": "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=kr&limit=5&q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EB%85%B8%ED%95%B4%EB%A1%9C%20281",
   "post": "",
   "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 114185,
-  "head": "3c21444f4354595045206874",
+  "status": 629,
+  "type": "text/html; charset=utf-8",
+  "bytes": 436,
+  "head": "0a3c3f786d6c207665727369",
   "image": false,
-  "file": "udhouse_co_kr_notice_uid_109_mod_document_pageid_1_ea7461.html",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate"
-  }
+  "file": "nominatim_openstreetmap_org_search_format_jsonv2_addressdetails_1_countrycodes_k_ae734d.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://udhouse.co.kr/",
+  "url": "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=kr&limit=5&q=%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%B0%BD%EB%8F%99%20691-3",
+  "post": "",
+  "referer": null,
+  "status": 629,
+  "type": "text/html; charset=utf-8",
+  "bytes": 436,
+  "head": "0a3c3f786d6c207665727369",
+  "image": false,
+  "file": "nominatim_openstreetmap_org_search_format_jsonv2_addressdetails_1_countrycodes_k_7d7517.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=kr&limit=5&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20279%20%EB%8F%84%EB%B4%89%EA%B5%AC",
+  "post": "",
+  "referer": null,
+  "status": 629,
+  "type": "text/html; charset=utf-8",
+  "bytes": 436,
+  "head": "0a3c3f786d6c207665727369",
+  "image": false,
+  "file": "nominatim_openstreetmap_org_search_format_jsonv2_addressdetails_1_countrycodes_k_e8f3f6.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=kr&limit=5&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20283%20%EB%8F%84%EB%B4%89%EA%B5%AC",
+  "post": "",
+  "referer": null,
+  "status": 629,
+  "type": "text/html; charset=utf-8",
+  "bytes": 436,
+  "head": "0a3c3f786d6c207665727369",
+  "image": false,
+  "file": "nominatim_openstreetmap_org_search_format_jsonv2_addressdetails_1_countrycodes_k_4a76c3.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://photon.komoot.io/api/?limit=5&lat=37.65&lon=127.04&q=%EB%85%B8%ED%95%B4%EB%A1%9C%20281",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 249439,
-  "head": "3c21444f4354595045206874",
+  "type": "application/json",
+  "bytes": 481,
+  "head": "7b2274797065223a22466561",
   "image": false,
-  "file": "udhouse_co_kr__a99846.html",
+  "file": "photon_komoot_io_api_limit_5_lat_37_65_lon_127_04_q_EB_85_B8_ED_95_B4_EB_A1_9C_2_cde735.json",
   "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate"
+   "Cache-Control": "max-age=3600"
   }
  }
 ]
