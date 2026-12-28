@@ -66,10 +66,12 @@ def main():
         try: onmap |= set(get(load(f)))
         except Exception as ex: print('못 읽음', f, ex)
     out, seen = [], set()
+    cn = load('data/claude_notes.json').get('items') or {}
     notices(out, (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).replace(tzinfo=None))
     for e in load('data/alerts.json')['log']:
         k = e.get('key') or ''
         if k in seen or not k.startswith('sh:') or k in onmap: continue
+        if str((cn.get(k) or {}).get('verdict') or '').startswith('조건 밖'): continue   # 공고문을 읽고 어느 칸이 안 맞는지 적어 둔 것(공고 화면에 그대로 나옴) — 지도에 안 넣어도 빠뜨린 게 아님
         if not e.get('send') or '모집' not in (e.get('title') or '') or '특화형' in e['title']: continue
         end = (e.get('apply') or '').split('~')[-1][:10]
         if end and end >= today: seen.add(k); out.append({'k': 'map', 'what': e['title'], 'why': k + ' 단지가 지도에 없음 (접수 ~' + end + ')'})
