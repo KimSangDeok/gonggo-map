@@ -2690,5 +2690,44 @@
    "schKorRoadNm": "서울특별시 강북구 솔매로43길 36 (미아동)",
    "bdNm": ""
   }
+ ],
+ "서울특별시 광진구 뚝섬로36길 65": [
+  {
+   "admCd": "1121510500",
+   "lndnMaSn": 874,
+   "lndnSbSn": 0,
+   "mtYn": "",
+   "bdMaSn": 65,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 광진구 자양동  874 ",
+   "schKorRoadNm": "서울특별시 광진구 뚝섬로36길 65 (자양동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 은평구 연서로5길 21-1": [
+  {
+   "admCd": "1138010800",
+   "lndnMaSn": 64,
+   "lndnSbSn": 25,
+   "mtYn": "",
+   "bdMaSn": 21,
+   "bdSbSn": 1,
+   "schKorJibunNm": "서울특별시 은평구 역촌동  64-25 ",
+   "schKorRoadNm": "서울특별시 은평구 연서로5길 21-1 (역촌동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 중랑구 동일로152길 12-16": [
+  {
+   "admCd": "1126010400",
+   "lndnMaSn": 181,
+   "lndnSbSn": 54,
+   "mtYn": "",
+   "bdMaSn": 12,
+   "bdSbSn": 16,
+   "schKorJibunNm": "서울특별시 중랑구 묵동  181-54 ",
+   "schKorRoadNm": "서울특별시 중랑구 동일로152길 12-16 (묵동)",
+   "bdNm": ""
+  }
  ]
 }
