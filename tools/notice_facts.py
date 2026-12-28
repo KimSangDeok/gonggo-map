@@ -79,6 +79,17 @@ def sh(t, n, base):
     T = re.sub(r'\s+', ' ', t)
     m = re.search(r'재\s?공급\s?단지의\s?입주\(예정\)일은\s?(\d{4})년\s?(\d{1,2})월\s?이후', T)
     if m: o['steps'].append(['입주', None, None, '%s년 %s월 이후' % (m.group(1), m.group(2))])
+    # 청년안심주택(공공임대) 공고문: '■ 입주예정 : A ~ B' · '10 계약 및 입주' 다음 첫 날짜 두 개 (2026-12-28 3차)
+    have = lambda k: any(x[0] == k for x in o['steps'])
+    m = re.search(r'■ ?입주예정 ?: ?([^■]{10,60}?\d{4}\. ?\d{1,2}\. ?\d{1,2}\.[^■]{0,6})', T)
+    if m and not have('입주'):
+        x = span('입주', m.group(1), base)
+        if x: o['steps'].append(x)
+    i = T.rfind('10 계약 및 입주'); m = i > 0 and re.search(r'일 ?시 ?(\d{4}\. ?\d{1,2}\. ?\d{1,2}\.[^~]{0,14}~ ?\d{4}\. ?\d{1,2}\. ?\d{1,2}\.)', T[i:i + 900])
+    if m and not have('계약'):
+        x = span('계약', m.group(1), base)
+        if x: o['steps'].append([x[0], x[1] and x[1][:10], x[2] and x[2][:10], x[3]])
+    if re.search(r'1 ?세대 ?1 ?주택\(실\)만 ?신청 ?가능하며, ?중복 ?신청할 ?경우 ?전부 ?무효', T): o['how'] = '인터넷·모바일로만 · 1세대 1주택만(두 곳 넣으면 전부 무효)'
     m = re.search(r'예비입주자\s?유효기간은\s?당첨자\s?발표일로부터\s?(\d+)개월\((\d{4})\.(\d{2})\.(\d{2})\.?까지\)', T)
     if m: o['wait'] = '빈집이 나면 예비 순번대로 · 순번은 %s.%s.%s까지' % (m.group(2), m.group(3), m.group(4))
     return o

@@ -40,6 +40,82 @@
   },
   "노원역 해링턴플레이스 노원 센트럴": {
    "26": 26.83
+  },
+  "구산역 구산주택 ": {
+   "17A": 17.6,
+   "17B": 17.7,
+   "33A": 33.87,
+   "33B": 33.95
+  },
+  "회기역 하트리움": {
+   "15A": 15.89,
+   "32B3": 32.37,
+   "33B1": 33.74,
+   "33B2": 33.83,
+   "32B4": 33.62
+  },
+  "영등포구청역 포레나당산": {
+   "17": 17.67,
+   "26": 26.72,
+   "33": 33.1,
+   "36": 36.71,
+   "41": 41.13
+  },
+  "신길역 준타워": {
+   "19": 19.43,
+   "31": 31.13,
+   "32": 32.35,
+   "34": 34.44,
+   "42": 41.98
+  },
+  "천호역 천호한강청년주택(한강리슈빌)": {
+   "33D": 32.72,
+   "33C": 33.52
+  },
+  "장한평역 장안동 하트리움": {
+   "18A": 18.7,
+   "18B": 18.14,
+   "20C": 20.84,
+   "36E": 36.26,
+   "36F": 36.25
+  },
+  "강변역 센텀힐스한강": {
+   "31E": 31.13
+  },
+  "개봉역 세이지움 개봉": {
+   "18A": 18.89,
+   "18B": 18.55,
+   "36A": 36.65,
+   "36B": 36.65,
+   "36C": 36.66
+  },
+  "광흥창역 이랜드 PEER 신촌": {
+   "29A": 29.5,
+   "29B": 29.43
+  },
+  "구로디지털단지역 유벤투스 240": {
+   "17타입": 16.56,
+   "19타입": 18.69,
+   "32타입": 31.7,
+   "33타입": 32.8
+  },
+  "개봉역 에드가개봉": {
+   "16타입": 16.48,
+   "18타입": 18.14,
+   "35타입": 35.37,
+   "36타입": 36.46,
+   "53타입": 53.95,
+   "54타입": 54.93
+  },
+  "잠실새내역 잠실엘타워": {
+   "33A": 33.82,
+   "33B": 33.82
+  },
+  "광운대역 현대프라힐스": {
+   "23A": 18.07,
+   "24A": 18.53,
+   "40A": 36.12,
+   "51A": 38.75
   }
  },
  "plans": {
@@ -1642,6 +1718,571 @@
    "label": "48A 2층",
    "how": "복층",
    "why": "그림 위 탭 이름이 48A — 면적 글자는 없음"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=209a14a71d2d41f081b06440ae961a4a&fileSn=17": {
+   "name": "구산역 구산주택 ",
+   "m2": [
+    17.6
+   ],
+   "label": "17A",
+   "how": "확인",
+   "why": "그림 위 단추에 형 이름 · 전용면적은 SH 주택정보(관리비 표 17.6·17.7·33.87·33.95)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=209a14a71d2d41f081b06440ae961a4a&fileSn=18": {
+   "name": "구산역 구산주택 ",
+   "m2": [
+    17.7
+   ],
+   "label": "17B",
+   "how": "확인",
+   "why": "그림 위 단추에 형 이름 · 전용면적은 SH 주택정보(관리비 표 17.6·17.7·33.87·33.95)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=209a14a71d2d41f081b06440ae961a4a&fileSn=19": {
+   "name": "구산역 구산주택 ",
+   "m2": [
+    33.87
+   ],
+   "label": "33A",
+   "how": "확인",
+   "why": "그림 위 단추에 형 이름 · 전용면적은 SH 주택정보(관리비 표 17.6·17.7·33.87·33.95)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=209a14a71d2d41f081b06440ae961a4a&fileSn=20": {
+   "name": "구산역 구산주택 ",
+   "m2": [
+    33.95
+   ],
+   "label": "33B",
+   "how": "확인",
+   "why": "그림 위 단추에 형 이름 · 전용면적은 SH 주택정보(관리비 표 17.6·17.7·33.87·33.95)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=f094cf836bc846dcbc2b8ecb2c69ad37&fileSn=13": {
+   "name": "회기역 하트리움",
+   "m2": [
+    15.89
+   ],
+   "label": "15A",
+   "how": "확인",
+   "why": "그림에 형 이름·주거전용 면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=f094cf836bc846dcbc2b8ecb2c69ad37&fileSn=14": {
+   "name": "회기역 하트리움",
+   "m2": [
+    32.37
+   ],
+   "label": "32B3",
+   "how": "확인",
+   "why": "그림에 형 이름·주거전용 면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=f094cf836bc846dcbc2b8ecb2c69ad37&fileSn=15": {
+   "name": "회기역 하트리움",
+   "m2": [
+    33.74
+   ],
+   "label": "33B1",
+   "how": "확인",
+   "why": "그림에 형 이름·주거전용 면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=f094cf836bc846dcbc2b8ecb2c69ad37&fileSn=16": {
+   "name": "회기역 하트리움",
+   "m2": [
+    33.83
+   ],
+   "label": "33B2",
+   "how": "확인",
+   "why": "그림에 형 이름·주거전용 면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=f094cf836bc846dcbc2b8ecb2c69ad37&fileSn=17": {
+   "name": "회기역 하트리움",
+   "m2": [
+    33.62
+   ],
+   "label": "32B4",
+   "how": "확인",
+   "why": "그림에 형 이름·주거전용 면적 — 그림 제목은 33B4, 서울시 표 이름은 32B4"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dd1b3f18bc5142ab822158c66531244e&fileSn=3": {
+   "name": "영등포구청역 포레나당산",
+   "m2": [
+    17.67
+   ],
+   "label": "17",
+   "how": "확인",
+   "why": "그림에 글자가 없어 순서(평면도_1~5 = 17·26·33·36·41형)와 방 모양으로 맞춤 · 전용면적은 SH 주택정보"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dd1b3f18bc5142ab822158c66531244e&fileSn=4": {
+   "name": "영등포구청역 포레나당산",
+   "m2": [
+    26.72
+   ],
+   "label": "26",
+   "how": "확인",
+   "why": "그림에 글자가 없어 순서(평면도_1~5 = 17·26·33·36·41형)와 방 모양으로 맞춤 · 전용면적은 SH 주택정보"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dd1b3f18bc5142ab822158c66531244e&fileSn=5": {
+   "name": "영등포구청역 포레나당산",
+   "m2": [
+    33.1
+   ],
+   "label": "33",
+   "how": "확인",
+   "why": "그림에 글자가 없어 순서(평면도_1~5 = 17·26·33·36·41형)와 방 모양으로 맞춤 · 전용면적은 SH 주택정보"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dd1b3f18bc5142ab822158c66531244e&fileSn=6": {
+   "name": "영등포구청역 포레나당산",
+   "m2": [
+    36.71
+   ],
+   "label": "36",
+   "how": "확인",
+   "why": "그림에 글자가 없어 순서(평면도_1~5 = 17·26·33·36·41형)와 방 모양으로 맞춤 · 전용면적은 SH 주택정보"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=dd1b3f18bc5142ab822158c66531244e&fileSn=7": {
+   "name": "영등포구청역 포레나당산",
+   "m2": [
+    41.13
+   ],
+   "label": "41",
+   "how": "확인",
+   "why": "그림에 글자가 없어 순서(평면도_1~5 = 17·26·33·36·41형)와 방 모양으로 맞춤 · 전용면적은 SH 주택정보"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=6eea594d869648f4ad5d95b83f0f2d96&fileSn=17": {
+   "name": "천호역 천호한강청년주택(한강리슈빌)",
+   "m2": [
+    32.72
+   ],
+   "label": "33D",
+   "how": "확인",
+   "why": "그림 제목 33신혼부부 D타입 · 주거전용 32.72㎡"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=44a10cf8d414472cbbffc4cc60b8c99d&fileSn=5": {
+   "name": "청량리역 퀸즈W 청량리역",
+   "m2": [
+    20.0
+   ],
+   "label": "35B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=44a10cf8d414472cbbffc4cc60b8c99d&fileSn=7": {
+   "name": "청량리역 퀸즈W 청량리역",
+   "m2": [
+    41.4
+   ],
+   "label": "51B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=44a10cf8d414472cbbffc4cc60b8c99d&fileSn=8": {
+   "name": "청량리역 퀸즈W 청량리역",
+   "m2": [
+    41.12
+   ],
+   "label": "53A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=44a10cf8d414472cbbffc4cc60b8c99d&fileSn=9": {
+   "name": "청량리역 퀸즈W 청량리역",
+   "m2": [
+    41.12
+   ],
+   "label": "53B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=44a10cf8d414472cbbffc4cc60b8c99d&fileSn=11": {
+   "name": "청량리역 퀸즈W 청량리역",
+   "m2": [
+    41.38
+   ],
+   "label": "61B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=da60e42266dd405eb16485e6d447190b&fileSn=29": {
+   "name": "공덕역  e·seo(이서)",
+   "m2": [
+    49.72
+   ],
+   "label": "49",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=5dedab2401e6413aaa8561140e53210c&fileSn=5": {
+   "name": "먹골역 칼튼테라스",
+   "m2": [
+    16
+   ],
+   "label": "16",
+   "how": "형",
+   "why": "그림 제목 type16(면적 글자 없음)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=5dedab2401e6413aaa8561140e53210c&fileSn=6": {
+   "name": "먹골역 칼튼테라스",
+   "m2": [
+    16
+   ],
+   "label": "16",
+   "how": "형",
+   "why": "16형 가구 그림(면적 글자 없음)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=5dedab2401e6413aaa8561140e53210c&fileSn=7": {
+   "name": "먹골역 칼튼테라스",
+   "m2": [
+    33
+   ],
+   "label": "33",
+   "how": "형",
+   "why": "침실·거실·드레스룸이 있는 33형 평면(제목·면적 글자 없음, 이 단지 형은 16·33 둘뿐)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=5dedab2401e6413aaa8561140e53210c&fileSn=8": {
+   "name": "먹골역 칼튼테라스",
+   "m2": [],
+   "label": "33형 주방·신발장 그림",
+   "how": "실내",
+   "why": "type33 가구 그림(Sketch-Up)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d4ebf5fa42874e48b7c9cf6c07b1ecd0&fileSn=4": {
+   "name": "장한평역 장안동 하트리움",
+   "m2": [
+    18.7
+   ],
+   "label": "18A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d4ebf5fa42874e48b7c9cf6c07b1ecd0&fileSn=5": {
+   "name": "장한평역 장안동 하트리움",
+   "m2": [
+    18.14
+   ],
+   "label": "18B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d4ebf5fa42874e48b7c9cf6c07b1ecd0&fileSn=6": {
+   "name": "장한평역 장안동 하트리움",
+   "m2": [
+    20.84
+   ],
+   "label": "20C",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d4ebf5fa42874e48b7c9cf6c07b1ecd0&fileSn=7": {
+   "name": "장한평역 장안동 하트리움",
+   "m2": [
+    36.26
+   ],
+   "label": "36E",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=d4ebf5fa42874e48b7c9cf6c07b1ecd0&fileSn=8": {
+   "name": "장한평역 장안동 하트리움",
+   "m2": [
+    36.25
+   ],
+   "label": "36F",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=685e1d2231764e87bc9286eaf0171225&fileSn=7": {
+   "name": "강변역 센텀힐스한강",
+   "m2": [
+    31.13
+   ],
+   "label": "31E",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 · 그림엔 신혼부부만 가능이라 적힘(서울시 표 일반공급엔 청년도 있음)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=697f16eabcbd414caeed04dd6c825fb6&fileSn=3": {
+   "name": "개봉역 세이지움 개봉",
+   "m2": [
+    18.89
+   ],
+   "label": "18A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=697f16eabcbd414caeed04dd6c825fb6&fileSn=4": {
+   "name": "개봉역 세이지움 개봉",
+   "m2": [
+    18.55
+   ],
+   "label": "18B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=697f16eabcbd414caeed04dd6c825fb6&fileSn=5": {
+   "name": "개봉역 세이지움 개봉",
+   "m2": [
+    36.65
+   ],
+   "label": "36A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=697f16eabcbd414caeed04dd6c825fb6&fileSn=6": {
+   "name": "개봉역 세이지움 개봉",
+   "m2": [
+    36.65
+   ],
+   "label": "36B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=697f16eabcbd414caeed04dd6c825fb6&fileSn=7": {
+   "name": "개봉역 세이지움 개봉",
+   "m2": [
+    36.66
+   ],
+   "label": "36C",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=b4e9c82b8b6443c7af944cf7085ecd42&fileSn=11": {
+   "name": "광흥창역 이랜드 PEER 신촌",
+   "m2": [
+    17.28
+   ],
+   "label": "17A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=b4e9c82b8b6443c7af944cf7085ecd42&fileSn=12": {
+   "name": "광흥창역 이랜드 PEER 신촌",
+   "m2": [
+    29.5
+   ],
+   "label": "29A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=b4e9c82b8b6443c7af944cf7085ecd42&fileSn=13": {
+   "name": "광흥창역 이랜드 PEER 신촌",
+   "m2": [
+    29.43
+   ],
+   "label": "29B",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=b4e9c82b8b6443c7af944cf7085ecd42&fileSn=14": {
+   "name": "광흥창역 이랜드 PEER 신촌",
+   "m2": [
+    29.32
+   ],
+   "label": "29C",
+   "how": "셰어",
+   "why": "그림에 형 이름·전용면적(글자 판독 78.88 은 계약면적)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=05348acf35a8433aa83054c680d24186&fileSn=3": {
+   "name": "구로디지털단지역 유벤투스 240",
+   "m2": [
+    16.56
+   ],
+   "label": "17타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 글자 판독 32.29 는 계약면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=05348acf35a8433aa83054c680d24186&fileSn=4": {
+   "name": "구로디지털단지역 유벤투스 240",
+   "m2": [
+    18.69
+   ],
+   "label": "19타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 글자 판독 32.41 은 실사용"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=05348acf35a8433aa83054c680d24186&fileSn=5": {
+   "name": "구로디지털단지역 유벤투스 240",
+   "m2": [
+    31.7
+   ],
+   "label": "32타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=05348acf35a8433aa83054c680d24186&fileSn=6": {
+   "name": "구로디지털단지역 유벤투스 240",
+   "m2": [
+    32.8
+   ],
+   "label": "33타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e0f65a079132428eb461345416c58cbc&fileSn=3": {
+   "name": "개봉역 에드가개봉",
+   "m2": [
+    16.48
+   ],
+   "label": "16타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e0f65a079132428eb461345416c58cbc&fileSn=4": {
+   "name": "개봉역 에드가개봉",
+   "m2": [
+    18.14
+   ],
+   "label": "18타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e0f65a079132428eb461345416c58cbc&fileSn=5": {
+   "name": "개봉역 에드가개봉",
+   "m2": [
+    35.37
+   ],
+   "label": "35타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e0f65a079132428eb461345416c58cbc&fileSn=6": {
+   "name": "개봉역 에드가개봉",
+   "m2": [
+    36.46
+   ],
+   "label": "36타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=e0f65a079132428eb461345416c58cbc&fileSn=7": {
+   "name": "개봉역 에드가개봉",
+   "m2": [
+    53.95
+   ],
+   "label": "53·54타입",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적(한 장에 53형 53.95㎡·54형 54.93㎡, 둘 다 신혼부부 전용)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=6eea594d869648f4ad5d95b83f0f2d96&fileSn=16": {
+   "name": "천호역 천호한강청년주택(한강리슈빌)",
+   "m2": [
+    33.52
+   ],
+   "label": "33C",
+   "how": "확인",
+   "why": "그림 제목 33신혼부부 C타입 · 주거전용 33.52㎡(글자 판독 18.35 는 주거공용)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ff5956fb60da447db4bf3aaacf376710&fileSn=2": {
+   "name": "잠실새내역 잠실엘타워",
+   "m2": [
+    16.24
+   ],
+   "label": "16A",
+   "how": "확인",
+   "why": "그림 왼쪽 위 칸: 전용면적(글자 판독값은 발코니 확장 뒤 면적)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ff5956fb60da447db4bf3aaacf376710&fileSn=3": {
+   "name": "잠실새내역 잠실엘타워",
+   "m2": [
+    16.24
+   ],
+   "label": "16B",
+   "how": "확인",
+   "why": "16B형(왼쪽 위 칸이 잘려 면적은 16A·16C 와 같은 16㎡대로 봄)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ff5956fb60da447db4bf3aaacf376710&fileSn=4": {
+   "name": "잠실새내역 잠실엘타워",
+   "m2": [
+    16.24
+   ],
+   "label": "16C",
+   "how": "확인",
+   "why": "그림 왼쪽 위 칸: 전용면적(글자 판독값은 발코니 확장 뒤 면적)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ff5956fb60da447db4bf3aaacf376710&fileSn=5": {
+   "name": "잠실새내역 잠실엘타워",
+   "m2": [
+    33.82
+   ],
+   "label": "33A",
+   "how": "확인",
+   "why": "그림 왼쪽 위 칸: 전용면적(글자 판독값은 발코니 확장 뒤 면적)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=ff5956fb60da447db4bf3aaacf376710&fileSn=6": {
+   "name": "잠실새내역 잠실엘타워",
+   "m2": [
+    33.82
+   ],
+   "label": "33B",
+   "how": "확인",
+   "why": "그림 왼쪽 위 칸: 전용면적(글자 판독값은 발코니 확장 뒤 면적)"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=3": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    18.07
+   ],
+   "label": "23A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름 숫자는 전용면적이 아님"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=7": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    18.07
+   ],
+   "label": "23A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 앞 장과 같은 그림"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=4": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    18.53
+   ],
+   "label": "24A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름 숫자는 전용면적이 아님"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=8": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    18.53
+   ],
+   "label": "24A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 앞 장과 같은 그림"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=5": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    36.12
+   ],
+   "label": "40A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름 숫자는 전용면적이 아님"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=9": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    36.12
+   ],
+   "label": "40A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 앞 장과 같은 그림"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=6": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    38.75
+   ],
+   "label": "51A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 형 이름 숫자는 전용면적이 아님"
+  },
+  "https://soco.seoul.go.kr/cohome/cmmn/file/fileDown.do?atchFileId=95bfc209dd7c4cb19123ac99ef4c29be&fileSn=10": {
+   "name": "광운대역 현대프라힐스",
+   "m2": [
+    38.75
+   ],
+   "label": "51A",
+   "how": "확인",
+   "why": "그림에 형 이름·전용면적 — 앞 장과 같은 그림"
   }
  },
  "ll": {
@@ -1668,5 +2309,20 @@
     "https://cdn.imweb.me/thumbnail/20260319/86d24bfab4939.png"
    ]
   }
- }
+ },
+ "rooms": {
+  "양재역 코네스트(CONEST)": {
+   "30A": "1.5룸",
+   "30B": "1.5룸",
+   "36A": "투룸"
+  },
+  "역삼역 더원역삼": {
+   "30A": "원룸",
+   "30B": "1.5룸"
+  },
+  "합정역 서교 효성 해링턴타워": {
+   "37B": "투룸"
+  }
+ },
+ "rooms_why": "서울시 표 첫 칸에 방 구조 대신 \"일반공급·단독형\"이 적힌 곳 — 평면도를 보고 적음(2026-12-28). 코네스트 36A = 36A1(방 2개) 12실 + 36A2(방 1개) 4실, 36B·36C·36D 는 평면도가 없어 모름 · 더원역삼 30A 는 침실/거실이 한 칸"
 }

@@ -62,10 +62,17 @@ def main():
     known = json.loads(re.search(r'KNOWN = (\{.*?\})', open(os.path.join(ROOT, 'tools/update_notices.py'), encoding='utf-8').read()).group(1).replace("'", '"'))
     onmap = {'sh:' + k for k in known}   # 단지가 지도에 있는 공고
     for f, get in (('data/jeon.json', lambda j: [x.get('key') for x in j['items']]), ('data/mi_special.json', lambda j: ['sh:' + str(x.get('seq')) for x in j['notices']]),
-                   ('data/mi_notice.json', lambda j: ['sh:' + x for x in re.findall(r'seq=(\d+)$', j.get('notice_url') or '')]), ('data/mi_round.json', lambda j: ['sh:' + str(j.get('seq'))])):
+                   ('data/mi_notice.json', lambda j: ['sh:' + x for x in re.findall(r'seq=(\d+)$', j.get('notice_url') or '')]), ('data/mi_round.json', lambda j: ['sh:' + str(j.get('seq'))]), ('data/ya_round.json', lambda j: ['sh:' + str(j.get('seq'))])):
         try: onmap |= set(get(load(f)))
         except Exception as ex: print('못 읽음', f, ex)
     out, seen = [], set()
+    try:   # SH 청년안심(공공임대) 새 회차(tools/ya_round.py): 8평 이상 청년형이 나왔는데 지도에 못 붙인 단지 · 방 구조를 모르는 형
+        yr = load('data/ya_round.json')
+        if (yr.get('apply') or ['', ''])[1][:10] >= today:
+            for r in yr['rows']:
+                if r['w'] != '청년' or r['m2'] < 26.44 or r.get('c') and r.get('rm'): continue
+                out.append({'k': 'yr', 'what': f"{r['d']} {r['ty']}형 {r['m2']}㎡", 'why': ('방 구조 모름 — 도면을 보고 tools/ya_round.py ROOM 에' if r.get('c') else '서울시 단지 목록에서 못 찾음 — tools/ya_round.py SAME 에 이름을 적거나 좌표를 넣을 것') + f" (SH {yr['label']} 청년안심 공공임대)"})
+    except Exception as ex: print('못 읽음 ya_round', ex)
     cn = load('data/claude_notes.json').get('items') or {}
     notices(out, (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).replace(tzinfo=None))
     for e in load('data/alerts.json')['log']:

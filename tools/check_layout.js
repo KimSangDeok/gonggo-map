@@ -56,8 +56,8 @@ function rowsMiss(i) {
     if (!/접수\D*\d/.test(row('공고'))) r.push('접수 전·중인 곳인데 공고 줄에 접수 날짜 없음');
     if (!a || /공고문에서 확인$/.test(a)) r.push('접수 전·중인 곳인데 발표·계약·입주 날짜가 없음 — 공고문을 읽고 data/sched_fix.json 에 적을 것');
     if (!b || /공고문에서 확인$/.test(b)) r.push('접수 전·중인 곳인데 신청하는 곳이 없음 — 공고문을 읽고 data/sched_fix.json 에 적을 것');
-    T(bar).split(' · ').filter(x => /모름/.test(x)).forEach(x => r.push('접수 전·중인 곳인데 ' + x + ' — 찾아서 적을 것'));
-    if (p.cat !== 'na') { const A = [...d.querySelectorAll('.iw-strip a')], pl = A.filter(x => x.classList.contains('pl') || /평면|도면/.test(x.title || T(x))).length;
+    if (p.cat !== 'na' && nrLive(p)) T(bar).split(' · ').filter(x => /모름/.test(x)).forEach(x => r.push('접수 전·중인 곳인데 ' + x + ' — 찾아서 적을 것'));
+    if (p.cat !== 'na' && nrLive(p)) { const A = [...d.querySelectorAll('.iw-strip a')], pl = A.filter(x => x.classList.contains('pl') || /평면|도면/.test(x.title || T(x))).length;
     if (!pl) r.push('접수 전·중인 곳인데 평면도 모름 — SH 매입임대는 update-miphotos → tools/mi_pick.py, 그 밖은 공고 팸플릿·SH 주택정보. CAD 도면뿐이면 data/plan_easy.json 에 쉬운 평면도');
     if (A.length === pl && ![...d.querySelectorAll('.iw-nophoto')].some(x => /사진 없음/.test(T(x)))) r.push('접수 전·중인 곳인데 사진 모름 — 공고 자료에서 찾고, 없으면 카드에 사진 없음이라고 적을 것'); }   // na = 내 평수에 맞는 형이 아예 없는 곳
   }

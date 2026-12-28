@@ -42,6 +42,9 @@ jobs:
       - name: SH 청년 매입임대 새 회차(첨부 주택목록 PDF → data/mi_round.json — 뜬 날 바로 지도에, 2026-12-28)
         run: python tools/mi_round.py --auto
         continue-on-error: true
+      - name: SH 청년안심주택(공공임대) 새 회차(공고문 PDF 표 → data/ya_round.json — 단지마다 이번에 나온 집·금액, 2026-12-28 3차가 떴는데 지도에 단지가 안 걸려 있던 것)
+        run: python tools/ya_round.py --auto
+        continue-on-error: true
       - name: OCR 도구(스캔한 LH 평면도 PDF에서 그 집 호수·층이 나온 쪽 고르기 — 2026-12-15 '사진 내 순위에 해당하는 사진 맞아?')
         run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor > /dev/null
         continue-on-error: true
@@ -59,6 +62,7 @@ jobs:
           [ -f data/gaps.json ] && git add data/gaps.json
           [ -f data/sched.json ] && git add data/sched.json
           [ -f data/mi_round.json ] && git add data/mi_round.json
+          [ -f data/ya_round.json ] && git add data/ya_round.json
           git add -A data/push; [ -d data/notice_docs ] && git add -A data/notice_docs
           [ -d data/lh_promo ] && git add -A data/lh_promo; [ -f data/lh_promo.json ] && git add data/lh_promo.json
           git diff --cached --quiet && { echo 'no change'; exit 0; }

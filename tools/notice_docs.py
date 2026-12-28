@@ -40,8 +40,8 @@ def mask_income(t):
     out = []
     for ln in t.split('\n'):
         a = [x for x in AMT.findall(ln) if _inc(x)]
-        if a and (len(a) >= 2 or re.search(r'소득|가구|%', ln)):
-            ln = AMT.sub(lambda m: '○,○○○,○○○' if _inc(m.group(0)) else m.group(0), ln)
+        if a and (re.search(r'소득|가구|%|\(\d인\)', ln) or len(a) >= 2 and not re.search(r'재공급|신규공급|[가-힣]+구\s|㎡|형\s|층', ln)):   # 같은 줄의 1인 가구 금액(200만 원대)도 같이 가림 — 그 칸만 남아 있던 것(2026-12-28)
+            ln = AMT.sub(lambda m: '○,○○○,○○○' if 1_500_000 <= int(m.group(0).replace(',', '')) < 15_000_000 else m.group(0), ln)
         out.append(ln)
     return '\n'.join(out)
 

@@ -10,6 +10,7 @@ D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(D); OUT =
 URL = 'https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq='
 TITLE = re.compile(r'(20\d\d)년\s*(\d)차\s*(?:서울시\s*)?청년안심주택\s*\(공공임대\)\s*입주자\s*모집공고')
 # 이름·지번으로 못 맞춘 단지(공고문 이름 → 서울시 단지 이름의 일부). 2026 3차에서 눈으로 확인
+ROOM = {('20000406', '29'): '33', ('20000364', '32'): '33D'}   # 공고문 형 번호와 서울시 표의 형 이름이 다른 곳(도면을 보고 적음): 용산 원효 루미니 29형(29.96㎡) = 서울시 33형(셰어형이 같이 있는 형은 이것뿐) · 천호 한강리슈빌 32형(32.72㎡) = 33D
 SAME = {'서교동효성해링턴타워': '서교효성해링턴타워', '천호역한강리슈빌': '천호한강청년주택', '하트리움': '회기역하트리움'}
 
 
@@ -78,6 +79,21 @@ def codes(j):
     j['none'] = no; print('단지', len(mp) + len(no), '· 서울시 단지 목록에 없는 곳', no); return j
 
 
+def forms(j):
+    """8평 이상 청년형마다 방 구조(rm)·서울시 표의 형 이름(rt). 공고문엔 방 수가 없어 같은 건물 서울시 표에서 전용면적이 같은 형을 봄 — 신혼부부 몫 형도 방 구조는 같으므로 자격은 안 가림"""
+    C = {c['code']: c for c in load('ya.json').get('complexes') or []}; fix = (load('ya_fix.json').get('types') or {}); no = []
+    for r in j['rows']:
+        if r['w'] != '청년' or r['m2'] < 26.44 or r.get('c') not in C: continue
+        c = C[r['c']]; fx = fix.get(c['name']) or {}; Q = [q for g in ('special', 'general') for q in (c.get('rows') or {}).get(g) or [] if q.get('room') and not re.search('셰어|쉐어', (q.get('ty') or '') + q['room'])]
+        ar = lambda t: fx.get(t) or next((float(x) for x in re.findall(r'\d{2,3}\.\d{1,2}', t)), None); num = lambda t: next(iter(re.findall(r'\d{2}', t)), '')
+        t0 = ROOM.get((r['c'], r['ty'])) or r['ty']
+        hit = [q for q in Q if q['ty'] == t0] or [q for q in Q if ar(q['ty']) and abs(ar(q['ty']) - r['m2']) < 0.06] or [q for q in Q if num(q['ty']) == str(int(r['m2'])) and not ar(q['ty'])]
+        r.pop('rm', None); r.pop('rt', None)
+        if hit: r['rm'] = '·'.join(dict.fromkeys(re.sub(r'^2(?=1\.5룸)', '', re.sub(r'\s', '', q['room'])) for q in hit)); r['rt'] = '·'.join(dict.fromkeys(q['ty'].strip() for q in hit))   # '21.5룸' = 서울시 표 오타(준타워 31형 — 특별공급 줄엔 1.5룸)
+        else: no.append((r['d'], r['ty']))
+    print('방 구조를 못 찾은 형', no); return j
+
+
 def housing(j):
     """SH 주택정보(형별 방 수·평면도·실내 사진·관리비) — 8평(26.45㎡) 이상 청년형이 나온 단지만. 이름이 다른 단지(구산주택 = '서해그랑블')는 같은 구에서 전용면적이 똑같은 형이 있는 곳"""
     import time
@@ -113,9 +129,9 @@ def auto():
         with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
             f.write(get()); f.flush(); j, bad = build(f.name, x['seq'], f'{m.group(1)}년 {m.group(2)}차', (x.get('date') or '')[:10], a[1], a[2] or a[1], (st.get('당첨 발표') or [0, ''])[1][:10])
         if bad or j['total'] < 100: print('표를 제대로 못 읽음 — 안 바꿈'); return
-        save(housing(codes(j)))
+        save(housing(forms(codes(j))))
     elif cur.get('rows'):
-        a = json.dumps(cur, ensure_ascii=False); codes(cur)
+        a = json.dumps(cur, ensure_ascii=False); forms(codes(cur))
         if json.dumps(cur, ensure_ascii=False) != a: save(cur)
     else: print('청년안심 공공임대 새 회차 없음')
 
@@ -123,4 +139,4 @@ def auto():
 if __name__ == '__main__':
     if '--auto' in sys.argv: auto()
     elif '--hi' in sys.argv: save(housing(load('ya_round.json')))
-    else: save(codes(build(*sys.argv[1:8])[0]))
+    else: save(forms(codes(build(*sys.argv[1:8])[0])))

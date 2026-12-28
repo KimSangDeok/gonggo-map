@@ -258,6 +258,10 @@ def targets():
     ya = json.load(open(os.path.join(DATA, 'ya.json'), encoding='utf-8'))
     for c in ya.get('complexes') or []:
         if c.get('code') and c.get('addr'): T.setdefault('ya:' + str(c['code']), {'addr': c['addr'], 'name': c.get('name') or ''})
+    try:   # SH 청년안심(공공임대) 공고문의 지번 — 서울시 단지정보 도로명으로 찾은 대표 지번에 대장이 없을 때 씀(강변 스카이타워: 도로명 → 587-5, 대장은 587-6. 2026-12-28)
+        for r in json.load(open(os.path.join(DATA, 'ya_round.json'), encoding='utf-8'))['rows']:
+            if r.get('c') and r.get('lot') and 'ya:' + r['c'] in T: T['ya:' + r['c']]['alt'] = '서울특별시 ' + r['lot']
+    except Exception as e: log('ya_round 못 읽음', repr(e)[:80])
     # SH 행복주택 단지표(index.html PLACES) — 새 회차 단지를 넣으면 주차·건물 종류도 따라오게(2026-12-23 3차). 주소에 번지가 있는 곳만
     m = re.search(r"var PLACES = (\[.*?\]);\n", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S)
     for p in (json.loads(m.group(1)) if m else []):
@@ -320,8 +324,15 @@ def fill_appr(s, csrf, PI, tried, t0, save):
 # ---------- 주택 + 오피스텔이 한 건물 ----------
 # 대장 '총호수'는 그런 건물에서 주택 세대만 적고 오피스텔 호수를 뺌 → 세대당 주차가 부풀려짐(목동 솔리스타 40면 ÷ 18 = 2.22대로 나왔는데 실제 74집이라 0.54대, SH 팸플릿 '총 74세대' — 2026-12-27 전체 대조)
 # → 층별 용도의 '오피스텔-4호' 를 더함. 층별 용도에 호수가 없으면 모름으로
+# 대장엔 주차 0면인데 공고문에 '주차장 없음'이라 적힌 곳 → '모름'이 아니라 '주차장 없음'
+NO_PARK = {'ya:20000610': '민간임대 공고문(서울시 게시판 2026.12) 3쪽 "본 건물은 주차장이 없으므로 주차가 불가능하며, 별도의 외부 주차장도 제공되지 않습니다"'}
 OF_HAND = {'jn:서울특별시 성동구 청계천로 474': (28, 'SH 전자팸플릿(왕십리 주상복합) 5쪽 동호수표'),
            'jn:서울특별시 동대문구 답십리로 27': (528, '머니투데이방송 2020.4.8 분양 보도(오피스텔 총 528실)')}   # 층별 용도에 호수가 없는 곳을 다른 공식 자료로 센 것
+
+
+def no_park(PI, PW):
+    for k, w in NO_PARK.items():
+        if PI.get(k) and not PI[k].get('t'): PI[k].update(per=0, none=w); PW.pop(k, None)
 
 
 def mixed_use(b):   # b = bldtype.json 한 곳(주용도 raw · 층별 용도 flo). '업무시설'만 적힌 곳도 층별 용도를 봐야 오피스텔인지 앎(공공업무시설은 아님)
@@ -415,6 +426,7 @@ def main():
         done = i + 1
         try:
             r, why = lookup(s, csrf, v['addr'], bjd)
+            if not r and v.get('alt'): r, w2 = lookup(s, csrf, v['alt'], bjd); why += ' · 공고문 지번: ' + w2
             if r and not r['t'] and not r['hh']:   # 같은 건물이 한 번은 '5면·15호', 다음엔 빈칸으로 온 적 있음(2026-12-28 아트라움) → 한 번 더
                 time.sleep(4); r2 = lookup(s, csrf, v['addr'], bjd)[0]; r = r2 if r2 and (r2['t'] or r2['hh']) else r
         except Exception as e:
@@ -456,7 +468,7 @@ def main():
                 if old and old.get('why') and not old.get('auto'): e['was'] = old['why'][:120]
                 if e['t'] or not old: BI[k] = e
         log(f"  {k[:60]} → 주차 {r['t']}(기계식 {r['mech']}) / {r['hh']}세대·호 · {r['use'][:30]} · {r['pnu']}")
-    fill_mixed(s, csrf, PI, BI, PW, t0)
+    fill_mixed(s, csrf, PI, BI, PW, t0); no_park(PI, PW)
     fill_appr(s, csrf, PI, P.setdefault('appr_tried', {}), t0, save)
     save()
     log(f'건축물대장: 찾음 {ok} · 못 찾음 {fail} · 남은 곳 {max(0, len(todo) - done)}')
