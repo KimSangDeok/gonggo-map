@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { ref: gh-pages }   # 줄 서서 기다린 실행이 옛 자료로 덮어쓰지 않게 늘 맨 끝을 받음(2026-12-28 건축물대장 두 곳이 사라졌음)
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q requests beautifulsoup4

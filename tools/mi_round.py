@@ -25,7 +25,7 @@ def groups(list_pdf, notice_pdf):
     for us in G.values():
         r = us[0]; h = H.get(road(r['addr'])) or H2.get(mt.lot_key(r['addr'], r['gu'])) or {}; ty = [t for t in h.get('types') or []]
         bl = sorted({t['bld'] for t in ty if t['ty'] == r['ty']}) or sorted({t['bld'] for t in ty}); no += not h; m2 = sorted(u['m2'] for u in us)
-        g = {'sec': r['sec'], 'gu': r['gu'], 'name': r['name'], 'ty': r['ty'], 'sex': r['sex'], 'addr': r['addr'], 'struct': r['struct'], 'n': len(us), 'bld': '·'.join(b.replace(' ', '·') for b in bl) or None, 'lift': h.get('lift') or None, 'park': h.get('park') or None, 'tot': h.get('tot') or None, 'star': bool(h.get('star')), 'm2_min': m2[0], 'm2_max': m2[-1], 'm2s': m2}
+        g = {'sec': r['sec'], 'gu': r['gu'], 'name': r['name'], 'ty': r['ty'], 'sex': r['sex'], 'addr': r['addr'], 'struct': r['struct'], 'n': len(us), 'bld': '·'.join(b.replace(' ', '·') for b in bl) or None, 'lift': h.get('lift') or None, 'park': h.get('park') or None, 'tot': h.get('tot') or None, 'star': bool(h.get('star')), 'm2_min': m2[0], 'm2_max': m2[-1], 'm2s': m2, 'hos': sorted(u['ho'] for u in us)}   # hos = 호수('0202' → 2층 202호)
         for k in ('p1', 'p23'): g[k] = {'dep': lo(us, k, 'dep'), 'rent': lo(us, k, 'rent'), 'dep_hi': hi(us, k, 'dep'), 'rent_hi': hi(us, k, 'rent')}
         out.append(g)
     return rows, bad, out, no
