@@ -1,0 +1,1707 @@
+{
+ "search": {
+  "신정숲속마을": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "신정로 110": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "왕십리모노퍼스": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "하니움": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "SKY-L65": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "공릉": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "양원": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "어반허브": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "이든채": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ },
+ "board": {
+  "A10025649|2026": {
+   "aptMarketBidList": [
+    {
+     "yyyymm": "202601",
+     "bidAmount": 2730,
+     "pcAmount": 5498
+    },
+    {
+     "yyyymm": "202602",
+     "bidAmount": 2894,
+     "pcAmount": 7007
+    },
+    {
+     "yyyymm": "202603",
+     "bidAmount": 4308,
+     "pcAmount": 10745
+    },
+    {
+     "yyyymm": "202604",
+     "bidAmount": 4015,
+     "pcAmount": 106758
+    },
+    {
+     "yyyymm": "202605",
+     "bidAmount": 3187,
+     "pcAmount": 4234
+    },
+    {
+     "yyyymm": "202606",
+     "bidAmount": 2960,
+     "pcAmount": 5229
+    },
+    {
+     "yyyymm": "202607",
+     "bidAmount": 3485,
+     "pcAmount": 7526
+    },
+    {
+     "yyyymm": "202608",
+     "bidAmount": 2892,
+     "pcAmount": 4034
+    },
+    {
+     "yyyymm": "202609",
+     "bidAmount": 3133,
+     "pcAmount": 4864
+    },
+    {
+     "yyyymm": "202610",
+     "bidAmount": 20477,
+     "pcAmount": 5149
+    },
+    {
+     "yyyymm": "202611",
+     "bidAmount": 6450,
+     "pcAmount": 12948
+    },
+    {
+     "yyyymm": "202612",
+     "bidAmount": 2016,
+     "pcAmount": 11460
+    }
+   ],
+   "costCnt": {
+    "costTotalCnt": "193,444",
+    "costDelayCnt": "3,695",
+    "costNotCnt": "767"
+   },
+   "aptFeeList": [
+    {
+     "occuDate": "202601",
+     "publicTot": 1321,
+     "privateTot": 1923,
+     "sLevy": 292,
+     "otherIncome": 221,
+     "sTot": 11493
+    },
+    {
+     "occuDate": "202602",
+     "publicTot": 1336,
+     "privateTot": 1642,
+     "sLevy": 295,
+     "otherIncome": 207,
+     "sTot": 11841
+    },
+    {
+     "occuDate": "202603",
+     "publicTot": 1326,
+     "privateTot": 1412,
+     "sLevy": 295,
+     "otherIncome": 229,
+     "sTot": 11992
+    },
+    {
+     "occuDate": "202604",
+     "publicTot": 1335,
+     "privateTot": 1210,
+     "sLevy": 294,
+     "otherIncome": 219,
+     "sTot": 12005
+    },
+    {
+     "occuDate": "202605",
+     "publicTot": 1331,
+     "privateTot": 1125,
+     "sLevy": 295,
+     "otherIncome": 208,
+     "sTot": 12043
+    },
+    {
+     "occuDate": "202606",
+     "publicTot": 1330,
+     "privateTot": 1162,
+     "sLevy": 296,
+     "otherIncome": 224,
+     "sTot": 12018
+    },
+    {
+     "occuDate": "202607",
+     "publicTot": 1340,
+     "privateTot": 1422,
+     "sLevy": 297,
+     "otherIncome": 220,
+     "sTot": 12049
+    },
+    {
+     "occuDate": "202608",
+     "publicTot": 1329,
+     "privateTot": 1682,
+     "sLevy": 297,
+     "otherIncome": 212,
+     "sTot": 12108
+    },
+    {
+     "occuDate": "202609",
+     "publicTot": 1346,
+     "privateTot": 1287,
+     "sLevy": 299,
+     "otherIncome": 216,
+     "sTot": 12125
+    },
+    {
+     "occuDate": "202610",
+     "publicTot": 1328,
+     "privateTot": 1137,
+     "sLevy": 298,
+     "otherIncome": 212,
+     "sTot": 12103
+    },
+    {
+     "occuDate": "202611",
+     "publicTot": 1327,
+     "privateTot": 1385,
+     "sLevy": 296,
+     "otherIncome": 215,
+     "sTot": 11839
+    },
+    {
+     "occuDate": "202612",
+     "publicTot": 0,
+     "privateTot": 0,
+     "sLevy": 0,
+     "otherIncome": 0,
+     "sTot": 0
+    }
+   ],
+   "searchType": "ALL",
+   "aptMarketCostList": [
+    {
+     "occuDate": "202601",
+     "publicTot": 12237,
+     "privateTot": 17818,
+     "sLevy": 2700,
+     "otherIncome": 2042,
+     "sTot": 106525
+    },
+    {
+     "occuDate": "202602",
+     "publicTot": 12394,
+     "privateTot": 15239,
+     "sLevy": 2738,
+     "otherIncome": 1915,
+     "sTot": 109915
+    },
+    {
+     "occuDate": "202603",
+     "publicTot": 12312,
+     "privateTot": 13118,
+     "sLevy": 2737,
+     "otherIncome": 2127,
+     "sTot": 111424
+    },
+    {
+     "occuDate": "202604",
+     "publicTot": 12420,
+     "privateTot": 11255,
+     "sLevy": 2736,
+     "otherIncome": 2032,
+     "sTot": 111700
+    },
+    {
+     "occuDate": "202605",
+     "publicTot": 12392,
+     "privateTot": 10476,
+     "sLevy": 2747,
+     "otherIncome": 1932,
+     "sTot": 112180
+    },
+    {
+     "occuDate": "202606",
+     "publicTot": 12400,
+     "privateTot": 10830,
+     "sLevy": 2757,
+     "otherIncome": 2082,
+     "sTot": 112052
+    },
+    {
+     "occuDate": "202607",
+     "publicTot": 12511,
+     "privateTot": 13273,
+     "sLevy": 2773,
+     "otherIncome": 2051,
+     "sTot": 112503
+    },
+    {
+     "occuDate": "202608",
+     "publicTot": 12437,
+     "privateTot": 15741,
+     "sLevy": 2780,
+     "otherIncome": 1982,
+     "sTot": 113348
+    },
+    {
+     "occuDate": "202609",
+     "publicTot": 12590,
+     "privateTot": 12035,
+     "sLevy": 2793,
+     "otherIncome": 2013,
+     "sTot": 113430
+    },
+    {
+     "occuDate": "202610",
+     "publicTot": 12027,
+     "privateTot": 10292,
+     "sLevy": 2699,
+     "otherIncome": 1920,
+     "sTot": 109607
+    },
+    {
+     "occuDate": "202611",
+     "publicTot": 6789,
+     "privateTot": 7082,
+     "sLevy": 1511,
+     "otherIncome": 1100,
+     "sTot": 60574
+    },
+    {
+     "occuDate": "202612",
+     "publicTot": 0,
+     "privateTot": 0,
+     "sLevy": 0,
+     "otherIncome": 0,
+     "sTot": 0
+    }
+   ],
+   "mnthCnt": {
+    "mnthCnt": "135,865"
+   },
+   "bidCnt": {
+    "bidIngCnt": "2,278",
+    "bidEndCnt": "67,358",
+    "bidPcCnt": "412,112"
+   },
+   "audtCnt": {
+    "occuDate": "2025",
+    "audtOpinion01Cnt": "16,719",
+    "audtOpinion02Cnt": "96",
+    "audtOpinion03Cnt": "8",
+    "audtOpinion04Cnt": "20",
+    "audtOpinion05Cnt": "492"
+   }
+  },
+  "A10025649|2025": {
+   "aptMarketBidList": [
+    {
+     "yyyymm": "202501",
+     "bidAmount": 2553,
+     "pcAmount": 9197
+    },
+    {
+     "yyyymm": "202502",
+     "bidAmount": 2932,
+     "pcAmount": 6308
+    },
+    {
+     "yyyymm": "202503",
+     "bidAmount": 3782,
+     "pcAmount": 5460
+    },
+    {
+     "yyyymm": "202504",
+     "bidAmount": 3872,
+     "pcAmount": 21609
+    },
+    {
+     "yyyymm": "202505",
+     "bidAmount": 2999,
+     "pcAmount": 92706
+    },
+    {
+     "yyyymm": "202506",
+     "bidAmount": 3061,
+     "pcAmount": 50416
+    },
+    {
+     "yyyymm": "202507",
+     "bidAmount": 3083,
+     "pcAmount": 6115
+    },
+    {
+     "yyyymm": "202508",
+     "bidAmount": 2612,
+     "pcAmount": 4495
+    },
+    {
+     "yyyymm": "202509",
+     "bidAmount": 3339,
+     "pcAmount": 10893
+    },
+    {
+     "yyyymm": "202510",
+     "bidAmount": 9776,
+     "pcAmount": 104958
+    },
+    {
+     "yyyymm": "202511",
+     "bidAmount": 6914,
+     "pcAmount": 8610
+    },
+    {
+     "yyyymm": "202512",
+     "bidAmount": 3645,
+     "pcAmount": 115344
+    }
+   ],
+   "costCnt": {
+    "costTotalCnt": "253,420",
+    "costDelayCnt": "5,734",
+    "costNotCnt": "374"
+   },
+   "aptFeeList": [
+    {
+     "occuDate": "202501",
+     "publicTot": 1302,
+     "privateTot": 1845,
+     "sLevy": 273,
+     "otherIncome": 206,
+     "sTot": 10807
+    },
+    {
+     "occuDate": "202502",
+     "publicTot": 1291,
+     "privateTot": 1736,
+     "sLevy": 277,
+     "otherIncome": 210,
+     "sTot": 11107
+    },
+    {
+     "occuDate": "202503",
+     "publicTot": 1292,
+     "privateTot": 1423,
+     "sLevy": 278,
+     "otherIncome": 218,
+     "sTot": 11391
+    },
+    {
+     "occuDate": "202504",
+     "publicTot": 1303,
+     "privateTot": 1244,
+     "sLevy": 276,
+     "otherIncome": 209,
+     "sTot": 11241
+    },
+    {
+     "occuDate": "202505",
+     "publicTot": 1303,
+     "privateTot": 1144,
+     "sLevy": 276,
+     "otherIncome": 204,
+     "sTot": 11304
+    },
+    {
+     "occuDate": "202506",
+     "publicTot": 1299,
+     "privateTot": 1175,
+     "sLevy": 277,
+     "otherIncome": 214,
+     "sTot": 11302
+    },
+    {
+     "occuDate": "202507",
+     "publicTot": 1312,
+     "privateTot": 1477,
+     "sLevy": 278,
+     "otherIncome": 219,
+     "sTot": 11278
+    },
+    {
+     "occuDate": "202508",
+     "publicTot": 1301,
+     "privateTot": 1643,
+     "sLevy": 278,
+     "otherIncome": 202,
+     "sTot": 11270
+    },
+    {
+     "occuDate": "202509",
+     "publicTot": 1318,
+     "privateTot": 1414,
+     "sLevy": 279,
+     "otherIncome": 209,
+     "sTot": 11405
+    },
+    {
+     "occuDate": "202510",
+     "publicTot": 1304,
+     "privateTot": 1193,
+     "sLevy": 280,
+     "otherIncome": 203,
+     "sTot": 11397
+    },
+    {
+     "occuDate": "202511",
+     "publicTot": 1308,
+     "privateTot": 1364,
+     "sLevy": 280,
+     "otherIncome": 208,
+     "sTot": 11394
+    },
+    {
+     "occuDate": "202512",
+     "publicTot": 1308,
+     "privateTot": 1704,
+     "sLevy": 282,
+     "otherIncome": 249,
+     "sTot": 11426
+    }
+   ],
+   "searchType": "ALL",
+   "aptMarketCostList": [
+    {
+     "occuDate": "202501",
+     "publicTot": 11743,
+     "privateTot": 16643,
+     "sLevy": 2460,
+     "otherIncome": 1858,
+     "sTot": 97484
+    },
+    {
+     "occuDate": "202502",
+     "publicTot": 11676,
+     "privateTot": 15704,
+     "sLevy": 2504,
+     "otherIncome": 1892,
+     "sTot": 100469
+    },
+    {
+     "occuDate": "202503",
+     "publicTot": 11706,
+     "privateTot": 12896,
+     "sLevy": 2514,
+     "otherIncome": 1977,
+     "sTot": 103265
+    },
+    {
+     "occuDate": "202504",
+     "publicTot": 11836,
+     "privateTot": 11301,
+     "sLevy": 2500,
+     "otherIncome": 1894,
+     "sTot": 102110
+    },
+    {
+     "occuDate": "202505",
+     "publicTot": 11849,
+     "privateTot": 10400,
+     "sLevy": 2506,
+     "otherIncome": 1849,
+     "sTot": 102826
+    },
+    {
+     "occuDate": "202506",
+     "publicTot": 11836,
+     "privateTot": 10707,
+     "sLevy": 2524,
+     "otherIncome": 1944,
+     "sTot": 103021
+    },
+    {
+     "occuDate": "202507",
+     "publicTot": 11983,
+     "privateTot": 13489,
+     "sLevy": 2535,
+     "otherIncome": 1997,
+     "sTot": 103026
+    },
+    {
+     "occuDate": "202508",
+     "publicTot": 11904,
+     "privateTot": 15032,
+     "sLevy": 2543,
+     "otherIncome": 1847,
+     "sTot": 103120
+    },
+    {
+     "occuDate": "202509",
+     "publicTot": 12077,
+     "privateTot": 12950,
+     "sLevy": 2555,
+     "otherIncome": 1909,
+     "sTot": 104506
+    },
+    {
+     "occuDate": "202510",
+     "publicTot": 11954,
+     "privateTot": 10929,
+     "sLevy": 2559,
+     "otherIncome": 1853,
+     "sTot": 104476
+    },
+    {
+     "occuDate": "202511",
+     "publicTot": 11980,
+     "privateTot": 12490,
+     "sLevy": 2565,
+     "otherIncome": 1904,
+     "sTot": 104363
+    },
+    {
+     "occuDate": "202512",
+     "publicTot": 11832,
+     "privateTot": 15418,
+     "sLevy": 2544,
+     "otherIncome": 2246,
+     "sTot": 103399
+    }
+   ],
+   "mnthCnt": {
+    "mnthCnt": "119,410"
+   },
+   "bidCnt": {
+    "bidIngCnt": "462",
+    "bidEndCnt": "71,946",
+    "bidPcCnt": "378,331"
+   },
+   "audtCnt": {
+    "occuDate": "2024",
+    "audtOpinion01Cnt": "16,350",
+    "audtOpinion02Cnt": "119",
+    "audtOpinion03Cnt": "11",
+    "audtOpinion04Cnt": "19",
+    "audtOpinion05Cnt": "494"
+   }
+  },
+  "A15809502|2026": {
+   "aptMarketBidList": [
+    {
+     "yyyymm": "202601",
+     "bidAmount": 2730,
+     "pcAmount": 5498
+    },
+    {
+     "yyyymm": "202602",
+     "bidAmount": 2894,
+     "pcAmount": 7007
+    },
+    {
+     "yyyymm": "202603",
+     "bidAmount": 4308,
+     "pcAmount": 10745
+    },
+    {
+     "yyyymm": "202604",
+     "bidAmount": 4015,
+     "pcAmount": 106758
+    },
+    {
+     "yyyymm": "202605",
+     "bidAmount": 3187,
+     "pcAmount": 4234
+    },
+    {
+     "yyyymm": "202606",
+     "bidAmount": 2960,
+     "pcAmount": 5229
+    },
+    {
+     "yyyymm": "202607",
+     "bidAmount": 3485,
+     "pcAmount": 7526
+    },
+    {
+     "yyyymm": "202608",
+     "bidAmount": 2892,
+     "pcAmount": 4034
+    },
+    {
+     "yyyymm": "202609",
+     "bidAmount": 3133,
+     "pcAmount": 4864
+    },
+    {
+     "yyyymm": "202610",
+     "bidAmount": 20477,
+     "pcAmount": 5149
+    },
+    {
+     "yyyymm": "202611",
+     "bidAmount": 6450,
+     "pcAmount": 12948
+    },
+    {
+     "yyyymm": "202612",
+     "bidAmount": 2016,
+     "pcAmount": 11460
+    }
+   ],
+   "costCnt": {
+    "costTotalCnt": "193,444",
+    "costDelayCnt": "3,695",
+    "costNotCnt": "767"
+   },
+   "aptFeeList": [
+    {
+     "occuDate": "202601",
+     "publicTot": 1321,
+     "privateTot": 1923,
+     "sLevy": 292,
+     "otherIncome": 221,
+     "sTot": 11493
+    },
+    {
+     "occuDate": "202602",
+     "publicTot": 1336,
+     "privateTot": 1642,
+     "sLevy": 295,
+     "otherIncome": 207,
+     "sTot": 11841
+    },
+    {
+     "occuDate": "202603",
+     "publicTot": 1326,
+     "privateTot": 1412,
+     "sLevy": 295,
+     "otherIncome": 229,
+     "sTot": 11992
+    },
+    {
+     "occuDate": "202604",
+     "publicTot": 1335,
+     "privateTot": 1210,
+     "sLevy": 294,
+     "otherIncome": 219,
+     "sTot": 12005
+    },
+    {
+     "occuDate": "202605",
+     "publicTot": 1331,
+     "privateTot": 1125,
+     "sLevy": 295,
+     "otherIncome": 208,
+     "sTot": 12043
+    },
+    {
+     "occuDate": "202606",
+     "publicTot": 1330,
+     "privateTot": 1162,
+     "sLevy": 296,
+     "otherIncome": 224,
+     "sTot": 12018
+    },
+    {
+     "occuDate": "202607",
+     "publicTot": 1340,
+     "privateTot": 1422,
+     "sLevy": 297,
+     "otherIncome": 220,
+     "sTot": 12049
+    },
+    {
+     "occuDate": "202608",
+     "publicTot": 1329,
+     "privateTot": 1682,
+     "sLevy": 297,
+     "otherIncome": 212,
+     "sTot": 12108
+    },
+    {
+     "occuDate": "202609",
+     "publicTot": 1346,
+     "privateTot": 1287,
+     "sLevy": 299,
+     "otherIncome": 216,
+     "sTot": 12125
+    },
+    {
+     "occuDate": "202610",
+     "publicTot": 1328,
+     "privateTot": 1137,
+     "sLevy": 298,
+     "otherIncome": 212,
+     "sTot": 12103
+    },
+    {
+     "occuDate": "202611",
+     "publicTot": 1327,
+     "privateTot": 1385,
+     "sLevy": 296,
+     "otherIncome": 215,
+     "sTot": 11839
+    },
+    {
+     "occuDate": "202612",
+     "publicTot": 0,
+     "privateTot": 0,
+     "sLevy": 0,
+     "otherIncome": 0,
+     "sTot": 0
+    }
+   ],
+   "searchType": "ALL",
+   "aptMarketCostList": [
+    {
+     "occuDate": "202601",
+     "publicTot": 12237,
+     "privateTot": 17818,
+     "sLevy": 2700,
+     "otherIncome": 2042,
+     "sTot": 106525
+    },
+    {
+     "occuDate": "202602",
+     "publicTot": 12394,
+     "privateTot": 15239,
+     "sLevy": 2738,
+     "otherIncome": 1915,
+     "sTot": 109915
+    },
+    {
+     "occuDate": "202603",
+     "publicTot": 12312,
+     "privateTot": 13118,
+     "sLevy": 2737,
+     "otherIncome": 2127,
+     "sTot": 111424
+    },
+    {
+     "occuDate": "202604",
+     "publicTot": 12420,
+     "privateTot": 11255,
+     "sLevy": 2736,
+     "otherIncome": 2032,
+     "sTot": 111700
+    },
+    {
+     "occuDate": "202605",
+     "publicTot": 12392,
+     "privateTot": 10476,
+     "sLevy": 2747,
+     "otherIncome": 1932,
+     "sTot": 112180
+    },
+    {
+     "occuDate": "202606",
+     "publicTot": 12400,
+     "privateTot": 10830,
+     "sLevy": 2757,
+     "otherIncome": 2082,
+     "sTot": 112052
+    },
+    {
+     "occuDate": "202607",
+     "publicTot": 12511,
+     "privateTot": 13273,
+     "sLevy": 2773,
+     "otherIncome": 2051,
+     "sTot": 112503
+    },
+    {
+     "occuDate": "202608",
+     "publicTot": 12437,
+     "privateTot": 15741,
+     "sLevy": 2780,
+     "otherIncome": 1982,
+     "sTot": 113348
+    },
+    {
+     "occuDate": "202609",
+     "publicTot": 12590,
+     "privateTot": 12035,
+     "sLevy": 2793,
+     "otherIncome": 2013,
+     "sTot": 113430
+    },
+    {
+     "occuDate": "202610",
+     "publicTot": 12027,
+     "privateTot": 10292,
+     "sLevy": 2699,
+     "otherIncome": 1920,
+     "sTot": 109607
+    },
+    {
+     "occuDate": "202611",
+     "publicTot": 6789,
+     "privateTot": 7082,
+     "sLevy": 1511,
+     "otherIncome": 1100,
+     "sTot": 60574
+    },
+    {
+     "occuDate": "202612",
+     "publicTot": 0,
+     "privateTot": 0,
+     "sLevy": 0,
+     "otherIncome": 0,
+     "sTot": 0
+    }
+   ],
+   "mnthCnt": {
+    "mnthCnt": "135,865"
+   },
+   "bidCnt": {
+    "bidIngCnt": "2,278",
+    "bidEndCnt": "67,358",
+    "bidPcCnt": "412,112"
+   },
+   "audtCnt": {
+    "occuDate": "2025",
+    "audtOpinion01Cnt": "16,719",
+    "audtOpinion02Cnt": "96",
+    "audtOpinion03Cnt": "8",
+    "audtOpinion04Cnt": "20",
+    "audtOpinion05Cnt": "492"
+   }
+  },
+  "A15809502|2025": {
+   "aptMarketBidList": [
+    {
+     "yyyymm": "202501",
+     "bidAmount": 2553,
+     "pcAmount": 9197
+    },
+    {
+     "yyyymm": "202502",
+     "bidAmount": 2932,
+     "pcAmount": 6308
+    },
+    {
+     "yyyymm": "202503",
+     "bidAmount": 3782,
+     "pcAmount": 5460
+    },
+    {
+     "yyyymm": "202504",
+     "bidAmount": 3872,
+     "pcAmount": 21609
+    },
+    {
+     "yyyymm": "202505",
+     "bidAmount": 2999,
+     "pcAmount": 92706
+    },
+    {
+     "yyyymm": "202506",
+     "bidAmount": 3061,
+     "pcAmount": 50416
+    },
+    {
+     "yyyymm": "202507",
+     "bidAmount": 3083,
+     "pcAmount": 6115
+    },
+    {
+     "yyyymm": "202508",
+     "bidAmount": 2612,
+     "pcAmount": 4495
+    },
+    {
+     "yyyymm": "202509",
+     "bidAmount": 3339,
+     "pcAmount": 10893
+    },
+    {
+     "yyyymm": "202510",
+     "bidAmount": 9776,
+     "pcAmount": 104958
+    },
+    {
+     "yyyymm": "202511",
+     "bidAmount": 6914,
+     "pcAmount": 8610
+    },
+    {
+     "yyyymm": "202512",
+     "bidAmount": 3645,
+     "pcAmount": 115344
+    }
+   ],
+   "costCnt": {
+    "costTotalCnt": "253,420",
+    "costDelayCnt": "5,734",
+    "costNotCnt": "374"
+   },
+   "aptFeeList": [
+    {
+     "occuDate": "202501",
+     "publicTot": 1302,
+     "privateTot": 1845,
+     "sLevy": 273,
+     "otherIncome": 206,
+     "sTot": 10807
+    },
+    {
+     "occuDate": "202502",
+     "publicTot": 1291,
+     "privateTot": 1736,
+     "sLevy": 277,
+     "otherIncome": 210,
+     "sTot": 11107
+    },
+    {
+     "occuDate": "202503",
+     "publicTot": 1292,
+     "privateTot": 1423,
+     "sLevy": 278,
+     "otherIncome": 218,
+     "sTot": 11391
+    },
+    {
+     "occuDate": "202504",
+     "publicTot": 1303,
+     "privateTot": 1244,
+     "sLevy": 276,
+     "otherIncome": 209,
+     "sTot": 11241
+    },
+    {
+     "occuDate": "202505",
+     "publicTot": 1303,
+     "privateTot": 1144,
+     "sLevy": 276,
+     "otherIncome": 204,
+     "sTot": 11304
+    },
+    {
+     "occuDate": "202506",
+     "publicTot": 1299,
+     "privateTot": 1175,
+     "sLevy": 277,
+     "otherIncome": 214,
+     "sTot": 11302
+    },
+    {
+     "occuDate": "202507",
+     "publicTot": 1312,
+     "privateTot": 1477,
+     "sLevy": 278,
+     "otherIncome": 219,
+     "sTot": 11278
+    },
+    {
+     "occuDate": "202508",
+     "publicTot": 1301,
+     "privateTot": 1643,
+     "sLevy": 278,
+     "otherIncome": 202,
+     "sTot": 11270
+    },
+    {
+     "occuDate": "202509",
+     "publicTot": 1318,
+     "privateTot": 1414,
+     "sLevy": 279,
+     "otherIncome": 209,
+     "sTot": 11405
+    },
+    {
+     "occuDate": "202510",
+     "publicTot": 1304,
+     "privateTot": 1193,
+     "sLevy": 280,
+     "otherIncome": 203,
+     "sTot": 11397
+    },
+    {
+     "occuDate": "202511",
+     "publicTot": 1308,
+     "privateTot": 1364,
+     "sLevy": 280,
+     "otherIncome": 208,
+     "sTot": 11394
+    },
+    {
+     "occuDate": "202512",
+     "publicTot": 1308,
+     "privateTot": 1704,
+     "sLevy": 282,
+     "otherIncome": 249,
+     "sTot": 11426
+    }
+   ],
+   "searchType": "ALL",
+   "aptMarketCostList": [
+    {
+     "occuDate": "202501",
+     "publicTot": 11743,
+     "privateTot": 16643,
+     "sLevy": 2460,
+     "otherIncome": 1858,
+     "sTot": 97484
+    },
+    {
+     "occuDate": "202502",
+     "publicTot": 11676,
+     "privateTot": 15704,
+     "sLevy": 2504,
+     "otherIncome": 1892,
+     "sTot": 100469
+    },
+    {
+     "occuDate": "202503",
+     "publicTot": 11706,
+     "privateTot": 12896,
+     "sLevy": 2514,
+     "otherIncome": 1977,
+     "sTot": 103265
+    },
+    {
+     "occuDate": "202504",
+     "publicTot": 11836,
+     "privateTot": 11301,
+     "sLevy": 2500,
+     "otherIncome": 1894,
+     "sTot": 102110
+    },
+    {
+     "occuDate": "202505",
+     "publicTot": 11849,
+     "privateTot": 10400,
+     "sLevy": 2506,
+     "otherIncome": 1849,
+     "sTot": 102826
+    },
+    {
+     "occuDate": "202506",
+     "publicTot": 11836,
+     "privateTot": 10707,
+     "sLevy": 2524,
+     "otherIncome": 1944,
+     "sTot": 103021
+    },
+    {
+     "occuDate": "202507",
+     "publicTot": 11983,
+     "privateTot": 13489,
+     "sLevy": 2535,
+     "otherIncome": 1997,
+     "sTot": 103026
+    },
+    {
+     "occuDate": "202508",
+     "publicTot": 11904,
+     "privateTot": 15032,
+     "sLevy": 2543,
+     "otherIncome": 1847,
+     "sTot": 103120
+    },
+    {
+     "occuDate": "202509",
+     "publicTot": 12077,
+     "privateTot": 12950,
+     "sLevy": 2555,
+     "otherIncome": 1909,
+     "sTot": 104506
+    },
+    {
+     "occuDate": "202510",
+     "publicTot": 11954,
+     "privateTot": 10929,
+     "sLevy": 2559,
+     "otherIncome": 1853,
+     "sTot": 104476
+    },
+    {
+     "occuDate": "202511",
+     "publicTot": 11980,
+     "privateTot": 12490,
+     "sLevy": 2565,
+     "otherIncome": 1904,
+     "sTot": 104363
+    },
+    {
+     "occuDate": "202512",
+     "publicTot": 11832,
+     "privateTot": 15418,
+     "sLevy": 2544,
+     "otherIncome": 2246,
+     "sTot": 103399
+    }
+   ],
+   "mnthCnt": {
+    "mnthCnt": "119,410"
+   },
+   "bidCnt": {
+    "bidIngCnt": "462",
+    "bidEndCnt": "71,946",
+    "bidPcCnt": "378,331"
+   },
+   "audtCnt": {
+    "occuDate": "2024",
+    "audtOpinion01Cnt": "16,350",
+    "audtOpinion02Cnt": "119",
+    "audtOpinion03Cnt": "11",
+    "audtOpinion04Cnt": "19",
+    "audtOpinion05Cnt": "494"
+   }
+  },
+  "A10023959|2026": {
+   "aptMarketBidList": [
+    {
+     "yyyymm": "202601",
+     "bidAmount": 2730,
+     "pcAmount": 5498
+    },
+    {
+     "yyyymm": "202602",
+     "bidAmount": 2894,
+     "pcAmount": 7007
+    },
+    {
+     "yyyymm": "202603",
+     "bidAmount": 4308,
+     "pcAmount": 10745
+    },
+    {
+     "yyyymm": "202604",
+     "bidAmount": 4015,
+     "pcAmount": 106758
+    },
+    {
+     "yyyymm": "202605",
+     "bidAmount": 3187,
+     "pcAmount": 4234
+    },
+    {
+     "yyyymm": "202606",
+     "bidAmount": 2960,
+     "pcAmount": 5229
+    },
+    {
+     "yyyymm": "202607",
+     "bidAmount": 3485,
+     "pcAmount": 7526
+    },
+    {
+     "yyyymm": "202608",
+     "bidAmount": 2892,
+     "pcAmount": 4034
+    },
+    {
+     "yyyymm": "202609",
+     "bidAmount": 3133,
+     "pcAmount": 4864
+    },
+    {
+     "yyyymm": "202610",
+     "bidAmount": 20477,
+     "pcAmount": 5149
+    },
+    {
+     "yyyymm": "202611",
+     "bidAmount": 6450,
+     "pcAmount": 12948
+    },
+    {
+     "yyyymm": "202612",
+     "bidAmount": 2016,
+     "pcAmount": 11460
+    }
+   ],
+   "costCnt": {
+    "costTotalCnt": "193,444",
+    "costDelayCnt": "3,695",
+    "costNotCnt": "767"
+   },
+   "aptFeeList": [
+    {
+     "occuDate": "202601",
+     "publicTot": 1321,
+     "privateTot": 1923,
+     "sLevy": 292,
+     "otherIncome": 221,
+     "sTot": 11493
+    },
+    {
+     "occuDate": "202602",
+     "publicTot": 1336,
+     "privateTot": 1642,
+     "sLevy": 295,
+     "otherIncome": 207,
+     "sTot": 11841
+    },
+    {
+     "occuDate": "202603",
+     "publicTot": 1326,
+     "privateTot": 1412,
+     "sLevy": 295,
+     "otherIncome": 229,
+     "sTot": 11992
+    },
+    {
+     "occuDate": "202604",
+     "publicTot": 1335,
+     "privateTot": 1210,
+     "sLevy": 294,
+     "otherIncome": 219,
+     "sTot": 12005
+    },
+    {
+     "occuDate": "202605",
+     "publicTot": 1331,
+     "privateTot": 1125,
+     "sLevy": 295,
+     "otherIncome": 208,
+     "sTot": 12043
+    },
+    {
+     "occuDate": "202606",
+     "publicTot": 1330,
+     "privateTot": 1162,
+     "sLevy": 296,
+     "otherIncome": 224,
+     "sTot": 12018
+    },
+    {
+     "occuDate": "202607",
+     "publicTot": 1340,
+     "privateTot": 1422,
+     "sLevy": 297,
+     "otherIncome": 220,
+     "sTot": 12049
+    },
+    {
+     "occuDate": "202608",
+     "publicTot": 1329,
+     "privateTot": 1682,
+     "sLevy": 297,
+     "otherIncome": 212,
+     "sTot": 12108
+    },
+    {
+     "occuDate": "202609",
+     "publicTot": 1346,
+     "privateTot": 1287,
+     "sLevy": 299,
+     "otherIncome": 216,
+     "sTot": 12125
+    },
+    {
+     "occuDate": "202610",
+     "publicTot": 1328,
+     "privateTot": 1137,
+     "sLevy": 298,
+     "otherIncome": 212,
+     "sTot": 12103
+    },
+    {
+     "occuDate": "202611",
+     "publicTot": 1327,
+     "privateTot": 1385,
+     "sLevy": 296,
+     "otherIncome": 215,
+     "sTot": 11839
+    },
+    {
+     "occuDate": "202612",
+     "publicTot": 0,
+     "privateTot": 0,
+     "sLevy": 0,
+     "otherIncome": 0,
+     "sTot": 0
+    }
+   ],
+   "searchType": "ALL",
+   "aptMarketCostList": [
+    {
+     "occuDate": "202601",
+     "publicTot": 12237,
+     "privateTot": 17818,
+     "sLevy": 2700,
+     "otherIncome": 2042,
+     "sTot": 106525
+    },
+    {
+     "occuDate": "202602",
+     "publicTot": 12394,
+     "privateTot": 15239,
+     "sLevy": 2738,
+     "otherIncome": 1915,
+     "sTot": 109915
+    },
+    {
+     "occuDate": "202603",
+     "publicTot": 12312,
+     "privateTot": 13118,
+     "sLevy": 2737,
+     "otherIncome": 2127,
+     "sTot": 111424
+    },
+    {
+     "occuDate": "202604",
+     "publicTot": 12420,
+     "privateTot": 11255,
+     "sLevy": 2736,
+     "otherIncome": 2032,
+     "sTot": 111700
+    },
+    {
+     "occuDate": "202605",
+     "publicTot": 12392,
+     "privateTot": 10476,
+     "sLevy": 2747,
+     "otherIncome": 1932,
+     "sTot": 112180
+    },
+    {
+     "occuDate": "202606",
+     "publicTot": 12400,
+     "privateTot": 10830,
+     "sLevy": 2757,
+     "otherIncome": 2082,
+     "sTot": 112052
+    },
+    {
+     "occuDate": "202607",
+     "publicTot": 12511,
+     "privateTot": 13273,
+     "sLevy": 2773,
+     "otherIncome": 2051,
+     "sTot": 112503
+    },
+    {
+     "occuDate": "202608",
+     "publicTot": 12437,
+     "privateTot": 15741,
+     "sLevy": 2780,
+     "otherIncome": 1982,
+     "sTot": 113348
+    },
+    {
+     "occuDate": "202609",
+     "publicTot": 12590,
+     "privateTot": 12035,
+     "sLevy": 2793,
+     "otherIncome": 2013,
+     "sTot": 113430
+    },
+    {
+     "occuDate": "202610",
+     "publicTot": 12027,
+     "privateTot": 10292,
+     "sLevy": 2699,
+     "otherIncome": 1920,
+     "sTot": 109607
+    },
+    {
+     "occuDate": "202611",
+     "publicTot": 6789,
+     "privateTot": 7082,
+     "sLevy": 1511,
+     "otherIncome": 1100,
+     "sTot": 60574
+    },
+    {
+     "occuDate": "202612",
+     "publicTot": 0,
+     "privateTot": 0,
+     "sLevy": 0,
+     "otherIncome": 0,
+     "sTot": 0
+    }
+   ],
+   "mnthCnt": {
+    "mnthCnt": "135,865"
+   },
+   "bidCnt": {
+    "bidIngCnt": "2,278",
+    "bidEndCnt": "67,358",
+    "bidPcCnt": "412,112"
+   },
+   "audtCnt": {
+    "occuDate": "2025",
+    "audtOpinion01Cnt": "16,719",
+    "audtOpinion02Cnt": "96",
+    "audtOpinion03Cnt": "8",
+    "audtOpinion04Cnt": "20",
+    "audtOpinion05Cnt": "492"
+   }
+  },
+  "A10023959|2025": {
+   "aptMarketBidList": [
+    {
+     "yyyymm": "202501",
+     "bidAmount": 2553,
+     "pcAmount": 9197
+    },
+    {
+     "yyyymm": "202502",
+     "bidAmount": 2932,
+     "pcAmount": 6308
+    },
+    {
+     "yyyymm": "202503",
+     "bidAmount": 3782,
+     "pcAmount": 5460
+    },
+    {
+     "yyyymm": "202504",
+     "bidAmount": 3872,
+     "pcAmount": 21609
+    },
+    {
+     "yyyymm": "202505",
+     "bidAmount": 2999,
+     "pcAmount": 92706
+    },
+    {
+     "yyyymm": "202506",
+     "bidAmount": 3061,
+     "pcAmount": 50416
+    },
+    {
+     "yyyymm": "202507",
+     "bidAmount": 3083,
+     "pcAmount": 6115
+    },
+    {
+     "yyyymm": "202508",
+     "bidAmount": 2612,
+     "pcAmount": 4495
+    },
+    {
+     "yyyymm": "202509",
+     "bidAmount": 3339,
+     "pcAmount": 10893
+    },
+    {
+     "yyyymm": "202510",
+     "bidAmount": 9776,
+     "pcAmount": 104958
+    },
+    {
+     "yyyymm": "202511",
+     "bidAmount": 6914,
+     "pcAmount": 8610
+    },
+    {
+     "yyyymm": "202512",
+     "bidAmount": 3645,
+     "pcAmount": 115344
+    }
+   ],
+   "costCnt": {
+    "costTotalCnt": "253,420",
+    "costDelayCnt": "5,734",
+    "costNotCnt": "374"
+   },
+   "aptFeeList": [
+    {
+     "occuDate": "202501",
+     "publicTot": 1302,
+     "privateTot": 1845,
+     "sLevy": 273,
+     "otherIncome": 206,
+     "sTot": 10807
+    },
+    {
+     "occuDate": "202502",
+     "publicTot": 1291,
+     "privateTot": 1736,
+     "sLevy": 277,
+     "otherIncome": 210,
+     "sTot": 11107
+    },
+    {
+     "occuDate": "202503",
+     "publicTot": 1292,
+     "privateTot": 1423,
+     "sLevy": 278,
+     "otherIncome": 218,
+     "sTot": 11391
+    },
+    {
+     "occuDate": "202504",
+     "publicTot": 1303,
+     "privateTot": 1244,
+     "sLevy": 276,
+     "otherIncome": 209,
+     "sTot": 11241
+    },
+    {
+     "occuDate": "202505",
+     "publicTot": 1303,
+     "privateTot": 1144,
+     "sLevy": 276,
+     "otherIncome": 204,
+     "sTot": 11304
+    },
+    {
+     "occuDate": "202506",
+     "publicTot": 1299,
+     "privateTot": 1175,
+     "sLevy": 277,
+     "otherIncome": 214,
+     "sTot": 11302
+    },
+    {
+     "occuDate": "202507",
+     "publicTot": 1312,
+     "privateTot": 1477,
+     "sLevy": 278,
+     "otherIncome": 219,
+     "sTot": 11278
+    },
+    {
+     "occuDate": "202508",
+     "publicTot": 1301,
+     "privateTot": 1643,
+     "sLevy": 278,
+     "otherIncome": 202,
+     "sTot": 11270
+    },
+    {
+     "occuDate": "202509",
+     "publicTot": 1318,
+     "privateTot": 1414,
+     "sLevy": 279,
+     "otherIncome": 209,
+     "sTot": 11405
+    },
+    {
+     "occuDate": "202510",
+     "publicTot": 1304,
+     "privateTot": 1193,
+     "sLevy": 280,
+     "otherIncome": 203,
+     "sTot": 11397
+    },
+    {
+     "occuDate": "202511",
+     "publicTot": 1308,
+     "privateTot": 1364,
+     "sLevy": 280,
+     "otherIncome": 208,
+     "sTot": 11394
+    },
+    {
+     "occuDate": "202512",
+     "publicTot": 1308,
+     "privateTot": 1704,
+     "sLevy": 282,
+     "otherIncome": 249,
+     "sTot": 11426
+    }
+   ],
+   "searchType": "ALL",
+   "aptMarketCostList": [
+    {
+     "occuDate": "202501",
+     "publicTot": 11743,
+     "privateTot": 16643,
+     "sLevy": 2460,
+     "otherIncome": 1858,
+     "sTot": 97484
+    },
+    {
+     "occuDate": "202502",
+     "publicTot": 11676,
+     "privateTot": 15704,
+     "sLevy": 2504,
+     "otherIncome": 1892,
+     "sTot": 100469
+    },
+    {
+     "occuDate": "202503",
+     "publicTot": 11706,
+     "privateTot": 12896,
+     "sLevy": 2514,
+     "otherIncome": 1977,
+     "sTot": 103265
+    },
+    {
+     "occuDate": "202504",
+     "publicTot": 11836,
+     "privateTot": 11301,
+     "sLevy": 2500,
+     "otherIncome": 1894,
+     "sTot": 102110
+    },
+    {
+     "occuDate": "202505",
+     "publicTot": 11849,
+     "privateTot": 10400,
+     "sLevy": 2506,
+     "otherIncome": 1849,
+     "sTot": 102826
+    },
+    {
+     "occuDate": "202506",
+     "publicTot": 11836,
+     "privateTot": 10707,
+     "sLevy": 2524,
+     "otherIncome": 1944,
+     "sTot": 103021
+    },
+    {
+     "occuDate": "202507",
+     "publicTot": 11983,
+     "privateTot": 13489,
+     "sLevy": 2535,
+     "otherIncome": 1997,
+     "sTot": 103026
+    },
+    {
+     "occuDate": "202508",
+     "publicTot": 11904,
+     "privateTot": 15032,
+     "sLevy": 2543,
+     "otherIncome": 1847,
+     "sTot": 103120
+    },
+    {
+     "occuDate": "202509",
+     "publicTot": 12077,
+     "privateTot": 12950,
+     "sLevy": 2555,
+     "otherIncome": 1909,
+     "sTot": 104506
+    },
+    {
+     "occuDate": "202510",
+     "publicTot": 11954,
+     "privateTot": 10929,
+     "sLevy": 2559,
+     "otherIncome": 1853,
+     "sTot": 104476
+    },
+    {
+     "occuDate": "202511",
+     "publicTot": 11980,
+     "privateTot": 12490,
+     "sLevy": 2565,
+     "otherIncome": 1904,
+     "sTot": 104363
+    },
+    {
+     "occuDate": "202512",
+     "publicTot": 11832,
+     "privateTot": 15418,
+     "sLevy": 2544,
+     "otherIncome": 2246,
+     "sTot": 103399
+    }
+   ],
+   "mnthCnt": {
+    "mnthCnt": "119,410"
+   },
+   "bidCnt": {
+    "bidIngCnt": "462",
+    "bidEndCnt": "71,946",
+    "bidPcCnt": "378,331"
+   },
+   "audtCnt": {
+    "occuDate": "2024",
+    "audtOpinion01Cnt": "16,350",
+    "audtOpinion02Cnt": "119",
+    "audtOpinion03Cnt": "11",
+    "audtOpinion04Cnt": "19",
+    "audtOpinion05Cnt": "494"
+   }
+  }
+ }
+}
