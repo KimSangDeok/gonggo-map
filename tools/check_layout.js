@@ -3,6 +3,7 @@
 // 카드마다 집 고를 때 볼 것이 빠졌는지도 봄 — 2026-12-28 사용자 "내가 물어봐야지만 뭘 수정하는거야? 알아서 체크 도저히 불가능해?"(그 전엔 글자가 잘리는지·오류가 나는지만 봤고, 빠진 정보는 사용자가 찾아냄)
 //   건물: '단지 정보' 맨 앞 여덟 줄(준공·세대·건물 종류·방 구조·주차·지하철·관리비·후기) · 목록·맨 위 한 줄에 몇 년식·역 · 역까지 거리
 //   지금 넣을 수 있는 곳(접수 전·접수 중): 맨 위 표에 접수 날짜·일정(발표·계약·입주)·신청하는 곳 · 평면도·사진 · 맨 위 한 줄에 '모름'이 없음(찾아봐도 없는 것은 아래 NONE 에 날짜와 함께 적음 — 30일 뒤 다시 물음)
+// 즐겨찾기가 살아 있는지도 눌러 봄(favTry)
 // 쓰는 법: node tools/check_layout.js  (ENGINE=webkit|chromium, 기본 webkit)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), ENGINE = process.env.ENGINE || 'webkit', pw = require('playwright');
@@ -63,6 +64,20 @@ function rowsMiss(i) {
   }
   return r;
 }
+// 즐겨찾기(2026-12-28): 별을 누르면 목록·상세·지도 핀·저장이 같이 바뀌는지, 필터에 걸리거나 접수가 끝난 곳·자료에서 빠진 곳도 '★ 즐겨찾기'에 남는지 — 저장해 둔 단지가 말없이 사라지는 고장 막기
+function favTry() {
+  const r = [], $ = s => document.querySelector(s), vis = () => nmMarkers.filter(m => m.__vis), row = m => [...document.querySelectorAll('#nm-list .it')].find(x => x.__mk === m), L0 = LIVE;
+  const a = vis().find(m => nrLive(m.__p) && m.__p.cat !== 'na'), b = vis().find(m => !nrLive(m.__p) && m.__p.cat !== 'na' && favKey(m.__p) !== favKey(a.__p)); if (!a || !b) return ['즐겨찾기를 시험할 단지가 없음'];
+  row(a).querySelector('.fv-b').click(); if (!isFav(a.__p)) r.push('목록 줄의 별을 눌러도 안 들어감');
+  nmFocusMarker(b); $('#detail-fav').click(); if (!isFav(b.__p) || $('#detail-fav').getAttribute('aria-pressed') !== 'true') r.push('상세의 별을 눌러도 안 들어감'); hideDetail();
+  if (Object.keys(PREF.mget('fav')).length !== 2) r.push('별이 저장 안 됨(기기 동기화로도 안 감)');
+  if (![a, b].every(m => { const w = $('#nmap .nm-mkw[data-mk="' + m.__p.__mkid + '"]'); return w && w.querySelector('.fv-m'); })) r.push('지도 핀에 별이 없음');
+  LIVE = true; __applyFilter(); if (b.__vis) r.push("'접수 끝난 곳 빼기'가 안 먹음"); $('#fv-btn').click();
+  if (!favOn() || !a.__vis || !b.__vis || vis().length !== 2) r.push('★ 즐겨찾기에서 접수 끝난 곳이 사라짐(보이는 곳 ' + vis().length + ')');
+  favSet('mi:없는구 없는로 1', { n: '없는집', k: '매입임대', g: '없는구', d: '2026-12-28' }); if (!/없는집/.test($('#nm-selnote').textContent)) r.push('자료에서 빠진 즐겨찾기 이름이 안 남음');
+  return r;
+}
+function favDone() { Object.keys(FAV).forEach(k => favSet(k, 0)); LIVE = false; __applyFilter(); return favOn() || favN() ? ['즐겨찾기를 다 빼도 보통 지도로 안 돌아옴'] : []; }
 const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v.querySelectorAll('details').forEach(d => { d.open = true; }); v.querySelectorAll('.nc.fold').forEach(c => { c.classList.remove('fold'); c.classList.add('op'); }); v.querySelectorAll('.k-tg[aria-expanded=false],.k-tgl[aria-expanded=false]').forEach(b => b.click()); };
 
 (async () => {
@@ -79,6 +94,9 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
   { const { c, p } = await open(440, false); const t = await p.evaluate(() => { const d = document.createElement('div'); d.id = 'ztest'; d.style.cssText = 'position:absolute;left:0;top:0;width:200px;overflow:hidden'; d.innerHTML = '<table style="table-layout:fixed;width:200px"><tr><td style="width:160px">가</td><td style="white-space:nowrap">2억 2,537만 원 월 28만</td></tr></table>'; document.body.appendChild(d); }).then(() => p.evaluate(scan, '#ztest')); await p.evaluate(() => document.getElementById('ztest').remove()); if (!t.length) bad.push('검사기가 일부러 잘라 둔 글을 못 잡음');
     // 목록·공고·자격·내 조건 화면
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); add('지도 목록', '폰 ' + w, await p.evaluate(scan, '#nm-list')); }
+    (await p.evaluate(favTry)).forEach(x => bad.push('즐겨찾기 — ' + x));
+    for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('★ 즐겨찾기', '폰 ' + w, await p.evaluate(scan, q)); }
+    (await p.evaluate(favDone)).forEach(x => bad.push('즐겨찾기 — ' + x));
     for (const g of (await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-g]')].map(e => e.getAttribute('data-g')))])).filter(g => g !== 'map')) {
       await p.evaluate(g => { const v = [...document.querySelectorAll('[data-g="' + g + '"]')]; (v.find(x => x.getClientRects().length) || v[0]).click(); }, g); await p.waitForTimeout(1500);
       for (const s of await p.evaluate(() => [...document.querySelectorAll('[id^="view-"]')].filter(v => v.id !== 'view-map' && v.getClientRects().length).map(v => '#' + v.id))) for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(400); add('화면 ' + g, '폰 ' + w, await p.evaluate(scan, s)); if (w === 440) { await p.evaluate(unfold, s); await p.waitForTimeout(400); add('화면 ' + g + '(다 폄)', '폰 ' + w, await p.evaluate(scan, s)); } } }
@@ -89,7 +107,7 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
     for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); if (!pc && !fold) (await p.evaluate(rowsMiss, i)).forEach(x => { const o = NONE[nm + '|' + ((x.match(/인데 (.+?) 모름/) || [])[1] || x)]; if (o && Date.now() - Date.parse(o) < 30 * 864e5) return; (miss[x] = miss[x] || []).push(nm); }); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
     await c.close(); }
   await b.close(); srv.close();
-  const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat(Object.keys(miss).map(x => ({ k: 'layout', what: miss[x].slice(0, 6).join(' · ') + (miss[x].length > 6 ? ' 외 ' + (miss[x].length - 6) + '곳' : ''), why: x }))).concat([...new Set(bad)].slice(0, 5).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));
+  const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat(Object.keys(miss).map(x => ({ k: 'layout', what: miss[x].slice(0, 6).join(' · ') + (miss[x].length > 6 ? ' 외 ' + (miss[x].length - 6) + '곳' : ''), why: x }))).concat([...new Set(bad)].slice(0, 8).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), build = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).build;
   fs.writeFileSync(path.join(ROOT, 'data/layout.json'), JSON.stringify({ day, build, engine: ENGINE, cards, items }, null, 1)); items.forEach(x => console.log(x.what, '|', x.why)); console.log('엔진', ENGINE, '· 카드', cards, '· 잘리거나 겹치거나 빠진 무리', items.length);
 })().catch(e => { console.error(e); process.exit(1); });
