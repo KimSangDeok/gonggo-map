@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-28 17:44 KST",
+ "updated": "2026-12-28 18:08 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -378,6 +378,26 @@
    "tries": 1,
    "err": "",
    "one": 0
+  },
+  "sh:315688": {
+   "file": "data/notice_docs/sh-315688.txt",
+   "title": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315688",
+   "fetched": "2026-12-28 18:08 KST",
+   "pdfs": [
+    {
+     "name": "2026년 3차 청년안심주택 공고문.pdf",
+     "pages": 76
+    },
+    {
+     "name": "[첨부] 청년안심주택 신청 관련 부모 범위 기준(1).pdf",
+     "pages": 1
+    }
+   ],
+   "chars": 86943,
+   "tries": 1,
+   "err": "",
+   "one": 36
   },
   "ya:6708": {
    "file": "data/notice_docs/ya-6708.txt",
