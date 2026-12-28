@@ -161,7 +161,7 @@ def kras_title(s, pnu, row):
     r = s.post(url, timeout=40, headers={'Referer': KRAS, 'X-Requested-With': 'XMLHttpRequest'}); r.encoding = 'euc-kr'; return r.text
 
 
-HOUSING = re.compile(r'주택|아파트|오피스텔|기숙사|도시형')
+HOUSING = re.compile(r'주택|아파트|오피스텔|기숙사|도시형|다세대|연립')   # '단지형다세대(2세대)'처럼 '주택' 글자가 없는 칸도(휴먼에코빌4차 — 종류가 '모름'이던 까닭)
 
 
 def flat(h):
@@ -192,12 +192,16 @@ def parse_title(h):
 
 
 def bt_from_text(s):
-    """사이트 btFromText 와 같은 규칙(index.html) — 오피스텔 > 도시형 > 다세대 > 다가구 > 연립 > 기숙사 > 아파트"""
+    """사이트 btFromText 와 같은 규칙(index.html) — 오피스텔 > 도시형 > 다세대 > 다가구 > 연립 > 기숙사 > 아파트. '단지형 다세대·단지형 연립'은 도시형생활주택의 종류(주택법 시행령 제10조)"""
     t = []
     for x in re.split(r'[·,/]|및', str(s or '')):   # '오피스텔 및 도시형생활주택'이 오피스텔 하나로만 잡히던 것(2026-12-27)
-        k = 'opst' if '오피스텔' in x else 'dosi' if '도시형' in x else 'dase' if '다세대' in x else 'dagu' if '다가구' in x else 'yeon' if '연립' in x else 'gisuk' if '기숙사' in x else 'apt' if '아파트' in x else ''
+        k = 'opst' if '오피스텔' in x else 'dosi' if '도시형' in x or '단지형' in x else 'dase' if '다세대' in x else 'dagu' if '다가구' in x else 'yeon' if '연립' in x else 'gisuk' if '기숙사' in x else 'apt' if '아파트' in x else ''
         if k and k not in t: t.append(k)
     return t
+
+
+def home_floors(fl):   # 층별 용도 가운데 집이 있는 층 수('공동주택(계단실)' 같은 칸은 빼고)
+    return sum(1 for f in fl or [] if re.search(r'공동주택|청년주택', f) and not re.search(r'계단|기계|전기|주차|관리|시설|휀룸', f))
 
 
 def lookup(s, csrf, addr, bjd=None):
@@ -223,11 +227,11 @@ def lookup(s, csrf, addr, bjd=None):
     T = []
     for r in use_rows:
         T.append(parse_title(kras_title(s, pnu, r))); time.sleep(1.0)
-    floors = []
+    floors = []; hfl = 0   # hfl = 집이 있는 층수(가장 높은 동)
     if not recap or not any(bt_from_text(r['use']) for r in rows):   # 주용도에 세부 종류가 없으면 표제부 층별 용도까지
-        for r in (titles if recap else [])[:6]:
-            T2 = parse_title(kras_title(s, pnu, r)); time.sleep(1.0); floors += T2.get('floors') or []
-        for t in T: floors += t.get('floors') or []
+        T2 = []
+        for r in (titles if recap else [])[:6]: T2.append(parse_title(kras_title(s, pnu, r))); time.sleep(1.0)
+        for t in T2 + T: floors += t.get('floors') or []; hfl = max(hfl, home_floors(t.get('floors')))
     tot = {'in_m': 0, 'in_s': 0, 'out_m': 0, 'out_s': 0, 'ho': 0, 'ga': 0}; by_floor = False
     for t in T:
         for k in tot: tot[k] += t.get(k) or 0
@@ -241,7 +245,7 @@ def lookup(s, csrf, addr, bjd=None):
     return {'pnu': pnu, 'jibun': (x.get('schKorJibunNm') or '').strip(), 'nm': nm, 'src': 'recap' if recap else 'title', 'n': len(rows), 'use': use,
             'floors': sorted(set(f for f in floors if HOUSING.search(f)))[:6], 't': t_all, 'mech': mech, 'hh': hh, 'appr': appr, 'mixed': '·'.join(nonh),
             'lift': sum(t.get('lift') or 0 for t in T) if any('lift' in t for t in T) else None, 'park_found': any(t.get('park_found') for t in T),
-            'floor': by_floor, 'fm': tot['ho'] == 0 and tot['ga'] > 0}, ''
+            'floor': by_floor, 'fm': tot['ho'] == 0 and tot['ga'] > 0, 'hfl': hfl}, ''
 
 
 # ---------- 대상 ----------
@@ -479,6 +483,9 @@ def main():
                     for x in bt_from_text(f):
                         if x not in t: t.append(x)
                 e['t'] = t; e['flo'] = ', '.join(r['floors'])
+            nf = r.get('hfl') or 0
+            if not e['t'] and re.search(r'공동주택|청년주택', r['use']) and nf >= 5:   # 세부 종류 없이 '공동주택(청년주택)'뿐이면 법 정의(집이 5개 층 이상 = 아파트, 건축법 시행령 별표1)로 — 손으로 넣던 것과 같은 규칙
+                e['t'] = ['apt']; e['est'] = f'대장 주용도가 "{r["use"]}"뿐(세부 종류 없음) — 집이 {nf}개 층이라 건축법 시행령 별표1 정의(주택 5개 층 이상 공동주택 = 아파트)로 아파트' + (f' · {r["hh"]:,}세대라 도시형생활주택(300세대 미만)도 아님' if r['hh'] >= 300 else '')
             if not e['t']: e['s'] = 'none'; e['why'] = '건축물대장 주용도 "' + r['use'] + '"에 세부 종류가 없음'
             old = BI.get(k)
             if old and not old.get('auto') and old.get('t'): pass   # 손으로 넣은 종류가 있으면 그대로
@@ -528,13 +535,24 @@ def probe_mixed():
     json.dump(out, open(os.path.join(DBG, 'bld_mixed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(len(out))
 
 
+def retype():   # python tools/bld_reg.py retype : 이미 받아 둔 대장 글자의 '단지형 다세대·연립'을 도시형생활주택으로(인터넷 안 씀). fill_mixed 가 층별 용도에서 더한 종류는 그대로 둠
+    BJ = os.path.join(DATA, 'bldtype.json'); B = json.load(open(BJ, encoding='utf-8')); n = 0
+    for k, b in B['items'].items():
+        x = str(b.get('raw') or '') + ',' + str(b.get('flo') or '')
+        if '단지형' not in x or not b.get('t'): continue
+        ks = bt_from_text(x); t = list(dict.fromkeys('dosi' if y in ('dase', 'yeon') and y not in ks else y for y in b['t']))
+        if t != b['t']: log(k, b['t'], '→', t, '|', x); b['t'] = t; n += 1
+    if n: json.dump(B, open(BJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log('다시 센 곳', n)
+
+
 def probe_pnu(arg):
     """probe-pnu=<PNU 19자리>[,…] : 그 지번의 대장 목록·주용도·층별 용도를 로그로만 봄(저장 안 함) — '건물 종류 모름'을 채울 때"""
     s = sess(); csrf = kras_open(s)
     for pnu in re.findall(r'\d{19}', arg):
         rows = parse_list(kras_list(s, csrf, pnu)); time.sleep(0.8); log('##', pnu, len(rows), '줄'); [log('  ', json.dumps({k: r.get(k) for k in ('kind', 'nm', 'dong', 'use')}, ensure_ascii=False)) for r in rows]
         for r in rows[:8]:
-            t = parse_title(kras_title(s, pnu, r)); time.sleep(0.8); log('  >', r['nm'], r['dong'], '|', t.get('use'), '|', {k: t.get(k) for k in ('ho', 'ga', 'appr', 'nm')}, '|', list(dict.fromkeys(t.get('floors') or []))[:20])
+            t = parse_title(kras_title(s, pnu, r)); time.sleep(0.8); log('  >', r['nm'], r['dong'], '|', t.get('use'), '|', {k: t.get(k) for k in ('ho', 'ga', 'appr', 'nm')}, '|', {f: (t.get('floors') or []).count(f) for f in dict.fromkeys(t.get('floors') or [])})
 
 
 if __name__ == '__main__':
@@ -542,4 +560,5 @@ if __name__ == '__main__':
     elif len(sys.argv) > 1 and sys.argv[1].startswith('probe-pnu='): probe_pnu(sys.argv[1])
     elif len(sys.argv) > 1 and sys.argv[1] == 'probe': probe()
     elif len(sys.argv) > 1 and sys.argv[1] == 'juso': juso_all()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'retype': retype()
     else: main()

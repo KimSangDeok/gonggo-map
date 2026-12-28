@@ -8,6 +8,7 @@
 - SH 청년 매입임대 새 회차 = 공고 첨부 세 PDF(공고문·주택목록·도면 링크)로 `tools/mi_round.py` → `data/mi_round.json`(지도는 이 파일만 읽음, 1차와 같은 코드 `miRound`). 좌표는 `data/mi_geo.json`, 그다음 `update-bld`(준공·주차)·`update-miphotos`(사진 후보 → photo-audit 갈래). 결과가 나오면 `mi_join.py`.
 - SH 청년안심주택(공공임대) 새 회차 = 공고 하나에 단지 70여 곳. `tools/ya_round.py --auto`(update-notices 가 매번)가 공고문 PDF 표 → `data/ya_round.json`, 지도는 서울시 단지(`data/ya.json`)에 이번에 나온 집만 붙임(`yrUs`·`ntUs(id, p)` — 단지마다 다르니 **p 를 꼭 넘길 것**). 8평↑ 청년형이 나온 단지의 빈집·실내 사진은 `update-yaround`(SH 주택정보). 결과가 나오면 `ya_join.py`.
 - 서울시 단지정보의 형 이름 숫자는 전용면적이 아닐 때가 있음(현대프라힐스 51A = 38.75㎡) → 도면을 보고 `data/ya_fix.json` 의 `types`(면적)·`plans`(그림마다 형)·`rooms`(방 구조)에.
+- 건물 종류가 공고 표와 건축물대장에서 다르면(표 '연립·다세대', 대장 '단지형 연립·다세대') 도시형생활주택으로(주택법 시행령 제10조, `btReg`). 대장이 '공동주택(청년주택)'뿐이면 집이 5개 층 이상일 때 아파트(추정). 한 곳만 볼 때는 `update-bld` 를 `mode=probe-pnu=<PNU>` 로.
 - 매입임대 사진·평면도 = 후보를 눈으로 보고 `data/mi_pick.json`(도면 쪽마다 층·호실, 뺄 사진, 잘라 낼 칸, 설명)에 적은 뒤 `python tools/mi_pick.py <후보 폴더>` → `data/mi_photos/`·`data/mi_photos.json`. **사용자 필터에 맞는 집은 쉬운 평면도까지**(`data/plan_easy.json` 의 `mi` 칸 → `tools/plan_easy.py`; 그린 방 넓이 합이 전용면적과 맞는지 볼 것). 호수가 안 적힌 사진은 '호실 표시 없음', 사람·차 번호판은 잘라 낼 것. 빠진 곳은 `check-layout` 이 '평면도 모름·사진 모름'으로 찾음.
 - 형이 여럿인 건물은 **형 하나가 방 구조·건물 종류·월부담을 다 통과해야** 필터에 맞는 것(`miFit`). 대표 금액도 그 형으로.
 - 금액·대출·월부담을 적을 때는 **어느 형 금액인지**(형 이름 + ㎡·평) 같이 적을 것.

@@ -1935,7 +1935,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'cd719410f81d';
+var SITE_BUILD = 'abdc40928d4f';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2477,20 +2477,23 @@ function hhOk(p){ if (FOFF || !HHF.min) return true; var n = hhOf(p); return n =
 var BT_KINDS = [{ k: 'apt', name: '아파트' }, { k: 'opst', name: '오피스텔' }, { k: 'dosi', name: '도시형생활주택' }, { k: 'dase', name: '다세대주택' }, { k: 'yeon', name: '연립주택' }, { k: 'dagu', name: '다가구주택' }, { k: 'gisuk', name: '기숙사' }, { k: 'unk', name: '종류 모름' }];
 var BT_NAME = {}, BT_ALL = {}; BT_KINDS.forEach(function(x){ BT_NAME[x.k] = x.name; BT_ALL[x.k] = true; });
 var BT_ON = Object.assign({}, BT_ALL, PREF.get('btype') || {});
-function btFromText(s){ var t = []; String(s || '').split(/[·,\/]|및/).forEach(function(x){ var k = /오피스텔/.test(x) ? 'opst' : /도시형/.test(x) ? 'dosi' : /다세대/.test(x) ? 'dase' : /다가구/.test(x) ? 'dagu' : /연립/.test(x) ? 'yeon' : /기숙사/.test(x) ? 'gisuk' : /아파트/.test(x) ? 'apt' : ''; if (k && t.indexOf(k) < 0) t.push(k); }); return t; }
+function btFromText(s){ var t = []; String(s || '').split(/[·,\/]|및/).forEach(function(x){ var k = /오피스텔/.test(x) ? 'opst' : /도시형|단지형/.test(x) ? 'dosi' : /다세대/.test(x) ? 'dase' : /다가구/.test(x) ? 'dagu' : /연립/.test(x) ? 'yeon' : /기숙사/.test(x) ? 'gisuk' : /아파트/.test(x) ? 'apt' : ''; if (k && t.indexOf(k) < 0) t.push(k); }); return t; }
+// 공고문·주택목록엔 '연립주택·다세대주택'인데 건축물대장엔 도시형생활주택(단지형 연립·단지형 다세대 — 주택법 시행령 제10조)인 집 → 대장대로 도시형(2026-12-28 드림하우징·휴먼에코빌4차: 같은 건물인데 종류 필터에서 빠지던 것)
+function btReg(t, r){ var rt = (r && r.t) || []; if (rt.indexOf('dosi') < 0) return t; var o = []; t.forEach(function(k){ if ((k === 'dase' || k === 'yeon') && rt.indexOf(k) < 0) k = 'dosi'; if (o.indexOf(k) < 0) o.push(k); }); return o; }
 function btOf(p){
   if (p.__bt) return p.__bt;
   var it = BTYPE.items || {}, b = null;
-  if (p.lhmi) { var lraw = [], lt = []; (p.units || []).forEach(function(u){ if (u.bld && lraw.indexOf(u.bld) < 0) lraw.push(u.bld); }); lraw.forEach(function(r){ btFromText(r).forEach(function(k){ if (lt.indexOf(k) < 0) lt.push(k); }); }); var lb = it['lhmi:' + p.addr] || null; b = lt.length ? { t: lt, s: 'lhlist', raw: lraw.join(' / '), chk: lb } : lb; }   // LH 매입임대: 주택목록 '주택유형'
+  if (p.lhmi) { var lraw = [], lt = []; (p.units || []).forEach(function(u){ if (u.bld && lraw.indexOf(u.bld) < 0) lraw.push(u.bld); }); lraw.forEach(function(r){ btFromText(r).forEach(function(k){ if (lt.indexOf(k) < 0) lt.push(k); }); }); var lb = it['lhmi:' + p.addr] || null; b = lt.length ? { t: btReg(lt, lb), s: 'lhlist', raw: lraw.join(' / '), chk: lb } : lb; }   // LH 매입임대: 주택목록 '주택유형'
   else if (p.mi) { var bl = it['mi:' + p.addr];
     if (p.units) b = bl || null;
     else { var raw = [], t = []; (p.groups || []).forEach(function(g){ if (g.bld && raw.indexOf(g.bld) < 0) raw.push(g.bld); }); raw.forEach(function(r){ btFromText(r).forEach(function(k){ if (t.indexOf(k) < 0) t.push(k); }); });
-      b = t.length ? { t: t, s: 'notice', raw: raw.join(' / '), chk: bl || null } : (bl || null); } }
-  else if (p.jeon) { var jr = it[pkKey(p)] || null, jt = btFromText(p.jx.bt); b = jt.length ? { t: jt, s: 'hug', raw: p.jx.bt, chk: jr } : jr; }   // HUG 는 목록에 주택유형이 있음, SH 장기전세는 건축물대장
+      b = t.length ? { t: btReg(t, bl), s: 'notice', raw: raw.join(' / '), chk: bl || null } : (bl || null); } }
+  else if (p.jeon) { var jr = it[pkKey(p)] || null, jt = btFromText(p.jx.bt); b = jt.length ? { t: btReg(jt, jr), s: 'hug', raw: p.jx.bt, chk: jr } : jr; }   // HUG 는 목록에 주택유형이 있음, SH 장기전세는 건축물대장
   else if (p.ya) b = it['ya:' + ((p.comp && p.comp.code) || '')] || null;
   else if (p.lh) b = it['lh:' + p.name] || null;
   else b = it['sh:' + p.name] || null;
   b = Object.assign({ t: [], s: 'none' }, b || {}); b.t = btSort(b.t || []);
+  b.rg = !!(b.chk && b.chk.raw && b.raw && btSort(btFromText(b.raw)).join() !== b.t.join());   // 공고 표와 대장이 달라 대장대로 한 곳
   return (p.__bt = b);
 }
 function btSort(t){ var o = BT_KINDS.map(function(x){ return x.k; }); return t.slice().sort(function(a, b){ return o.indexOf(a) - o.indexOf(b); }); }
@@ -2502,7 +2505,7 @@ function kookPick(p){ var T = {}; rmTypes(p).forEach(function(t){ T[String(t.ty)
 function miRmOk(g){ return (rmOfTxt(g.struct) || ['unk']).some(function(k){ return RM_ON[k]; }); }
 function miFit(p){ var gs = miOkOf(p), a, b; if (FOFF || !p.groups) return gs; a = gs.filter(miRmOk); if (!a.length) return gs; b = a.filter(function(g){ return btGroupKeys(g, p).every(function(k){ return BT_ON[k]; }); }); return b.length ? b : a; }
 function btMiGroups(p){ var gs = miOkOf(p); return gs.length ? gs : (p.groups || []); }
-function btGroupKeys(g, p){ var t = btSort(btFromText(g.bld)); if (!t.length && p && p.groups) { var b = (BTYPE.items || {})['mi:' + p.addr]; t = btSort((b && b.t) || []); } return t.length ? t : ['unk']; }   // 공고문 표에 종류가 '공동주택'뿐이면 건축물대장으로
+function btGroupKeys(g, p){ var t = btFromText(g.bld), b = p && p.groups ? (BTYPE.items || {})['mi:' + p.addr] : null; t = btSort(t.length ? btReg(t, b) : (b && b.t) || []); return t.length ? t : ['unk']; }   // 공고문 표에 종류가 '공동주택'뿐이면 건축물대장으로
 function btKeys(p){
   if (p.mi && !p.units && p.groups) { var u = []; btMiGroups(p).forEach(function(g){ btGroupKeys(g, p).forEach(function(k){ if (u.indexOf(k) < 0) u.push(k); }); }); return btSort(u); }
   var b = btOf(p); return b.t.length ? b.t : ['unk']; }
@@ -2524,7 +2527,7 @@ function btHtml(p){   // 상세의 '건물 종류' 줄: 종류 · 대장/공고�
     : b.s === 'hug' ? 'HUG 든든전세 집 목록의 주택유형' + (b.chk && b.chk.raw ? ' · 건축물대장(일사편리) 주용도 "' + hesc(b.chk.raw) + '"' : '')
     : b.s === 'lhlist' ? 'LH 공급주택목록(공고 첨부 엑셀)의 주택유형' + (b.chk && b.chk.raw ? ' · 건축물대장(일사편리) 주용도 "' + hesc(b.chk.raw) + '"' : '')
     : b.s === 'web' ? '부동산 정보 서비스 단지 정보' + (b.url ? ' <a href="' + b.url + '" target="_blank" rel="noopener">출처 ↗</a>' : '') + ' — 건축물대장은 공고 지번으로 못 찾음' : '';
-  return '<b>' + btLabel(p) + '</b>' + (b.raw ? ' <small>— ' + ({ bld: '대장', notice: '공고문', kapt: 'K-apt', web: '단지 정보', lhlist: '주택목록', hug: 'HUG 목록' }[b.s] || '') + ' "' + hesc(b.raw) + '"</small>' : '') + ' <button type="button" class="bt-i" data-bt="' + btKeys(p)[0] + '" aria-label="이 건물 종류 설명">ⓘ</button>' +
+  return '<b>' + btLabel(p) + '</b>' + (b.rg ? ' <small>— 대장 "' + hesc(b.chk.raw) + '" · 공고 표엔 "' + hesc(b.raw) + '"</small>' : b.raw ? ' <small>— ' + ({ bld: '대장', notice: '공고문', kapt: 'K-apt', web: '단지 정보', lhlist: '주택목록', hug: 'HUG 목록' }[b.s] || '') + ' "' + hesc(b.raw) + '"</small>' : '') + ' <button type="button" class="bt-i" data-bt="' + btKeys(p)[0] + '" aria-label="이 건물 종류 설명">ⓘ</button>' +
     (src ? '<br><small class="k">근거: ' + src + '</small>' : '') + (b.flo ? '<br><small class="k">대장 주용도에 세부 종류가 없어 표제부 층별 용도까지 봄: ' + hesc(b.flo) + '</small>' : '') + (b.est ? '<br><small class="k">추정 근거: ' + hesc(b.est) + '</small>' : '') + (b.why ? '<br><small class="k">' + hesc(b.why) + '</small>' : '') +
     (p.mi && !p.units && p.groups && p.groups.some(function(g){ return g.bld !== p.groups[0].bld; }) ? '<br><small class="k">주택형마다 종류가 다름 — 아래 표의 주택형별 종류 · 필터는 내 조건 주택형 기준</small>' : '');
 }
