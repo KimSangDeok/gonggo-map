@@ -1,9 +1,9 @@
 name: update-miphotos
-# SH 청년 매입임대 새 회차 집들의 사진·평면도(tools/mi_photos.py) — 새 회차를 data/mi_round.json 에 넣은 뒤 한 번 돌림
+# SH 청년 매입임대 새 회차 집들의 사진·평면도 후보(tools/mi_photos.py --cand) → photo-audit 갈래(사이트에는 안 들어감). 고른 것만 data/mi_photos 로 옮김
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: 'names = zip 안 파일 이름만 · run = 사진 받기', required: false, default: 'run', type: string }
+      mode: { description: 'names = zip 안 파일 이름만 · cand = 후보 그림 모으기', required: false, default: 'cand', type: string }
       links: { description: "구=링크번호 를 공백으로(비우면 mi_round.json 의 zips)", required: false, default: '', type: string }
 permissions:
   contents: write
@@ -20,15 +20,17 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q requests beautifulsoup4 pdfplumber pillow pymupdf
       - run: |
-          if [ "$MODE" = "names" ]; then python tools/mi_photos.py --names; else python tools/mi_photos.py; fi
+          if [ "$MODE" = "names" ]; then python tools/mi_photos.py --names; else python tools/mi_photos.py --cand; fi
         env:
           MODE: ${{ inputs.mode }}
           LINKS: ${{ inputs.links }}
-      - name: commit
+      - name: push to photo-audit branch
+        if: inputs.mode != 'names'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          cd audit_out
+          git init -q -b photo-audit
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
-          git add -A data/debug; [ -e data/mi_photos.json ] && git add -A data/mi_photos data/mi_photos.json
-          git diff --cached --quiet && { echo 'no change'; exit 0; }
-          git commit -m "data: 매입임대 사진 $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
-          exit 1
+          git add -A && git commit -qm "매입임대 사진 후보 $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" photo-audit
