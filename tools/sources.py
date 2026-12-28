@@ -206,7 +206,7 @@ def lh_pics(html, comps):
     pl = 형마다 평면도 [{ty 주택형(표와 같은 글자), id 그림 번호, id3 투시도, d LH 가 적은 설명}] · im = 조감도·전경·배치도 [{k, id}] (지역 지도·교통망·동호배치도는 뺌)"""
     m = re.search(r"^\s*var wrtancFloorplan\s*=\s*JSON\.parse\('(.*)'\);", html, re.M); sn = {}
     if m:
-        try: J = json.loads(m.group(1).replace("\\'", "'"), strict=False)
+        try: J = json.loads(m.group(1).replace("\\'", "'").replace('\\\\', '\\'), strict=False)
         except Exception as e: log('LH 평면도 목록 못 읽음', repr(e)); J = []
         for i, g in enumerate(J if len(J) == len(comps) else []):   # 단지 탭과 같은 순서
             pl = [{'ty': (x.get('htyNna') or '').strip(), 'id': str(x['cmnAhflSn']), 'id3': str(x['persCmnAhflSn']) if x.get('persCmnAhflSn') else '', 'd': re.sub(r'\s+', ' ', x.get('imgAhflDesc') or '').strip()} for x in g if x.get('cmnAhflSn')]

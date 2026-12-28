@@ -3,7 +3,7 @@
 - 쓰는 폰은 **아이폰(사파리)**. 크롬으로만 보면 표가 잘리는 걸 놓침 → 올린 뒤 `check-layout`(WebKit) 결과 `data/layout.json` 의 `items` 가 비었는지 볼 것. 미리 보려면 `node tools/check_layout.js`.
 - 표에 `table-layout:fixed` 를 쓰면 **모든 칸 폭을 %로, 합 100**. px 칸과 섞으면 사파리만 px 칸을 그대로 두고 나머지를 늘림.
 - 건물에 대한 값(준공=몇 년식·세대·건물 종류·방 구조·주차·지하철·관리비·후기)은 `bldTags`(목록) `bldLine`(상세 맨 위) `bldSec`('단지 정보' 칸) 셋으로만, 이번 공고의 일정·신청하는 곳·보증금 보험은 `nowRows`(맨 위 표) 하나로만 그릴 것. 종류마다 따로 쓰면 어떤 종류엔 빠짐 → `check-layout` 이 카드마다 봄.
-- `check-layout` 이 '…모름'·'날짜가 없음'을 찾으면 사용자에게 묻지 말고 채울 것: 날짜·신청처 `data/sched_fix.json` · 몇 년식 `BUILT_FIX` · LH 방 구조 `RM_LH`(공고 팸플릿 평면도) · 오피스텔 호수 `bld_reg.py OF_HAND`. 찾아도 없으면 `check_layout.js NONE` 에 날짜와 함께(30일 뒤 다시 나옴).
+- `check-layout` 이 '…모름'·'날짜가 없음'을 찾으면 사용자에게 묻지 말고 채울 것: 날짜·신청처 `data/sched_fix.json` · 몇 년식 `BUILT_FIX` · LH 방 구조 `RM_LH`(LH 평면도·조감도는 `tools/lh_plans.py` 가 공고 페이지에서 매일 받아 `data/lh_plans.json` 에 둠 — 설명글에 침실 수가 있으면 저절로, 없으면 그림을 보고 여기에) · 오피스텔 호수 `bld_reg.py OF_HAND`. 찾아도 없으면 `check_layout.js NONE` 에 날짜와 함께(30일 뒤 다시 나옴).
 - 관리비 = K-apt 월별 값(`data/fees.json`, `tools/kapt_fee.py` 매월 3일) × 이 형 전용면적. 월부담(월세+이자)에는 안 더하고 옆에 '관리비까지'로 따로. SH 주택정보 관리비는 한 달치라 덜 믿을 값.
 - SH 청년 매입임대 새 회차 = 공고 첨부 세 PDF(공고문·주택목록·도면 링크)로 `tools/mi_round.py` → `data/mi_round.json`(지도는 이 파일만 읽음, 1차와 같은 코드 `miRound`). 좌표는 `data/mi_geo.json`, 그다음 `update-bld`(준공·주차)·`update-miphotos`(사진 후보 → photo-audit 갈래). 결과가 나오면 `mi_join.py`.
 - SH 청년안심주택(공공임대) 새 회차 = 공고 하나에 단지 70여 곳. `tools/ya_round.py --auto`(update-notices 가 매번)가 공고문 PDF 표 → `data/ya_round.json`, 지도는 서울시 단지(`data/ya.json`)에 이번에 나온 집만 붙임(`yrUs`·`ntUs(id, p)` — 단지마다 다르니 **p 를 꼭 넘길 것**). 8평↑ 청년형이 나온 단지의 빈집·실내 사진은 `update-yaround`(SH 주택정보). 결과가 나오면 `ya_join.py`.

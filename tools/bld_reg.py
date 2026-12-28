@@ -254,7 +254,7 @@ def targets():
             for h in it.get('houses') or []:
                 if h.get('addr'): T.setdefault('lhmi:' + h['addr'], {'addr': h['addr'], 'name': h.get('grp') or ''})
         for c in it.get('complexes') or []:
-            if c.get('name') and c.get('addr'): T.setdefault('lh:' + c['name'], {'addr': c['addr'], 'name': c['name']})
+            if c.get('name') and c.get('addr'): T.setdefault('lh:' + c['name'], {'addr': c['addr'], 'name': c['name'], 'hh': num(c.get('hh')) or 0})
     ya = json.load(open(os.path.join(DATA, 'ya.json'), encoding='utf-8'))
     for c in ya.get('complexes') or []:
         if c.get('code') and c.get('addr'): T.setdefault('ya:' + str(c['code']), {'addr': c['addr'], 'name': c.get('name') or ''})
@@ -383,12 +383,28 @@ def fill_mixed(s, csrf, PI, BI, PW, t0):
         log(f"  {k[:60]} → 주택 {v['sd']} + 오피스텔 {v['of']} = {v['hh']} · 세대당 {v['per']}")
 
 
+def juso_type(why, hh):
+    """대장은 아직 없는데 도로명주소에 건물 이름이 'OO아파트'로 등록된 큰 단지 → 아파트. 300세대 이상만(도시형생활주택은 300세대 미만이라 이름만 아파트인 것과 안 섞임) — 2026-12-28 LH 수서 1·2단지가 '건물 종류 모름'이라 종류 필터에서 빠지던 것"""
+    w = re.sub(r'\s*\(\d{4}-\d{2}-\d{2}\)\s*$', '', str(why or '').split(' · 공고문 지번')[0])
+    m = re.search(r'건축물대장 목록 없음\(PNU (\d{19}), (\S+ \S+ \S+\s+(?:산\s*)?[\d-]+)\s+(.+)\)$', w)
+    return {'pnu': m.group(1), 'nm': m.group(3).strip(), 't': ['apt'], 's': 'juso', 'raw': m.group(3).strip(), 'hh': hh} if m and '아파트' in m.group(3) and (hh or 0) >= 300 else None
+
+
 def stale(v):
     a = (v or {}).get('auto')
     if not a: return False
     if v.get('v') != VER: return True
     try: return (datetime.date.fromisoformat(today()) - datetime.date.fromisoformat(a)).days >= REDO_DAYS
     except Exception: return True
+
+
+def juso_all():   # python tools/bld_reg.py juso : 이미 적어 둔 '대장 없음' 까닭만으로 채움(인터넷 안 씀)
+    P = json.load(open(os.path.join(DATA, 'parking.json'), encoding='utf-8')); BJ = os.path.join(DATA, 'bldtype.json'); B = json.load(open(BJ, encoding='utf-8')); T = targets(); n = 0
+    for k, w in (P.get('why') or {}).items():
+        jt = juso_type(w, (T.get(k) or {}).get('hh'))
+        if jt and not (B['items'].get(k) or {}).get('t'): B['items'][k] = dict(jt, auto=today(), v=VER); n += 1; log(k, '→ 아파트', jt['nm'], jt['hh'])
+    if n: json.dump(B, open(BJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log('도로명주소 이름으로 채움', n)
 
 
 def main():
@@ -437,6 +453,8 @@ def main():
         if not r:
             fail += 1; log('  못 찾음', k, '—', why)
             if need_p and k not in PI: PW[k] = '[자동] ' + why + f' ({d})'
+            jt = juso_type(why, v.get('hh'))
+            if jt and not (BI.get(k) or {}).get('t'): BI[k] = dict(jt, auto=d, v=VER); log('    도로명주소 건물 이름으로 아파트', jt['nm'])
             continue
         ok += 1; was = PI.get(k) or {}
         if need_p and (was.get('t') or was.get('hh')) and not r['t'] and not r['hh']: was['auto'] = d; need_p = False   # 있던 값을 빈칸으로 덮지 않음
@@ -513,4 +531,5 @@ def probe_mixed():
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'probe-mixed': probe_mixed()
     elif len(sys.argv) > 1 and sys.argv[1] == 'probe': probe()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'juso': juso_all()
     else: main()

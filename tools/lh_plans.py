@@ -10,6 +10,7 @@ from sources import S, log, LH_FILE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT, IDX = os.path.join(ROOT, 'data', 'lh_plans'), os.path.join(ROOT, 'data', 'lh_plans.json')
 FULLW, THW = 1200, 360
+OUTSIDE = {'68584504'}   # LH 가 '투시도' 칸에 집 안이 아니라 건물 겉모습을 올린 것(강서염창 59A) → 건물 그림으로
 NUM = {'한': 1, '하나': 1, '두': 2, '둘': 2, '세': 3, '셋': 3, '네': 4}
 
 def rooms(d):
@@ -46,7 +47,9 @@ def main():
     keep = set()
     for nm, o in items.items():
         for x in o['pl']:
+            x['d'] = re.sub(r'(?:\\r|\\n|\s)+', ' ', x.get('d') or '').strip()
             if x.get('id3') and not grab(x['id3']): x['id3'] = ''
+            if x.get('id3') in OUTSIDE: o['im'].insert(0, {'k': '건물 투시도', 'id': x['id3']}); x['id3'] = ''
             x['rm'] = rooms(x.get('d'))
         o['pl'] = [x for x in o['pl'] if grab(x['id'])]; o['im'] = [x for x in o['im'] if grab(x['id'])]
         keep |= {x['id'] for x in o['pl'] + o['im']} | {x['id3'] for x in o['pl'] if x.get('id3')}
