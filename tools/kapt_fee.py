@@ -18,8 +18,12 @@ def search(kw):
     return ((r.json().get('data') or {}).get('list')) or []
 
 
-def board(code, year, bjd):
-    d = {'searchYYYY': str(year), 'searchDate': f'{year}01', 'bjdCode': bjd, 'kaptCode': code, 'kaptDuty': 'ALL', 'searchAjaxYn': 'Y', '_csrf': src._kapt_tok}   # K-apt 첫 화면의 단지 검색과 같은 요청
+def board(code, year, bjd, nm='', v=1):
+    base = {'searchYYYY': str(year), 'searchDate': f'{year}01', 'kaptDuty': 'ALL', 'searchAjaxYn': 'Y', '_csrf': src._kapt_tok}   # K-apt 첫 화면의 단지 검색과 같은 요청
+    d = dict(base, aptSearchType='apt', comboSIDO='', comboSGG='', comboEMD='', keyword=nm, comboKaptCode=code, bjdCode=bjd, kaptCode=code) if v == 1 else \
+        dict(base, aptSearchType='addr', comboSIDO=bjd[:2], comboSGG=bjd[2:5], comboEMD=bjd[5:], keyword='', comboKaptCode=code, bjdCode=bjd, kaptCode=code) if v == 2 else \
+        dict(base, aptSearchType='addr', comboSIDO=bjd[:2], comboSGG=bjd[2:5], comboEMD=bjd[5:8], comboKaptCode=code, bjdCode=bjd[:8]) if v == 3 else \
+        dict(base, aptSearchType='apt', bjdCode=bjd[:8], kaptCode=code, comboKaptCode=code, kaptDuty='')
     r = src.S.post(src.KAPT + '/cmmn/getMainBoard.do', data=d, timeout=40, headers=HDR); r.raise_for_status(); time.sleep(0.7)
     return r.json()
 
@@ -31,13 +35,16 @@ def detail(code):
 
 def probe():
     src.kapt_init(); y = datetime.date.today().year; out = {}
-    for c, b in (('A10025649', '1147010100'), ('A10027396', '1147010100'), ('A15809502', ''), ('A10023959', '')):
-        if not b:
-            nm = detail(c).get('kaptName') or ''; b = next((x.get('bjdCode') or '' for x in search(nm) if x.get('kaptCode') == c), '')
-        for bb in (b, b[:8]):
+    for c, b, nm in (('A10025649', '1147010100', '신정이든채'),):
+        for v in (1, 2, 3, 4):
             try:
-                j = board(c, y, bb); out[f'{c}|{bb}'] = {'searchType': j.get('searchType'), 'fee': [[x.get('occuDate'), x.get('publicTot'), x.get('privateTot'), x.get('sLevy')] for x in j.get('aptFeeList') or []], 'mk': [[x.get('occuDate'), x.get('publicTot'), x.get('privateTot'), x.get('sLevy')] for x in j.get('aptMarketCostList') or []]}
-            except Exception as e: out[f'{c}|{bb}'] = repr(e)[:300]
+                r = board(c, y, b, nm, v); out[f'{c}|{v}'] = {'searchType': r.get('searchType'), 'fee': [[x.get('occuDate'), x.get('publicTot'), x.get('privateTot'), x.get('sLevy')] for x in r.get('aptFeeList') or []], 'mk': [[x.get('occuDate'), x.get('publicTot'), x.get('privateTot'), x.get('sLevy')] for x in r.get('aptMarketCostList') or []]}
+            except Exception as e: out[f'{c}|{v}'] = repr(e)[:300]
+    for u in ('/apiinfo/goApiInfoSearch.do', '/cmmn/knewMapView.do'):   # 우리단지 관리비등 조회 화면이 쓰는 요청 이름 찾기
+        try:
+            r = src.S.post(src.KAPT + u, data={'go_url': '/apiinfo/goApiInfoSearch.do', 'kaptCode': 'A10025649', 'bjdCode': '1147010100', '_csrf': src._kapt_tok}, timeout=40, headers={'Referer': src.KAPT + '/web/main/index.do'}); time.sleep(0.7)
+            out[u] = [r.status_code, len(r.text), sorted(set(re.findall(r'["\'](/[A-Za-z]+/[A-Za-z_/]*?\.do)', r.text)))[:120], [re.sub(r'\s+', ' ', x)[:700] for x in re.findall(r'\$\.ajax\((.{0,900})', r.text, re.S)][:8]]
+        except Exception as e: out[u] = repr(e)[:300]
     os.makedirs(os.path.join(ROOT, 'data/debug'), exist_ok=True)
     json.dump(out, open(os.path.join(ROOT, 'data/debug/kapt_probe.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
