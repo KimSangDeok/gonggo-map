@@ -77,6 +77,17 @@ function favTry() {
   return r;
 }
 function favDone() { Object.keys(FAV).forEach(k => favSet(k, 0)); LIVE = false; __applyFilter(); return favOn() || favN() ? ['즐겨찾기를 다 빼도 보통 지도로 안 돌아옴'] : []; }
+// 지도에서 제외(2026-12-29): 목록·상세에서 누르면 지도에서 빠지고 저장되는지, 필터를 잠깐 꺼도 안 나오는지, 곳 수 옆 '제외 n곳'으로 모아 보고 다시 넣을 수 있는지 — 뺀 단지를 되찾을 길이 없어지는 고장 막기
+function exTry() {
+  const r = [], $ = s => document.querySelector(s), row = m => [...document.querySelectorAll('#nm-list .it')].find(x => x.__mk === m), tap = b => { EX_T = 0; b.click(); }, A = nmMarkers.filter(m => m.__vis && m.__p.cat !== 'na'), a = A[0], b = A.find(m => a && favKey(m.__p) !== favKey(a.__p)); if (!b) return ['제외를 시험할 단지가 없음'];
+  tap(row(a).querySelector('.ex-b')); if (a.__vis || $('#nmap .nm-mkw[data-mk="' + a.__p.__mkid + '"]')) r.push("목록 줄의 '제외'를 눌러도 지도에 남음"); if (!PREF.mget('ex')[favKey(a.__p)]) r.push('제외가 저장 안 됨(기기 동기화로도 안 감)');
+  mapFoff(true); if (a.__vis) r.push("'잠깐 끄기' 중에 제외한 곳이 다시 나옴"); mapFoff(false);
+  nmFocusMarker(b); tap($('#detail-ex')); if (b.__vis || $('#side').classList.contains('show-detail')) r.push("상세의 '제외'를 눌러도 남음");
+  const c = $('[data-af="ex"]'); if (!c) return r.concat("곳 수 옆 '제외 n곳'이 없음 — 뺀 단지를 되찾을 길이 없음"); c.click(); if (!exOn() || !a.__vis || !b.__vis) r.push("'제외한 단지' 보기에 안 나옴");
+  exPut('mi:없는구 없는로 1', { n: '없는집', k: '매입임대', g: '없는구', d: '2026-12-29' }); exRefresh(); if (!/없는집/.test($('#nm-selnote').textContent)) r.push('자료에서 빠진 제외 이름이 안 남음');
+  return r;
+}
+function exDone() { const g = document.querySelector('#nm-selnote button[data-k]'), a = document.getElementById('ex-all'); if (!a) return ["'전부 다시 넣기'가 없음"]; if (g) g.click(); document.getElementById('ex-all').click(); const k = Object.keys(PREF.mget('ex')); k.forEach(x => exPut(x, 0)); if (k.length) __applyFilter(); return k.length || exOn() || document.querySelector('[data-af="ex"]') ? ['다 다시 넣어도 보통 지도로 안 돌아옴'] : []; }
 const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v.querySelectorAll('details').forEach(d => { d.open = true; }); v.querySelectorAll('.nc.fold').forEach(c => { c.classList.remove('fold'); c.classList.add('op'); }); v.querySelectorAll('.k-tg[aria-expanded=false],.k-tgl[aria-expanded=false]').forEach(b => b.click()); };
 
 (async () => {
@@ -96,6 +107,9 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
     (await p.evaluate(favTry)).forEach(x => bad.push('즐겨찾기 — ' + x));
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('★ 즐겨찾기', '폰 ' + w, await p.evaluate(scan, q)); }
     (await p.evaluate(favDone)).forEach(x => bad.push('즐겨찾기 — ' + x));
+    (await p.evaluate(exTry)).forEach(x => bad.push('제외 — ' + x));
+    for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('제외한 단지', '폰 ' + w, await p.evaluate(scan, q)); }
+    (await p.evaluate(exDone)).forEach(x => bad.push('제외 — ' + x));
     for (const g of (await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-g]')].map(e => e.getAttribute('data-g')))])).filter(g => g !== 'map')) {
       await p.evaluate(g => { const v = [...document.querySelectorAll('[data-g="' + g + '"]')]; (v.find(x => x.getClientRects().length) || v[0]).click(); }, g); await p.waitForTimeout(1500);
       for (const s of await p.evaluate(() => [...document.querySelectorAll('[id^="view-"]')].filter(v => v.id !== 'view-map' && v.getClientRects().length).map(v => '#' + v.id))) for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(400); add('화면 ' + g, '폰 ' + w, await p.evaluate(scan, s)); if (w === 440) { await p.evaluate(unfold, s); await p.waitForTimeout(400); add('화면 ' + g + '(다 폄)', '폰 ' + w, await p.evaluate(scan, s)); } } }
