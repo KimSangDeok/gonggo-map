@@ -6,10 +6,30 @@
   "bytes": 416216,
   "chars": 413747,
   "hits": [
-   "_page\":\"https://support.redfin.com/api/v2/help_center/articles/search.json?page=2\\u0026per_page=25\\u0026query=x-out\",\"page\":1,\"page_count\":2,\"per_page\":25,\"previous_page\":null,\"results\":[{\"id\":360020958371,\"url\":\"https://redfincustomer.zendesk.c",
-   "user_segment_id\":null,\"user_segment_ids\":[],\"permission_group_id\":427612,\"content_tag_ids\":[],\"label_names\":[\"x-outs\",\"ios x-out\",\"android x-out\",\"x\",\"website x-outs\",\"outs\",\"mobile x-out\",\"remove x-out\",\"removing x-outs\"],\"body\":\"\\u003cp\\u003e\\u",
-   "ner of any home icon on our search results map. (However, if you've already added a home to your Favorites or X-out list, those icons will override the Tour Insights gold star.) \\u003c/p\\u003e \\u003cp\\u003e \\u003c/p\\u003e \\u003cp\\u003e\\u003cstro",
-   "a\\u003e\\u003c/p\\u003e\",\"snippet\":\"(However, if you've already added a home to your Favorites or \\u003cem\\u003eX-out\\u003c/em\\u003e list, those icons will override the Tour Insights gold star\",\"result_type\":\"article\"},{\"id\":360020464672,\"url\":\"ht"
+   "\":360020958371,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360020958371.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360020958371-Hide-a-Home-Listing\",\"author_id\":385609276372,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":6,\"vote_sum\":-95,\"vote_count\":299,\"u",
+   "\":360001432212,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432212.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432212-Tour-Insights\",\"author_id\":405957033991,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":-28,\"vote_count\":116,\"u",
+   "\":360020464672,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360020464672.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360020464672-Out-of-Area-Homes\",\"author_id\":361559513971,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":-41,\"vote_count\":115,\"u",
+   "\":360001432712,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432712.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432712-Recommended-For-You\",\"author_id\":1266555088350,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":2,\"vote_sum\":-712,\"vote_count\":2068",
+   "\":360025724771,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360025724771.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360025724771-Multiple-Area-Search\",\"author_id\":361559513971,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":1,\"vote_sum\":-30,\"vote_count\":218,\"u",
+   "\":360001433192,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001433192.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001433192-Buying-FAQ\",\"author_id\":360882696672,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":580,\"vote_count\":1656,\"",
+   "\":360001432532,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432532.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432532-How-to-Create-a-Saved-Search\",\"author_id\":1900045128984,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":1,\"vote_sum\":-93,\"vote_count\":357,\"",
+   "\":360001454391,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001454391.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001454391-Pre-Approval-Upload\",\"author_id\":360882696672,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":5,\"vote_count\":33,\"upvo",
+   "\":360007862251,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360007862251.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360007862251-Shared-Saved-Searches\",\"author_id\":361559514591,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":3,\"vote_sum\":-79,\"vote_count\":123,\"u",
+   "\":360009396352,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360009396352.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360009396352-For-Sale-By-Owner-FSBO\",\"author_id\":361559514431,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":56,\"vote_count\":370,\"up",
+   "754586075803,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/32754586075803.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/32754586075803-Rental-Scams\",\"author_id\":1266555088350,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":139,\"vote_count\":551,\"u",
+   "\":360008006632,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360008006632.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360008006632-Redfin-Survey-FAQs\",\"author_id\":4741093655195,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-25,\"vote_count\":483,\"",
+   "\":360023969271,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360023969271.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360023969271-Google-Street-View\",\"author_id\":4741093655195,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":1,\"vote_sum\":-184,\"vote_count\":632,",
+   "\":360001432232,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432232.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432232-Scheduling-a-Tour\",\"author_id\":4741093655195,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-80,\"vote_count\":348,\""
+  ]
+ },
+ {
+  "url": "https://support.redfin.com/api/v2/help_center/articles/search.json?query=remove%20x-outs%20map",
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 285361,
+  "chars": 283482,
+  "hits": [
+   "t_tag_ids\":[],\"label_names\":[\"x-outs\",\"ios x-out\",\"android x-out\",\"x\",\"website x-outs\",\"outs\",\"mobile x-out\",\"remove x-out\",\"removing x-outs\"],\"body\":\"\\u003cp\\u003e\\u003ca href=\\\"#01GBQZ0DP0EA2YV9A5XG32AK5J\\\"\\u003e\\u003cspan style=\\\"color: #096ECC;\\\"\\u"
   ]
  },
  {
@@ -18,74 +38,35 @@
   "type": "application/json; charset=utf-8",
   "bytes": 168850,
   "chars": 166067,
-  "hits": []
- },
- {
-  "url": "https://rightmove.zendesk.com/api/v2/help_center/articles/search.json?query=hide%20property",
-  "status": 404,
-  "type": null,
-  "bytes": 9,
-  "chars": 9,
-  "hits": []
- },
- {
-  "url": "https://www.nngroup.com/articles/user-control-and-freedom/",
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 214924,
-  "chars": 15458,
   "hits": [
-   "kedIn Share on Twitter Summary: Users often make mistakes or change their minds. Allow them to exit a flow or undo their last action and go back to the system’s previous state. Jakob Nielsen’s third usability heuristic for user interface design",
-   "arked “emergency exit” to leave the unwanted state without having to go through an extended dialogue. Support undo and redo. Part of a great user experience is nurturing users’ feeling of control over the user interface (UI) they happen to be u",
-   "h allows the user to quit a task or multi-step process A Close link which allows users to close a new view An Undo option (and a corresponding redo option) to allow users to backtrack on a change to a UI element In This Article: Always Allow Us",
-   "ons When Using a Back Link Make Exit Links Easily Discoverable Allow Users to Easily Cancel an Action Support Undo Ensure Undo Is Discoverable Conclusion Always Allow Users to Go Back a Step Whenever users click a link to open a new page, scree",
-   "completely. In this case, it cancels the transfer entirely, so a Cancel label would have been better. Support Undo When a user makes a change to the status of a system, he should be able to easily undo that. Imagine accidentally deleting a whol",
-   "easily undo that. Imagine accidentally deleting a whole paragraph of text and not being able to get it back! Undo can be supported in many ways on an interface, not just through a simple Undo button. For example, if users add an item mistakenl",
-   "simple Undo button. For example, if users add an item mistakenly to a shopping basket, they should be able to undo that change by removing the item. On an ecommerce site, like in the example above from CVS, a user can undo adding an item to the",
-   "can undo adding an item to the basket, by selecting Remove . When changing notification settings, a user can undo a change by using the toggles and checkboxes. Mattamy, a home builder, provides interactive floor plans on its website, giving us",
-   "ve floor plans on its website, giving users a way to explore several possible structural changes. In order to undo edits, users uncheck structural changes from the left pane. Unfortunately, the Reset button (highlighted) can easily be mistaken",
-   "tural changes from the left pane. Unfortunately, the Reset button (highlighted) can easily be mistaken for an undo button. If users are likely to make many actions in short succession, support multiple Undo and Redo . Undoing the last action is",
-   "ugh. For desktop users, it’s also a good idea to support standard keyboard shortcuts for power users . Ensure Undo Is Discoverable Remember the shake-to-undo feature in iOS ? This feature is notoriously underused because it is so hard to discov",
-   "our users will know that they can use a keyboard shortcut. It’s a good idea to give users a visible option to undo an action on the UI. This feature should be where users typically expect it. In WYSIWYG (What-You-See-Is-What-You-Get) applicatio",
-   "y expect it. In WYSIWYG (What-You-See-Is-What-You-Get) applications like word processors and design software, Undo is usually in the toolbar or in the app’s menus. On web-based applications with no chrome , an Undo option is often contextual —",
-   "ackbar or in a contextual menu . In Microsoft Word – like in many other WYSIWYG applications – users can find Undo and Redo options from within the Edit menu. Users are also shown keyboard shortcuts for those actions. If an Undo option is conte"
+   "results\":[{\"id\":202036344,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/202036344.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/202036344-How-do-I-hide-or-remove-photos-of-my-home\",\"author_id\":6880873648,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":4,\"vote_sum\":-550,\"vote_count\":872,\"upv",
+   "},{\"id\":4405400686995,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/4405400686995.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/4405400686995-How-do-I-remove-or-delete-photos-of-my-home\",\"author_id\":623154000,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-708,\"vote_count\":852,\"upvo",
+   "article\"},{\"id\":203598510,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/203598510.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/203598510-How-do-photos-of-my-home-get-on-Zillow\",\"author_id\":625152770,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":2,\"vote_sum\":-561,\"vote_count\":837,\"upvo",
+   "e\"},{\"id\":360010798393,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360010798393.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360010798393-Can-I-save-searches-for-Canadian-homes-or-favourite-Canadian-homes\",\"author_id\":4284716868,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-4,\"vote_count\":20,\"upvote",
+   "article\"},{\"id\":203523760,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/203523760.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/203523760-How-do-I-search-for-homes\",\"author_id\":380769524,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-246,\"vote_count\":1442,\"upv",
+   "article\"},{\"id\":203316764,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/203316764.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/203316764-Can-I-claim-HUD-homes-on-Zillow\",\"author_id\":380769524,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":37,\"vote_sum\":-2,\"vote_count\":26,\"upvote",
+   "article\"},{\"id\":222619468,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/222619468.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/222619468-How-do-I-delete-a-saved-home-from-my-profile\",\"author_id\":391282234,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":3,\"vote_sum\":-163,\"vote_count\":755,\"upvo",
+   "e\"},{\"id\":360000998828,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360000998828.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360000998828-How-do-I-search-for-homes-on-the-Zillow-mobile-app-Android\",\"author_id\":28309100027,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":8,\"vote_sum\":7,\"vote_count\":35,\"upvote",
+   "article\"},{\"id\":213395508,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/213395508.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/213395508-Saved-Searches-and-Saved-Homes\",\"author_id\":692414794,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":2,\"vote_sum\":-1184,\"vote_count\":1910,\"up",
+   "e\"},{\"id\":360000808587,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360000808587.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360000808587-How-do-I-search-for-homes-on-the-Zillow-mobile-app-iPhone\",\"author_id\":28309100027,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":11,\"vote_sum\":4,\"vote_count\":62,\"upvot",
+   "e\"},{\"id\":360000870927,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360000870927.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360000870927-How-do-I-search-for-homes-on-the-Zillow-mobile-app-iPad\",\"author_id\":28309100027,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":1,\"vote_count\":25,\"upvote",
+   "e\"},{\"id\":360050102794,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360050102794.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360050102794-Can-I-edit-my-3D-Home-Tour-iPad\",\"author_id\":5251823997,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-5,\"vote_count\":7,\"upvote_",
+   "e\"},{\"id\":360046189274,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360046189274.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360046189274-Can-I-edit-my-3D-Home-Tour-iPhone\",\"author_id\":5251823997,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":4,\"vote_sum\":-10,\"vote_count\":10,\"upvo",
+   "},{\"id\":4404881557395,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/4404881557395.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/4404881557395-How-do-I-change-the-types-of-listings-I-receive-in-the-Homes-for-You-recommendations-Android\",\"author_id\":5251823997,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-12,\"vote_count\":50,\"upvot"
   ]
  },
  {
-  "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+  "url": "https://zillow.zendesk.com/api/v2/help_center/articles/search.json?query=hidden%20homes",
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 200722,
-  "chars": 12952,
+  "type": "application/json; charset=utf-8",
+  "bytes": 163809,
+  "chars": 161206,
   "hits": [
-   "o delete a video lacks specificity. It’s admittedly helpful that the dialog ups the ante by saying “You can’t undo this,” though it would be much better if the system provided resilience by keeping a backup copy of the deleted video around for",
-   "lience by keeping a backup copy of the deleted video around for a little time, so that the user could in fact undo a deletion. When users are asked Are you sure you want to do this? without further details, the only sensible reaction is “of cou",
-   "r costing large amounts of money. In particular, consider a confirmation dialog before actions that cannot be undone. (Though as mentioned, do try your best to offer undo — a key component of another usability heuristic, user control and freedo",
-   "be reserved for the most serious cases. (An even better design would provide the user with the opportunity to undo this destructive action.) Consider a customization option that allows the user to bypass future routine confirmations . (See the",
-   "improved total user experience, beyond the design of the dialog box itself, do go to great lengths to provide undo , because some user errors will remain despite the even the best of confirmation dialogs. All you can do is to reduce the number"
-  ]
- },
- {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/undo-and-redo.json",
-  "status": 200,
-  "type": "application/json",
-  "bytes": 17228,
-  "chars": 17169,
-  "hits": [
-   "{\"abstract\":[{\"text\":\"Undo and redo gives people easy ways to reverse many types of actions, which can also help people explore and experiment safely as the",
-   "},\"identifier\":{\"interfaceLanguage\":\"swift\",\"url\":\"doc:\\/\\/com.apple.HIG\\/design\\/Human-Interface-Guidelines\\/undo-and-redo\"},\"kind\":\"article\",\"legalNotices\":{\"copyright\":\"Copyright © 2026 Apple Inc. All rights reserved.\",\"privacyPolicy\":\"https",
-   "ja-JP\",\"ko-KR\"],\"customMetadata\":{\"supported-platforms\":\"ios,ipados,macos,visionos\"},\"images\":[{\"identifier\":\"undo-and-redo.svg\",\"type\":\"icon\"},{\"identifier\":\"patterns-undo-and-redo-thumbnail.png\",\"type\":\"card\"}],\"role\":\"article\",\"title\":\"Undo",
-   "cle\",\"title\":\"Undo and redo\"},\"primaryContentSections\":[{\"content\":[{\"inlineContent\":[{\"identifier\":\"patterns-undo-redo-intro.png\",\"type\":\"image\"}],\"type\":\"paragraph\"},{\"inlineContent\":[{\"text\":\"People expect undo and redo to let them reverse t",
-   "ent\":[{\"text\":\"People expect undo and redo to let them reverse their recent actions, so they’re likely to try undoing — often multiple times — until something changes. In a situation like this, people might not remember which of their previous",
-   "til something changes. In a situation like this, people might not remember which of their previous actions an undo is targeting, which can lead to unintended changes and frustration. To help people remain in control, it’s essential to help peop",
-   "anges and frustration. To help people remain in control, it’s essential to help people predict the outcome of undoing and redoing and to highlight the results.\",\"type\":\"text\"}],\"type\":\"paragraph\"},{\"anchor\":\"Best-practices\",\"level\":2,\"text\":\"Be",
-   "practices\",\"type\":\"heading\"},{\"inlineContent\":[{\"inlineContent\":[{\"text\":\"Help people predict the results of undo and redo as much as possible.\",\"type\":\"text\"}],\"type\":\"strong\"},{\"text\":\" On iPhone, for example, you can describe the result in",
-   "the result in the alert that displays when people shake the device, giving them the option of performing the undo or canceling it. If you provide undo and redo menu items, you can modify the menu item labels to identify the result. For example",
-   "he menu item labels to identify the result. For example, a document-based app might use menu item labels like Undo Typing or Redo Bold.\",\"type\":\"text\"}],\"type\":\"paragraph\"},{\"inlineContent\":[{\"inlineContent\":[{\"text\":\"Show the results of an und",
-   "do or redo.\",\"type\":\"text\"}],\"type\":\"strong\"},{\"text\":\" Sometimes, the most recent action that people want to undo affects content or an area that’s no longer visible. In cases like this, it’s crucial to highlight the result of each undo and re",
-   "thinking that the action had no effect, which can lead them to perform it repeatedly. For example, if people undo after deleting a paragraph in a document area that’s no longer onscreen, you might scroll the document to show the restored parag",
-   "tored paragraph.\",\"type\":\"text\"}],\"type\":\"paragraph\"},{\"inlineContent\":[{\"inlineContent\":[{\"text\":\"Let people undo multiple times.\",\"type\":\"text\"}],\"type\":\"strong\"},{\"text\":\" Avoid placing unnecessary limits on the number of times people can un",
-   "\" Avoid placing unnecessary limits on the number of times people can undo or redo. People generally expect to undo every action they’ve performed since taking a logical step like opening a document or saving their work.\",\"type\":\"text\"}],\"type\":"
+   "ection_id\":200453380,\"created_at\":\"2014-05-15T16:44:46Z\",\"updated_at\":\"2026-07-01T17:39:08Z\",\"name\":\"How do I hide or remove photos of my home?\",\"title\":\"How do I hide or remove photos of my home?\",\"source_locale\":\"en-us\",\"locale\":\"en-us\",\"outda",
+   "ds\":[],\"label_names\":[\"edit photos\",\"photos\",\"consumer\",\"add photos\"],\"body\":\"\\u003cp\\u003e\\u003cspan\\u003eTo hide or remove photos on your home's property page, you must claim ownership of your home's property page and navigate to the \\u003cstr",
+   "photos\\u003c/span\\u003e\\u003c/strong\\u003e\\u003cspan style=\\\"color: #343947;\\\"\\u003e. Alternatively, you can hide the photos from public view by clicking the check box to \\u003cstrong\\u003eHide photos displayed on your home’s Zillow page.\\u003c",
+   "for-sale listing for the home\\u003cbr\\u003e\\u003c/span\\u003e\\u003c/p\\u003e \\u003cp\\u003eIf you are unable to hide or remove your photos, please submit a ticket for our Customer Support team \\u003cstrong\\u003e\\u003ca href=\\\"https://zillow.zendes",
+   "t you. \\u003c/p\\u003e \\u003cp\\u003e\\u003cstrong\\u003eFor some Recently Sold homes, you will see the option to hide all but the primary photo on the Edit Facts screen: \\u003c/strong\\u003e\\u003c/p\\u003e \\u003cp\\u003e\\u003cimg src=\\\"https://zillow."
   ]
  }
 ]
