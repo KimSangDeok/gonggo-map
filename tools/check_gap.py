@@ -60,7 +60,7 @@ def main():
     html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     known = json.loads(re.search(r'KNOWN = (\{.*?\})', open(os.path.join(ROOT, 'tools/update_notices.py'), encoding='utf-8').read()).group(1).replace("'", '"'))
-    onmap = {'sh:' + k for k in known}   # 단지가 지도에 있는 공고
+    onmap = {'sh:' + k for k in list(known) + list(load('data/notices.json').get('known') or {})}   # 단지가 지도에 있는 공고(SH 가 다시 올려 번호가 바뀐 것까지 — tools/repost.py)
     for f, get in (('data/jeon.json', lambda j: [x.get('key') for x in j['items']]), ('data/mi_special.json', lambda j: ['sh:' + str(x.get('seq')) for x in j['notices']]),
                    ('data/mi_notice.json', lambda j: ['sh:' + x for x in re.findall(r'seq=(\d+)$', j.get('notice_url') or '')]), ('data/mi_round.json', lambda j: ['sh:' + str(j.get('seq'))]), ('data/ya_round.json', lambda j: ['sh:' + str(j.get('seq'))])):
         try: onmap |= set(get(load(f)))

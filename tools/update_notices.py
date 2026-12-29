@@ -12,10 +12,11 @@ def _load(f):
 PREV_N, PREV_L, PREV_Y = _load('data/notices.json'), _load('data/lh.json'), _load('data/ya.json')   # 한 곳이 실패하면 그곳은 지난 자료 유지(빈 목록으로 덮지 않음)
 OK = {}
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M KST')
-out = {'updated': now, 'source': src.SH_LIST, 'known': KNOWN, 'items': []}
+known = dict({k: v for k, v in (PREV_N.get('known') or {}).items() if v in KNOWN.values()}, **KNOWN)   # SH 가 다시 올려 번호가 바뀐 것(tools/repost.py 가 더한 새 번호)도 그대로 이어감
+out = {'updated': now, 'source': src.SH_LIST, 'known': known, 'items': []}
 src.PREV_SH = set(map(str, (PREV_N.get('list_ids') or {}).get('sh') or []))   # 지난번에 본 글이 나올 때까지 쪽을 더 넘김(며칠 멈췄다 돌아도 안 빠지게)
 try:
-    out['items'] = src.sh_notices(set(KNOWN)); OK['sh'] = True
+    out['items'] = src.sh_notices(set(known)); OK['sh'] = True
 except Exception as e:
     src.log('SH failed:', repr(e)); out['items'] = PREV_N.get('items', [])
 lh = {'updated': now, 'source': src.LH_LIST, 'items': []}

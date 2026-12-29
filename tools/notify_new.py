@@ -372,11 +372,14 @@ def main():
         seen = st.setdefault('seen', {})
         new = [it for it in items if it['key'] not in seen]
         mark_repeat(new, st.get('log') or [])
+        old = {e.get('rep'): e['key'] for e in st.get('log') or [] if e.get('k') == 'rep' and e.get('rep')}   # SH 가 지우고 새 번호로 다시 올린 공고(tools/repost.py 가 옛 기록에 적어 둠) — 새 공고로 알리지 않음
+        for it in new:
+            if it['key'] in old: it['rep'] = old[it['key']]
         for it in new: seen[it['key']] = today
     sent = 0
     for it in new:
         it['at'] = NOW.strftime('%Y-%m-%d %H:%M KST')
-        if it['send'] and PUSH_RAW and (TOPIC or VAPID_PRIVATE) and not DRY and sent < 8:
+        if it['send'] and not it.get('rep') and PUSH_RAW and (TOPIC or VAPID_PRIVATE) and not DRY and sent < 8:
             msg = it['src'] + ' · 게시 ' + (it['posted'] or '?') + (' · 접수 ' + it['apply'] if it['apply'] else '')
             if it['fit']: msg += '\n' + ('내 조건(청년·8평↑): ' + it['fit']) + (' — ' + it['why'] if it['why'] else '')
             if it.get('judge'): msg += '\n판단: ' + it['judge']
@@ -385,10 +388,10 @@ def main():
             if errs: it['err'] = ' / '.join(errs)[:240]
             if PUSH_RES: it['push_res'] = ' '.join(PUSH_RES)[:240]; print('  push', it['key'], PUSH_RES); PUSH_RES.clear()
             if done: sent += 1
-        rec = {k: it.get(k) for k in ('at', 'key', 'src', 'title', 'url', 'posted', 'apply', 'fit', 'k', 'why', 'judge', 'send', 'pushed', 'err', 'push_res') if it.get(k) not in (None, '')}
+        rec = {k: it.get(k) for k in ('at', 'key', 'src', 'title', 'url', 'posted', 'apply', 'fit', 'k', 'why', 'judge', 'send', 'rep', 'pushed', 'err', 'push_res') if it.get(k) not in (None, '')}
         st['log'].append(rec); it['_rec'] = rec
     # 보낸 새 공고를 Claude 요약으로 바로 넘김(한 번에 묶어 1세션) — 저녁 정기 요약은 claude='fired' 인 것은 다시 안 함
-    fired = [it for it in new if it['send']][:8]
+    fired = [it for it in new if it['send'] and not it.get('rep')][:8]
     if fired and FIRE_TOKEN and not DRY:
         ok, err = fire_claude(fire_text(fired))
         for it in fired: it['_rec']['claude'] = 'fired' if ok else ('fire 실패: ' + err)
@@ -406,7 +409,8 @@ def main():
     st['log'] = st['log'][-300:]
     st['updated'] = NOW.strftime('%Y-%m-%d %H:%M KST')
     st['about'] = ('새 모집공고 기록(tools/notify_new.py) — 집을 빌려주는 서울 모집공고 전부. send=true: 매일 17:30 Claude 가 공고문을 확인해 정리·알림(2026-11-05부터 바로 알림은 끔). '
-                   'send=false: 뺀 공고, 까닭은 why, 종류는 k(target 신청 대상 아님 · small 8평 미만뿐 · late 접수 끝난 뒤 찾음 · fix 정정본 · dup 다시 올린 글 · sh SH 쪽으로 알림 · ask 처음 보는 종류의 글 → 글을 읽고 모집공고면 알릴 것). '
+                   'rep: SH가 같은 공고를 지우고 새 번호로 다시 올린 것(값 = 옛 번호) → 새 공고로 세지 말고 두 사본(data/notice_docs)을 비교해 바뀐 곳만 말할 것. '
+                   'send=false: 뺀 공고, 까닭은 why, 종류는 k(target 신청 대상 아님 · small 8평 미만뿐 · late 접수 끝난 뒤 찾음 · fix 정정본 · dup 다시 올린 글 · sh SH 쪽으로 알림 · rep 새 번호로 바뀐 옛 글 · ask 처음 보는 종류의 글 → 글을 읽고 모집공고면 알릴 것). '
                    '[매일 요약 규칙] 새로 생긴 send=false 도 "뺀 공고 n건: 제목(이유)"로 반드시 말하고, 하나라도 있으면 "새 공고 없음"이라고만 쓰지 말 것 — 2026-12-25 사용자 "21일에 나온걸 왜 안말하냐고". 유형째 빼는 규칙을 새로 만들지 말 것')
     if not DRY: json.dump(st, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('items', len(items), 'new', len(new), 'to-send', sum(1 for it in new if it['send']), 'pushed', sent, 'subs', len(push_subs()), '(dry-run)' if DRY else '')

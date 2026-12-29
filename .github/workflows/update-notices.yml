@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['gh-pages']   # 작업용 갈래(audit-wip 등)에 올려도 알림이 돌지 않게(2026-12-27)
-    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', 'tools/notify_new.py', 'tools/check_gap.py', 'tools/lh_promo.py', 'tools/lh_plans.py', 'tools/notice_facts.py', 'data/sched_fix.json', '.github/workflows/update-notices.yml']
+    paths: ['tools/sources.py', 'tools/update_notices.py', 'tools/rates.py', 'tools/update_rates.py', 'tools/notice_docs.py', 'tools/notify_new.py', 'tools/repost.py', 'tools/check_gap.py', 'tools/lh_promo.py', 'tools/lh_plans.py', 'tools/notice_facts.py', 'data/sched_fix.json', '.github/workflows/update-notices.yml']
 permissions:
   contents: write
 concurrency:
@@ -25,6 +25,9 @@ jobs:
       - run: python tools/update_notices.py
       - name: rates (지난 공고 경쟁률 PDF)
         run: python tools/update_rates.py
+        continue-on-error: true
+      - name: SH 가 지우고 새 번호로 다시 올린 공고(옛 번호에 적어 둔 확인 글·단지표를 새 번호로 — 2026-12-29 3차 청년안심이 315688 → 315784 로 바뀌자 단지가 지도에서 한꺼번에 빠졌던 것)
+        run: python tools/repost.py
         continue-on-error: true
       - name: notify (새 모집공고 → 웹 푸시·ntfy + data/alerts.json 기록)
         run: python tools/notify_new.py
@@ -62,6 +65,7 @@ jobs:
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
           git add data/notices.json data/lh.json data/ya.json data/rates.json data/sh_files data/alerts.json data/plans.json
           [ -f data/etc.json ] && git add data/etc.json
+          for f in claude_notes jeon mi_special sched_fix mi_pick mi_photos plan_easy plan_easy/index happy_conv kook_conv; do [ -f data/$f.json ] && git add data/$f.json; done   # repost.py 가 글 번호를 바꾼 것(안 바뀌었으면 아무 일도 없음)
           [ -f data/gaps.json ] && git add data/gaps.json
           [ -f data/sched.json ] && git add data/sched.json
           [ -f data/mi_round.json ] && git add data/mi_round.json

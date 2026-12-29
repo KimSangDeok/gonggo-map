@@ -83,7 +83,7 @@ def svg(it):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.0f} {vy:.0f} {vw:.0f} {vh:.0f}" width="{vw / 10:.0f}" height="{vh / 10:.0f}">',
          f'<rect x="{vx:.0f}" y="{vy:.0f}" width="{vw:.0f}" height="{vh:.0f}" fill="#FFFFFF"/>']
     # 머리: 제목 · 한 줄 요약
-    o.append(text(X0 - pad + 200, Y0 - head + 360, f"{it['name']} {it['ty']}형 — 쉬운 평면도", 300, 800, INK, 'start'))
+    o.append(text(X0 - pad + 200, Y0 - head + 360, f"{it['name']} {it['ty']}{'' if it['ty'].endswith('호') else '형'} — 쉬운 평면도", 300, 800, INK, 'start'))
     for i_, l in enumerate(sumL):
         o.append(text(X0 - pad + 200, Y0 - head + 720 + 290 * i_, l, 210, 600, MUTED, 'start'))
     # 방 바탕
@@ -144,7 +144,7 @@ def svg(it):
     for r in rooms:
         x, y, w, h = r['x'], r['y'], r['w'], r['h']
         cx, cy = x + w / 2 + r.get('dx', 0), y + h / 2 + r.get('dy', 0)
-        small = min(w, h) < 1300
+        small = min(w, h) < 1300 or bool(r.get('sm'))   # sm: 이름이 칸보다 길 때 작은 글자로
         big = 330 if not small else 230
         if r['k'] == 'fix':   # 칸보다 긴 이름: 좁고 길면 세로로 한 자씩, 아니면 글자를 줄임
             tw = sum(cw(c, 150) for c in r['t'])

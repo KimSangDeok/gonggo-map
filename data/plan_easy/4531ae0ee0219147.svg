@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-520 -2440 9971 8600" width="997" height="860">
+<rect x="-520" y="-2440" width="9971" height="8600" fill="#FFFFFF"/>
+<text x="-320" y="-2080" font-size="300" font-weight="800" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">디딤하우스 방배(서도휴빌) 102동 304호 — 쉬운 평면도</text>
+<text x="-320" y="-1720" font-size="210" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">전용 27.96㎡(8.5평) · 1.5룸(방 1 + 거실·주방) · 욕실 1 · 다용도실 · 옷장·책상·신발장 붙박이</text>
+<rect x="3267" y="-1150" width="1723" height="1150" fill="#F6F6F4" stroke="#B9BEC4" stroke-width="30" stroke-dasharray="60 50"/>
+<polygon points="1154,2241 3267,2241 3267,1070 4990,1070 4990,1516 6155,1516 6155,4270 1154,4270" fill="#FCE9CC"/>
+<rect x="3267" y="0" width="1723" height="1070" fill="#E6E9ED" stroke="none" stroke-width="30"/>
+<polygon points="4990,0 6846,0 6846,290 7437,290 7437,1516 4990,1516" fill="#CFEFEA"/>
+<rect x="6155" y="1516" width="2776" height="2754" fill="#D9E8F8" stroke="none" stroke-width="30"/>
+<rect x="0" y="2241" width="1154" height="2029" fill="#F1F1F1" stroke="none" stroke-width="30"/>
+<rect x="1573" y="3725" width="601" height="545" fill="#EEE6D8" stroke="#B8AA94" stroke-width="20"/>
+<rect x="2219" y="3725" width="1260" height="545" fill="#EEE6D8" stroke="#B8AA94" stroke-width="20"/>
+<rect x="3524" y="3557" width="713" height="713" fill="#EEE6D8" stroke="#B8AA94" stroke-width="20"/>
+<rect x="4516" y="45" width="379" height="1025" fill="#EEE6D8" stroke="#B8AA94" stroke-width="20"/>
+<rect x="8329" y="1651" width="602" height="1036" fill="#EEE6D8" stroke="#B8AA94" stroke-width="20"/>
+<rect x="8329" y="2732" width="602" height="1538" fill="#EEE6D8" stroke="#B8AA94" stroke-width="20"/>
+<polygon points="1154,2241 3267,2241 3267,1070 4990,1070 4990,1516 6155,1516 6155,4270 1154,4270" fill="none" stroke="#2B3036" stroke-width="90" stroke-linejoin="round"/>
+<line x1="3267" y1="0" x2="4990" y2="0" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<line x1="3267" y1="1070" x2="4990" y2="1070" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<line x1="3267" y1="0" x2="3267" y2="1070" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<line x1="4990" y1="0" x2="4990" y2="1070" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<polygon points="4990,0 6846,0 6846,290 7437,290 7437,1516 4990,1516" fill="none" stroke="#2B3036" stroke-width="90" stroke-linejoin="round"/>
+<line x1="6155" y1="1516" x2="8931" y2="1516" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<line x1="6155" y1="4270" x2="8931" y2="4270" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<line x1="6155" y1="1516" x2="6155" y2="4270" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<line x1="8931" y1="1516" x2="8931" y2="4270" stroke="#2B3036" stroke-width="90" stroke-linecap="square"/>
+<line x1="0" y1="2241" x2="1154" y2="2241" stroke="#2B3036" stroke-width="70" stroke-linecap="square"/>
+<line x1="0" y1="4270" x2="1154" y2="4270" stroke="#2B3036" stroke-width="70" stroke-linecap="square"/>
+<line x1="0" y1="2241" x2="0" y2="4270" stroke="#2B3036" stroke-width="70" stroke-linecap="square"/>
+<line x1="1154" y1="2241" x2="1154" y2="4270" stroke="#2B3036" stroke-width="70" stroke-linecap="square"/>
+<line x1="3357" y1="1070" x2="4900" y2="1070" stroke="#E6E9ED" stroke-width="110"/>
+<line x1="3357" y1="1070" x2="4900" y2="1070" stroke="#9AA2AC" stroke-width="28" stroke-dasharray="90 80"/>
+<line x1="0" y1="2321" x2="0" y2="3847" stroke="#FFFFFF" stroke-width="150"/>
+<line x1="0" y1="2321" x2="0" y2="3847" stroke="#2E9BE6" stroke-width="130"/>
+<line x1="0" y1="2321" x2="0" y2="3847" stroke="#FFFFFF" stroke-width="40"/>
+<line x1="2342" y1="4270" x2="3390" y2="4270" stroke="#FFFFFF" stroke-width="150"/>
+<line x1="2342" y1="4270" x2="3390" y2="4270" stroke="#2E9BE6" stroke-width="130"/>
+<line x1="2342" y1="4270" x2="3390" y2="4270" stroke="#FFFFFF" stroke-width="40"/>
+<line x1="4460" y1="4270" x2="5720" y2="4270" stroke="#FFFFFF" stroke-width="150"/>
+<line x1="4460" y1="4270" x2="5720" y2="4270" stroke="#2E9BE6" stroke-width="130"/>
+<line x1="4460" y1="4270" x2="5720" y2="4270" stroke="#FFFFFF" stroke-width="40"/>
+<line x1="6467" y1="4270" x2="8073" y2="4270" stroke="#FFFFFF" stroke-width="150"/>
+<line x1="6467" y1="4270" x2="8073" y2="4270" stroke="#2E9BE6" stroke-width="130"/>
+<line x1="6467" y1="4270" x2="8073" y2="4270" stroke="#FFFFFF" stroke-width="40"/>
+<line x1="4438" y1="0" x2="3412" y2="0" stroke="#FFFFFF" stroke-width="120"/>
+<path d="M3412 0 A1026 1026 0 0 1 4438 -1026" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/>
+<line x1="4438" y1="0" x2="4438" y2="-1026" stroke="#2B3036" stroke-width="40"/>
+<line x1="5129" y1="1516" x2="5865" y2="1516" stroke="#FFFFFF" stroke-width="120"/>
+<path d="M5865 1516 A736 736 0 0 0 5129 780" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/>
+<line x1="5129" y1="1516" x2="5129" y2="780" stroke="#2B3036" stroke-width="40"/>
+<line x1="6155" y1="1690" x2="6155" y2="2604" stroke="#FFFFFF" stroke-width="120"/>
+<path d="M6155 2604 A914 914 0 0 0 7069 1690" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/>
+<line x1="6155" y1="1690" x2="7069" y2="1690" stroke="#2B3036" stroke-width="40"/>
+<line x1="1154" y1="2335" x2="1154" y2="3171" stroke="#FFFFFF" stroke-width="120"/>
+<path d="M1154 3171 A836 836 0 0 0 1990 2335" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/>
+<line x1="1154" y1="2335" x2="1990" y2="2335" stroke="#2B3036" stroke-width="40"/>
+<text x="2878" y="-485" font-size="230" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">공용 복도</text>
+<text x="3654" y="2833" font-size="330" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">거실·주방</text>
+<text x="3654" y="3235" font-size="190" font-weight="600" fill="#69707A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">13.0㎡·3.9평</text>
+<text x="3938" y="625" font-size="230" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">현관</text>
+<text x="6544" y="731" font-size="330" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">욕실</text>
+<text x="6544" y="1133" font-size="190" font-weight="600" fill="#69707A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">2.4×1.4m</text>
+<text x="7293" y="2901" font-size="330" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">방</text>
+<text x="7293" y="3303" font-size="205" font-weight="700" fill="#3B4350" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">2.7×2.7m</text>
+<text x="7293" y="3553" font-size="190" font-weight="600" fill="#69707A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">7.2㎡·2.2평</text>
+<text x="577" y="3242" font-size="230" font-weight="800" fill="#1F2328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">다용도실</text>
+<text x="577" y="3522" font-size="170" font-weight="700" fill="#3B4350" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">1.1×2.0m</text>
+<text x="1873" y="4050" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">인덕션</text>
+<text x="2848" y="4050" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">싱크대</text>
+<text x="3880" y="3966" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">냉장고</text>
+<text x="4705" y="447" font-size="140" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">신</text>
+<text x="4705" y="607" font-size="140" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">발</text>
+<text x="4705" y="767" font-size="140" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">장</text>
+<text x="8630" y="2222" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">옷장</text>
+<text x="8630" y="3554" font-size="150" font-weight="700" fill="#6B5E4A" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">책상</text>
+<line x1="0" y1="4690" x2="1000" y2="4690" stroke="#1F2328" stroke-width="40"/>
+<line x1="0" y1="4610" x2="0" y2="4770" stroke="#1F2328" stroke-width="30"/><line x1="1000" y1="4610" x2="1000" y2="4770" stroke="#1F2328" stroke-width="30"/>
+<text x="1150" y="4760" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">1m</text>
+<line x1="1800" y1="4690" x2="2500" y2="4690" stroke="#FFFFFF" stroke-width="150"/><line x1="1800" y1="4690" x2="2500" y2="4690" stroke="#2E9BE6" stroke-width="130"/><line x1="1800" y1="4690" x2="2500" y2="4690" stroke="#FFFFFF" stroke-width="40"/>
+<text x="2620" y="4760" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">창</text>
+<path d="M3300 4780 A350 350 0 0 1 3650 4430" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/><line x1="3300" y1="4780" x2="3300" y2="4430" stroke="#2B3036" stroke-width="40"/>
+<text x="3780" y="4760" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">문</text>
+<text x="-320" y="5120" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">원본: 운영기관(유니버설하우징협동조합) 누리집 「디딤하우스_방배」 102동 204·304호 도면</text>
+<text x="-320" y="5390" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">도면에 치수가 없어 방 크기는 전용면적에 맞춰 도면 비율로 계산한 어림값</text>
+<text x="-320" y="5660" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">벽 두께는 뺐음 — 계약 전 주택 열람 때 확인</text>
+</svg>
