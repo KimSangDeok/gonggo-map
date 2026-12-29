@@ -1,12 +1,91 @@
 [
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/version.json",
+  "url": "https://support.redfin.com/api/v2/help_center/articles/search.json?query=x-out",
   "status": 200,
   "type": "application/json; charset=utf-8",
-  "bytes": 25,
-  "chars": 25,
+  "bytes": 416216,
+  "chars": 413747,
   "hits": [
-   "{\"build\": \"abdc40928d4f\"}"
+   "_page\":\"https://support.redfin.com/api/v2/help_center/articles/search.json?page=2\\u0026per_page=25\\u0026query=x-out\",\"page\":1,\"page_count\":2,\"per_page\":25,\"previous_page\":null,\"results\":[{\"id\":360020958371,\"url\":\"https://redfincustomer.zendesk.c",
+   "user_segment_id\":null,\"user_segment_ids\":[],\"permission_group_id\":427612,\"content_tag_ids\":[],\"label_names\":[\"x-outs\",\"ios x-out\",\"android x-out\",\"x\",\"website x-outs\",\"outs\",\"mobile x-out\",\"remove x-out\",\"removing x-outs\"],\"body\":\"\\u003cp\\u003e\\u",
+   "ner of any home icon on our search results map. (However, if you've already added a home to your Favorites or X-out list, those icons will override the Tour Insights gold star.) \\u003c/p\\u003e \\u003cp\\u003e \\u003c/p\\u003e \\u003cp\\u003e\\u003cstro",
+   "a\\u003e\\u003c/p\\u003e\",\"snippet\":\"(However, if you've already added a home to your Favorites or \\u003cem\\u003eX-out\\u003c/em\\u003e list, those icons will override the Tour Insights gold star\",\"result_type\":\"article\"},{\"id\":360020464672,\"url\":\"ht"
+  ]
+ },
+ {
+  "url": "https://zillow.zendesk.com/api/v2/help_center/articles/search.json?query=hide%20home",
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 168850,
+  "chars": 166067,
+  "hits": []
+ },
+ {
+  "url": "https://rightmove.zendesk.com/api/v2/help_center/articles/search.json?query=hide%20property",
+  "status": 404,
+  "type": null,
+  "bytes": 9,
+  "chars": 9,
+  "hits": []
+ },
+ {
+  "url": "https://www.nngroup.com/articles/user-control-and-freedom/",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 214924,
+  "chars": 15458,
+  "hits": [
+   "kedIn Share on Twitter Summary: Users often make mistakes or change their minds. Allow them to exit a flow or undo their last action and go back to the system’s previous state. Jakob Nielsen’s third usability heuristic for user interface design",
+   "arked “emergency exit” to leave the unwanted state without having to go through an extended dialogue. Support undo and redo. Part of a great user experience is nurturing users’ feeling of control over the user interface (UI) they happen to be u",
+   "h allows the user to quit a task or multi-step process A Close link which allows users to close a new view An Undo option (and a corresponding redo option) to allow users to backtrack on a change to a UI element In This Article: Always Allow Us",
+   "ons When Using a Back Link Make Exit Links Easily Discoverable Allow Users to Easily Cancel an Action Support Undo Ensure Undo Is Discoverable Conclusion Always Allow Users to Go Back a Step Whenever users click a link to open a new page, scree",
+   "completely. In this case, it cancels the transfer entirely, so a Cancel label would have been better. Support Undo When a user makes a change to the status of a system, he should be able to easily undo that. Imagine accidentally deleting a whol",
+   "easily undo that. Imagine accidentally deleting a whole paragraph of text and not being able to get it back! Undo can be supported in many ways on an interface, not just through a simple Undo button. For example, if users add an item mistakenl",
+   "simple Undo button. For example, if users add an item mistakenly to a shopping basket, they should be able to undo that change by removing the item. On an ecommerce site, like in the example above from CVS, a user can undo adding an item to the",
+   "can undo adding an item to the basket, by selecting Remove . When changing notification settings, a user can undo a change by using the toggles and checkboxes. Mattamy, a home builder, provides interactive floor plans on its website, giving us",
+   "ve floor plans on its website, giving users a way to explore several possible structural changes. In order to undo edits, users uncheck structural changes from the left pane. Unfortunately, the Reset button (highlighted) can easily be mistaken",
+   "tural changes from the left pane. Unfortunately, the Reset button (highlighted) can easily be mistaken for an undo button. If users are likely to make many actions in short succession, support multiple Undo and Redo . Undoing the last action is",
+   "ugh. For desktop users, it’s also a good idea to support standard keyboard shortcuts for power users . Ensure Undo Is Discoverable Remember the shake-to-undo feature in iOS ? This feature is notoriously underused because it is so hard to discov",
+   "our users will know that they can use a keyboard shortcut. It’s a good idea to give users a visible option to undo an action on the UI. This feature should be where users typically expect it. In WYSIWYG (What-You-See-Is-What-You-Get) applicatio",
+   "y expect it. In WYSIWYG (What-You-See-Is-What-You-Get) applications like word processors and design software, Undo is usually in the toolbar or in the app’s menus. On web-based applications with no chrome , an Undo option is often contextual —",
+   "ackbar or in a contextual menu . In Microsoft Word – like in many other WYSIWYG applications – users can find Undo and Redo options from within the Edit menu. Users are also shown keyboard shortcuts for those actions. If an Undo option is conte"
+  ]
+ },
+ {
+  "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 200722,
+  "chars": 12952,
+  "hits": [
+   "o delete a video lacks specificity. It’s admittedly helpful that the dialog ups the ante by saying “You can’t undo this,” though it would be much better if the system provided resilience by keeping a backup copy of the deleted video around for",
+   "lience by keeping a backup copy of the deleted video around for a little time, so that the user could in fact undo a deletion. When users are asked Are you sure you want to do this? without further details, the only sensible reaction is “of cou",
+   "r costing large amounts of money. In particular, consider a confirmation dialog before actions that cannot be undone. (Though as mentioned, do try your best to offer undo — a key component of another usability heuristic, user control and freedo",
+   "be reserved for the most serious cases. (An even better design would provide the user with the opportunity to undo this destructive action.) Consider a customization option that allows the user to bypass future routine confirmations . (See the",
+   "improved total user experience, beyond the design of the dialog box itself, do go to great lengths to provide undo , because some user errors will remain despite the even the best of confirmation dialogs. All you can do is to reduce the number"
+  ]
+ },
+ {
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/undo-and-redo.json",
+  "status": 200,
+  "type": "application/json",
+  "bytes": 17228,
+  "chars": 17169,
+  "hits": [
+   "{\"abstract\":[{\"text\":\"Undo and redo gives people easy ways to reverse many types of actions, which can also help people explore and experiment safely as the",
+   "},\"identifier\":{\"interfaceLanguage\":\"swift\",\"url\":\"doc:\\/\\/com.apple.HIG\\/design\\/Human-Interface-Guidelines\\/undo-and-redo\"},\"kind\":\"article\",\"legalNotices\":{\"copyright\":\"Copyright © 2026 Apple Inc. All rights reserved.\",\"privacyPolicy\":\"https",
+   "ja-JP\",\"ko-KR\"],\"customMetadata\":{\"supported-platforms\":\"ios,ipados,macos,visionos\"},\"images\":[{\"identifier\":\"undo-and-redo.svg\",\"type\":\"icon\"},{\"identifier\":\"patterns-undo-and-redo-thumbnail.png\",\"type\":\"card\"}],\"role\":\"article\",\"title\":\"Undo",
+   "cle\",\"title\":\"Undo and redo\"},\"primaryContentSections\":[{\"content\":[{\"inlineContent\":[{\"identifier\":\"patterns-undo-redo-intro.png\",\"type\":\"image\"}],\"type\":\"paragraph\"},{\"inlineContent\":[{\"text\":\"People expect undo and redo to let them reverse t",
+   "ent\":[{\"text\":\"People expect undo and redo to let them reverse their recent actions, so they’re likely to try undoing — often multiple times — until something changes. In a situation like this, people might not remember which of their previous",
+   "til something changes. In a situation like this, people might not remember which of their previous actions an undo is targeting, which can lead to unintended changes and frustration. To help people remain in control, it’s essential to help peop",
+   "anges and frustration. To help people remain in control, it’s essential to help people predict the outcome of undoing and redoing and to highlight the results.\",\"type\":\"text\"}],\"type\":\"paragraph\"},{\"anchor\":\"Best-practices\",\"level\":2,\"text\":\"Be",
+   "practices\",\"type\":\"heading\"},{\"inlineContent\":[{\"inlineContent\":[{\"text\":\"Help people predict the results of undo and redo as much as possible.\",\"type\":\"text\"}],\"type\":\"strong\"},{\"text\":\" On iPhone, for example, you can describe the result in",
+   "the result in the alert that displays when people shake the device, giving them the option of performing the undo or canceling it. If you provide undo and redo menu items, you can modify the menu item labels to identify the result. For example",
+   "he menu item labels to identify the result. For example, a document-based app might use menu item labels like Undo Typing or Redo Bold.\",\"type\":\"text\"}],\"type\":\"paragraph\"},{\"inlineContent\":[{\"inlineContent\":[{\"text\":\"Show the results of an und",
+   "do or redo.\",\"type\":\"text\"}],\"type\":\"strong\"},{\"text\":\" Sometimes, the most recent action that people want to undo affects content or an area that’s no longer visible. In cases like this, it’s crucial to highlight the result of each undo and re",
+   "thinking that the action had no effect, which can lead them to perform it repeatedly. For example, if people undo after deleting a paragraph in a document area that’s no longer onscreen, you might scroll the document to show the restored parag",
+   "tored paragraph.\",\"type\":\"text\"}],\"type\":\"paragraph\"},{\"inlineContent\":[{\"inlineContent\":[{\"text\":\"Let people undo multiple times.\",\"type\":\"text\"}],\"type\":\"strong\"},{\"text\":\" Avoid placing unnecessary limits on the number of times people can un",
+   "\" Avoid placing unnecessary limits on the number of times people can undo or redo. People generally expect to undo every action they’ve performed since taking a logical step like opening a document or saving their work.\",\"type\":\"text\"}],\"type\":"
   ]
  }
 ]
