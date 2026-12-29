@@ -1,53 +1,17 @@
 [
  {
-  "url": "https://support.redfin.com/hc/en-us/articles/360020958371-Hide-a-Home-Listing",
-  "status": 403,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 5508,
-  "chars": 60,
-  "hits": []
+  "url": "https://www.k-apt.go.kr/",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.k-apt.go.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.k-apt.go.kr', port=443) at 0x7fdcb9263380>, 'Connection to www.k-apt.go.kr timed out. (connect timeout=90)'))\"))"
  },
  {
-  "url": "https://zillow.zendesk.com/hc/en-us/articles/203523760-How-do-I-search-for-homes",
-  "status": 403,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 5512,
-  "chars": 60,
-  "hits": []
- },
- {
-  "url": "https://zillow.zendesk.com/hc/en-us/articles/360000808587-How-do-I-search-for-homes-on-the-Zillow-mobile-app-iPhone",
-  "status": 403,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 5657,
-  "chars": 60,
-  "hits": []
- },
- {
-  "url": "https://zillow.zendesk.com/hc/en-us/articles/213395508-Saved-Searches-and-Saved-Homes",
-  "status": 403,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 5539,
-  "chars": 60,
-  "hits": []
- },
- {
-  "url": "https://www.nngroup.com/articles/icon-usability/",
+  "url": "https://kimsangdeok.github.io/gonggo-map/version.json",
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 204368,
-  "chars": 13706,
+  "type": "application/json; charset=utf-8",
+  "bytes": 25,
+  "chars": 25,
   "hits": [
-   "nding of an icon is based on previous experience. Due to the absence of a standard usage for most icons, text labels are necessary to communicate the meaning and reduce ambiguity. In addition to conveying brand personality through color and styl",
-   "nsideration for their many potential downsides. In This Article: “Universal” Icons Are Rare Icons Need a Text Label Relative Size Aids Noticeability Tips for Designing with Icons “Universal” Icons Are Rare There are a few icons that enjoy mostly",
-   "d visited. Not a single test participant clicked this icon. Obscure icon = wasted feature . Icons Need a Text Label To help overcome the ambiguity that almost all icons face, a text label must be present alongside an icon to clarify its meaning",
-   "meaning in that particular context. (And even if you’re using a standard icon, it’s often safer to include a label, especially if you slightly altered the icon to match your aesthetic preferences or constraints.) Icon labels should be visible a",
-   "s.) Icon labels should be visible at all times , without any interaction from the user. For navigation icons, labels are particularly critical. Don’t rely on hover to reveal text labels: not only does it increase the interaction cost , but it al",
-   "to be easily recognizable or intuitive for users.” While the mobile version of the site recognizes that text labels need to accompany the icons to impart some meaning, the desktop version hides these labels until the curious user decides to hov",
-   "icates that the organization believes them to be important and useful. However, stripping these icons of text labels renders them completely meaningless and is counterproductive to the goal of providing easy access to content. Usability.gov’s we",
-   "erproductive to the goal of providing easy access to content. Usability.gov’s website on mobile displays text labels next to the icons at the top of the page. The desktop version fixes the icons to the left side of the page and only reveals the",
-   "at the top of the page. The desktop version fixes the icons to the left side of the page and only reveals the labels upon hover. Forcing users to hunt for labels reduces the efficacy of icon navigation. Relative Size Aids Noticeability In genera",
-   "icon’s meaning after being told what it represented a couple weeks earlier. And always include a visible text label . As Bruce Tognazzini once said, “a word is worth a thousand pictures.” Related Courses Mobile User Experience Essential UX desig"
+   "{\"build\": \"e5cff0bf2c3a\"}"
   ]
  }
 ]
