@@ -1460,7 +1460,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fav:#FBBF24;--fav-soft:#3A2B10}}
 :root[data-theme="dark"]{--fav:#FBBF24;--fav-soft:#3A2B10}
 .fv-ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;pointer-events:none}
-.fv-b[aria-pressed="true"] .fv-ic,#detail-fav[aria-pressed="true"] .fv-ic,#fv-btn.has .fv-ic{fill:currentColor}
+.fv-b[aria-pressed="true"] .fv-ic,#detail-fav[aria-pressed="true"] .fv-ic{fill:currentColor}
 /* 목록 줄: 왼쪽 44px 칸에 종류 그림(위)·별(아래) — 글 칸 폭은 그대로 */
 .lst .it,.lst .it[data-cat="plan"]{min-height:138px}
 .lst .it > .dot,.lst .it > .dot.plan{grid-area:1/1;transform:translateY(-44px)}
@@ -1472,11 +1472,21 @@ html.pano-open,html.pano-open body{overflow:hidden}
 .lst .it > .fv-b[aria-pressed="true"]{color:var(--fav);background:var(--fav-soft)}
 .lst .it > div:not(.num) > small.fv-w{margin-top:4px;font-size:13px;font-weight:600;color:var(--warn)}
 @media (hover:hover) and (pointer:fine){ .lst .it > .fv-b:hover,#detail-fav:hover{color:var(--fav);background:color-mix(in srgb,var(--fav) 10%,transparent)} .lst .it > .ex-b:hover,#detail-ex:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent)} }
-/* 목록 위 단추 · 상세 머리 단추 */
-.ls-bar #fv-btn{color:var(--fav);border-color:color-mix(in srgb,var(--fav) 45%,var(--line));font-weight:700}
-.ls-bar #fv-btn .fv-ic{width:17px;height:17px;stroke-width:2}
-.ls-bar #fv-btn b{font-weight:800}.ls-bar #fv-btn b:empty{display:none}
-.ls-bar #fv-btn.on{color:var(--chip-on-fg);border-color:transparent}
+/* 전체 | 즐겨찾기 | 제외(목록 맨 위 · 목록을 접으면 지도 위) */
+.own-seg button{display:inline-flex;align-items:center;gap:4px}
+.own-seg button b{font-weight:800}
+.own-seg button[aria-pressed="false"] b{color:var(--muted);font-weight:700}
+.own-seg .fv-ic{width:16px;height:16px;stroke-width:2;color:var(--fav);margin-right:-1px}
+.own-seg button[aria-pressed="true"] .fv-ic{color:#FFD54F;fill:currentColor}
+#lg-sum-txt .own-seg{margin-right:10px;border:1px solid var(--line);background:var(--surface);padding:2px}
+#lg-sum-txt .own-seg button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:700}
+#lg-sum-txt .own-seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
+#view-map #lg-sum-txt > b{display:none}   /* 곳 수는 '전체' 칸에 — 한 공고만 볼 때만 '4곳 · 공고 보기'로 */
+#view-map.focusing:not(.faving):not(.exing) #lg-sum-txt > b{display:inline}
+.own-map{display:none}
+@media (min-width:761px){ #view-map.list-fold .own-map{display:block;margin-bottom:6px} .own-map .own-seg{pointer-events:auto} }
+@media (hover:hover) and (pointer:fine){ .own-seg button[aria-pressed="false"]:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)!important} }
+/* 상세 머리 단추 */
 #detail-fav,#detail-ex{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;height:44px;padding:0 4px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:600 11.5px/1.1 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #detail-fav[aria-pressed="true"]{color:var(--fav);background:var(--fav-soft)}
 #detail-ex{min-width:44px;margin-right:-4px}
@@ -1485,11 +1495,8 @@ html.pano-open,html.pano-open body{overflow:hidden}
 #detail-ex[data-on="1"]{color:var(--accent);background:var(--accent-soft)}
 .ex-ic{stroke-linecap:round}
 /* 지도에서 제외 — 까닭은 스크립트 'var EXC' 위 */
-.af-ex{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:700 12.5px/1 var(--font-body);min-height:28px;padding:0 10px;margin-right:4px;cursor:pointer;white-space:nowrap}
-#view-map.focusing #lg-sum-txt .af-ex{display:none}
 .selnote:has(#ex-all),.selnote:has(.ex-hint){align-items:center}
 .selnote #ex-all{min-height:40px;padding:0 14px;font-weight:700}
-#view-map.exing #lg-sum-txt > b::after{content:' · 제외한 단지'}
 .lst .it.out.exd:not([data-cat="na"]) > div:not(.num) > b::after{content:"제외함"}
 .nm-mkw.exd .nm-mk.out::after{content:'제외함'}
 .nm-mkw.exd .nm-mk.out.pin::after{content:attr(data-nm) ' · 제외함'}
@@ -1500,7 +1507,6 @@ html.pano-open,html.pano-open body{overflow:hidden}
 .nm-mkw.pr-on.pr-pri .fv-m,.nm-mkw.pr-on.pr-live .fv-m,.nm-mkw.pr-on.hov .fv-m{fill:#FFD54F}
 .nm-mkw:not(.pr-on) .fv-m{position:absolute;left:-13px;top:-13px;z-index:2;width:20px;height:20px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff;fill:#B45309;box-shadow:0 0 0 1px rgba(21,24,29,.35),0 1px 3px rgba(0,0,0,.35)}
 /* 즐겨찾기만 보기 */
-#view-map.faving #lg-sum-txt > b::after{content:' · 즐겨찾기'}
 .fv-gone{list-style:none;margin:6px 0 0;padding:0}
 .fv-gone li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
 .selnote .fv-gone button{min-height:36px}
@@ -1526,7 +1532,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 <main>
   <section class="view" id="view-map">
     <button type="button" class="side-fold" id="side-fold" aria-label="목록 접기" title="목록 접기 — 지도 넓게"><span aria-hidden="true">‹</span></button>
-    <div class="mapbox"><div id="nmap"></div><div class="mapchips" id="mapchips">
+    <div class="mapbox"><div id="nmap"></div><div class="mapchips" id="mapchips"><div class="own-map" id="own-map"></div>
       <div class="qf-row" id="qf-row" role="group" aria-label="빠른 필터">
         <button type="button" class="qf-c" id="qf-live" aria-pressed="false" title="지금 접수 중·접수 예정인 공고의 단지만"><i class="qf-sw live"></i>접수 끝난 곳 빼기 <span class="qf-n"></span></button>
         <button type="button" class="qf-c" id="qf-plan" aria-pressed="true" hidden title="SH·LH가 공급계획으로 미리 발표했고 아직 공고 전인 곳도 남김(지도: 주황 '예정' 마커)"><i class="qf-sw plan"></i>공고 예정(기관 발표) <span class="qf-n"></span></button>
@@ -1590,7 +1596,6 @@ html.pano-open,html.pano-open body{overflow:hidden}
         <span class="lg-h inl">그 밖</span>
         <label><input type="checkbox" id="nm-nodup" checked> 복층·2층형 빼기</label><button type="button" class="bt-i" data-bt="sec-dup" aria-label="복층·2층형 설명">ⓘ</button>
         <label><input type="checkbox" data-cat="na"> <span class="dot sq hl" style="--c:#9aa4b2"></span> 해당 없음도 회색으로 보기</label><button type="button" class="bt-i" data-bt="sec-na" aria-label="해당 없음 설명">ⓘ</button>
-        <button type="button" class="nm-gu-open" id="nm-ex-open" hidden></button>
       </div>
       <div class="nmbar lg-hide"><label style="gap:8px">공고 <select id="nm-notice" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)"><option value="">전체 공고</option></select></label><label><input type="checkbox" id="nm-live"> 접수 끝난 곳 빼기</label></div>
       <div class="nmbar sync-bar" style="border-top:0;padding-top:0"><span class="sync-st" data-sync-st>기기 동기화 확인 중…</span> <button type="button" class="sync-open">기기 동기화</button></div>
@@ -1598,7 +1603,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
       <div id="nm-msg" class="note warnbox" hidden style="margin:10px"></div>
       <div id="nm-selnote" class="selnote" hidden></div>
       <div id="nm-empty" class="note" hidden style="margin:10px 12px"></div>
-      <div class="ls-bar" id="ls-bar" role="group" aria-label="목록 정렬" title="누른 순서대로 1·2·3 우선 적용(묶음 안에서) · 다시 누르면 반대 방향 · 한 번 더 누르면 빠짐"><button type="button" id="fv-btn" aria-pressed="false" title="즐겨찾기한 단지만 보기 — 지도 필터에 걸려도, 접수가 끝나도 보임"><svg class="fv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>즐겨찾기<b class="fv-n"></b></button><button type="button" id="ng-btn" aria-pressed="false" title="목록을 공고별로 묶음(접수 빠른 공고부터) — 다시 누르면 종류별(행복주택·전세·청년안심 …)로">공고별</button><span class="ls-h">정렬</span><button type="button" data-ls="rank">내 순위</button><button type="button" data-ls="size">크기</button><button type="button" data-ls="burd">월부담</button><button type="button" data-ls="dep">보증금</button><button type="button" data-ls="rent">월세</button><button type="button" data-ls="hh">세대수</button><button type="button" data-ls="built">준공</button><button type="button" class="ls-clear" hidden>정렬 해제</button></div>
+      <div class="ls-bar" id="ls-bar" role="group" aria-label="목록 정렬" title="누른 순서대로 1·2·3 우선 적용(묶음 안에서) · 다시 누르면 반대 방향 · 한 번 더 누르면 빠짐"><button type="button" id="ng-btn" aria-pressed="false" title="목록을 공고별로 묶음(접수 빠른 공고부터) — 다시 누르면 종류별(행복주택·전세·청년안심 …)로">공고별</button><span class="ls-h">정렬</span><button type="button" data-ls="rank">내 순위</button><button type="button" data-ls="size">크기</button><button type="button" data-ls="burd">월부담</button><button type="button" data-ls="dep">보증금</button><button type="button" data-ls="rent">월세</button><button type="button" data-ls="hh">세대수</button><button type="button" data-ls="built">준공</button><button type="button" class="ls-clear" hidden>정렬 해제</button></div>
       <div class="lst" id="nm-list"></div>
       <div class="nlist" id="nm-notices" hidden></div>
       <div class="detail" id="nm-detail" hidden><div class="detail-bar"><button type="button" id="detail-back">← 목록</button><b id="detail-title"></b><button type="button" id="detail-ex"></button><button type="button" id="detail-fav" aria-pressed="false" title="즐겨찾기에 넣기·빼기"><svg class="fv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>즐겨찾기</button><button type="button" id="detail-list" aria-pressed="false" title="단지 목록을 상세 옆에 펼치기·접기">☰ 목록 보기</button><button type="button" id="detail-wide" title="패널을 화면 전체로(3단) — 다시 누르면 지도 보기">넓게 보기 ⤢</button></div><div class="det-nav" id="det-nav"></div><div id="nm-detail-body"></div></div>
@@ -1952,7 +1957,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'e5cff0bf2c3a';
+var SITE_BUILD = '3ea45635e9f8';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2573,7 +2578,7 @@ function favOn(){ return !!(window.__FOC && window.__FOC.fav); }
 // ===== 지도에서 제외 (2026-12-29 '지도에서 제외 이런것도 넣고싶은데') =====
 // 필터는 조건으로만 거르니 '이 집은 싫다'를 못 적음 → 단지마다 제외. 지도 핀·목록·곳 수·공고 카드('먼저 볼 곳'·'지도에서 n곳')에서 다 빠지고, 필터를 바꾸거나 '잠깐 끄기'를 해도, 다음 회차 공고가 떠도 안 나옴
 // 모양: 확인 창 없이 바로 빼고 '되돌리기'를 같이 띄움 — 되돌릴 수 있는 일은 확인 창보다 되돌리기(nngroup.com/articles/confirmation-dialog · nngroup.com/articles/user-control-and-freedom) · 뜻이 안 굳은 그림은 글자를 붙임(nngroup.com/articles/icon-usability) → 단추에 '제외' 글자
-//   빠진 줄 모르고 놓치지 않게 곳 수 옆에 '제외 n곳'을 늘 적고, 누르면 제외한 단지만 모아 봄(거기서 '다시 넣기')
+//   빠진 줄 모르고 놓치지 않게 목록 맨 위 '전체 | 즐겨찾기 | 제외' 칸에 몇 곳인지 늘 적고, 누르면 제외한 단지만 모아 봄(거기서 '다시 넣기')
 // 열쇠·저장은 즐겨찾기와 같음(favKey · PREF 'ex' {열쇠: {n, k, g, d}} · 기기 동기화). ★ 과 제외는 한 번에 하나 — 나중에 누른 쪽, 두 기기에서 따로 눌러 겹치면 ★ 이 이김(놓치는 쪽보다 보이는 쪽)
 var EXC = PREF.mget('ex'), EX_T = 0, EX_SVG = '<svg class="fv-ic ex-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16.5 16.5"/><path d="M10.6 5.300a10 10 0 0 1 1.400-.1c4.700 0 8.200 3 9.700 6.800a11 11 0 0 1-2.200 3.400"/><path d="M6.700 6.900A11.500 11.500 0 0 0 2.300 12c1.500 3.800 5 6.800 9.700 6.800 1.800 0 3.400-.4 4.700-1.200"/><path d="M9.800 10a3 3 0 0 0 4.200 4.200"/></svg>',
   EX_EYE = '<svg class="fv-ic ex-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.300 12c1.500-3.800 5-6.800 9.700-6.800s8.200 3 9.700 6.800c-1.500 3.800-5 6.800-9.700 6.800s-8.200-3-9.700-6.800z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -3253,10 +3258,10 @@ function exToggle(p){ if (Date.now() - EX_T < 450) return; EX_T = Date.now();   
   favToast(nm + ' — 지도에서 제외' + (fv ? '(즐겨찾기도 뺌)' : ''), '되돌리기', function(){ exPut(k, 0); if (fv) favSet(k, fv); exRefresh(); }); }
 function exBtnSet(b, p){ if (!b) return; var on = isEx(p), s = on ? '1' : '0'; if (b.dataset.on === s) return; b.dataset.on = s;
   b.innerHTML = b.id ? (on ? EX_EYE + '<span>다시 넣기</span>' : EX_SVG + '<span>제외</span>') : on ? '다시<br>넣기' : '제외'; b.setAttribute('aria-label', on ? '지도에 다시 넣기' : '지도에서 제외');
-  b.title = on ? '지도·목록·공고에 다시 나오게' : '지도에서 제외 — 지도·목록·공고에서 뺌(곳 수 옆 \'제외 n곳\'에서 다시 넣기)'; }
+  b.title = on ? '지도·목록·공고에 다시 나오게' : '지도에서 제외 — 지도·목록·공고에서 뺌(맨 위 \'제외\' 칸에서 다시 넣기)'; }
 function exBtn(it){ var b = it.querySelector(':scope > .ex-b'), p = it.__mk && it.__mk.__p; if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'ex-b'; it.appendChild(b); } exBtnSet(b, p); }
 function exWhy(mk){ var v = EXC[favKey(mk.__p)] || {}, a = mapWhyOf(mk.__p).filter(function(x){ return !/^(내가 제외|접수 끝난 곳|공고 확인 전)/.test(x); }), r = []; if (v.d) r.push(String(v.d).slice(5).replace('-', '.') + ' 제외'); if (!liveIds(mk.__p).length) r.push('지금 접수 없음'); if (a.length) r.push('다시 넣어도 내 필터에 걸림: ' + a.join(' · ')); return r.join(' · '); }
-function exView(on){ if (!!on === exOn() || !window.nmFocusEnter) return; if (on && !exKeys().length) return;
+function exView(on){ if (!!on === exOn() || !window.nmFocusEnter) return; if (on && !exKeys().length) { favToast('제외한 단지 없음 — 목록이나 상세에서 \'제외\'를 누르면 여기에 모임'); return; }
   var ts = document.getElementById('fv-toast'); if (ts) ts.classList.remove('on'); crumb('제외한 단지 ' + (on ? '보기' : '끝')); if (!on) { window.nmFocusEnd(true); return; }
   if (window.fltOpen) window.fltOpen(false); if (window.setSideTab) setSideTab('list'); if (sheet.mobile() && sheet.state() !== 2) sheet.go(2);
   window.nmFocusEnter({ title: '제외한 단지', ids: {}, ex: true, out: true });
@@ -3268,6 +3273,17 @@ function exNote(el){   // 제외한 단지 보기 위 칸: 전부 다시 넣기 
   el.querySelectorAll('button[data-k]').forEach(function(b){ b.onclick = function(){ exPut(b.dataset.k, 0); exRefresh(); }; });
   var al = document.getElementById('ex-all'); if (al) al.onclick = function(){ var sv = {}; have.forEach(function(k){ sv[k] = EXC[k]; exPut(k, 0); }); crumb('제외 전부 다시 넣음'); exRefresh(); favToast('제외한 단지 ' + have.length + '곳 — 전부 다시 넣음', '되돌리기', function(){ PREF.mset('ex', sv); EXC = PREF.mget('ex'); exRefresh(); }); }; }
 PREF.onApply('ex', function(){ EXC = PREF.mget('ex'); exRefresh(); });   // 다른 기기에서 제외하거나 다시 넣은 것
+// ===== 전체 | ☆ 즐겨찾기 | 제외 — 목록 맨 위 세 칸, 목록을 접으면 지도 위에 같은 세 칸 (2026-12-29 '제외랑 즐겨찾기 따로 보는건 없어??') =====
+// 그전엔 '☆ 즐겨찾기'는 정렬 줄에, '제외 n곳 ›'은 곳 수 옆 작은 글씨로 떨어져 있었고, 제외가 0곳이면 단추가 없었고, 목록을 접으면(그날 형님 PC 화면) 둘 다 안 보였음 → 한 줄에 나란히, 0곳이어도 늘
+function ownNow(){ return favOn() ? 'fav' : exOn() ? 'ex' : window.__FOC ? '' : 'all'; }   // '' = 한 공고만 보는 중
+function ownN(){ return { all: (window.nmMarkers || []).filter(function(m){ return m.__ok; }).length, fav: favN(), ex: exKeys().length }; }
+function ownHtml(){ var n = ownN(), now = ownNow(), B = [['all', '전체', '지도 필터에 맞는 단지'], ['fav', '<svg class="fv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + FV_D + '"/></svg>즐겨찾기', '즐겨찾기한 단지만 보기 — 지도 필터에 걸려도, 접수가 끝나도 보임'], ['ex', '제외', '지도에서 제외한 단지만 보기 — 여기서 다시 넣기']];
+  return '<span class="qf-seg own-seg" role="group" aria-label="보는 목록">' + B.map(function(x){ return '<button type="button" data-own="' + x[0] + '" aria-pressed="' + (now === x[0]) + '" title="' + x[2] + '">' + x[1] + ' <b>' + n[x[0]] + '</b></button>'; }).join('') + '</span>'; }
+function ownUi(){ var m = document.getElementById('own-map'); if (m && !m.firstChild) m.innerHTML = ownHtml(); var n = ownN(), now = ownNow();
+  document.querySelectorAll('.own-seg button').forEach(function(b){ var k = b.dataset.own; b.setAttribute('aria-pressed', now === k ? 'true' : 'false'); b.querySelector('b').textContent = n[k]; }); }
+document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-own]'); if (!b) return; var k = b.dataset.own, kb = document.activeElement === b, box = b.closest('#own-map') ? '#own-map' : '#lg-sum-txt';
+  if (k === 'all') { if (window.__FOC) { window.__FOC.back = null; window.nmFocusEnd(true); } } else if (k === 'fav') favView(true); else exView(true);
+  if (kb) { var nb = document.querySelector(box + ' [data-own="' + k + '"]'); if (nb && nb !== document.activeElement) nb.focus({ preventScroll: true }); } });   // 줄을 다시 그려도 키보드 자리는 그대로
 function favToast(t, act, fn){ var el = document.getElementById('fv-toast'); if (!el) return; var hide = function(){ el.classList.remove('on'); }; el.innerHTML = '<span></span>' + (act ? '<button type="button"></button>' : ''); el.firstChild.textContent = t;
   if (act) { el.lastChild.textContent = act; el.lastChild.onclick = function(e){ e.stopPropagation(); hide(); fn(); }; } el.classList.add('on'); clearTimeout(el.__t); el.__t = setTimeout(hide, 5000); }
 function favChanged(){   // 별이 바뀐 핀만 다시 그림 → 단추·숫자 → 즐겨찾기만 보는 중이면 목록도
@@ -3276,8 +3292,7 @@ function favChanged(){   // 별이 바뀐 핀만 다시 그림 → 단추·숫�
   favUi(); window.__prVer = (window.__prVer || 0) + 1; if (window.prLayout) prLayout();
   clearTimeout(window.__fvT); window.__fvT = setTimeout(function(){ if (window.renderNoticePanel) window.renderNoticePanel(); }, 80); }   // 공고 카드의 '★ 즐겨찾기 n곳'
 function favWhy(mk){ if (mk.__ok) return ''; var a = mapWhyOf(mk.__p).filter(function(x){ return !/^(접수 끝난 곳|공고 확인 전)/.test(x); }), r = []; if (!ngOnNow() && !liveIds(mk.__p).length) r.push('지금 접수 없음'); if (a.length) r.push('내 필터에는 안 맞음: ' + a.join(' · ')); return r.join(' · '); }
-function favUi(){ var n = favN(), on = favOn(), b = document.getElementById('fv-btn'), d = document.getElementById('detail-fav');
-  if (b) { b.classList.toggle('on', on); b.classList.toggle('has', n > 0); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.fv-n').textContent = n || ''; }
+function favUi(){ var on = favOn(), d = document.getElementById('detail-fav'); ownUi();
   if (d && d.__p) favBtnSet(d, d.__p);
   var dx = document.getElementById('detail-ex'), xo = exOn(); if (dx && d && d.__p) exBtnSet(dx, d.__p);
   document.querySelectorAll('#nm-list .it').forEach(function(it){ var mk = it.__mk; if (!mk || !mk.__p) return; favBtnSet(it.querySelector(':scope > .fv-b'), mk.__p); exBtnSet(it.querySelector(':scope > .ex-b'), mk.__p);
@@ -3294,7 +3309,7 @@ function favGoneHtml(g){ return '<div><b>지금 지도 자료에 없는 즐겨�
 function favLine(o){ var ms = (o.all && o.all.length) ? o.all : (o.mine || []), K = {}, a; ms.forEach(function(m){ if (isFav(m.__p)) K[favKey(m.__p)] = m.__p.name; }); a = Object.keys(K).map(function(k){ return K[k]; }); return a.length ? '<p class="n2-fv">★ 즐겨찾기 ' + a.length + '곳 — ' + hesc(a.slice(0, 4).join(' · ')) + (a.length > 4 ? ' 외 ' + (a.length - 4) + '곳' : '') + '</p>' : ''; }   // 공고 카드: 이 공고에 즐겨찾기한 단지가 있으면 이름까지
 function favFit(){ var ms = (window.nmMarkers || []).filter(function(m){ return m.__vis; }), q; if (ms.length > 1) return nmFitAll(); if (!ms.length) return; q = ms[0].getPosition();
   try { nmMap.setZoom(14); nmMap.setCenter(new naver.maps.LatLng(sheet.mobile() ? latPlusPx(q.lat(), Math.round(sheet.visH() / 2), 14) : q.lat(), q.lng())); } catch(e) {} }
-function favView(on){ if (!!on === favOn() || !window.nmFocusEnter) return; if (on && !favN()) { favToast('아직 없음 — 목록이나 상세에서 ☆를 누르면 여기에 모임'); return; }
+function favView(on){ if (!!on === favOn() || !window.nmFocusEnter) return; if (on && !favN()) { favToast('즐겨찾기 없음 — 목록이나 상세에서 ☆를 누르면 여기에 모임'); return; }
   var ts = document.getElementById('fv-toast'); if (ts) ts.classList.remove('on'); crumb('즐겨찾기만 ' + (on ? '보기' : '끝')); if (!on) { window.nmFocusEnd(true); return; }
   if (sheet.mobile() && sheet.state() !== 2) sheet.go(2); window.nmFocusEnter({ title: '★ 즐겨찾기', ids: {}, fav: true, out: true });
   var l = document.getElementById('nm-list'); if (l) l.scrollTop = 0; setTimeout(favFit, sheet.mobile() ? 280 : 0); }   // 시트가 반 높이로 자리 잡은 뒤 지도를 맞춤
@@ -3336,7 +3351,6 @@ window.lsApply = lsApply;
   window.__hovOff = off;
 })();
 document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#ls-bar button'); if (!b) return; var bar = b.closest('#ls-bar'); if (bar.__noclick && Date.now() - bar.__noclick < 400) return;
-  if (b.id === 'fv-btn') { favView(!favOn()); return; }
   if (b.id === 'ng-btn' && favOn()) { window.__FOC.ng = !ngOnNow(); lsApply(); favUi(); return; }
   if (b.id === 'ng-btn') { NGRP = !NGRP; PREF.set('ngrp', NGRP); crumb('목록 ' + (NGRP ? '공고별' : '종류별')); lsApply(); var nl = document.getElementById('nm-list'); if (nl) nl.scrollTop = 0; return; }
   if (b.classList.contains('ls-clear')) LSORT = []; else { var k = b.dataset.ls, i = -1; LSORT.forEach(function(x, j){ if (x[0] === k) i = j; }); if (i < 0) LSORT.push([k, 1]); else if (LSORT[i][1] === 1) LSORT[i] = [k, -1]; else LSORT.splice(i, 1); }
@@ -5695,8 +5709,7 @@ function nmInit(){
     if (!NO_DUP) x('복층·2층형 포함', 'dup');
     if (GU_ON.length) x(guDesc(4), 'gu');
     var dirty = chips.length || LIVE || !EXP_ON || !PLAN_ON || !selAll() || !allBt || !allPk || !allPkm || GU_ON.length;
-    var xN = exKeys().length, xb = document.getElementById('nm-ex-open'); if (xb) { xb.hidden = !xN; xb.textContent = '제외한 단지 ' + xN + '곳 보기'; }
-    el.innerHTML = '<b>' + vis + '곳</b> ' + (xN ? '<button type="button" class="af-ex" data-af="ex" aria-label="제외한 단지 ' + xN + '곳 보기">제외 ' + xN + '곳 ›</button> ' : '') + (FOFF ? '<span class="af-offnote">필터 잠깐 꺼짐</span><button type="button" class="af-reset" data-af="on">다시 켜기</button> ' : (dirty ? '<button type="button" class="af-reset af-off" data-af="off">잠깐 끄기</button> ' : '')) + chips.join('') + (dirty && !FOFF ? '<button type="button" class="af-reset" data-af="reset">초기화</button>' : '');
+    el.innerHTML = ownHtml() + '<b>' + vis + '곳</b> ' + (FOFF ? '<span class="af-offnote">필터 잠깐 꺼짐</span><button type="button" class="af-reset" data-af="on">다시 켜기</button> ' : (dirty ? '<button type="button" class="af-reset af-off" data-af="off">잠깐 끄기</button> ' : '')) + chips.join('') + (dirty && !FOFF ? '<button type="button" class="af-reset" data-af="reset">초기화</button>' : '');
     var qo = document.getElementById('qf-off'); if (qo) { qo.hidden = !(dirty || FOFF); qo.setAttribute('aria-pressed', FOFF ? 'true' : 'false'); qo.textContent = FOFF ? '필터 다시 켜기' : '필터 잠깐 끄기'; }
     var tg = document.getElementById('lg-toggle'); if (tg) tg.dataset.n = chips.length;
     var nHid = (offC.length === Object.keys(CAT_NAMES).length ? 1 : offC.length) + (on.na ? 1 : 0) + (BUILT.max ? 1 : 0) + (HHF.min ? 1 : 0) + (allBt ? 0 : 1) + (allPk ? 0 : 1) + (allPkm ? 0 : 1) + (allRm ? 0 : 1) + (NO_DUP ? 0 : 1) + (LIVE && !PLAN_ON ? 1 : 0) + (LIVE && !EXP_ON ? 1 : 0);
@@ -5733,7 +5746,6 @@ function nmInit(){
       else if (a === 'dup') { var d = document.getElementById('nm-nodup'); if (d && !d.checked) d.click(); }
       else if (a === 'gu') { GU_ON = []; PREF.set('gu', []); applyFilter(); }
       else if (a === 'catall') { var ca = document.querySelector('[data-all="cat:1"]'); if (ca) ca.click(); }
-      else if (a === 'ex') exView(true);
       else if (a === 'on') window.mapFoff(false);
       else if (a === 'off') window.mapFoff(true);
       else if (a === 'reset') qfReset(); });
@@ -5753,9 +5765,8 @@ function nmInit(){
       var want = off ? PY_ALL : selSaved();
       if (!selSame(PY_SEL, want)) { setSel(want); pyUiSync(); window.refreshMinPy(); } else applyFilter(); };
     q('qf-off', function(){ window.mapFoff(!FOFF); });
-    ['mapchips', 'lg-sum-txt', 'lg-body'].forEach(function(id){ var el = document.getElementById(id); if (!el) return; ['click', 'change'].forEach(function(ev){ el.addEventListener(ev, function(e){ if (FOFF && e.target.closest('button,input,select,label') && !e.target.closest('#qf-off,[data-af="on"],[data-af="ex"],#nm-ex-open')) window.mapFoff(false); }, true); }); });   // 꺼 둔 채 다른 필터를 만지면 먼저 원래 필터로
+    ['mapchips', 'lg-sum-txt', 'lg-body'].forEach(function(id){ var el = document.getElementById(id); if (!el) return; ['click', 'change'].forEach(function(ev){ el.addEventListener(ev, function(e){ if (FOFF && e.target.closest('button,input,select,label') && !e.target.closest('#qf-off,[data-af="on"],[data-own]')) window.mapFoff(false); }, true); }); });   // 꺼 둔 채 다른 필터를 만지면 먼저 원래 필터로
     // 폰: 지도 위 칩을 2줄로 줄이면서 뺀 칩(공고 예정·예상·주차·아파트·오피스텔)은 상세 필터에서 — 같은 동작을 부름 (2026-11-04)
-    q('nm-ex-open', function(){ exView(true); });
     q('nm-gu-open', function(){ var g = document.getElementById('qf-gu'); if (g) g.click(); });   // 상세 필터에도 구(지도 위 구 칩과 같은 창)
     [['nm-live2', 'qf-live'], ['nm-plan', 'qf-plan'], ['nm-exp', 'qf-exp']].forEach(function(p){ var c = document.getElementById(p[0]); if (c) c.addEventListener('change', function(){ var b = document.getElementById(p[1]); if (b) b.click(); }); });
     var pys = document.querySelector('#qf-pysel select'); if (pys) { pys.addEventListener('click', function(e){ e.stopPropagation(); }); pys.addEventListener('change', function(){ pySet(selOfArr(pys.value.split(','))); }); }
