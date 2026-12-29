@@ -1,72 +1,53 @@
 [
  {
-  "url": "https://support.redfin.com/api/v2/help_center/articles/search.json?query=x-out",
-  "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 416216,
-  "chars": 413747,
-  "hits": [
-   "\":360020958371,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360020958371.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360020958371-Hide-a-Home-Listing\",\"author_id\":385609276372,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":6,\"vote_sum\":-95,\"vote_count\":299,\"u",
-   "\":360001432212,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432212.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432212-Tour-Insights\",\"author_id\":405957033991,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":-28,\"vote_count\":116,\"u",
-   "\":360020464672,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360020464672.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360020464672-Out-of-Area-Homes\",\"author_id\":361559513971,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":-41,\"vote_count\":115,\"u",
-   "\":360001432712,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432712.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432712-Recommended-For-You\",\"author_id\":1266555088350,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":2,\"vote_sum\":-712,\"vote_count\":2068",
-   "\":360025724771,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360025724771.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360025724771-Multiple-Area-Search\",\"author_id\":361559513971,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":1,\"vote_sum\":-30,\"vote_count\":218,\"u",
-   "\":360001433192,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001433192.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001433192-Buying-FAQ\",\"author_id\":360882696672,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":580,\"vote_count\":1656,\"",
-   "\":360001432532,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432532.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432532-How-to-Create-a-Saved-Search\",\"author_id\":1900045128984,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":1,\"vote_sum\":-93,\"vote_count\":357,\"",
-   "\":360001454391,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001454391.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001454391-Pre-Approval-Upload\",\"author_id\":360882696672,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":5,\"vote_count\":33,\"upvo",
-   "\":360007862251,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360007862251.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360007862251-Shared-Saved-Searches\",\"author_id\":361559514591,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":3,\"vote_sum\":-79,\"vote_count\":123,\"u",
-   "\":360009396352,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360009396352.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360009396352-For-Sale-By-Owner-FSBO\",\"author_id\":361559514431,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":56,\"vote_count\":370,\"up",
-   "754586075803,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/32754586075803.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/32754586075803-Rental-Scams\",\"author_id\":1266555088350,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":139,\"vote_count\":551,\"u",
-   "\":360008006632,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360008006632.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360008006632-Redfin-Survey-FAQs\",\"author_id\":4741093655195,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-25,\"vote_count\":483,\"",
-   "\":360023969271,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360023969271.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360023969271-Google-Street-View\",\"author_id\":4741093655195,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":1,\"vote_sum\":-184,\"vote_count\":632,",
-   "\":360001432232,\"url\":\"https://redfincustomer.zendesk.com/api/v2/help_center/en-us/articles/360001432232.json\",\"html_url\":\"https://support.redfin.com/hc/en-us/articles/360001432232-Scheduling-a-Tour\",\"author_id\":4741093655195,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-80,\"vote_count\":348,\""
-  ]
+  "url": "https://support.redfin.com/hc/en-us/articles/360020958371-Hide-a-Home-Listing",
+  "status": 403,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5508,
+  "chars": 60,
+  "hits": []
  },
  {
-  "url": "https://support.redfin.com/api/v2/help_center/articles/search.json?query=remove%20x-outs%20map",
-  "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 285361,
-  "chars": 283482,
-  "hits": [
-   "t_tag_ids\":[],\"label_names\":[\"x-outs\",\"ios x-out\",\"android x-out\",\"x\",\"website x-outs\",\"outs\",\"mobile x-out\",\"remove x-out\",\"removing x-outs\"],\"body\":\"\\u003cp\\u003e\\u003ca href=\\\"#01GBQZ0DP0EA2YV9A5XG32AK5J\\\"\\u003e\\u003cspan style=\\\"color: #096ECC;\\\"\\u"
-  ]
+  "url": "https://zillow.zendesk.com/hc/en-us/articles/203523760-How-do-I-search-for-homes",
+  "status": 403,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5512,
+  "chars": 60,
+  "hits": []
  },
  {
-  "url": "https://zillow.zendesk.com/api/v2/help_center/articles/search.json?query=hide%20home",
-  "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 168850,
-  "chars": 166067,
-  "hits": [
-   "results\":[{\"id\":202036344,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/202036344.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/202036344-How-do-I-hide-or-remove-photos-of-my-home\",\"author_id\":6880873648,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":4,\"vote_sum\":-550,\"vote_count\":872,\"upv",
-   "},{\"id\":4405400686995,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/4405400686995.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/4405400686995-How-do-I-remove-or-delete-photos-of-my-home\",\"author_id\":623154000,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-708,\"vote_count\":852,\"upvo",
-   "article\"},{\"id\":203598510,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/203598510.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/203598510-How-do-photos-of-my-home-get-on-Zillow\",\"author_id\":625152770,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":2,\"vote_sum\":-561,\"vote_count\":837,\"upvo",
-   "e\"},{\"id\":360010798393,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360010798393.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360010798393-Can-I-save-searches-for-Canadian-homes-or-favourite-Canadian-homes\",\"author_id\":4284716868,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-4,\"vote_count\":20,\"upvote",
-   "article\"},{\"id\":203523760,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/203523760.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/203523760-How-do-I-search-for-homes\",\"author_id\":380769524,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-246,\"vote_count\":1442,\"upv",
-   "article\"},{\"id\":203316764,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/203316764.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/203316764-Can-I-claim-HUD-homes-on-Zillow\",\"author_id\":380769524,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":37,\"vote_sum\":-2,\"vote_count\":26,\"upvote",
-   "article\"},{\"id\":222619468,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/222619468.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/222619468-How-do-I-delete-a-saved-home-from-my-profile\",\"author_id\":391282234,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":3,\"vote_sum\":-163,\"vote_count\":755,\"upvo",
-   "e\"},{\"id\":360000998828,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360000998828.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360000998828-How-do-I-search-for-homes-on-the-Zillow-mobile-app-Android\",\"author_id\":28309100027,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":8,\"vote_sum\":7,\"vote_count\":35,\"upvote",
-   "article\"},{\"id\":213395508,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/213395508.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/213395508-Saved-Searches-and-Saved-Homes\",\"author_id\":692414794,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":2,\"vote_sum\":-1184,\"vote_count\":1910,\"up",
-   "e\"},{\"id\":360000808587,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360000808587.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360000808587-How-do-I-search-for-homes-on-the-Zillow-mobile-app-iPhone\",\"author_id\":28309100027,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":11,\"vote_sum\":4,\"vote_count\":62,\"upvot",
-   "e\"},{\"id\":360000870927,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360000870927.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360000870927-How-do-I-search-for-homes-on-the-Zillow-mobile-app-iPad\",\"author_id\":28309100027,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":5,\"vote_sum\":1,\"vote_count\":25,\"upvote",
-   "e\"},{\"id\":360050102794,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360050102794.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360050102794-Can-I-edit-my-3D-Home-Tour-iPad\",\"author_id\":5251823997,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-5,\"vote_count\":7,\"upvote_",
-   "e\"},{\"id\":360046189274,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/360046189274.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/360046189274-Can-I-edit-my-3D-Home-Tour-iPhone\",\"author_id\":5251823997,\"comments_disabled\":false,\"draft\":false,\"promoted\":false,\"position\":4,\"vote_sum\":-10,\"vote_count\":10,\"upvo",
-   "},{\"id\":4404881557395,\"url\":\"https://zillow.zendesk.com/api/v2/help_center/en-us/articles/4404881557395.json\",\"html_url\":\"https://zillow.zendesk.com/hc/en-us/articles/4404881557395-How-do-I-change-the-types-of-listings-I-receive-in-the-Homes-for-You-recommendations-Android\",\"author_id\":5251823997,\"comments_disabled\":true,\"draft\":false,\"promoted\":false,\"position\":0,\"vote_sum\":-12,\"vote_count\":50,\"upvot"
-  ]
+  "url": "https://zillow.zendesk.com/hc/en-us/articles/360000808587-How-do-I-search-for-homes-on-the-Zillow-mobile-app-iPhone",
+  "status": 403,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5657,
+  "chars": 60,
+  "hits": []
  },
  {
-  "url": "https://zillow.zendesk.com/api/v2/help_center/articles/search.json?query=hidden%20homes",
+  "url": "https://zillow.zendesk.com/hc/en-us/articles/213395508-Saved-Searches-and-Saved-Homes",
+  "status": 403,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5539,
+  "chars": 60,
+  "hits": []
+ },
+ {
+  "url": "https://www.nngroup.com/articles/icon-usability/",
   "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 163809,
-  "chars": 161206,
+  "type": "text/html; charset=utf-8",
+  "bytes": 204368,
+  "chars": 13706,
   "hits": [
-   "ection_id\":200453380,\"created_at\":\"2014-05-15T16:44:46Z\",\"updated_at\":\"2026-07-01T17:39:08Z\",\"name\":\"How do I hide or remove photos of my home?\",\"title\":\"How do I hide or remove photos of my home?\",\"source_locale\":\"en-us\",\"locale\":\"en-us\",\"outda",
-   "ds\":[],\"label_names\":[\"edit photos\",\"photos\",\"consumer\",\"add photos\"],\"body\":\"\\u003cp\\u003e\\u003cspan\\u003eTo hide or remove photos on your home's property page, you must claim ownership of your home's property page and navigate to the \\u003cstr",
-   "photos\\u003c/span\\u003e\\u003c/strong\\u003e\\u003cspan style=\\\"color: #343947;\\\"\\u003e. Alternatively, you can hide the photos from public view by clicking the check box to \\u003cstrong\\u003eHide photos displayed on your home’s Zillow page.\\u003c",
-   "for-sale listing for the home\\u003cbr\\u003e\\u003c/span\\u003e\\u003c/p\\u003e \\u003cp\\u003eIf you are unable to hide or remove your photos, please submit a ticket for our Customer Support team \\u003cstrong\\u003e\\u003ca href=\\\"https://zillow.zendes",
-   "t you. \\u003c/p\\u003e \\u003cp\\u003e\\u003cstrong\\u003eFor some Recently Sold homes, you will see the option to hide all but the primary photo on the Edit Facts screen: \\u003c/strong\\u003e\\u003c/p\\u003e \\u003cp\\u003e\\u003cimg src=\\\"https://zillow."
+   "nding of an icon is based on previous experience. Due to the absence of a standard usage for most icons, text labels are necessary to communicate the meaning and reduce ambiguity. In addition to conveying brand personality through color and styl",
+   "nsideration for their many potential downsides. In This Article: “Universal” Icons Are Rare Icons Need a Text Label Relative Size Aids Noticeability Tips for Designing with Icons “Universal” Icons Are Rare There are a few icons that enjoy mostly",
+   "d visited. Not a single test participant clicked this icon. Obscure icon = wasted feature . Icons Need a Text Label To help overcome the ambiguity that almost all icons face, a text label must be present alongside an icon to clarify its meaning",
+   "meaning in that particular context. (And even if you’re using a standard icon, it’s often safer to include a label, especially if you slightly altered the icon to match your aesthetic preferences or constraints.) Icon labels should be visible a",
+   "s.) Icon labels should be visible at all times , without any interaction from the user. For navigation icons, labels are particularly critical. Don’t rely on hover to reveal text labels: not only does it increase the interaction cost , but it al",
+   "to be easily recognizable or intuitive for users.” While the mobile version of the site recognizes that text labels need to accompany the icons to impart some meaning, the desktop version hides these labels until the curious user decides to hov",
+   "icates that the organization believes them to be important and useful. However, stripping these icons of text labels renders them completely meaningless and is counterproductive to the goal of providing easy access to content. Usability.gov’s we",
+   "erproductive to the goal of providing easy access to content. Usability.gov’s website on mobile displays text labels next to the icons at the top of the page. The desktop version fixes the icons to the left side of the page and only reveals the",
+   "at the top of the page. The desktop version fixes the icons to the left side of the page and only reveals the labels upon hover. Forcing users to hunt for labels reduces the efficacy of icon navigation. Relative Size Aids Noticeability In genera",
+   "icon’s meaning after being told what it represented a couple weeks earlier. And always include a visible text label . As Bruce Tognazzini once said, “a word is worth a thousand pictures.” Related Courses Mobile User Experience Essential UX desig"
   ]
  }
 ]
