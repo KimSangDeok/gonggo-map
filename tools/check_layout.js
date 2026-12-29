@@ -88,6 +88,9 @@ function exTry() {
   return r;
 }
 function exDone() { const g = document.querySelector('#nm-selnote button[data-k]'), a = document.getElementById('ex-all'); if (!a) return ["'전부 다시 넣기'가 없음"]; if (g) g.click(); document.getElementById('ex-all').click(); const k = Object.keys(PREF.mget('ex')); k.forEach(x => exPut(x, 0)); if (k.length) __applyFilter(); return k.length || exOn() || document.querySelector('[data-own="ex"] b').textContent !== '0' ? ['다 다시 넣어도 보통 지도로 안 돌아옴'] : []; }
+// 상세 맨 위가 머리줄(이름·바로가기) 밑에 깔리거나 벌어지는지(2026-12-29 사용자 지적 '위에 잘리는데' — PC에서 목록을 접은 채 핀을 누르면 21px 가려짐). PC 는 목록을 접은 채로도 몇 곳 새로 열어 봄
+const topCut = i => { const d = document.getElementById('nm-detail'), t = d.querySelector('.det-top') || d.querySelector('.detail-bar'), b = d.querySelector('.detail-bar').getBoundingClientRect(), n = document.getElementById('det-nav').getBoundingClientRect(), c = document.getElementById('nm-detail-body').firstElementChild.getBoundingClientRect(), e = Math.max(b.bottom, n.height ? n.bottom : 0);
+  return d.scrollTop ? [] : [c.top < e - 1.5 ? '상세 맨 위가 머리줄에 ' + Math.round(e - c.top) + 'px 가려짐' : '', n.height && Math.abs(n.top - b.bottom) > 1.5 ? '상세 이름 줄과 바로가기 줄 사이가 ' + Math.round(n.top - b.bottom) + 'px 벌어짐' : ''].filter(Boolean); };
 const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v.querySelectorAll('details').forEach(d => { d.open = true; }); v.querySelectorAll('.nc.fold').forEach(c => { c.classList.remove('fold'); c.classList.add('op'); }); v.querySelectorAll('.k-tg[aria-expanded=false],.k-tgl[aria-expanded=false]').forEach(b => b.click()); };
 
 (async () => {
@@ -117,7 +120,8 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
   let cards = 0;
   for (const [w, pc, fold] of [[440, false, false], [440, false, true], [375, false, true], [1440, true, true]]) {   // 단지 카드 전부
     const { c, p } = await open(w, pc), n = await p.evaluate(() => nmMarkers.length); cards = n;
-    for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); if (!pc && !fold) (await p.evaluate(rowsMiss, i)).forEach(x => { const o = NONE[nm + '|' + ((x.match(/인데 (.+?) 모름/) || [])[1] || x)]; if (o && Date.now() - Date.parse(o) < 30 * 864e5) return; (miss[x] = miss[x] || []).push(nm); }); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
+    for (let i = 0; i < n; i++) { const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); (await p.evaluate(topCut, i)).forEach(x => add(nm, (pc ? 'PC ' : '폰 ') + w, [[x, 'top', 'detail', nm]])); if (!pc && !fold) (await p.evaluate(rowsMiss, i)).forEach(x => { const o = NONE[nm + '|' + ((x.match(/인데 (.+?) 모름/) || [])[1] || x)]; if (o && Date.now() - Date.parse(o) < 30 * 864e5) return; (miss[x] = miss[x] || []).push(nm); }); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
+    if (pc) { await p.evaluate(() => { hideDetail(); __listFold(true); }); for (let i = 0; i < n; i += 16) { const nm = await p.evaluate(i => { hideDetail(); nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); (await p.evaluate(topCut, i)).forEach(x => add(nm, 'PC ' + w + ' 목록 접음', [[x, 'top', 'detail', nm]])); } }   // 목록을 접은 채 새로 열기
     await c.close(); }
   await b.close(); srv.close();
   const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat(Object.keys(miss).map(x => ({ k: 'layout', what: miss[x].slice(0, 6).join(' · ') + (miss[x].length > 6 ? ' 외 ' + (miss[x].length - 6) + '곳' : ''), why: x }))).concat([...new Set(bad)].slice(0, 8).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));

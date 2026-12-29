@@ -1,6 +1,7 @@
 # 공고 지도 — 고칠 때 지킬 것
 - `gh-pages` 에 push = 바로 배포. 덜 된 것은 다른 갈래에.
 - 쓰는 폰은 **아이폰(사파리)**. 크롬으로만 보면 표가 잘리는 걸 놓침 → 올린 뒤 `check-layout`(WebKit) 결과 `data/layout.json` 의 `items` 가 비었는지 볼 것. 미리 보려면 `node tools/check_layout.js`.
+- 붙박이 줄(sticky)의 자리를 JS 로 잰 높이로 넣지 말 것 — 칸이 열리기 전(폭 0)에 재면 틀어짐. 같이 붙는 줄은 한 덩어리로(`.det-top`). PC 에서 볼 때는 **목록을 접은 상태**도 볼 것(사용자가 자주 접음) → `check-layout` 의 `topCut`.
 - 표에 `table-layout:fixed` 를 쓰면 **모든 칸 폭을 %로, 합 100**. px 칸과 섞으면 사파리만 px 칸을 그대로 두고 나머지를 늘림.
 - 건물에 대한 값(준공=몇 년식·세대·건물 종류·방 구조·주차·지하철·관리비·후기)은 `bldTags`(목록) `bldLine`(상세 맨 위) `bldSec`('단지 정보' 칸) 셋으로만, 이번 공고의 일정·신청하는 곳·보증금 보험은 `nowRows`(맨 위 표) 하나로만 그릴 것. 종류마다 따로 쓰면 어떤 종류엔 빠짐 → `check-layout` 이 카드마다 봄.
 - `check-layout` 이 '…모름'·'날짜가 없음'을 찾으면 사용자에게 묻지 말고 채울 것: 날짜·신청처 `data/sched_fix.json` · 몇 년식 `BUILT_FIX` · LH 방 구조 `RM_LH`(LH 평면도·조감도는 `tools/lh_plans.py` 가 공고 페이지에서 매일 받아 `data/lh_plans.json` 에 둠 — 설명글에 침실 수가 있으면 저절로, 없으면 그림을 보고 여기에) · 오피스텔 호수 `bld_reg.py OF_HAND`. 찾아도 없으면 `check_layout.js NONE` 에 날짜와 함께(30일 뒤 다시 나옴).

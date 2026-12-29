@@ -252,10 +252,11 @@ main section.view{margin-top:0}
 .side .nmbar{padding:10px 12px;margin:0;border-bottom:1px solid var(--line)}
 .side .lst{overflow:auto;flex:1}
 .side .detail{overflow:auto;flex:1;min-width:0;overscroll-behavior:contain}
-.detail-bar{position:sticky;top:0;z-index:1;display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.det-top{position:sticky;top:0;z-index:2;background:var(--surface)}   /* 이름 줄 + 바로가기 줄을 한 덩어리로 붙여 둠 — 전엔 바로가기 줄 자리를 '이름 줄 높이'로 재서 넣었는데, PC에서 목록을 접은 채 핀을 누르면 칸이 열리기 전(폭 0)에 재서 21px 틈이 생기고 내용 맨 위가 그만큼 가려짐(2026-12-29) */
+.detail-bar{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
 .detail-bar b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 #detail-wide{flex:none;display:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
-.det-nav{position:sticky;top:45px;z-index:1;display:flex;gap:6px;overflow-x:auto;padding:6px 12px;background:var(--surface);border-bottom:1px solid var(--line);scrollbar-width:none}
+.det-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;background:var(--surface);border-bottom:1px solid var(--line);scrollbar-width:none}
 .det-nav::-webkit-scrollbar{display:none}
 .det-nav button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .det-nav button:hover{border-color:var(--accent);color:var(--accent)}
@@ -1606,7 +1607,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
       <div class="ls-bar" id="ls-bar" role="group" aria-label="목록 정렬" title="누른 순서대로 1·2·3 우선 적용(묶음 안에서) · 다시 누르면 반대 방향 · 한 번 더 누르면 빠짐"><button type="button" id="ng-btn" aria-pressed="false" title="목록을 공고별로 묶음(접수 빠른 공고부터) — 다시 누르면 종류별(행복주택·전세·청년안심 …)로">공고별</button><span class="ls-h">정렬</span><button type="button" data-ls="rank">내 순위</button><button type="button" data-ls="size">크기</button><button type="button" data-ls="burd">월부담</button><button type="button" data-ls="dep">보증금</button><button type="button" data-ls="rent">월세</button><button type="button" data-ls="hh">세대수</button><button type="button" data-ls="built">준공</button><button type="button" class="ls-clear" hidden>정렬 해제</button></div>
       <div class="lst" id="nm-list"></div>
       <div class="nlist" id="nm-notices" hidden></div>
-      <div class="detail" id="nm-detail" hidden><div class="detail-bar"><button type="button" id="detail-back">← 목록</button><b id="detail-title"></b><button type="button" id="detail-ex"></button><button type="button" id="detail-fav" aria-pressed="false" title="즐겨찾기에 넣기·빼기"><svg class="fv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>즐겨찾기</button><button type="button" id="detail-list" aria-pressed="false" title="단지 목록을 상세 옆에 펼치기·접기">☰ 목록 보기</button><button type="button" id="detail-wide" title="패널을 화면 전체로(3단) — 다시 누르면 지도 보기">넓게 보기 ⤢</button></div><div class="det-nav" id="det-nav"></div><div id="nm-detail-body"></div></div>
+      <div class="detail" id="nm-detail" hidden><div class="det-top"><div class="detail-bar"><button type="button" id="detail-back">← 목록</button><b id="detail-title"></b><button type="button" id="detail-ex"></button><button type="button" id="detail-fav" aria-pressed="false" title="즐겨찾기에 넣기·빼기"><svg class="fv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>즐겨찾기</button><button type="button" id="detail-list" aria-pressed="false" title="단지 목록을 상세 옆에 펼치기·접기">☰ 목록 보기</button><button type="button" id="detail-wide" title="패널을 화면 전체로(3단) — 다시 누르면 지도 보기">넓게 보기 ⤢</button></div><div class="det-nav" id="det-nav"></div></div><div id="nm-detail-body"></div></div>
     </aside>
   </section>
 
@@ -1957,7 +1958,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '3ea45635e9f8';
+var SITE_BUILD = '4d797f318373';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -5299,7 +5300,7 @@ function showDetail(p, approx){
     var tt = secs.map(function(x){ if (x.matches('details')) return { t: '건물 전체 표', sm: '' }; var h = x.querySelector('.iw-sh'); return { t: (h.childNodes[0] && h.childNodes[0].textContent || h.textContent).trim(), sm: ((h.querySelector('small') || {}).textContent || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim() }; });
     tt.forEach(function(o){ o.t = o.t.replace(/\s*\([^)]*\)$/, '').replace(' — ', ' · '); }); var cnt = {}; tt.forEach(function(o){ cnt[o.t] = (cnt[o.t] || 0) + 1; });   // 같은 제목이 둘 이상이면(청년안심 '거주 조건' 공공/민간) 작은 제목의 끝 낱말로 구분
     nav.innerHTML = '<button type="button" data-i="top">↑ 맨 위</button>' + tt.map(function(o, i){ return '<button type="button" data-i="' + i + '">' + o.t + (cnt[o.t] > 1 && o.sm ? ' · ' + o.sm.split(/\s+/).pop() : '') + '</button>'; }).join('');
-    nav.hidden = secs.length < 2; var bar0 = d.querySelector('.detail-bar'); if (bar0) nav.style.top = bar0.offsetHeight + 'px';
+    nav.hidden = secs.length < 2;
     nav.onclick = function(e){ var bt = e.target.closest('button'); if (!bt) return; if (bt.dataset.i === 'top') { d.scrollTo({ top: 0, behavior: 'smooth' }); return; } var x = secs[+bt.dataset.i]; if (!x) return; if (x.matches('details')) x.open = true; var bar = d.querySelector('.detail-bar'); d.scrollTo({ top: Math.max(0, x.getBoundingClientRect().top - d.getBoundingClientRect().top + d.scrollTop - nav.offsetHeight - (bar ? bar.offsetHeight : 45) - 6), behavior: 'smooth' }); x.classList.remove('flash'); void x.offsetWidth; x.classList.add('flash'); }; }
 }
 function nmDeselect(){ var mk = nmSelected; if (!mk) return; nmSelected = null; window.__detailMk = null;
