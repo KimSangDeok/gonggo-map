@@ -218,6 +218,8 @@ def main():
         for x in (load(os.path.join(ROOT, 'data', 'notices.json'), {}) or {}).get('items') or []:
             k = 'sh:' + str(x.get('seq') or '')
             if k in keys and k not in want and x.get('url'): want[k] = {'key': k, 'url': x['url'], 'title': x.get('title') or '', 'src': 'SH ' + (x.get('cat') or ''), 'posted': x.get('date') or ''}
+        for k in keys:   # 청년안심 옛 글(알림 기록 전)도 번호만으로 받음 — '올해 이 단지가 투룸을 몇 번 모집했나'처럼 지난 공고를 세어 볼 때(2026-12-30)
+            if k not in want and re.fullmatch(r'ya:\d+', k): want[k] = {'key': k, 'url': YA_HOST + '/youth/bbs/BMSR00015/view.do?boardId=' + k[3:] + '&menuNo=400008', 'title': '', 'src': '청년안심(지난 글)', 'posted': ''}
     done = 0
     for key, e in want.items():
         fn = re.sub(r'[^a-z0-9]+', '-', key.lower()).strip('-') + '.txt'; path = os.path.join(OUT, fn)
