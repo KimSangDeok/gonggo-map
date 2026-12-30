@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-30 09:48 KST",
+ "updated": "2026-12-30 09:55 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -12,6 +12,27 @@
    "tries": 6,
    "err": "",
    "one": null
+  },
+  "lh:2015122300020843": {
+   "file": "data/notice_docs/lh-2015122300020843.txt",
+   "title": "[서울지역본부] 26년 2차 비분양전환형 든든전세주택 입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300020843&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26",
+   "fetched": "2026-12-30 09:55 KST",
+   "pdfs": [
+    {
+     "name": "26년_2차_비분양전환형_든든전세주택_입주자모집공고문(서울지역본부).pdf",
+     "pages": 24
+    },
+    {
+     "name": "26년_2차_비분양전환형_든든전세주택_주택목록(서울지역본부).xlsx",
+     "pages": 0,
+     "xls": true
+    }
+   ],
+   "chars": 61030,
+   "tries": 1,
+   "err": "",
+   "one": 1
   },
   "lh:2015122300021098": {
    "file": "data/notice_docs/lh-2015122300021098.txt",
