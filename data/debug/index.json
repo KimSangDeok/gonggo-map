@@ -1,122 +1,96 @@
 [
  {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp",
-  "post": "",
-  "referer": null,
+  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
+  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=하트리움",
+  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61885,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 68036,
+  "head": "7b22706167696e67496e666f",
   "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_03853f.html",
+  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_47db19.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
+  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=포레나",
+  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 96212,
+  "head": "7b22706167696e67496e666f",
+  "image": false,
+  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_6f9b62.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
+  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=베르디움",
+  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 72744,
+  "head": "7b22706167696e67496e666f",
+  "image": false,
+  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_d1aabe.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
+  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=골드타워",
+  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 43996,
+  "head": "7b22706167696e67496e666f",
+  "image": false,
+  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_a711e1.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
+  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=해링턴타워",
+  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 168725,
+  "head": "7b22706167696e67496e666f",
+  "image": false,
+  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_9822f5.json",
+  "resp_headers": {
+   "Cache-Control": "no-store"
+  }
+ },
+ {
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "post": "view_Count=Y&CMB_SIDO=ALL&sbGugun=ALL&BJAMT=ALL&BJAREA=ALL&BJORDER=ALL",
+  "referer": "https://www.khug.or.kr/jeonse/index.jsp",
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 82176,
+  "head": "0a3c6c696e6b2072656c3d22",
+  "image": false,
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_088396.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=2",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070301.jsp",
   "post": "",
-  "referer": null,
+  "referer": "https://www.khug.or.kr/jeonse/index.jsp",
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61054,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 42822,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_2_fe65c7.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=3",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61198,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_3_4a6b5b.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=4",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61068,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_4_febb37.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=5",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61244,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_5_0d487a.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=6",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61244,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_6_caae1a.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=7",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61169,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_7_89591d.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=8",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61097,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_8_fb433f.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=9",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61184,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_9_97fde9.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?lcmspage=10",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 61044,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_lcmspage_10_ac9a66.html",
+  "file": "www_khug_or_kr_jeonse_web_s07_s070301_jsp_baef72.html",
   "resp_headers": {}
  }
 ]
