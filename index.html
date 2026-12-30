@@ -2038,7 +2038,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '64ee270af792';
+var SITE_BUILD = '952d75c11cc3';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -3446,7 +3446,7 @@ document.addEventListener('click', function(e){ var b = e.target.closest && e.ta
   if (b.classList.contains('ls-clear')) LSORT = []; else { var k = b.dataset.ls, i = -1; LSORT.forEach(function(x, j){ if (x[0] === k) i = j; }); if (i < 0) LSORT.push([k, 1]); else if (LSORT[i][1] === 1) LSORT[i] = [k, -1]; else LSORT.splice(i, 1); }
   var had = !!(b.closest('#ls-bar').querySelector('button.on')); PREF.set('lsort', LSORT.slice()); if (!LSORT.length && had) lsRestore(); lsApply(); });
 function rankPill(r){ var cls = /우선 1순위|거주 1순위|연접구/.test(r) ? 'ok' : (/2순위|예비만/.test(r) ? 'warn' : 'info'); return '<span class="pill ' + cls + '">' + r + '</span>'; }
-function fmtD(s){ return s.slice(5).replace('-', '.'); }
+function fmtD(s){ return s.slice(5).replace(/^0/, '').replace('-', '.').replace(/\.0(?=\d)/, '.'); }   // 날짜는 어디서나 1.8 꼴(01.08·1.08 이 섞여 있었음 — 2026-12-30)
 function noticeStatus(n){   // 2026-12-27 전체 대조: 날짜를 세계시로 읽어 접수 첫날에 '접수 중'이 안 뜨던 것, 지금 진행 중인 단계를 '다음'이라 하던 것 고침 — 시각은 공고 목록(NREG)과 같은 값을 씀
   var now = new Date(), st = n.steps || [], ap = st.find(function(x){ return x[0] === '접수'; }), id = Object.keys(NOTICES).find(function(k){ return NOTICES[k] === n; }), r = (typeof NREG !== 'undefined' && NREG && id && NREG[id]) || {};
   var span = function(x){ return x[3] || fmtD(x[1]) + (x[2] ? '~' + fmtD(x[2]) : ''); }, a0 = ap && (r.a0 || nrDate(ap[1])), a1 = ap && (r.a1 || nrDate(ap[2] || ap[1], true));
@@ -3597,7 +3597,7 @@ function nrMarkers(id){ return (window.nmMarkers || []).filter(function(mk){ ret
 function nrMine(id){ var ms = nrMarkers(id); return { all: ms.length, mine: ms.filter(function(m){ return m.__p.cat !== 'na'; }).length }; }
 function nrRelevant(id){ var c = nrMine(id); return !c.all || c.mine > 0; }   // 단지 자료가 없는 공고(판정 불가)는 남김
 function nrHM(d){ return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
-function nrMD(d){ return (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0'); }
+function nrMD(d){ return (d.getMonth() + 1) + '.' + d.getDate(); }
 function nrApplyTxt(r){ if (!r || !r.a1) return '접수일 미기재'; var a = r.a0, b = r.a1, tb = (b.getHours() === 23 && b.getMinutes() === 59) ? '' : nrHM(b), ta = a && (a.getHours() || a.getMinutes()) ? ' ' + nrHM(a) : '';
   if (a && a.toDateString() === b.toDateString()) return '접수 ' + nrMD(a) + (ta || tb ? ' ' + (ta ? ta.trim() : '00:00') + '~' + (tb || '23:59') : '');
   return '접수 ' + (a ? nrMD(a) + ta + '~' : '~') + nrMD(b) + (tb ? ' ' + tb : ''); }

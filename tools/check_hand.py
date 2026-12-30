@@ -12,7 +12,9 @@
   kook  : 국민임대 표(KOOK_ROWS)의 2026 칸 · steps : 공고 일정(NOTICES)이 공고문에 있나
   terms : 계약·거주기간·갱신 글(TERMS)의 기간·횟수·비율이 그 공고문에 있나 · spec : 특화형·사회주택 설명글(자격·자산·전환·주차)의 숫자
   conv  : 보증금↔월세 최대 전환 금액(happy_conv·kook_conv)이 공고문 표의 그 줄과 같고, 지도 단지(PLACES)의 금액이 그 표와 같나
+  past  : 끝난 행복주택 회차의 공가·예비·보증금·월세
   pick  : 매입임대 사진·도면에 적은 호실이 주택목록에 있고 그 형이 맞나 · yafix : 청년안심 도면에서 읽은 전용면적이 그 근거 글과 맞나
+  page  : 자격·순위·대출 설명 화면에 적은 금액·면적이 공고문에 있나
   old   : 화면에 붙박이로 적은 '예상·미발표·접수 끝' 글이 아직 맞나 — 하나하나 '언제까지 맞는 글인지'를 check_ok.json old 에 적고, 그날이 지나면 걸림(2차 공고가 떴는데 '2차는 12월 말 예상'이 남아 있던 것)
 틀린 것이 있으면 한 줄씩 찍고 종료 코드 1. 원문이 정말 그렇게 적혀 있지 않은데 맞는 값(합계·계산한 값)은 OK 표에 까닭과 함께 넣음.
 사용: python tools/check_hand.py [note date unit plan …]   (아무것도 안 적으면 전부)"""
@@ -28,7 +30,7 @@ def load(f, d=None):
 # ── 공고문 글자에서 값 뽑기 ──
 class Doc:
     def __init__(s, t):
-        s.raw = t; t = t.replace('\u00a0', ' ').replace('～', '~').replace('∼', '~').replace('：', ':').replace('．', '.').replace('’', "'").replace('‘', "'"); s.t = t; n = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', t); s.n = n; n2 = re.sub(r'(?<=\d)\s*,\s*(?=\d{3}(?!\d))', '', t)
+        s.raw = t; q = re.search(r'게시 (20\d\d)-', t[:3000]) or re.search(r'(20\d\d)[.년]\s*\d{1,2}[.월]', t[:6000]); s.y = int(q.group(1)) if q else 0; t = t.replace('\u00a0', ' ').replace('～', '~').replace('∼', '~').replace('：', ':').replace('．', '.').replace('’', "'").replace('‘', "'"); s.t = t; n = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', t); s.n = n; n2 = re.sub(r'(?<=\d)\s*,\s*(?=\d{3}(?!\d))', '', t)
         s.num = {float(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', n + ' ' + n2)}; s.dec = {x for x in re.findall(r'\d+\.\d+', n)}
         s.md = {(int(a), int(b)) for a, b in re.findall(r"(?<!\d)(?=(\d{1,2})\s*(?:월|\.|/|-)\s*(\d{1,2})(?!\d))", n) if 1 <= int(a) <= 12 and 1 <= int(b) <= 31}
         s.md |= {(int(a), int(c)) for a, b, c in re.findall(r'(?=(?<!\d)(\d{1,2})\s*[.월]\s*(\d{1,2})\s*일?\.?\s*(?:\([가-힣]\))?\s*[~∼-]\s*(\d{1,2})(?![\d.월]))', n) if 1 <= int(a) <= 12 and 1 <= int(c) <= 31}
@@ -68,25 +70,30 @@ def won(s):
 
 
 def hit(k, v, D):
-    if k == 'ymd': y, m, d = map(int, v.split('.')); return (m, d) in D.md
+    if k == 'ymd': y, m, d = map(int, v.split('.')); return (m, d) in D.md and (not D.y or D.y - 2 <= y <= D.y + 4 or y < D.y and (y % 100, m) in D.ym)   # 연도를 잘못 적은 것(2072)도
     if k == 'ym': y, m = map(int, v.split('.')); return (y % 100, m) in D.ym
-    if k == 'md': m, d = map(int, v.split('.')); return m > 12 or d > 31 or (m, d) in D.md
+    if k == 'md': m, d = map(int, v.split('.')); return (m, d) in D.md if 1 <= m <= 12 and 1 <= d <= 31 else v in D.dec or (m, d) in D.ym   # 27.3 = 2027년 3월 · 13.06 처럼 날짜가 될 수 없는 수는 그 숫자 그대로 공고문에 있어야 함
     if k == 'hm': h, m = map(int, v.split(':')); return (h, m) in D.hm
     if k == 'won': return D.money(*won(v))
     if k == 'sq': return D.dec_(v[:-1])
-    if k == 'pc': return float(v[:-1]) in D.num or D.dec_(v[:-1])
-    if k == 'cnt':   # 100 이 넘는 수는 숫자만, 작은 수는 단위까지 붙어 있어야 함('최장 9년' 의 9 는 어디에나 있음)
+    if k == 'pc': return bool(re.search(r'(?<![\d.])' + re.escape(v[:-1]) + r'(?:\.0+)?\s*(?:%|％|퍼센트|프로)', D.n)) or '.' in v and D.dec_(v[:-1])
+    if k == 'cnt':   # 1,000 이 넘는 수는 숫자만, 작은 수는 단위까지 붙어 있어야 함('최장 9년' 의 9 는 어디에나 있음)
         a, u = re.match(r'([\d,]+)\s*(.*)$', v).groups(); x = a.replace(',', '')
         if float(x) not in D.num: return False
-        if float(x) >= 100: return True
+        if float(x) >= 1000 or u == '점' and x == '100' or u == '호' and 101 <= float(x) <= 999 and re.search(r'(?<![\d.,])' + x + r'\s*호?\s+\d', D.n): return True   # 201호 = 호수 칸
         U = next((g for g in (('세대', '호실', '호', '가구', '실', '채', '개'), ('명', '인', '배수'), ('회차', '회', '번', '차'), ('개월', '달', '월'), ('년', '회계연도', '세')) if u in g), (u,))
         return bool(re.search(r'(?<![\d.,])0?' + x + r'\s*(?:여\s*)?(?:' + '|'.join(map(re.escape, U)) + ')', D.n))
     return True
 
 
+def pair(m, d, hm, D):
+    h, mi = map(int, hm.split(':')); H = [rf'0?{h}\s*:\s*{mi:02d}'] + ([rf'(?<!후 )(?<!후)0?{h}\s*시(?!\s*\d)'] if not mi else [rf'0?{h}\s*시\s*{mi}']) + ([rf'(?:오후|밤|PM)\s*0?{h - 12}\s*(?::\s*{mi:02d}|시)'] if h > 12 else []) + ([r'24\s*:\s*00', r'자정'] if (h, mi) in ((0, 0), (24, 0)) else [])
+    D8 = list(re.finditer(rf'(?<!\d)0?{m}\s*[.월/-]\s*0?{d}(?!\d)', D.n)); return not D8 or any(re.search('|'.join(H), D.n[q.end():q.end() + 110]) for q in D8)
+
+
 def beside(v, seg, D):   # '18세대' 가 표에서 온 수면 그 평형(㎡) 바로 뒤 60자 안에 숫자로 있음
     x = re.match(r'[\d,]+', v).group().replace(',', '')
-    return any(re.search(r'(?<![\d.,])' + x + r'(?![\d.,])', D.n[m.end():m.end() + 60]) for a in re.findall(r'(\d+\.\d+)㎡', seg) for m in re.finditer(r'(?<![\d.])' + re.escape(a), D.n))
+    return float(x) >= 100 and bool(re.search(r'(?:계|총|합\s*계)\s*' + x + r'(?![\d.,])', D.n)) or any(re.search(r'(?<![\d.,])' + x + r'(?![\d.,])', D.n[m.end():m.end() + 60]) for a in re.findall(r'(\d+\.\d+)㎡', seg) for m in re.finditer(r'(?<![\d.])' + re.escape(a), D.n))
 
 
 def note(bad, OK):
@@ -109,13 +116,18 @@ def note(bad, OK):
                         if r: pg |= set(range(r[0], r[-1] + 1))
                     body = re.sub(r'(\d+)억 ([\d,]+)~([\d,]+)만', r'\1억 \2만~\1억 \3만', re.sub(r'\[[^\]]*\]', ' ', body)); toks += [(q, pg, br) for q in TOK.finditer(body)]
                 for q, pg, br in toks:
-                    k = q.lastgroup; v = q.group(); tot += 1
-                    if v in ok or k == 'py': continue
+                    k = q.lastgroup; v = q.group()
+                    if k == 'py': continue   # 평은 py() 가 봄
+                    tot += 1
+                    if v in ok: continue
+                    if k == 'hm':   # 시각은 바로 앞 날짜와 짝으로: '1.27(수) 17:00' → 공고문에서 1.27 뒤 110자 안에(표라 글자가 끼어듦) 17:00(17시·오후 5시)
+                        z = re.search(r'(\d{1,2})\.(\d{1,2})(?:\([가-힣]\))?\s*(?:\d{1,2}:\d{2}~)?$', q.string[max(0, q.start() - 24):q.start()])
+                        if z and not pair(int(z.group(1)), int(z.group(2)), v, A): bad.append(('note', key + ' ' + (it.get('title') or '')[:34], f'{fld}: {z.group(0).strip()} {v} — 공고문에서 그 날짜의 시각이 아님  «{seg.strip()[:90]}»')); continue
                     if k == 'cnt' and not hit(k, v, A) and beside(v, seg, A): continue
                     if not hit(k, v, A): bad.append(('note', key + ' ' + (it.get('title') or '')[:34], f'{fld}: {v} — 공고문에 없음  «{seg.strip()[:90]}»')); continue
                     if k not in ('cnt', 'hm') and pg and any(p in P for p in pg):   # 세대수·시각은 다른 쪽(게시글)에 흔히 또 있어 쪽은 안 봄
                         kk = tuple(sorted(pg))
-                        if kk not in C: C[kk] = Doc('\n'.join(P.get(p, '') for p in pg))
+                        if kk not in C: C[kk] = Doc('\n'.join(P.get(p, '') for p in pg)); C[kk].y = A.y
                         if not hit(k, v, C[kk]): bad.append(('page', key + ' ' + (it.get('title') or '')[:34], f'{v} — {br} 엔 없음(다른 쪽엔 있음)  «{seg.strip()[:90]}»'))
     return tot
 
@@ -130,7 +142,7 @@ def iso(v): return re.match(r'(20\d\d)-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d))?', str
 
 
 def date(bad, OK):
-    tot = 0
+    tot = 0; NT = {k: v.get('chk') or '' for k, v in (load('data/claude_notes.json', {}).get('items') or {}).items()}
     for key, it in (load('data/sched_fix.json', {}).get('items') or {}).items():
         f = os.path.join(ROOT, 'data', 'notice_docs', key.replace(':', '-') + '.txt')
         if not os.path.exists(f):
@@ -146,6 +158,10 @@ def date(bad, OK):
                 if (int(m.group(2)), int(m.group(3))) not in D.md: bad.append(('date', key, f'{st[0]} {v} — 공고문에 그 날짜가 없음'))
                 elif not close(st[0], int(m.group(2)), int(m.group(3)), D): bad.append(('date', key, f"{st[0]} {v} — 그 날짜 가까이에 '{st[0]}' 이라는 말이 없음(다른 일정의 날짜일 수 있음)"))
                 elif m.group(4) and (int(m.group(4)), int(m.group(5))) not in D.hm: bad.append(('date', key, f'{st[0]} {v} — 공고문에 그 시각이 없음'))
+            w = next((x for x in (('계약', r'계약(?: 기간)?'), ('당첨', r'당첨(?: 발표)?'), ('서류대상', r'서류대상(?: 발표)?'), ('서류 제출', r'서류(?: 제출)?')) if x[0] in st[0]), None); m = iso(st[1]); z = re.findall(w[1] + r' (?:20\d\d\.)?(\d{1,2})\.(\d{1,2})(?!\d)', NT.get(key) or '') if w and m else []
+            if z and st[1] not in ok:   # 확인 글에 따로 적은 같은 일정과도 같아야 함(두 번 읽은 셈)
+                tot += 1
+                if (int(m.group(2)), int(m.group(3))) not in {(int(a), int(b)) for a, b in z}: bad.append(('date', key, f"{st[0]} {st[1]} — 확인 글에는 {' · '.join(a + '.' + b for a, b in z)}"))
     return tot
 
 
@@ -221,8 +237,9 @@ def plan(bad, OK):
             if m and r.get('pts'):
                 P = G.poly(r); g = area(P) - sum(math.dist(P[i], P[(i + 1) % len(P)]) for i in range(len(P))) * 65 / 1e6
                 if not .7 <= float(m.group(1)) / g <= 1.15: say('suba:' + r['t'], f"{r['t']} 넓이 글자 {m.group(1)}㎡ ≠ 그린 넓이 {g:.1f}㎡")
-    for no, hr in HR.items():   # 방 수 표에 있는데 HUG 목록에 없는 번호(다 끝난 집은 괜찮음 — 이번 회차만)
+    for no, n2 in ((load('data/hug_rooms.json', {}).get('second') or {}).get('items') or {}).items():   # 안 보고 한 번 더 읽은 방 수와 같은가
         tot += 1
+        if no in HR and HR[no][0] != n2: bad.append(('plan', 'HUG ' + no, f'방 수 표 {HR[no][0]}개 ≠ 두 번째로 읽은 값 {n2}개'))
     return tot
 
 
@@ -296,30 +313,41 @@ def room(bad, OK):
     return tot
 
 
-def kook(bad, OK):   # KOOK_ROWS 셋째 칸 = 2026 공고(308340) — 둘째 칸은 2025 공고라 사본이 없어 못 봄
-    f = os.path.join(ROOT, 'data/notice_docs/sh-308340.txt'); tot = 0; ok = OK.get('kook') or {}
-    if not os.path.exists(f): return 0
-    D = Doc(open(f, encoding='utf-8').read())
-    for n, rows in js('KOOK_ROWS').items():
-        for r in rows:
-            if len(r) < 3 or '㎡' not in str(r[0]) or re.match(r'\s*(일반 )?없음', re.sub(r'<[^>]+>', ' ', str(r[2]))): continue
-            t = re.sub(r'([\d,.]+)~([\d,.]+)만', r'\1만~\2만', re.sub(r'<[^>]+>', ' ', r[0] + ' ' + r[2]))
-            for q in TOK.finditer(t):
-                if q.lastgroup == 'py' or q.group() in ok: continue
-                tot += 1
-                if q.lastgroup == 'cnt':   # 호수는 그 평형 줄의 '일반 40 …' 칸
-                    x = q.group()[:-1].replace(',', ''); a = re.match(r'[\d.]+', r[0]).group()
-                    if any(re.search(r'일반(?: \d+)* ' + x + r'(?!\d)', D.n[max(0, m.start() - 130):m.start()]) for m in re.finditer(re.escape(a), D.n)): continue
-                if not hit(q.lastgroup, q.group(), D): bad.append(('kook', n, f'{r[0]}: {q.group()} — 2026 국민임대 공고문에 없음'))
+def kook(bad, OK):   # KOOK_ROWS 둘째 칸 = 2025 공고(292541) · 셋째 칸 = 2026 공고(308340)
+    tot = 0; ok = OK.get('kook') or {}
+    for col, yr, f in ((1, 2025, 'base/sh-292541.txt'), (2, 2026, 'sh-308340.txt')):
+        f = os.path.join(ROOT, 'data/notice_docs', f)
+        if not os.path.exists(f): f = os.path.join(ROOT, 'data/notice_docs/base', os.path.basename(f))
+        if not os.path.exists(f): continue
+        D = Doc(open(f, encoding='utf-8').read())
+        for n, rows in js('KOOK_ROWS').items():
+            for r in rows:
+                if len(r) <= col or '㎡' not in str(r[0]) or re.match(r'\s*(일반 )?없음', re.sub(r'<[^>]+>', ' ', str(r[col]))): continue
+                t = re.sub(r'([\d,.]+)~([\d,.]+)만', r'\1만~\2만', re.sub(r'<[^>]+>', ' ', r[0] + ' ' + str(r[col]))); a = re.match(r'[\d.]+', r[0]).group(); W = [Doc(D.n[max(0, m.start() - 280):m.end() + 180]) for m in re.finditer(re.escape(a), D.n)]
+                for q in TOK.finditer(t):
+                    if q.lastgroup == 'py' or f'{n}|{q.group()}' in ok: continue
+                    tot += 1
+                    if q.lastgroup == 'cnt':   # 호수는 그 평형 줄의 '일반 40 …' 칸
+                        x = q.group()[:-1].replace(',', '')
+                        if any(re.search(r'일반(?: \d+)* ' + x + r'(?!\d)', D.n[max(0, m.start() - 130):m.start()]) for m in re.finditer(re.escape(a), D.n)): continue
+                    if not (any(hit('won', q.group(), w) for w in W) if q.lastgroup == 'won' else hit(q.lastgroup, q.group(), D)): bad.append(('kook', n, f'{r[0]}: {q.group()} — {yr} 국민임대 공고문에 없음'))
+    K = js('KOOK_ROWS'); fix = lambda s: re.sub(r'([\d,.]+)~([\d,.]+)만', r'\1만~\2만', re.sub(r'<[^>]+>', ' ', s))
+    for p in js('PLACES'):   # 단지 카드의 한 줄(info·rank)은 그 단지 표(KOOK_ROWS)를 줄여 적은 것 → 숫자가 표에 다 있어야 함
+        if p['kind'] != '국민임대' or p['name'] not in K: continue
+        T = fix(' '.join(str(c) for r in K[p['name']] for c in r)); have = {q.group() for q in TOK.finditer(T)} | set(re.findall(r'(?:공가|예비|대기) \d+', T))
+        for q in TOK.finditer(fix((p.get('info') or '') + ' ' + (p.get('rank') or ''))):
+            if q.lastgroup not in ('won', 'cnt') and not (q.lastgroup == 'sq' and '.' in q.group()): continue
+            tot += 1
+            if q.group() not in have and f"{p['name']}|{q.group()}" not in ok: bad.append(('kook', p['name'], f"카드 글의 {q.group()} — 그 단지 표에 없음  «{(p.get('info') or '')[:90]}»"))
     return tot
 
 
 def steps(bad, OK):   # 화면에 적어 둔 공고 일정(NOTICES)
     tot = 0
     for k, v in js('NOTICES').items():
-        m = re.search(r'[?&]seq=(\d+)', v.get('url') or ''); f = os.path.join(ROOT, 'data/notice_docs/sh-%s.txt' % (m.group(1) if m else '')); ok = OK.get(k) or {}
-        if not m or not os.path.exists(f): continue
-        D = Doc(open(f, encoding='utf-8').read())
+        d0 = docof(v.get('url') or ''); ok = OK.get(k) or {}
+        if not d0: continue
+        D = Doc(d0)
         for st in v.get('steps') or []:
             for d in st[1:3]:
                 q = iso(d)
@@ -338,8 +366,10 @@ def docof(url):   # 근거 주소 → 공고문 사본 글자(없으면 None)
 def words(bad, kind, who, txt, D, ok):   # 글 속 숫자(금액·면적·비율·기간·날짜·횟수)가 공고문에 있나
     n = 0; txt = re.sub(r'(\d+)~(\d+)%', r'\1%~\2%', re.sub(r'<[^>]+>', ' ', txt))
     for q in list(TOK.finditer(txt)) + list(re.finditer(r'(?P<cnt>(?<![\d.])\d+(?:회차|회|쪽(?!)|점|대|순위|주|시간))', txt)):
-        k, v = q.lastgroup, q.group(); n += 1
-        if k != 'py' and v not in ok and not hit(k, v, D): bad.append((kind, who, f'{v} — 공고문에 없음  «{txt[max(0, q.start() - 45):q.end() + 25].strip()}»'))
+        k, v = q.lastgroup, q.group()
+        if k == 'py': continue
+        n += 1
+        if v not in ok and not hit(k, v, D): bad.append((kind, who, f'{v} — 공고문에 없음  «{txt[max(0, q.start() - 45):q.end() + 25].strip()}»'))
     return n
 
 
@@ -376,6 +406,9 @@ def conv(bad, OK):
             for x in r['base'] + r['up'] + r['down']:
                 tot += 1
                 if x not in L and r['line'] not in ok: bad.append(('conv', f"행복 {nk} {r['page']}쪽", f"{x:,} — 그 줄에 없음 «{r['line'][:80]}»"))
+            if D and r['line'] not in ok:   # 그 줄이 공고문에 그대로 있나(지난 공고 사본 base/)
+                tot += 1
+                if not re.search(r'\s+'.join(re.escape(z) for z in re.findall(r'[\d,]{4,}', r['line'])[-8:]), d): bad.append(('conv', f"행복 {nk} {r['page']}쪽", f"공고문에 그 줄이 없음 «{r['line'][:80]}»"))
         for p in P:
             if p['kind'] != '행복주택' or p.get('notice') != nk or not p.get('conv'): continue
             tot += 1; c = p['conv']; hit_ = [r for r in v['rows'] if r['up'] == c['up'] and r['down'] == c['down'] and r['page'] == c.get('pg')]
@@ -390,6 +423,17 @@ def conv(bad, OK):
                         tot += 1
                         if not D.money(x, 0): bad.append(('conv', f'국민임대 {n} {ty}형', f'{q} {x:,}원 — 공고문에 없음'))
                     if ((J.get(n) or {}).get(ty) or {}).get(q) not in (None, v.get(q)): bad.append(('conv', f'국민임대 {n} {ty}형', f'{q} 값이 화면(KOOK_CONV)과 data/kook_conv.json 이 다름'))
+    return tot
+
+
+def past(bad, OK):   # 끝난 회차의 행복주택 단지(PLACES)도 공고문 단지표와: 공가·예비·보증금·월세·전환 — 접수 중인 회차는 check_truth 가 봄
+    import check_truth as T
+    tot = 0; ok = OK.get('past') or {}; P = T.places()
+    for r, n in (('2026 1차', '304864'), ('2026 2차', '309337')):
+        f = os.path.join(ROOT, 'data/notice_docs/base', f'sh-{n}.txt')
+        if not os.path.exists(f): continue
+        out = []; tot += T.happy(out, open(f, encoding='utf-8').read(), r, P)[1] * 5
+        bad += [('past', o['what'], o['why']) for o in out if o['what'] not in ok]
     return tot
 
 
@@ -447,7 +491,21 @@ def old(bad, OK):
     return tot
 
 
-ALL = dict(kook=kook, steps=steps, terms=terms, spec=spec, conv=conv, pick=pick, yafix=yafix, old=old, note=note, date=date, unit=unit, plan=plan, py=py, built=built, room=room)
+def fixed(h):   # 화면에 붙박이로 적은 글(스크립트·꾸밈 빼고)의 금액·면적
+    b = re.sub(r'<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->', ' ', h[h.index('<body'):h.index('var PLACES = ')] + '</script>', flags=re.S); b = re.sub(r'([\d,.]+)~([\d,.]+)만', r'\1만~\2만', re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', b)))
+    return [(q.group(), q.lastgroup, b[max(0, q.start() - 50):q.end() + 25]) for q in TOK.finditer(b) if q.lastgroup in ('won', 'sq')]
+
+
+def page(bad, OK):   # 설명 화면(자격·순위, 보증금·대출)에 적은 금액·면적 — 2026-12-30 에 220개를 공고문과 맞춰 보고 그 값을 check_ok.json page 에 적어 둠 → 그 뒤에 새로 적거나 바뀐 값은 공고문 사본 어딘가에 있어야 함
+    F = fixed(open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()); ok = set((OK.get('page') or {}).get('v') or []); D = None
+    for v, k, s in F:
+        if v in ok: continue
+        if D is None: d = os.path.join(ROOT, 'data/notice_docs'); D = [Doc(open(os.path.join(r, f), encoding='utf-8').read()) for r in (d, os.path.join(d, 'base')) if os.path.isdir(r) for f in sorted(os.listdir(r)) if f.endswith('.txt')]
+        if not any(hit(k, v, x) for x in D): bad.append(('page', '설명 화면', f'{v} — 공고문 사본 어디에도 없음  «{s.strip()}»'))
+    return len(F)
+
+
+ALL = dict(page=page, kook=kook, steps=steps, terms=terms, spec=spec, conv=conv, past=past, pick=pick, yafix=yafix, old=old, note=note, date=date, unit=unit, plan=plan, py=py, built=built, room=room)
 
 
 def run(which=None):
