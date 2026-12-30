@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-30 10:34 KST",
+ "updated": "2026-12-30 10:54 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -17,12 +17,17 @@
    "file": "data/notice_docs/hug-h20261230.txt",
    "title": "HUG 든든전세주택 제13차 입주자 모집공고(2026-12-30) — 서울 446호",
    "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
-   "fetched": "2026-12-30 10:34 KST",
-   "pdfs": [],
-   "chars": 2482,
-   "tries": 1,
+   "fetched": "2026-12-30 10:54 KST",
+   "pdfs": [
+    {
+     "name": "HUG 든든전세 입주자 모집공고문 jeonse_notice_261230.pdf",
+     "pages": 16
+    }
+   ],
+   "chars": 23523,
+   "tries": 2,
    "err": "",
-   "one": null
+   "one": 1
   },
   "lh:2015122300020843": {
    "file": "data/notice_docs/lh-2015122300020843.txt",
