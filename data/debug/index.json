@@ -1,17 +1,38 @@
 [
  {
-  "url": "",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
   "post": "page=1&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=장기안심",
-  "error": "MissingSchema(\"Invalid URL '': No scheme supplied. Perhaps you meant https://?\")"
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 150645,
+  "head": "0d0a0d0a0d0a0d0a3c21444f",
+  "image": false,
+  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_2a6cb4.html",
+  "resp_headers": {}
  },
  {
-  "url": "",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
   "post": "page=2&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=장기안심",
-  "error": "MissingSchema(\"Invalid URL '': No scheme supplied. Perhaps you meant https://?\")"
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 150626,
+  "head": "0d0a0d0a0d0a0d0a3c21444f",
+  "image": false,
+  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_531129.html",
+  "resp_headers": {}
  },
  {
-  "url": "",
+  "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
   "post": "page=3&seq=&multi_itm_seq=0&multi_itm_seqsStr=&srchTp=0&srchWord=장기안심",
-  "error": "MissingSchema(\"Invalid URL '': No scheme supplied. Perhaps you meant https://?\")"
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 150593,
+  "head": "0d0a0d0a0d0a0d0a3c21444f",
+  "image": false,
+  "file": "www_i_sh_co_kr_app_lay2_program_S1T294C295_www_brd_m_241_list_do_aa7a22.html",
+  "resp_headers": {}
  }
 ]
