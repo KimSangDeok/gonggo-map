@@ -242,6 +242,8 @@ def lookup(s, csrf, addr, bjd=None):
     for t in T:
         for k in tot: tot[k] += t.get(k) or 0
         if not (t.get('ho') or t.get('ga')) and t.get('units_fl'): tot['ho'] += t['units_fl']; by_floor = True   # 총호수 0 = 집합건물(호수는 전유부) → 층별 용도의 (N실)
+    if recap and not (tot['ho'] or tot['ga']):   # 총괄표제부엔 층별 용도가 없음 → 동마다 표제부를 열어 셈(2026-12-30 라르플레이스1단지: 두 동 144호인데 '세대수 모름'이었음)
+        for r in titles[:12]: t = parse_title(kras_title(s, pnu, r)); time.sleep(1.0); tot['ho'] += (t.get('ho') or 0) + (t.get('ga') or 0) or t.get('units_fl') or 0; by_floor = True
     uses = [t.get('use') for t in T if t.get('use')] or [r['use'] for r in use_rows if r['use']]
     use = ' / '.join(dict.fromkeys(uses))
     t_all = tot['in_m'] + tot['in_s'] + tot['out_m'] + tot['out_s']; mech = tot['in_m'] + tot['out_m']; hh = tot['ho'] + tot['ga']
@@ -340,6 +342,14 @@ OF_HAND = {'jn:서울특별시 성동구 청계천로 474': (28, 'SH 전자팸�
            'jn:서울특별시 동대문구 답십리로 27': (528, '머니투데이방송 2020.4.8 분양 보도(오피스텔 총 528실)')}   # 층별 용도에 호수가 없는 곳을 다른 공식 자료로 센 것
 
 
+# 대장에 호수가 아예 없는 오피스텔(층별 용도에 '오피스텔'뿐): HUG 배치도의 한 층 집 수 × 대장의 오피스텔 층수 — 2026-12-30 그림을 보고 셈
+HH_HAND = {'jn:서울특별시 강서구 화곡동 935-15': (90, 'HUG 배치도 9층이 6집 × 대장 오피스텔 15개 층으로 어림한'),
+           'jn:서울특별시 강서구 화곡동 981-3': (68, 'HUG 배치도 16층이 4집 × 대장 오피스텔 17개 층으로 어림한'),
+           'jn:서울특별시 금천구 시흥동 888-14': (110, 'HUG 배치도 3층이 11집 × 대장 오피스텔 10개 층으로 어림한'),
+           'jn:서울특별시 강서구 화곡동 24-42': (60, 'HUG 배치도 6층이 6집 × 대장 오피스텔 10개 층으로 어림한'),
+           'jn:서울특별시 관악구 신림동 1474-15': (77, 'HUG 배치도 9층이 7집 × 대장 오피스텔 11개 층으로 어림한')}
+
+
 def no_park(PI, PW):
     for k, w in NO_PARK.items():
         if PI.get(k) and not PI[k].get('t'): PI[k].update(per=0, none=w); PW.pop(k, None)
@@ -369,9 +379,11 @@ def count_mixed(use, floors):
 def guess_of(sd, floors):
     """오피스텔 칸에 호수가 없는 건물의 어림 — 주택 층마다 집 수가 똑같이 떨어지면(예: 29세대 = 3집 × 9개 층 + 섞인 층 2) 오피스텔 층도 같은 수로. → (호수, 까닭) 또는 (None, '')
     2026-12-30 발산역 에스엠파크뷰: '29세대'로 보여 50세대 필터에 걸렸는데 오피스텔 7개 층이 빠진 값(배치도의 한 층 3집과 맞음)"""
-    F = [f for f in floors if not re.search(r'계단|기계|전기|주차|통신|저수|방재|복도|정화|화장실|관리|경비|펌프|창고|제외', f)]
+    F = [f for f in floors if not re.search(r'계단|기계|전기|주차|통신|저수|방재|복도|정화|화장실|관리|경비|펌프|창고|제외|MDF|중수도|빗물|ELEV', f)]
     hs = lambda f: HOUSING.search(f.replace('오피스텔', '')); n = lambda f: sum(int(x) for x in re.findall(r'(\d+)\s*(?:세대|가구)', f)[-1:])
     home, both, of = [f for f in F if '오피스텔' not in f and hs(f)], [f for f in F if '오피스텔' in f and hs(f)], [f for f in F if '오피스텔' in f and not hs(f)]
+    hn = [f for f in home if n(f)]
+    if len(hn) >= 2 and sum(n(f) for f in hn + both) == sd: home = hn   # 집 수가 적힌 층만으로 총세대수가 맞으면 나머지 칸(기계실 등)은 집이 아님
     if len(home) < 2 or not of or any(re.search(r'\d+\s*(?:호|실)', f) for f in of): return None, ''
     per = (sd - sum(n(f) for f in both)) / len(home)
     if per < 1 or per > 30 or abs(per - round(per)) > 0.01: return None, ''
@@ -379,7 +391,7 @@ def guess_of(sd, floors):
 
 
 def fill_mixed(s, csrf, PI, BI, PW, t0):
-    todo = [k for k, v in PI.items() if v.get('pnu') and v.get('hh') and v.get('of') is None and (not v.get('ofx') or v.get('ofx') is True) and mixed_use(BI.get(k))]   # ofx: True = 아직 어림 안 해 봄 · 2 = 해 봤는데 안 떨어짐
+    todo = [k for k, v in PI.items() if v.get('pnu') and v.get('hh') and v.get('of') is None and v.get('ofx') != 3 and mixed_use(BI.get(k))]   # ofx: 3 = 지금 방식으로 어림해 봤는데 안 떨어짐(그 밖의 값 = 예전 방식 → 한 번 더)
     log(f'주택+오피스텔 건물(오피스텔 호수 더할 곳) {len(todo)}')
     for k in todo:
         if time.time() - t0 > BUDGET: log('  시간 상한 — 다음 번에'); break
@@ -401,7 +413,7 @@ def fill_mixed(s, csrf, PI, BI, PW, t0):
         if of and hs and hs + of == sd: v['sd'], v['of'] = hs, of   # 총호수가 이미 둘을 합친 수
         elif of: v['sd'], v['of'], v['hh'] = sd, of, sd + of
         else:
-            v['ofx'] = 2; v['per'] = None
+            v['ofx'] = 3; v['per'] = None
             PW[k] = f"[자동] 주차 {v['t']}면을 주택 {sd}세대와 오피스텔이 같이 쓰는데 건축물대장에 오피스텔 호수가 안 적혀 있음 → 세대당 {v['t'] / sd:.2f}대보다 적음(정확한 값은 모름)" if v.get('t') else '[자동] 건축물대장 주차 대수가 0으로 적혀 있음'
             log('  오피스텔 호수 모름', k[:60], sd); continue
         v['ofs'] = why; v['per'] = round(v['t'] / v['hh'], 3) if v.get('t') else None
@@ -443,7 +455,7 @@ def main():
         except Exception: return True
     for k, v in T.items():
         p, b = PI.get(k), BI.get(k)
-        need_p = p is None or stale(p) or (p.get('per') is None and not p.get('auto') and due(k)) or (not p.get('hh') and '비어 있음' in PW.get(k, '') and not p.get('b2'))   # b2 = 층별 용도까지 세어 본 곳(한 번만 다시)
+        need_p = p is None or stale(p) or (p.get('per') is None and not p.get('auto') and due(k)) or (not p.get('hh') and '비어 있음' in PW.get(k, '') and p.get('b2') != 2)   # b2 = 동마다 층별 용도까지 세어 본 곳(2 = 이 방식으로 이미 한 번)
         if p is None and k in PW and not PW[k].startswith('[자동]') and not due(k): need_p = False
         need_b = b is None or stale(b) or (not b.get('t') and due(k))
         if need_p or need_b: todo.append((k, v, need_p, need_b))
@@ -487,7 +499,8 @@ def main():
             per = round(r['t'] / r['hh'], 3) if r['t'] > 0 and r['hh'] > 0 else None
             e = {'t': r['t'], 'mech': r['mech'], 'hh': r['hh'], 'per': per, 'src': r['src'], 'n': r['n'], 'pnu': r['pnu'], 'nm': r['nm'], 'auto': d, 'v': VER, 'jibun': r['jibun']}
             if r.get('floor'): e['floor'] = True
-            if not r['hh']: e['b2'] = 1
+            if not r['hh'] and k in HH_HAND: e['hh'], e['ofs'] = HH_HAND[k]; e['ofe'] = True; e['per'] = per = round(e['t'] / e['hh'], 3) if e['t'] else None
+            elif not r['hh']: e['b2'] = 2
             if r.get('fm'): e['fm'] = True
             if r['mixed']: e['mixed'] = r['mixed']
             if r['appr']: e['appr'] = r['appr']
