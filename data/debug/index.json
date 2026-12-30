@@ -1,14 +1,26 @@
 [
  {
-  "url": "https://www.khug.or.kr/hug/homepage_file_upload/jeonse_notice_261230.pdf",
-  "post": "",
-  "referer": null,
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070101.jsp",
   "status": 200,
-  "type": "application/pdf",
-  "bytes": 682351,
-  "head": "255044462d312e340a25aaab",
-  "image": false,
-  "file": "www_khug_or_kr_hug_homepage_file_upload_jeonse_notice_261230_pdf_220fc5.pdf",
-  "resp_headers": {}
+  "type": "text/html; charset=euc-kr",
+  "bytes": 79983,
+  "chars": 10054,
+  "hits": []
+ },
+ {
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070104.jsp",
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 36444,
+  "chars": 2014,
+  "hits": []
+ },
+ {
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070105.jsp",
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 36666,
+  "chars": 2020,
+  "hits": []
  }
 ]
