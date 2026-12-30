@@ -1,39 +1,38 @@
 name: room3d
-# 사진 없는 집의 상상도(3D) — tools/room3d.py 를 시점마다 러너 하나씩 그려(한 장 5분쯤) room3d 갈래에 모음. 사이트에 넣는 건 눈으로 보고 tools/room3d_sheet.py 로.
+# 사진 없는 집의 상상도 — tools/room3d.py 를 집마다 러너 하나씩 그려(한 채 2~3분) room3d 갈래에 모음. 사이트에 넣는 건 눈으로 보고 tools/room3d_sheet.py 로.
 on:
   workflow_dispatch:
     inputs:
-      views: { description: '그릴 것(JSON) — [이름, 가로, 세로]', default: '[["plan",1000,2260]]' }
+      homes: { description: '그릴 집(JSON) — 열쇠의 파일 이름(room3d_geo.slug)', default: '["2024177195"]' }
       spp: { description: '한 점에 쏘는 빛 수(많을수록 깨끗·느림)', default: '64' }
-      args: { description: '더 넘길 값(예: ev=1.2 sky=3)', default: '' }
-      from: { description: '이미 그린 실행 번호 — 넣으면 그리지 않고 모으기만', default: '' }
+      src: { description: '자료 파일(비우면 plan_easy.json + room3d_src.json)', default: '' }
+      args: { description: '더 넘길 값(예: ev=.2 k=200)', default: '' }
 permissions: { contents: write, actions: read }
 jobs:
   render:
-    if: inputs.from == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { v: "${{ fromJSON(inputs.views) }}" } }
-    env: { V: "${{ matrix.v[0] }}", W: "${{ matrix.v[1] }}", H: "${{ matrix.v[2] }}", SPP: "${{ inputs.spp }}", ARGS: "${{ inputs.args }}" }
+    strategy: { fail-fast: false, matrix: { v: "${{ fromJSON(inputs.homes) }}" } }
+    env: { V: "${{ matrix.v }}", SPP: "${{ inputs.spp }}", ARGS: "${{ inputs.args }}", SRC: "${{ inputs.src }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/room3d.py, sparse-checkout-cone-mode: false }
+        with: { sparse-checkout: "tools/room3d.py\ntools/room3d_geo.py\ndata/plan_easy.json\ndata/room3d_src.json\nwork.json", sparse-checkout-cone-mode: false }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libice6 > /dev/null
       - run: pip install -q bpy==5.3.1
-      - run: mkdir out && python tools/room3d.py -- view=$V w=$W h=$H spp=$SPP $ARGS out=$PWD/out/$V.png 2>&1 | grep -v -i deprec | tail -5; test -s out/$V.png
+      - run: mkdir out && python tools/room3d.py -- slug=$V ${SRC:+src=$SRC} spp=$SPP $ARGS out=$PWD/out/$V.png 2>&1 | grep -v -i deprec | tail -5; test -s out/$V.png
       - uses: actions/upload-artifact@v4
-        with: { name: "r-${{ matrix.v[0] }}", path: out }
+        with: { name: "r-${{ matrix.v }}", path: out }
   collect:
     needs: render
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
-        with: { path: got, merge-multiple: true, run-id: "${{ inputs.from || github.run_id }}", github-token: "${{ github.token }}" }
+        with: { path: got, merge-multiple: true }
       - env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
-          mkdir s && cd s && git init -q -b room3d && mkdir out && mv ../got/*.png out/ && git add out && ls -la out
+          mkdir s && cd s && git init -q -b room3d && mkdir out && mv ../got/*.png ../got/*.json out/ && git add out && ls -la out
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "상상도 $(TZ=Asia/Seoul date '+%F %H:%M')"
           git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" room3d
