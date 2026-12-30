@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-30 09:55 KST",
+ "updated": "2026-12-30 09:56 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -471,6 +471,150 @@
    "tries": 1,
    "err": "",
    "one": 36
+  },
+  "ya:6422": {
+   "file": "data/notice_docs/ya-6422.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6422&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260122_영등포구청역_포레나당산_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 11527,
+   "tries": 1,
+   "err": "",
+   "one": null
+  },
+  "ya:6435": {
+   "file": "data/notice_docs/ya-6435.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6435&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260205_회기역_하트리움_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 11805,
+   "tries": 1,
+   "err": "",
+   "one": null
+  },
+  "ya:6499": {
+   "file": "data/notice_docs/ya-6499.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6499&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260409_우장산역_해링턴타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 13457,
+   "tries": 1,
+   "err": "",
+   "one": 2
+  },
+  "ya:6549": {
+   "file": "data/notice_docs/ya-6549.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6549&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260528_회기역_하트리움_청년안심주택 추가모집공고문.pdf",
+     "pages": 8
+    }
+   ],
+   "chars": 13456,
+   "tries": 1,
+   "err": "",
+   "one": 3
+  },
+  "ya:6566": {
+   "file": "data/notice_docs/ya-6566.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6566&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260618_신대방삼거리역_골드타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 9569,
+   "tries": 1,
+   "err": "",
+   "one": 2
+  },
+  "ya:6605": {
+   "file": "data/notice_docs/ya-6605.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6605&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260723_영등포구청역_포레나당산_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 11938,
+   "tries": 1,
+   "err": "",
+   "one": null
+  },
+  "ya:6607": {
+   "file": "data/notice_docs/ya-6607.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6607&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260723_신대방삼거리역_골드타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 3
+    }
+   ],
+   "chars": 9758,
+   "tries": 1,
+   "err": "",
+   "one": 2
+  },
+  "ya:6659": {
+   "file": "data/notice_docs/ya-6659.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6659&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260910_우장산역_해링턴타워_청년안심주택 추가모집공고문.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 13440,
+   "tries": 1,
+   "err": "",
+   "one": 2
+  },
+  "ya:6676": {
+   "file": "data/notice_docs/ya-6676.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6676&menuNo=400008",
+   "fetched": "2026-12-30 09:56 KST",
+   "pdfs": [
+    {
+     "name": "민간_260917_회기역_하트리움_청년안심주택 추가모집공고문.pdf",
+     "pages": 8
+    }
+   ],
+   "chars": 13048,
+   "tries": 1,
+   "err": "",
+   "one": 3
   },
   "ya:6708": {
    "file": "data/notice_docs/ya-6708.txt",
