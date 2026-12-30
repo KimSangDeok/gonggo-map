@@ -104,8 +104,44 @@ for c in ([] if ONLY_FULL else sorted(ya.get('complexes', []), key=lambda c: c.g
         safe = re.sub(r'[^0-9A-Za-z가-힣]+', '_', c.get('name', ''))[:30]
         sh.save(os.path.join(OUT, f'{sheet_no:03d}_ya_{safe}.jpg'), 'JPEG', quality=82)
         sheet_no += 1
+# ---------- HUG 든든전세 평면도(FULL_URLS 에 'hug:2023106167,2024453395' 꼴): 집 상세 화면의 '평면도면' 그림을 받아 한 장에 6채씩 — 방 수를 눈으로 셈(2026-12-30 13차) ----------
+def hug_sheets(nos):
+    import time
+    from bs4 import BeautifulSoup
+    L = 'https://www.khug.or.kr/jeonse/web/s07/'
+    hs = {re.sub(r'.*no=', '', h.get('url') or ''): h for h in json.load(open(os.path.join(ROOT, 'data', 'etc.json'), encoding='utf-8')).get('hug_houses') or []}
+    tiles = []
+    for no in nos:
+        h = hs.get(no) or {}; us, err = [], ''
+        for t in range(4):   # 접수 첫날엔 느림 → 다시
+            try:
+                r = S.get(L + 's070103.jsp', params={'dt': re.sub(r'\D', '', h.get('date') or '') or '20261230', 'no': no}, timeout=60, headers={'Referer': L + 's070102.jsp'}); r.raise_for_status()
+                us = [x.get('src') for x in BeautifulSoup(r.content.decode('cp949', 'ignore'), 'html.parser').select('img[id^=imgSor]') if x.get('src')]; break
+            except Exception as e: err = repr(e)[:80]; time.sleep(4 * (t + 1))
+        if not us: tiles.append((no, h, None, None, err or '그림 없음'))
+        for u in us:
+            u = re.sub(r'^http:', 'https:', u if u.startswith('http') else 'https://www.khug.or.kr' + u); im = None
+            for t in range(3):
+                try:
+                    r = S.get(u, timeout=60, headers={'Referer': L + 's070103.jsp'}); im = Image.open(io.BytesIO(r.content)).convert('RGB'); break
+                except Exception as e: err = repr(e)[:80]; time.sleep(3)
+            tiles.append((no, h, u, im, '' if im else err))
+        time.sleep(0.3)
+    TW2, TH2, C2, P2 = 760, 600, 2, 6
+    for part in range(0, len(tiles), P2):
+        ch = tiles[part:part + P2]; rows = (len(ch) + C2 - 1) // C2; sh = Image.new('RGB', (C2 * TW2, rows * (TH2 + 40)), 'white'); d = ImageDraw.Draw(sh)
+        for i, (no, h, u, im, er) in enumerate(ch):
+            x, y = (i % C2) * TW2, (i // C2) * (TH2 + 40)
+            d.text((x + 8, y + 6), f"{no} {h.get('gu', '')} {(h.get('bname') or h.get('base', '')[6:])[:14]} {h.get('ho', '')} {h.get('m2', '')}㎡ {round((h.get('dep') or 0) / 1e4):,}만", font=F_CAP, fill='black')
+            if im: t = im.copy(); t.thumbnail((TW2 - 10, TH2 - 8)); sh.paste(t, (x + (TW2 - t.width) // 2, y + 38 + (TH2 - 8 - t.height) // 2))
+            else: d.text((x + 20, y + 80), '못 받음 ' + er, font=F_CAP, fill='red')
+            index.append({'hug': no, 'u': u, 'w': im.width if im else 0, 'h': im.height if im else 0, 'sheet': part // P2, 'ok': bool(im), 'err': er})
+        sh.save(os.path.join(OUT, f'hug_{part // P2:02d}.jpg'), 'JPEG', quality=85)
+FU = (os.environ.get('FULL_URLS') or '').split()
+if any(x.startswith('hug:') for x in FU): hug_sheets([n for x in FU if x.startswith('hug:') for n in x[4:].split(',') if n])
+
 # ---------- 원본 크기로 볼 이미지(FULL_URLS): 긴 소개 그림·여러 형 한 장은 글자를 읽을 수 있게 원본 해상도로 잘라 저장 ----------
-for n, u in enumerate((os.environ.get('FULL_URLS') or '').split()):
+for n, u in enumerate([x for x in FU if not x.startswith('hug:')]):
     im = get(u)
     if not im: print('full fail', u); continue
     W = min(im.width, 1400)
