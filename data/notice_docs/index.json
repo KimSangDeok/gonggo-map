@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-30 10:03 KST",
+ "updated": "2026-12-30 10:04 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -471,6 +471,22 @@
    "tries": 1,
    "err": "",
    "one": 36
+  },
+  "ya:6420": {
+   "file": "data/notice_docs/ya-6420.txt",
+   "title": "",
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6420&menuNo=400008",
+   "fetched": "2026-12-30 10:04 KST",
+   "pdfs": [
+    {
+     "name": "민간_260122_문정역_마에스트로_청년안심주택 추가모집공고문.pdf",
+     "pages": 5
+    }
+   ],
+   "chars": 14018,
+   "tries": 1,
+   "err": "",
+   "one": null
   },
   "ya:6422": {
    "file": "data/notice_docs/ya-6422.txt",
