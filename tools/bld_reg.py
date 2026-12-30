@@ -174,6 +174,12 @@ def num(x):
     except Exception: return None
 
 
+def fl_units(f):
+    """층별 용도 한 칸의 집 수 — '오피스텔(4실)'뿐 아니라 괄호 없는 '오피스텔4호'도(2026-12-30 화곡동 서호가: 31호인데 '세대수 모름'이었음). '101호' 같은 호실 번호는 안 셈"""
+    m = re.findall(r'(\d+)\s*(실|세대|호|가구)(?=\s*(?:[),/·\]]|-|$))', f)[-1:]
+    return int(m[0][0]) if m and (m[0][1] != '호' or int(m[0][0]) <= 60) else 0
+
+
 def parse_title(h):
     t = flat(h); o = {}
     m = re.search(r'총호수 \| ([\d,]*) \| 세대\.호/ \| ([\d,]*) \| 가구', t)
@@ -185,7 +191,7 @@ def parse_title(h):
     m = re.search(r'명칭 및 번호 \| (.*?) \| 건축면적', t); o['nm'] = m.group(1).strip() if m and '|' not in m.group(1) else ''
     m = re.search(r'사용승인일자 \| ([\d.]+)', t); o['appr'] = m.group(1).strip('.') if m else ''
     o['floors'] = [u.strip() for u in re.findall(r'(?:지상|지하|옥탑)\([^)]*\) \| [^|]+ \| [^|]+ \| ([^|]+) \| [\d.,]+', t)]
-    o['units_fl'] = sum(int(x) for f in o['floors'] if HOUSING.search(f) for x in re.findall(r'(\d+)\s*(?:실|세대|호|가구)\s*\)', f)[-1:])
+    o['units_fl'] = sum(fl_units(f) for f in o['floors'] if HOUSING.search(f))
     m = re.search(r'승강기 \| 승용 \| ([\d,]*) \| 대 \| 비상용 \| ([\d,]*) \| 대', t)
     if m: o['lift'] = (num(m.group(1)) or 0) + (num(m.group(2)) or 0)
     return o
@@ -422,7 +428,7 @@ def main():
         except Exception: return True
     for k, v in T.items():
         p, b = PI.get(k), BI.get(k)
-        need_p = p is None or stale(p) or (p.get('per') is None and not p.get('auto') and due(k))
+        need_p = p is None or stale(p) or (p.get('per') is None and not p.get('auto') and due(k)) or (not p.get('hh') and '비어 있음' in PW.get(k, '') and not p.get('b2'))   # b2 = 층별 용도까지 세어 본 곳(한 번만 다시)
         if p is None and k in PW and not PW[k].startswith('[자동]') and not due(k): need_p = False
         need_b = b is None or stale(b) or (not b.get('t') and due(k))
         if need_p or need_b: todo.append((k, v, need_p, need_b))
@@ -466,6 +472,7 @@ def main():
             per = round(r['t'] / r['hh'], 3) if r['t'] > 0 and r['hh'] > 0 else None
             e = {'t': r['t'], 'mech': r['mech'], 'hh': r['hh'], 'per': per, 'src': r['src'], 'n': r['n'], 'pnu': r['pnu'], 'nm': r['nm'], 'auto': d, 'v': VER, 'jibun': r['jibun']}
             if r.get('floor'): e['floor'] = True
+            if not r['hh']: e['b2'] = 1
             if r.get('fm'): e['fm'] = True
             if r['mixed']: e['mixed'] = r['mixed']
             if r['appr']: e['appr'] = r['appr']

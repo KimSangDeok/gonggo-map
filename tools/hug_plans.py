@@ -13,6 +13,60 @@ L = 'https://www.khug.or.kr/jeonse/web/s07/'
 def load(f, d):
     try: return json.load(open(D(f), encoding='utf-8'))
     except Exception: return d
+def blobs(on, W, H, r):
+    """켜진 점들을 r 칸까지 이어서 묶은 덩어리들 → [(점 수, x0, y0, x1, y1)]"""
+    fat = [[any(on[j][i] for j in range(max(0, y - r), min(H, y + r + 1)) for i in range(max(0, x - r), min(W, x + r + 1))) for x in range(W)] for y in range(H)]
+    seen = [[False] * W for _ in range(H)]; out = []
+    for y0 in range(H):
+        for x0 in range(W):
+            if not fat[y0][x0] or seen[y0][x0]: continue
+            st = [(x0, y0)]; seen[y0][x0] = True; xs, ys = [], []
+            while st:
+                x, y = st.pop()
+                if on[y][x]: xs.append(x); ys.append(y)
+                for i, j in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= i < W and 0 <= j < H and fat[j][i] and not seen[j][i]: seen[j][i] = True; st.append((i, j))
+            if xs: out.append((len(xs), min(xs), min(ys), max(xs) + 1, max(ys) + 1))
+    return sorted(out, reverse=True)
+def unit_box(im):
+    """배치도에서 이 집만 잘라 낼 자리(없으면 None = 그림 그대로).
+    누런 종이에 그린 것 = 층 전체(색칠만, 글자 없음) 옆이나 아래에 이 집만 따로 그린 도면이 있음 → 그 도면. 흰 종이 = 분홍으로 칠한 칸."""
+    k = 260 / max(im.size); W, H = max(1, round(im.width * k)), max(1, round(im.height * k)); px = im.resize((W, H), Image.BOX).load()
+    col = [[max(px[x, y]) - min(px[x, y]) > 30 and max(px[x, y]) > 120 and not (px[x, y][0] < 110) for x in range(W)] for y in range(H)]   # 나침반(청록)은 빨강이 낮아 빠짐
+    cs = [c for c in blobs(col, W, H, 2) if c[0] >= W * H * 0.004]; best = cs[0] if cs else None
+    c = [px[i, j] for i in range(0, W, 2) for j in range(0, H, 2) if min(px[i, j]) > 215 and max(px[i, j]) - min(px[i, j]) < 30]; cream = sum(q[0] - q[2] for q in c) / max(1, len(c)) > 2
+    pad = lambda b, m: (max(0, int((b[1] - m) / k)), max(0, int((b[2] - m) / k)), min(im.width, int((b[3] + m) / k)), min(im.height, int((b[4] + m) / k)))
+    if cream or not best or min(best[3] - best[1], best[4] - best[2]) / k < 150:   # 따로 그린 도면 찾기: 칠한 칸이 든 덩어리(층 전체)를 뺀 가장 큰 덩어리
+        T = 665 if cream else 600; dark = [[sum(px[x, y]) < T for x in range(W)] for y in range(H)]; hit = lambda a, b: a[1] < b[3] and a[3] > b[1] and a[2] < b[4] and a[4] > b[2]
+        bs = blobs(dark, W, H, 3); ds = [b for b in bs if min(b[3] - b[1], b[4] - b[2]) >= 40]
+        if best and ds:
+            fl = max((b for b in ds if hit(b, best)), key=lambda b: b[0], default=None)   # 층 전체
+            rest = [b for b in bs if b != fl and not hit(b, best) and b[2] > H * 0.12 and b[0] >= 25 and max(b[3] - b[1], b[4] - b[2]) >= 14] if fl else []   # 제목·나침반(맨 위)과 글자 조각은 뺌
+            if rest and max(min(b[3] - b[1], b[4] - b[2]) for b in rest) >= 24:
+                big = max(rest, key=lambda b: (b[3] - b[1]) * (b[4] - b[2])); g = list(big)   # 선이 흐려 여러 조각으로 갈라진 도면은 가까운 조각까지 합침
+                for _ in range(4):
+                    for b in rest:
+                        if b[1] < g[3] + 14 and b[3] > g[1] - 14 and b[2] < g[4] + 14 and b[4] > g[2] - 14: g = [0, min(g[1], b[1]), min(g[2], b[2]), max(g[3], b[3]), max(g[4], b[4])]
+                if min(g[3] - g[1], g[4] - g[2]) >= 40: return pad(g, 4)
+        if not best: return pad(max(ds, key=lambda b: b[1] + b[2]), 4) if len(ds) == 2 else None   # 색이 없으면 두 도면 중 오른쪽·아래 것
+    n, x0, y0, x1, y1 = best
+    if n < W * H * 0.012: return None
+    m = max(x1 - x0, y1 - y0) * 0.07 + 1; q = max(0, (230 * k - min(x1 - x0, y1 - y0)) / 2) if min(x1 - x0, y1 - y0) / k < 150 else 0   # 좁고 긴 집은 둘레까지 넉넉히
+    box = pad(best, max(m, q))
+    return box if min(box[2] - box[0], box[3] - box[1]) >= 150 and (box[2] - box[0]) * (box[3] - box[1]) < im.width * im.height * 0.8 else None
+def crops(it):
+    """받아 둔 그림마다 이 집만 크게 자른 것(_u.jpg) — 한 번만"""
+    n = 0
+    for v in it.values():
+        for f in v.get('f') or []:
+            if len(f) > 3: continue
+            p = D('hug_plans', f[0] + '.jpg')
+            if not os.path.exists(p): continue
+            im = Image.open(p).convert('RGB'); b = unit_box(im)
+            if b:
+                c = im.crop(b); q = min(2.0, 760 / max(c.size)); c = c.resize((round(c.width * q), round(c.height * q)), Image.LANCZOS) if q > 1 else c; c.save(D('hug_plans', f[0] + '_u.jpg'), 'JPEG', quality=80, optimize=True); n += 1
+            f.append(1 if b else 0)
+    return n
 def main():
     end = time.time() + (int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else 600)
     H = load('etc.json', {}).get('hug_houses') or []; P = load('hug_plans.json', {}); it = P.setdefault('items', {}); os.makedirs(D('hug_plans'), exist_ok=True)
@@ -37,11 +91,12 @@ def main():
     days = {h.get('date') for h in H if h.get('date')}
     for n in [k for k, v in it.items() if days and v.get('d') not in days]:
         for f in it[n].get('f') or []:
-            for s in ('', '_t'):
+            for s in ('', '_t', '_u'):
                 p = D('hug_plans', f[0] + s + '.jpg')
                 if os.path.exists(p): os.remove(p)
         del it[n]
-    P['about'] = "HUG 든든전세 집 번호 → 호별배치도 그림(data/hug_plans/<f>.jpg · 작은 것 _t) — tools/hug_plans.py · 방 수는 hug_rooms.json"
+    print('이 집만 자른 그림', crops(it))
+    P['about'] = "HUG 든든전세 집 번호 → 호별배치도 그림(data/hug_plans/<f>.jpg · 작은 것 _t · 넷째 값이 1이면 이 집만 자른 것 _u) — tools/hug_plans.py · 방 수는 hug_rooms.json"
     json.dump(P, open(D('hug_plans.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('HUG 그림: 받음', ok, '· 남음', len(todo) - ok, '· 모두', len(it))
 if __name__ == '__main__': main()
