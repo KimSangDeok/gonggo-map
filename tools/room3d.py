@@ -172,7 +172,14 @@ def tub(x0, y0, x1, y1): b = box(x0, y0, -.02, x1, y1, .52, CER, .03); s = box(x
 def table(x, y, r=.27): cyl(x, y, .40, .425, r, OAK, 64); [cyl(x + r * .63 * math.cos(a), y + r * .63 * math.sin(a), .012, .41, .011, DARK) for a in (0, 2.09, 4.19)]
 def dining(x, y, d, w=.75, n=2): f = Fr(x, y, d); f.box(-w / 2, -.35, .71, w / 2, .35, .735, OAK, .004); [f.box(a, b, 0, a + .04, b + .04, .71, DARK) for a in (-w / 2 + .03, w / 2 - .07) for b in (-.31, .27)]; o = {'n': 's', 's': 'n', 'e': 'w', 'w': 'e'}[d]; [chair(Fr(*f.p(u, 0), q), .22) for u in ((-w / 4, w / 4) if w > 1.05 else (0,)) for q in (d, o)]
 R3 = IT.get('r3') or []; holes = [[mm(v) for v in q[1:5]] for q in R3 if q[0] == 'si']
-FRONT = lambda x0, y0, x1, y1: max(((d, L) for d, p, L in (('n', ((x0 + x1) / 2, y0 - 260), abs(x1 - x0)), ('s', ((x0 + x1) / 2, y1 + 260), abs(x1 - x0)), ('w', (x0 - 260, (y0 + y1) / 2), abs(y1 - y0)), ('e', (x1 + 260, (y0 + y1) / 2), abs(y1 - y0))) if any(G.inside(p, G.poly(r)) and not G.solid(r) for r in G.body(IT)) and not any(r['k'] == 'fix' and G.inside(p, G.poly(r)) for r in IT['rooms'])), key=lambda t: t[1], default=('s', 0))[0]
+def FRONT(x0, y0, x1, y1):   # 붙박이가 보는 쪽 = 같은 방 안에서 앞이 비어 있고 폭이 넓은 쪽(벽 너머 옆방을 보지 않게)
+    c = ((x0 + x1) / 2, (y0 + y1) / 2); C = (('n', (c[0], y0 - 260), abs(x1 - x0)), ('s', (c[0], y1 + 260), abs(x1 - x0)), ('w', (x0 - 260, c[1]), abs(y1 - y0)), ('e', (x1 + 260, c[1]), abs(y1 - y0)))
+    R = [r for r in G.body(IT) if not G.solid(r)]; fx = [r for r in IT['rooms'] if r['k'] == 'fix']
+    for rs in ([r for r in R if G.inside(c, G.poly(r))], R):
+        ok = [(d, L) for d, p, L in C if any(G.inside(p, G.poly(r)) for r in rs) and not any(G.inside(p, G.poly(r)) for r in fx)]
+        if ok: return max(ok, key=lambda t: t[1])[0]
+    return 's'
+
 done = {q[0] for q in R3}
 for r in IT['rooms']:   # 붙박이 칸: 이름으로 무엇인지
     if r['k'] != 'fix': continue
