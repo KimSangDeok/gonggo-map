@@ -2742,5 +2742,96 @@
    "schKorRoadNm": "서울특별시 광진구 용마산로8길 55 (중곡동)",
    "bdNm": ""
   }
+ ],
+ "서울특별시 강동구 상암로5길 73": [
+  {
+   "admCd": "1174010700",
+   "lndnMaSn": 504,
+   "lndnSbSn": 34,
+   "mtYn": "",
+   "bdMaSn": 73,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 강동구 암사동  504-34 도무스빌",
+   "schKorRoadNm": "서울특별시 강동구 상암로5길 73 (암사동)",
+   "bdNm": "도무스빌"
+  }
+ ],
+ "서울특별시 서대문구 연희로10길 43-59": [
+  {
+   "admCd": "1141011700",
+   "lndnMaSn": 42,
+   "lndnSbSn": 20,
+   "mtYn": "",
+   "bdMaSn": 43,
+   "bdSbSn": 59,
+   "schKorJibunNm": "서울특별시 서대문구 연희동  42-20 퍼즈하우스(Puzz House)",
+   "schKorRoadNm": "서울특별시 서대문구 연희로10길 43-59 (연희동, 퍼즈하우스(Puzz House))",
+   "bdNm": "퍼즈하우스(Puzz House)"
+  }
+ ],
+ "서울특별시 서대문구 연희로37안길 19-17": [
+  {
+   "admCd": "1141011800",
+   "lndnMaSn": 265,
+   "lndnSbSn": 385,
+   "mtYn": "",
+   "bdMaSn": 19,
+   "bdSbSn": 17,
+   "schKorJibunNm": "서울특별시 서대문구 홍은동  265-385 ",
+   "schKorRoadNm": "서울특별시 서대문구 연희로37안길 19-17 (홍은동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 성북구 화랑로14길 88": [
+  {
+   "admCd": "1129013600",
+   "lndnMaSn": 40,
+   "lndnSbSn": 6,
+   "mtYn": "",
+   "bdMaSn": 88,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 성북구 하월곡동  40-6 터틀하우스",
+   "schKorRoadNm": "서울특별시 성북구 화랑로14길 88 (하월곡동, 터틀하우스)",
+   "bdNm": "터틀하우스"
+  }
+ ],
+ "서울특별시 은평구 서오릉로 128-23": [
+  {
+   "admCd": "1138010600",
+   "lndnMaSn": 48,
+   "lndnSbSn": 70,
+   "mtYn": "",
+   "bdMaSn": 128,
+   "bdSbSn": 23,
+   "schKorJibunNm": "서울특별시 은평구 대조동  48-70 ",
+   "schKorRoadNm": "서울특별시 은평구 서오릉로 128-23 (대조동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 은평구 통일로92다길 16-14": [
+  {
+   "admCd": "1138010300",
+   "lndnMaSn": 480,
+   "lndnSbSn": 169,
+   "mtYn": "",
+   "bdMaSn": 16,
+   "bdSbSn": 14,
+   "schKorJibunNm": "서울특별시 은평구 불광동  480-169 ",
+   "schKorRoadNm": "서울특별시 은평구 통일로92다길 16-14 (불광동)",
+   "bdNm": ""
+  }
+ ],
+ "서울특별시 중구 필동로8길 43": [
+  {
+   "admCd": "1114014200",
+   "lndnMaSn": 1,
+   "lndnSbSn": 151,
+   "mtYn": "",
+   "bdMaSn": 43,
+   "bdSbSn": 0,
+   "schKorJibunNm": "서울특별시 중구 예장동  1-151 ",
+   "schKorRoadNm": "서울특별시 중구 필동로8길 43 (예장동)",
+   "bdNm": ""
+  }
  ]
 }
