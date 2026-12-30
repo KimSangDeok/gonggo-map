@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '13 1 * * *'       # 매일 10:13 KST — update-notices(09:23)가 새 공고 집을 lh.json 에 넣은 뒤
   workflow_run:                # 2026-12-15 예약(10:13)이 GitHub 사정으로 안 돎 → 공고 수집이 끝나면 바로 이어서
-    workflows: [update-notices]
+    workflows: [update-notices, update-hug]
     types: [completed]
   workflow_dispatch:
     inputs:

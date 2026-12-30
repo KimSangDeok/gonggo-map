@@ -481,13 +481,14 @@ def _hug(url, _post=None, **params):
 # 집 목록 화면의 '조회' 단추가 보내는 값 — 그냥 열어서 0건이면 이걸로 한 번 더(view_Count=N 이면 안 보여 줄 수도 있음)
 # 2026-12-30 13차 첫날: 그냥 열면 0건, 조회 값을 보내야 줄이 나옴. 서울(CMB_SIDO=01)만 받음 — 전국 90쪽 → 서울 45쪽(첫날 10시엔 사이트가 느려 60초에도 안 열리는 쪽이 있음)
 HUG_FORM = {'view_Count': 'Y', 'CMB_SIDO': '01', 'sbGugun': 'ALL', 'BJAMT': 'ALL', 'BJAREA': 'ALL', 'BJORDER': 'ALL'}
-def _hug_retry(fn, tries=4):
+HUG_LIMIT = [float('inf')]   # 이 시각(time.time)을 넘기면 더 기다리지 않음 — 공고 수집(update-notices)이 HUG 하나 때문에 늦지 않게
+def _hug_retry(fn, tries=5):
     for i in range(tries):
         try: return fn()
         except Exception as e:
             log('HUG 다시', i + 1, repr(e)[:90])
-            if i == tries - 1: raise
-            time.sleep(5 * (i + 1))
+            if i == tries - 1 or time.time() > HUG_LIMIT[0]: raise
+            time.sleep(6 * (i + 1))
 def _hug_rows(soup):
     """집 목록 표 → [(칸 이름→값, 줄의 a 태그)] — 칸 이름으로 읽음(순서가 바뀌어도)"""
     t = soup.select_one('table.d_list') or soup.find('table'); out = []
@@ -527,10 +528,14 @@ def hug_addr(a):
     if not h: return m.group(1), rest.strip(' ,'), ''
     d, b, f, n = h.groups(); d = re.sub(r'^제', '', d or '')
     return m.group(1), rest[:h.start()].strip(' ,'), ' '.join(x for x in ((d + '동') if d else '', (b or '') + f + '층' if f else '', n + '호') if x)
-def hug_notices():
-    """HUG 든든전세주택: 공지사항의 모집 글(사전안내 포함) + 모집 중이면 서울 집 목록 → (공고 목록, 서울 집 목록)"""
-    out, houses = [], []
-    soup = _hug(HUG_BBS); rows = []
+def hug_keep(now_, old, tot):   # 이번에 덜 읽었으면(사이트가 느려 몇 쪽을 못 받음) 같은 회차에서 전에 읽어 둔 집은 남김 — 지도에서 있다 없다 하지 않게
+    if not now_ or not tot[0] or (tot[1] or 0) >= tot[0]: return now_
+    k = lambda h: (h.get('date'), h.get('addr'), h.get('m2')); have = {k(h) for h in now_}; days = {h.get('date') for h in now_}
+    return now_ + [h for h in old if h.get('date') in days and k(h) not in have]
+def hug_board():
+    """HUG 든든전세 공지사항의 모집 글(사전안내 포함)"""
+    out = []
+    soup = _hug_retry(lambda: _hug(HUG_BBS)); rows = []
     for a in soup.select('a[href*="articleId="]'):
         m = re.search(r'articleId=(\d+)', a.get('href') or ''); ti = ' '.join(a.get_text(' ', strip=True).split())
         if not m or not ti or any(r[0] == m.group(1) for r in rows): continue
@@ -547,6 +552,17 @@ def hug_notices():
             m = re.search(r'공고\s*호수\s*[:：]\s*([^\n]{3,80})', t); it['units'] = m.group(1).strip() if m else ''
         except Exception as e: log('HUG 글 fail', aid, repr(e))
         out.append(it); time.sleep(0.4)
+    return out
+def hug_notices(prev=None, limit=240):
+    """HUG 든든전세주택: 공지 글 + 모집 중이면 서울 집 목록 → (공고 목록, 서울 집 목록). prev = 지난 공고 목록(공지 화면이 안 열리면 그대로 씀 — 2026-12-30 13차 첫날 10시에 503), limit = 기다릴 시간(초)"""
+    HUG_LIMIT[0] = time.time() + limit; houses = []; old = [x for x in (prev or []) if str(x.get('key', '')).startswith('hug:b')]
+    try:
+        out = hug_board(); o = {x['key']: x for x in old}
+        for x in out:   # 글 하나가 안 열려 접수일을 못 읽었으면 지난 값
+            if not x.get('apply') and o.get(x['key']): x.update({k: o[x['key']][k] for k in ('apply', 'units') if o[x['key']].get(k)})
+    except Exception as e:
+        if not old: raise
+        log('HUG 공지 못 읽음 — 지난 것 그대로', repr(e)[:90]); out = [dict(x) for x in old]
     first = _hug_retry(lambda: _hug(HUG_LIST, HUG_FORM)); form = True
     if not _hug_rows(first): first = _hug_retry(lambda: _hug(HUG_LIST, {**HUG_FORM, 'CMB_SIDO': 'ALL'}))   # 시도 번호가 바뀌었을 때
     if not _hug_rows(first): first = _hug_retry(lambda: _hug(HUG_LIST)); form = False
@@ -582,17 +598,18 @@ def hug_notices():
                 if not take(_hug_retry(lambda: go(page))): break
             except Exception:   # 한 쪽이 끝내 안 열려도 나머지는 받음(안 열린 쪽은 끝에 한 번 더 · 그래도 모자라면 check_gap 이 '집 목록 덜 읽음'으로 알림)
                 miss.append(page)
-                if len(miss) > 8: break
+                if len(miss) > 8 or time.time() > HUG_LIMIT[0]: break
         page += 1
-    for pg in (miss if go else []):
+    for pg in (miss if go and time.time() < HUG_LIMIT[0] else []):
         try: take(_hug_retry(lambda: go(pg), 2))
         except Exception as e: log('HUG 못 받은 쪽', pg, repr(e)[:90])
     HUG_TOTAL[1] = len(seen); log(f'HUG 든든전세 집: 전체 {total} · 읽음 {len(seen)} · 서울 {len(houses)}')
     for day in sorted({h['date'] for h in houses if h['date']}):
         hs = [h for h in houses if h['date'] == day]; _seen('hug', 'h' + re.sub(r'\D', '', day)); ds = [x.replace('.', '-') for x in re.findall(r'\d{4}[.\-]\d{1,2}[.\-]\d{1,2}', hs[0]['apply'])]
         ds = [_iso(*x.split('-')) for x in ds]
+        cnt = max(len(hs), total) if len(houses) == len(seen) and len({h['date'] for h in houses}) == 1 else len(hs)   # 서울만 조회했으면 화면의 '총 n건' — 몇 쪽을 못 읽었어도 호수는 맞게
         pre = next((x for x in out if x['key'].startswith('hug:b') and ds and (x.get('apply') or '').startswith(ds[0])), None); rd = re.search(r'제\s*\d+\s*차', pre['title']) if pre else None   # 사전안내 글의 '제13차'
-        out.append({'key': 'hug:h' + re.sub(r'\D', '', day), 'src': 'HUG 든든전세', 'cat': '든든전세', 'title': f"HUG 든든전세주택 {rd.group(0) + ' ' if rd else ''}입주자 모집공고({day}) — 서울 {len(hs)}호", 'posted': day, 'url': HUG_LIST, 'apply': (ds[0] + '~' + ds[-1]) if ds else '', 'kind': '공고', 'units': f'서울 {len(hs)}호'})
+        out.append({'key': 'hug:h' + re.sub(r'\D', '', day), 'src': 'HUG 든든전세', 'cat': '든든전세', 'title': f"HUG 든든전세주택 {rd.group(0) + ' ' if rd else ''}입주자 모집공고({day}) — 서울 {cnt}호", 'posted': day, 'url': HUG_LIST, 'apply': (ds[0] + '~' + ds[-1]) if ds else '', 'kind': '공고', 'units': f'서울 {cnt}호'})
     return out, houses
 
 AH = 'https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do'   # 청약홈 '오피스텔/도시형/(공공지원)민간임대' 분양정보

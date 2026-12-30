@@ -1,0 +1,35 @@
+name: update-hug
+# HUG 든든전세 집 목록·신청자 수만 새로(tools/update_hug.py) — 모집 기간이 아니면 바로 끝남(2026-12-30 13차: 첫날 사이트가 503 이라 공고 수집에서 못 읽음)
+on:
+  schedule:
+    - cron: '47 */3 * * *'     # 3시간마다
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '모집 기간이 아니어도 읽기'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: update-hug
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests beautifulsoup4 pdfplumber openpyxl
+      - run: python tools/update_hug.py ${{ inputs.force && '--force' || '' }}
+      - name: commit
+        run: |
+          git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
+          git add data/etc.json
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -m "data: HUG 든든전세 집 $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
+          exit 1
