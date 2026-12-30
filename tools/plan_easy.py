@@ -10,7 +10,7 @@
   wins: [[x1, y1, x2, y2], ...] — 벽 위 창(하늘색 두 줄) · slides: [[x1, y1, x2, y2], ...] — 미닫이문(엇갈린 두 줄)
 결과: data/plan_easy/<원본 URL 해시 16자>.svg + data/plan_easy/index.json {URL: 파일}
 화면(index.html)은 SH 단지 상세의 사진 띠에서 원본 평면도 앞에 '쉬운 평면도'로 넣음(원본도 그대로 있음)."""
-import hashlib, html, json, math, os
+import hashlib, html, json, math, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'plan_easy.json')
@@ -199,6 +199,9 @@ def main():
         open(os.path.join(ROOT, f), 'w', encoding='utf-8').write(svg(it))
         idx[u] = f
     json.dump({'updated': src.get('updated'), 'items': idx}, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    page = os.path.join(ROOT, 'index.html'); s = open(page, encoding='utf-8').read(); m = re.search(r'var PLAN_EASY = (\{.*?\});', s)   # 화면이 쓰는 목록(바뀌면 tools/build.py 도 돌릴 것)
+    if json.loads(m.group(1)) != idx:
+        open(page, 'w', encoding='utf-8').write(s[:m.start(1)] + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):])
     print(len(idx), 'plans')
 
 
