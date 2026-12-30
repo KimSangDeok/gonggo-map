@@ -1,0 +1,10 @@
+#!/bin/sh
+# 올리기 직전 마지막 문: 손으로 적은 숫자가 원문과 하나라도 다르거나 판 번호를 안 바꿨으면 gh-pages 에 못 올림 (2026-12-30 "도대체 왜계속 틀리는거지")
+# 켜기(저장소를 새로 받을 때마다): git config core.hooksPath tools/hooks
+while read -r _ sha ref _; do
+  [ "$ref" = refs/heads/gh-pages ] || continue
+  cd "$(git rev-parse --show-toplevel)" || exit 1
+  if [ -n "$(git status --porcelain -- index.html data tools | grep -v '^??')" ]; then echo '커밋 안 한 고침이 남아 있음 — 올릴 것과 검사하는 것이 다름'; exit 1; fi
+  python3 tools/build.py --check || { echo '→ 안 올렸음'; exit 1; }
+done
+exit 0

@@ -207,6 +207,14 @@ def main():
         if x == '--days' and i + 1 < len(a): days = int(a[i + 1])
         if x == '--key' and i + 1 < len(a): keys += [k for k in a[i + 1].split(',') if k]
     os.makedirs(OUT, exist_ok=True)
+    base = [k[5:] for k in keys if re.fullmatch(r'base:\d+', k)]; keys = [k for k in keys if not k.startswith('base:')]   # base:번호 = 지난 SH 공고문(대조용) — data/notice_docs/base/ 에 두고 목록·일정·화면에는 안 씀(tools/check_hand.py 가 읽음, 2026-12-30)
+    for n in base:
+        try:
+            txt, pdfs, errs = fetch({'key': 'sh:' + n, 'url': SH_VIEW.format(seq=n), 'title': '', 'src': 'SH(지난 공고 — 대조용)', 'posted': ''}); os.makedirs(os.path.join(OUT, 'base'), exist_ok=True)
+            open(os.path.join(OUT, 'base', f'sh-{n}.txt'), 'w', encoding='utf-8').write(txt + '\n'); log('base doc', n, len(txt), [q['name'] for q in pdfs], errs or '')
+        except Exception as ex: log('base doc fail', n, repr(ex)[:200])
+        time.sleep(0.8)
+    if base and not keys: return
     idx = (load(INDEX, {}) or {}).get('items') or {}
     log_ = (load(os.path.join(ROOT, 'data', 'alerts.json'), {}) or {}).get('log') or []
     cut = (NOW - datetime.timedelta(days=days)).strftime('%Y-%m-%d')

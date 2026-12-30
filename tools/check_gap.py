@@ -11,6 +11,7 @@
   ask  = 규칙으로 분류가 안 된 글(처음 보는 종류)을 아직 안 읽음 — 읽고 모집이 아니면 data/claude_notes.json 'read' 목록에 key 를 넣음
   unit = 접수 안 끝난 청년안심 공고인데 공고문 확인 글에 u 칸(이번에 나온 집의 평형·금액)이 없음 → 지도가 건물 전체 표로 셈(2026-12-27 노량진역 더써밋타워)
   diff = 지도에 적은 금액·평형·모집 수가 공고문과 다르거나 공고문 단지표의 청년·8평↑ 줄이 지도에 없음(check_truth.py)
+  hand = 손으로 적은 숫자가 원문과 다르거나, 붙박이로 적은 '예상·미발표' 글의 날짜가 지남(check_hand.py)
   src  = 공고를 가져오는 곳(SH·LH·청년안심·HUG·청약홈·서울주거포털)을 하루 넘게 못 읽음
 사용: python tools/check_gap.py   (공고 단지를 넣은 뒤 · 매일 공고 확인 뒤 · update-notices 워크플로)"""
 import datetime, json, os, re, sys
@@ -117,6 +118,9 @@ def main():
     try:   # 지도에 적은 값 ↔ 공고문 글자(보증금·월세·평형·모집 수·빠진 단지) — 2026-12-27 사용자 "왜 해도해도 계속 틀렸다고만 하는거지"
         sys.path.insert(0, os.path.join(ROOT, 'tools')); import check_truth; check_truth.check(out)
     except Exception as ex: out.append({'k': 'src', 'what': '공고문 대조', 'why': f'검사가 멈춤: {ex}'[:200]})
+    try:   # 손으로 적은 숫자 전부 ↔ 원문(확인 글·일정·도면 크기·평·계약 조건 …) + 날짜가 지난 붙박이 글 — 2026-12-30 "도대체 왜계속 틀리는거지"
+        import check_hand; out += [{'k': 'hand', 'what': f'[{k}] {a}', 'why': b[:300]} for k, a, b in check_hand.run()[0]]
+    except Exception as ex: out.append({'k': 'src', 'what': '손으로 적은 값 대조', 'why': f'검사가 멈춤: {ex}'[:200]})
     try:   # 아이폰(사파리)·PC 에서 글자가 잘리거나 겹치는 곳 — tools/check_layout.js 가 하루 한 번 + index.html 을 올릴 때마다 적음(2026-12-28 "잘리잖아")
         out += load('data/layout.json').get('items') or []
     except FileNotFoundError: pass
