@@ -29,8 +29,8 @@ def load(f, d=None):
 
 # ── 공고문 글자에서 값 뽑기 ──
 class Doc:
-    def __init__(s, t):
-        s.raw = t; q = re.search(r'게시 (20\d\d)-', t[:3000]) or re.search(r'(20\d\d)[.년]\s*\d{1,2}[.월]', t[:6000]); s.y = int(q.group(1)) if q else 0; t = t.replace('\u00a0', ' ').replace('～', '~').replace('∼', '~').replace('：', ':').replace('．', '.').replace('’', "'").replace('‘', "'"); s.t = t; n = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', t); s.n = n; n2 = re.sub(r'(?<=\d)\s*,\s*(?=\d{3}(?!\d))', '', t)
+    def __init__(s, t, unit=None):   # unit = (천원 표가 있나, 만원 표가 있나) — 한 쪽만 잘라 볼 때는 공고문 전체의 것을 물려줌
+        s.raw = t; q = re.search(r'게시 (20\d\d)-', t[:3000]) or re.search(r'(20\d\d)[.년]\s*\d{1,2}[.월]', t[:6000]); s.y = int(q.group(1)) if q and 2020 <= int(q.group(1)) <= int(TODAY[:4]) + 1 else int(TODAY[:4]); t = t.replace('\u00a0', ' ').replace('～', '~').replace('∼', '~').replace('：', ':').replace('．', '.').replace('’', "'").replace('‘', "'"); s.t = t; n = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', t); s.n = n; n2 = re.sub(r'(?<=\d)\s*,\s*(?=\d{3}(?!\d))', '', t)
         s.num = {float(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', n + ' ' + n2)}; s.dec = {x for x in re.findall(r'\d+\.\d+', n)}
         s.md = {(int(a), int(b)) for a, b in re.findall(r"(?<!\d)(?=(\d{1,2})\s*(?:월|\.|/|-)\s*(\d{1,2})(?!\d))", n) if 1 <= int(a) <= 12 and 1 <= int(b) <= 31}
         s.md |= {(int(a), int(c)) for a, b, c in re.findall(r'(?=(?<!\d)(\d{1,2})\s*[.월]\s*(\d{1,2})\s*일?\.?\s*(?:\([가-힣]\))?\s*[~∼-]\s*(\d{1,2})(?![\d.월]))', n) if 1 <= int(a) <= 12 and 1 <= int(c) <= 31}
@@ -39,7 +39,8 @@ class Doc:
         for ap, h, c, m in re.findall(r'(오전|오후|낮|밤)?\s*(?<!\d)(\d{1,2})\s*(:|시)\s*(\d{2})?', n):
             h, m = int(h), int(m or 0)
             if h <= 24 and m < 60: s.hm |= {(h, m)} | ({(h + 12, m)} if ap in ('오후', '밤') and h < 12 else set())
-        W = {x for x in s.num if x >= 1000} | {x * 1000 for x in s.num if 10 <= x < 1e7} | {x * 10000 for x in s.num if x < 1e6}
+        s.unit = unit or (bool(re.search(r'천\s*원', n)), bool(re.search(r'단위\s*[:：]?\s*만|\(\s*만\s*원?\s*\)|만\s*원\s*\)', n)))   # 면적 23.90㎡ 가 '23.9만' 으로 읽히지 않게 단위를 봄(2026-12-30)
+        W = {x for x in s.num if x >= 1000} | ({x * 1000 for x in s.num if 10 <= x < 1e7} if s.unit[0] else set()) | ({x * 10000 for x in s.num if x < 1e6} if s.unit[1] else set()) | {float(a.replace(',', '')) * 10000 for a in re.findall(r'(?<![\d.])(\d[\d,]*(?:\.\d+)?)\s*만', n)}
         for a, b, c in re.findall(r'(\d+(?:\.\d+)?)\s*억\s*(?:(\d+)\s*(천)?\s*만?)?', n): W.add(float(a) * 1e8 + (float(b) * (1e7 if c else 1e4) if b else 0))
         for a in re.findall(r'(\d+(?:\.\d+)?)\s*천\s*만', n): W.add(float(a) * 1e7)
         s.won = sorted(W)
@@ -96,16 +97,33 @@ def beside(v, seg, D):   # '18세대' 가 표에서 온 수면 그 평형(㎡) �
     return float(x) >= 100 and bool(re.search(r'(?:계|총|합\s*계)\s*' + x + r'(?![\d.,])', D.n)) or any(re.search(r'(?<![\d.,])' + x + r'(?![\d.,])', D.n[m.end():m.end() + 60]) for a in re.findall(r'(\d+\.\d+)㎡', seg) for m in re.finditer(r'(?<![\d.])' + re.escape(a), D.n))
 
 
+SK = re.compile(r'지난|작년|이전 회차|사이트|지도에|다시 올림|\d차\(20|\d차 공고문 기준|예상|월부담|평면도|도면|공고문 사본|사본 없음|누리집|부동산|검색|LH 공고 페이지')   # 다른 회차·지도·도면 이야기, 계산한 값(월부담)은 이 공고문에 없는 게 맞음
+CUT = re.compile(r' · |, | — | → |[()]')
+def aside(s, i):   # 그 수가 든 토막(가운뎃점·쉼표·줄표·괄호 사이)이나 그 괄호가 딸린 앞말이 SK 이야기인가 — 토막 하나 때문에 긴 문장 전체를 건너뛰던 것을 고침(2026-12-30)
+    B = [(m.start(), m.end()) for m in CUT.finditer(s)]; a = max([e for _, e in B if e <= i] or [0]); b = min([x for x, _ in B if x >= i] or [len(s)])
+    if SK.search(s[a:b]): return True
+    o = s.rfind('(', 0, i); c = s.rfind(')', 0, i)
+    if o > c: z = s.find(')', i); f = max([e for _, e in B if e <= o] or [0]); return bool(SK.search(s[o:z if z > 0 else len(s)]) or SK.search(s[f:o]))
+    return False
+
+
+def row(v, s, q, D, C):   # 금액은 같은 문장에 적은 평형(㎡)의 줄 가까이(앞뒤 420자)에 있어야 함 — 다른 단지의 금액과 우연히 같은 것을 거름. 평형이 없거나 공고문에 없으면 None
+    A = [(m.start(), m.group(1)) for m in re.finditer(r'(\d+(?:\.\d+)?)㎡', s)]; a = next((x for p, x in reversed(A) if p < q.start()), None) or next((x for p, x in A if p > q.start()), None)
+    if not a: return None
+    if a not in C: C[a] = [Doc(D.n[max(0, m.start() - 420):m.end() + 420], D.unit) for m in re.finditer(r'(?<![\d.])' + re.escape(a) + (r'\d*' if '.' in a else r'(?:\.\d+)?') + r'(?![\d.])', D.n)]
+    return any(w.money(*won(v)) for w in C[a]) if C[a] else None
+
+
 def note(bad, OK):
     N = load('data/claude_notes.json', {}).get('items') or {}; tot = 0
     for key, it in N.items():
         f = os.path.join(ROOT, 'data', 'notice_docs', key.replace(':', '-') + '.txt')
         if not os.path.exists(f): continue
-        t = open(f, encoding='utf-8').read(); P = pages(t); A = Doc(t); C = {}; ok = OK.get(key) or {}
+        t = open(f, encoding='utf-8').read(); P = pages(t); A = Doc(t); C = {}; NR = {}; ok = OK.get(key) or {}
         for fld in ('chk', 'verdict'):
             seg0 = 0; txt = it.get(fld) or ''
             for seg in re.split(r' · (?![^\[\]()]*\))', txt):
-                if re.search(r'지난|작년|이전 회차|사이트|지도에|다시 올림|\d차\(20|\d차 공고문 기준|예상|월부담|평면도|도면|\[LH 공고 페이지\]|사본 없음', seg): continue   # 다른 회차·지도·도면 이야기, 계산한 값(월부담)은 이 공고문에 없는 게 맞음
+                if re.match(r'\s*(?:지난|작년)', seg) or re.search(r'\[LH 공고 페이지\]|\d차 공고문 기준', seg): continue   # 문장이 통째로 지난 회차·다른 화면 이야기
                 parts = re.split(r'(\[(?:p\.)?[\d·~,\s]+쪽?\])', seg); L = []
                 for i in range(0, len(parts), 2): L.append((parts[i], parts[i + 1] if i + 1 < len(parts) else ''))
                 toks = []
@@ -117,7 +135,7 @@ def note(bad, OK):
                     body = re.sub(r'(\d+)억 ([\d,]+)~([\d,]+)만', r'\1억 \2만~\1억 \3만', re.sub(r'\[[^\]]*\]', ' ', body)); toks += [(q, pg, br) for q in TOK.finditer(body)]
                 for q, pg, br in toks:
                     k = q.lastgroup; v = q.group()
-                    if k == 'py': continue   # 평은 py() 가 봄
+                    if k == 'py' or aside(q.string, q.start()) or SK.search(br): continue   # 평은 py() 가 봄
                     tot += 1
                     if v in ok: continue
                     if k == 'hm':   # 시각은 바로 앞 날짜와 짝으로: '1.27(수) 17:00' → 공고문에서 1.27 뒤 110자 안에(표라 글자가 끼어듦) 17:00(17시·오후 5시)
@@ -125,9 +143,10 @@ def note(bad, OK):
                         if z and not pair(int(z.group(1)), int(z.group(2)), v, A): bad.append(('note', key + ' ' + (it.get('title') or '')[:34], f'{fld}: {z.group(0).strip()} {v} — 공고문에서 그 날짜의 시각이 아님  «{seg.strip()[:90]}»')); continue
                     if k == 'cnt' and not hit(k, v, A) and beside(v, seg, A): continue
                     if not hit(k, v, A): bad.append(('note', key + ' ' + (it.get('title') or '')[:34], f'{fld}: {v} — 공고문에 없음  «{seg.strip()[:90]}»')); continue
+                    if k == 'won' and not re.search(r'관리비|보증료|주차|커뮤니티|총자산|자산|자동차|차 ', q.string[max(0, q.start() - 22):q.start()]) and row(v, q.string, q, A, NR) is False: bad.append(('row', key + ' ' + (it.get('title') or '')[:34], f'{fld}: {v} — 공고문에 있긴 한데 그 평형 줄 가까이가 아님(다른 집 금액일 수 있음)  «{seg.strip()[:110]}»')); continue
                     if k not in ('cnt', 'hm') and pg and any(p in P for p in pg):   # 세대수·시각은 다른 쪽(게시글)에 흔히 또 있어 쪽은 안 봄
                         kk = tuple(sorted(pg))
-                        if kk not in C: C[kk] = Doc('\n'.join(P.get(p, '') for p in pg)); C[kk].y = A.y
+                        if kk not in C: C[kk] = Doc('\n'.join(P.get(p, '') for p in pg), A.unit); C[kk].y = A.y
                         if not hit(k, v, C[kk]): bad.append(('page', key + ' ' + (it.get('title') or '')[:34], f'{v} — {br} 엔 없음(다른 쪽엔 있음)  «{seg.strip()[:90]}»'))
     return tot
 
@@ -323,7 +342,7 @@ def kook(bad, OK):   # KOOK_ROWS 둘째 칸 = 2025 공고(292541) · 셋째 칸 
         for n, rows in js('KOOK_ROWS').items():
             for r in rows:
                 if len(r) <= col or '㎡' not in str(r[0]) or re.match(r'\s*(일반 )?없음', re.sub(r'<[^>]+>', ' ', str(r[col]))): continue
-                t = re.sub(r'([\d,.]+)~([\d,.]+)만', r'\1만~\2만', re.sub(r'<[^>]+>', ' ', r[0] + ' ' + str(r[col]))); a = re.match(r'[\d.]+', r[0]).group(); W = [Doc(D.n[max(0, m.start() - 280):m.end() + 180]) for m in re.finditer(re.escape(a), D.n)]
+                t = re.sub(r'([\d,.]+)~([\d,.]+)만', r'\1만~\2만', re.sub(r'<[^>]+>', ' ', r[0] + ' ' + str(r[col]))); a = re.match(r'[\d.]+', r[0]).group(); W = [Doc(D.n[max(0, m.start() - 280):m.end() + 180], D.unit) for m in re.finditer(re.escape(a), D.n)]
                 for q in TOK.finditer(t):
                     if q.lastgroup == 'py' or f'{n}|{q.group()}' in ok: continue
                     tot += 1
