@@ -1991,7 +1991,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '56d919f2e242';
+var SITE_BUILD = '416e95eac7fd';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -4572,7 +4572,7 @@ function jeonHtml(p){   // 월세 없는 전세 상세 — SH 장기전세 · HU
   if (!hug) body += '<div class="iw-sec"><div class="iw-sh">지난 커트라인 <small class="k">25점 만점 · SH 당첨자·예비자 커트라인 PDF</small></div><table class="iw-t">' + us.map(function(u){ return '<tr><th>' + hesc(u.ty || '') + '</th><td>' + ((u.cut || []).length ? u.cut.map(function(c){ return '<b>' + hesc(c[0]) + '</b> ' + hesc(c[1]); }).join('<br>') : '자료 없음 — 47~51차 결과 PDF에 이 형이 없음') + '</td></tr>'; }).join('') + '</table></div>';
   else { var gg = guOf(p), HR = { '강서구': '222호에 4,425명 — 20:1', '양천구': '46호 — 32:1', '금천구': '58호 — 42:1', '구로구': '43호 — 44:1', '영등포구': '22호 — 119:1', '관악구': '9호 — 249:1', '은평구': '5호 — 215:1', '중랑구': '7호 — 338:1' }[gg];
     body += '<div class="iw-sec"><div class="iw-sh">지난 경쟁률 <small class="k">12차(2026.9.30) · HUG 지역별 경쟁률</small></div><p style="margin:4px 0 0;font-size:13.5px;line-height:1.55">' + (HR ? '<b>' + gg + ' ' + HR + '</b> · ' : '') + '서울 전체 420호에 25,000명 — 60:1</p></div>'; }
-  if (ok.length) body += loanSec(ok.slice().sort(function(a, b){ return a.dep - b.dep; }).map(function(u){ return { label: jnTy(u), nm: hesc(u.ty || ''), sub: '월세 없음', dep: u.dep, rent: 0 }; }), hug ? '이미 받은 주택도시기금 대출은 입주 전 상환(은행이 대출 목적물을 이 집으로 바꿔 주면 안 갚아도 됨) — 공고문 9쪽. 든든전세의 버팀목은 주택금융공사(HF) 보증으로만 된다고 함(10차 당첨자 글) — HF는 소득을 보고 한도를 정해서 1.5억보다 적게 나올 수 있음 → 계약 전에 은행 확인(\'공공임대\'로 걸려 이의신청한 사람도 있음). 버팀목은 다른 전세대출과 같이 못 써서 나머지는 본인 돈이나 신용대출로(신용대출 한도는 신고한 소득을 보고 은행이 정함)' : '보증금액에 따라 기금 전세대출이 제한될 수 있음(공고문 5쪽) → 은행 확인', null, null, '전세금');
+  if (ok.length) body += loanSec(ok.slice().sort(function(a, b){ return a.dep - b.dep; }).map(function(u){ return { label: jnTy(u), nm: hesc(u.ty || ''), sub: '월세 없음', dep: u.dep, rent: 0 }; }), hug ? '이미 받은 주택도시기금 대출은 입주 전 상환(은행이 대출 목적물을 이 집으로 바꿔 주면 안 갚아도 됨) — 공고문 9쪽. 든든전세의 버팀목은 보통 주택금융공사(HF) 보증으로 하는데, HF는 소득을 보고 한도를 정해서 1.5억보다 적게 나올 수 있음. 그럴 때 HUG 보증으로 바꿔 받은 당첨자 글도 있음(안 된다고 한 은행도 있음) → 계약 전에 은행 확인(\'공공임대\'로 걸려 이의신청한 사람도 있음). 버팀목은 다른 전세대출과 같이 못 써서 나머지는 본인 돈이나 신용대출로(신용대출 한도는 신고한 소득을 보고 은행이 정함)' : '보증금액에 따라 기금 전세대출이 제한될 수 있음(공고문 5쪽) → 은행 확인', null, null, '전세금');
   body += termsHtml(hug ? 'HUG 든든전세' : '장기전세');
   var foot = '<div class="iw-f"><small class="k">' + hesc(p.addr) + '</small>' + naviHtml(p.name, p.addr, p.ll && p.ll[0], p.ll && p.ll[1], !p.ll) + '</div>';
   return '<div class="nm-iw">' + head + body + foot + '</div>';
