@@ -1,0 +1,38 @@
+name: room3d
+# 사진 없는 집의 상상도(3D) — tools/room3d.py 를 시점마다 러너 하나씩 그려(한 장 5분쯤) room3d 갈래에 모음. 사이트에 넣는 건 눈으로 보고 tools/room3d_sheet.py 로.
+on:
+  workflow_dispatch:
+    inputs:
+      views: { description: '그릴 것(JSON) — [이름, 가로, 세로]', default: '[["top",900,2044],["living",1200,900],["enter",1200,900],["kitchen",1200,900],["room",1200,900],["deep",1200,900],["bath1",600,900],["bath2",600,900]]' }
+      spp: { description: '한 점에 쏘는 빛 수(많을수록 깨끗·느림)', default: '64' }
+      args: { description: '더 넘길 값(예: ev=1.2 sky=3)', default: '' }
+permissions: { contents: write }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { v: "${{ fromJSON(inputs.views) }}" } }
+    env: { V: "${{ matrix.v[0] }}", W: "${{ matrix.v[1] }}", H: "${{ matrix.v[2] }}", SPP: "${{ inputs.spp }}", ARGS: "${{ inputs.args }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/room3d.py, sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libice6 > /dev/null
+      - run: pip install -q bpy==5.3.1
+      - run: mkdir out && python tools/room3d.py -- view=$V w=$W h=$H spp=$SPP $ARGS out=$PWD/out/$V.png 2>&1 | grep -v -i deprec | tail -5 && ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: "r-${{ matrix.v[0] }}", path: out }
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/room3d.py, sparse-checkout-cone-mode: false }
+      - uses: actions/download-artifact@v4
+        with: { path: got, merge-multiple: true }
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git fetch -q origin room3d && git checkout -q FETCH_HEAD -B room3d || git checkout -q --orphan room3d
+          git rm -rq --cached . 2>/dev/null || true; mkdir -p out; mv -f got/*.png out/; git add -f out; git commit -qm "상상도 $(TZ=Asia/Seoul date '+%F %H:%M')"; git push -qf origin room3d; ls -la out
