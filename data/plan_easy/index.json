@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "items": {
   "https://www.i-sh.co.kr/houseinfo/upload//lease/20221014152750422_182_37A㎡.png": "data/plan_easy/cc5db6b28919c124.svg",
   "https://www.i-sh.co.kr/houseinfo/upload//lease/20210126094612162_1_단위세대 평면도(래미안루센티아).pdf_page_1.jpg": "data/plan_easy/5dd4594d8f821fa9.svg",
@@ -46,6 +46,8 @@
   "mi:서울특별시 영등포구 디지털로38길 8-12 (대림동 1081-84)|303": "data/plan_easy/44ed0c04d2e0c49b.svg",
   "https://udhouse.co.kr/wp-content/uploads/2022/02/DD-BB-plan-102-204.jpg": "data/plan_easy/4531ae0ee0219147.svg",
   "https://udhouse.co.kr/wp-content/uploads/2022/02/DD-BB-plan-102-502.jpg": "data/plan_easy/fcaa6bdd6c9737b5.svg",
-  "https://udhouse.co.kr/wp-content/uploads/2022/02/DD-GP-plan-line_1.jpg": "data/plan_easy/e19db819cf489b01.svg"
+  "https://udhouse.co.kr/wp-content/uploads/2022/02/DD-GP-plan-line_1.jpg": "data/plan_easy/e19db819cf489b01.svg",
+  "hug:2024033230": "data/plan_easy/c6079529a58a1f48.svg",
+  "hug:2024429790": "data/plan_easy/58435c3f249bebc8.svg"
  }
 }
