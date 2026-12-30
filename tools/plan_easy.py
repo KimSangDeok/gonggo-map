@@ -157,8 +157,10 @@ def svg(it):
             else:
                 o.append(text(cx + 22, cy + 75, r['t'], max(90, min(150, 150 * (w - 100) / tw)), 700, '#6B5E4A'))
             continue
+        if r['t'] in ('배관', '벽') and (w < 520 or h < 250):   # 좁은 배관 자리는 이름이 안 들어감(회색 칸만)
+            continue
         sz = r.get('sz') or ([w, h] if r['k'] not in ('out',) else None)
-        lines = [(r['t'], big, 800, INK)]
+        lines = [(r['t'], min(big, big * (w - 110) / max(1, sum(cw(c, big) for c in r['t']) * 0.93)) if small and not r.get('pts') else big, 800, INK)]   # 칸보다 긴 이름은 줄임
         if r.get('sub'):
             lines.append((r['sub'], 190 if not small else 165, 600, MUTED))
         if sz and not r.get('nosz'):

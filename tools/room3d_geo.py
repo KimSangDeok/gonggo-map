@@ -47,7 +47,7 @@ def walls(it):
     B = body(it); H, V, G = [], [], []   # 가로벽(y, x0, x1) · 세로벽(x, y0, y1) · 비스듬한 벽
     sub = []   # 벽이 없는 자리: 문·미닫이·트인 곳
     for r in B:
-        if solid(r): continue   # 기둥·배관은 그 자리 그대로 덩어리로 세움(room3d.py)
+        if solid(r) or r.get('rail'): continue   # 기둥·배관은 그 자리 그대로 덩어리로 세우고, 난간만 있는 바깥 베란다는 벽을 안 세움(rails — room3d.py)
         P = poly(r); op = r.get('open') or ''
         for i in range(len(P)):
             a, b = P[i], P[(i + 1) % len(P)]
@@ -66,7 +66,7 @@ def walls(it):
     for s in (it.get('slides') or []) + [o[:4] for o in it.get('opens') or []]: sub.append(((s[0], s[1]), (s[2], s[3])))
     win = [((w[0], w[1]), (w[2], w[3])) for w in it.get('wins') or []]
     out = []
-    ext = lambda p: not any(inside(p, poly(r)) and not solid(r) for r in B)
+    ext = lambda p: not any(inside(p, poly(r)) and not solid(r) and not r.get('rail') for r in B)
     def run(L, hor):
         L = sorted(L); grp = []
         for c, a, b in L:

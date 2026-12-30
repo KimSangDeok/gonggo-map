@@ -97,6 +97,9 @@ for x0, y0, x1, y1, th, t, o0, o1, ex in G.walls(IT):
         P, _ = seg(*q, mm(th), 0, .90, WALL); seg(*q, mm(th) * 1.02, .90, .915, FR); L = math.hypot(q[2] - q[0], q[3] - q[1]); n = max(2, round(L / .75)); ux, uy = (q[2] - q[0]) / L, (q[3] - q[1]) / L
         seg(*q, .055, .915, .965, FR); seg(*q, .012, .965, CUT, GLASS)
         for i in range(n + 1): c = min(max(i * L / n, .025), L - .025); seg(q[0] + ux * (c - .025), q[1] + uy * (c - .025), q[0] + ux * (c + .025), q[1] + uy * (c + .025), .07, .915, CUT - .001, FR)
+for q in IT.get('rails') or []:   # 바깥 베란다 난간(벽이 아니라 1.1m)
+    x0, y0, x1, y1 = [mm(v) for v in q]; seg(x0, y0, x1, y1, .10, -.06, .12, WALL); seg(x0, y0, x1, y1, .045, 1.05, 1.09, HANDLE); L = math.hypot(x1 - x0, y1 - y0); n = max(2, round(L / .13)); ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    for i in range(n + 1): a = min(L - .01, max(.01, i * L / n)); seg(x0 + ux * (a - .008), y0 + uy * (a - .008), x0 + ux * (a + .008), y0 + uy * (a + .008), .016, .12, 1.05, HANDLE)
 # ----- 문
 for d in IT.get('doors') or []:
     x, y, dx, dy, sx, sy = (d[k] for k in ('x', 'y', 'dx', 'dy', 'sx', 'sy')); x, y, dx, dy = mm(x), mm(y), mm(dx), mm(dy); L = math.hypot(dx, dy); ux, uy = dx / L, dy / L
@@ -169,13 +172,21 @@ def tub(x0, y0, x1, y1): b = box(x0, y0, -.02, x1, y1, .52, CER, .03); s = box(x
 def table(x, y, r=.27): cyl(x, y, .40, .425, r, OAK, 64); [cyl(x + r * .63 * math.cos(a), y + r * .63 * math.sin(a), .012, .41, .011, DARK) for a in (0, 2.09, 4.19)]
 def dining(x, y, d, w=.75, n=2): f = Fr(x, y, d); f.box(-w / 2, -.35, .71, w / 2, .35, .735, OAK, .004); [f.box(a, b, 0, a + .04, b + .04, .71, DARK) for a in (-w / 2 + .03, w / 2 - .07) for b in (-.31, .27)]; o = {'n': 's', 's': 'n', 'e': 'w', 'w': 'e'}[d]; [chair(Fr(*f.p(u, 0), q), .22) for u in ((-w / 4, w / 4) if w > 1.05 else (0,)) for q in (d, o)]
 R3 = IT.get('r3') or []; holes = [[mm(v) for v in q[1:5]] for q in R3 if q[0] == 'si']
-FRONT = lambda x0, y0, x1, y1: max(((d, L) for d, p, L in (('n', ((x0 + x1) / 2, y0 - 260), abs(x1 - x0)), ('s', ((x0 + x1) / 2, y1 + 260), abs(x1 - x0)), ('w', (x0 - 260, (y0 + y1) / 2), abs(y1 - y0)), ('e', (x1 + 260, (y0 + y1) / 2), abs(y1 - y0))) if any(G.inside(p, G.poly(r)) and not G.solid(r) for r in G.body(IT)) and not any(r['k'] == 'fix' and G.inside(p, G.poly(r)) for r in IT['rooms'])), key=lambda t: t[1], default=('s', 0))[0]
+def FRONT(x0, y0, x1, y1):   # 붙박이가 보는 쪽 = 같은 방 안에서 앞이 비어 있고 폭이 넓은 쪽(벽 너머 옆방을 보지 않게)
+    c = ((x0 + x1) / 2, (y0 + y1) / 2); C = (('n', (c[0], y0 - 260), abs(x1 - x0)), ('s', (c[0], y1 + 260), abs(x1 - x0)), ('w', (x0 - 260, c[1]), abs(y1 - y0)), ('e', (x1 + 260, c[1]), abs(y1 - y0)))
+    R = [r for r in G.body(IT) if not G.solid(r)]; fx = [r for r in IT['rooms'] if r['k'] == 'fix']
+    for rs in ([r for r in R if G.inside(c, G.poly(r))], R):
+        ok = [(d, L) for d, p, L in C if any(G.inside(p, G.poly(r)) for r in rs) and not any(G.inside(p, G.poly(r)) for r in fx)]
+        if ok: return max(ok, key=lambda t: t[1])[0]
+    return 's'
+
 done = {q[0] for q in R3}
 for r in IT['rooms']:   # 붙박이 칸: 이름으로 무엇인지
     if r['k'] != 'fix': continue
     b = [r['x'], r['y'], r['x'] + r['w'], r['y'] + r['h']]; q = [mm(v) for v in b]; t = r['t']
     if '냉장고' in t: fridge(*q, r.get('fd') or FRONT(*b))
-    elif any(k in t for k in ('싱크', '개수', '조리', '레인지', '주방')): counter(*q, holes=[h for h in holes if h[0] < q[2] and h[2] > q[0] and h[1] < q[3] and h[3] > q[1]])
+    elif '책상' in t: d = r.get('fd') or FRONT(*b); desk(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d), max(q[2] - q[0], q[3] - q[1]) - .02 if d in 'ns' and q[2] - q[0] >= q[3] - q[1] or d in 'ew' and q[3] - q[1] >= q[2] - q[0] else min(q[2] - q[0], q[3] - q[1]))
+    elif any(k in t for k in ('싱크', '개수', '조리', '레인지', '주방', '가스')): counter(*q, holes=[h for h in holes if h[0] < q[2] and h[2] > q[0] and h[1] < q[3] and h[3] > q[1]])
     elif '세탁' in t: d = r.get('fd') or FRONT(*b); washer(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d))
     elif '보일러' in t: d = r.get('fd') or FRONT(*b); boiler(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d))
     elif '욕조' in t: tub(*q)
