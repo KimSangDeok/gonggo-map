@@ -9,6 +9,10 @@ on:
         description: '모집 기간이 아니어도 읽기'
         type: boolean
         default: false
+      limit:
+        description: '집 목록을 읽는 데 쓸 시간(초) — 그림만 빨리 받을 땐 60'
+        type: string
+        default: '1200'
 permissions:
   contents: write
 concurrency:
@@ -17,14 +21,15 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with: { ref: gh-pages }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q requests beautifulsoup4 pdfplumber openpyxl
+      - run: pip install -q requests beautifulsoup4 pdfplumber openpyxl pillow
       - run: python tools/update_hug.py ${{ inputs.force && '--force' || '' }}
+        env: { HUG_LIMIT: "${{ inputs.limit || '1200' }}" }
       - name: 새 주소가 있으면 좌표(tools/hug_geo.js — 실제 사이트의 네이버 주소 검색)
         run: |
           python - <<'P' > /tmp/need
@@ -35,10 +40,13 @@ jobs:
           echo "좌표 없는 주소 $(cat /tmp/need)"
           if [ "$(cat /tmp/need)" != "0" ]; then npm i --no-save --no-audit --no-fund playwright@1.63.0 > /dev/null && npx playwright install --with-deps chromium > /dev/null && node tools/hug_geo.js; fi
         continue-on-error: true
+      - name: 집마다 배치도 그림(tools/hug_plans.py — 못 받은 것부터 이어서)
+        run: '[ -f data/etc.json ] && python tools/hug_plans.py --limit 540'
+        continue-on-error: true
       - name: commit
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
-          git add data/etc.json; [ -f data/hug_geo.json ] && git add data/hug_geo.json
+          git add data/etc.json; for f in data/hug_geo.json data/hug_plans.json; do [ -f $f ] && git add $f; done; [ -d data/hug_plans ] && git add -A data/hug_plans
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "data: HUG 든든전세 집 $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull --rebase -X theirs origin gh-pages && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 15; done
