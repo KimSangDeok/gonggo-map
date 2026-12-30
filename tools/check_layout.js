@@ -53,13 +53,14 @@ function rowsMiss(i) {
   if (!builtInfo(p)) r.push('몇 년식인지 모름 — 자료를 찾아 BUILT_FIX 에 적을 것'); else { if (!yr(bar)) r.push('상세 맨 위 한 줄에 몇 년식 없음'); if (it && !yr(tag)) r.push('목록 줄에 몇 년식 없음'); if (s && !yr(s.querySelector('td'))) r.push("'단지 정보' 준공 줄에 몇 년식 없음"); }
   const st = stnOf(p).L[0]; if (p.ya && st && st.ln && !st.g && st.ln > st.d + 400) r.push('지도 위치가 서울시 글과 안 맞음(역까지 글 ' + st.d + 'm · 지도 ' + Math.round(st.ln) + 'm) — 주소로 좌표를 확인해 data/ya_fix.json ll 에');
   if (!stnOf(p).L.length) r.push('역까지 거리 모름'); else { if (!/역[^·]* \d/.test(T(bar))) r.push('상세 맨 위 한 줄에 역 없음'); if (it && !/역[^·]* \d/.test(T(it))) r.push('목록 줄에 역 없음'); }
+  const r3 = d.querySelector('.iw-strip.r3'); if (r3 && !/실제 모습 아님/.test(T(r3.closest('.iw-sec')))) r.push("상상도 칸에 '실제 모습 아님'이 없음");   // 상상도는 사진으로 안 셈(아래 A)
   if (liveIds(p).length) {
     const top = [...d.querySelectorAll('table.iw-t')].filter(t => !t.closest('.iw-sec')), row = n => { const h = top.flatMap(t => [...t.querySelectorAll('th')]).find(x => T(x) === n); return h ? T(h.nextElementSibling) : ''; }, a = row('일정'), b = row('신청');
     if (!/접수\D*\d/.test(row('공고'))) r.push('접수 전·중인 곳인데 공고 줄에 접수 날짜 없음');
     if (!a || /공고문에서 확인$/.test(a)) r.push('접수 전·중인 곳인데 발표·계약·입주 날짜가 없음 — 공고문을 읽고 data/sched_fix.json 에 적을 것');
     if (!b || /공고문에서 확인$/.test(b)) r.push('접수 전·중인 곳인데 신청하는 곳이 없음 — 공고문을 읽고 data/sched_fix.json 에 적을 것');
     if (p.cat !== 'na' && nrLive(p)) T(bar).split(' · ').filter(x => /모름/.test(x)).forEach(x => r.push('접수 전·중인 곳인데 ' + x + ' — 찾아서 적을 것'));
-    if (p.cat !== 'na' && nrLive(p)) { const A = [...d.querySelectorAll('.iw-strip a')], pl = A.filter(x => x.classList.contains('pl') || /평면|도면/.test(x.title || T(x))).length;
+    if (p.cat !== 'na' && nrLive(p)) { const A = [...d.querySelectorAll('.iw-strip:not(.r3) a')], pl = A.filter(x => x.classList.contains('pl') || /평면|도면/.test(x.title || T(x))).length;
     if (!pl) r.push('접수 전·중인 곳인데 평면도 모름 — SH 매입임대는 update-miphotos → tools/mi_pick.py, 그 밖은 공고 팸플릿·SH 주택정보. CAD 도면뿐이면 data/plan_easy.json 에 쉬운 평면도');
     if (A.length === pl && ![...d.querySelectorAll('.iw-nophoto')].some(x => /사진 없음/.test(T(x)))) r.push('접수 전·중인 곳인데 사진 모름 — 공고 자료에서 찾고, 없으면 카드에 사진 없음이라고 적을 것'); }   // na = 내 평수에 맞는 형이 아예 없는 곳
   }
