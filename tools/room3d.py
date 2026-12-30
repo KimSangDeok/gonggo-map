@@ -1,13 +1,13 @@
 # 마곡사이언스파크뷰 11층 1101호(HUG 2024177195) 상상도 — 도면에서 잰 크기(data/plan_easy.json 과 같은 좌표, m)로 만든 입체. 도면 y(아래로 +) → 블렌더 -y
 # 자리·크기 = 도면(data/hug_plans/2024177195_u.jpg, 1px = 15.75mm). 색·마감·가구·샤워기·거울·천장 높이는 지어낸 것 → 그림마다 '상상도 · 실제 모습 아님'
-# 쓰는 법: pip install bpy → python tools/room3d.py -- view=living|room|deep|kitchen|bath1|bath2|top w=1200 h=900 spp=32 out=<파일>.png → python tools/room3d_sheet.py
+# 쓰는 법: pip install bpy → python tools/room3d.py -- view=living|room|deep|kitchen|enter|bath1|bath2|top|plan w=1200 h=900 spp=32 out=<파일>.png → python tools/room3d_sheet.py
 import bpy, math, sys, random
 from mathutils import Vector
 A = dict(a.split('=') for a in sys.argv[sys.argv.index('--') + 1:]) if '--' in sys.argv else {}
 W, H, SPP, OUT = int(A.get('w', 480)), int(A.get('h', 360)), int(A.get('spp', 24)), A.get('out', '/tmp/x.png')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; col = sc.collection; CH = 2.30
-VIEW = A.get('view', 'living'); TOP = VIEW == 'top'; CUT = float(A.get('cut', 1.30)) if TOP else 9   # 위에서 볼 때는 1.3m 위를 잘라 냄
+VIEW = A.get('view', 'living'); TOP = VIEW in ('top', 'plan'); CUT = float(A.get('cut', 1.30)) if TOP else 9   # 위에서 볼 때는 1.3m 위를 잘라 냄
 def mat(name, c, rough=.6, metal=0, trans=0, emit=None, es=0, bump=0, coat=0, sss=0):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF') or m.node_tree.nodes.new('ShaderNodeBsdfPrincipled')
     b.inputs['Base Color'].default_value = (*c, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
@@ -224,12 +224,12 @@ else:
     box(.36, 7.22, 2.165, .64, 7.50, 2.18, LEDB, .004); box(.375, 7.235, 2.160, .625, 7.485, 2.168, mat('led4', (1, 1, 1), .5, emit=(1, .965, .91), es=float(A.get('ledb', 16))), .003)
 # ----- 카메라: 서 있는 자리(도면 좌표)·보는 쪽(0 = 창 쪽, 180 = 현관 쪽)·눈높이 1.5m — 아이폰 기본 카메라(24mm, 대각 84도)와 같은 화각
 CAM = {'living': dict(cx=2.46, cy=6.62, yaw=12.6, sh=-.085, ev=1.2), 'enter': dict(cx=2.30, cy=7.95, yaw=5, sh=-.085, ev=1.25), 'room': dict(cx=1.56, cy=2.74, yaw=1, sh=-.115, ev=.55), 'deep': dict(cx=1.62, cy=.36, yaw=184, sh=-.085, ev=1.15),
-       'kitchen': dict(cx=1.70, cy=3.42, yaw=196, sh=-.085, ev=1.35), 'bath1': dict(cx=.52, cy=8.22, cz=1.58, yaw=0, pit=17, ev=1.5), 'bath2': dict(cx=.50, cy=6.62, cz=1.58, yaw=180, pit=13, ev=1.5), 'top': dict(cx=1.77, cy=4.31, cz=13.0, ev=.1)}[VIEW]
+       'kitchen': dict(cx=1.70, cy=3.42, yaw=196, sh=-.085, ev=1.35), 'bath1': dict(cx=.52, cy=8.22, cz=1.58, yaw=0, pit=17, ev=1.5), 'bath2': dict(cx=.50, cy=6.62, cz=1.58, yaw=180, pit=13, ev=1.5), 'top': dict(cx=1.77, cy=4.31, cz=13.0, ev=.1), 'plan': dict(cx=1.77, cy=4.315, cz=13.0, ev=.1)}[VIEW]   # plan = 원근 없이 바로 위 — 도면과 나란히 놓으면 벽·가구 자리가 그대로 맞음
 for k in CAM: CAM[k] = float(A.get(k, CAM[k]))
 cz = CAM.get('cz', float(A.get('cz', 1.5))); cam = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', cam); col.objects.link(o); sc.camera = o; o.location = (CAM['cx'], -CAM['cy'], cz); cam.clip_start = .02; cam.sensor_fit = 'HORIZONTAL'; cam.sensor_width = 36
 if TOP:
     o.rotation_euler = (0, 0, 0); cam.angle_x = 2 * math.atan(float(A.get('wd', 4.45)) / 2 / cz)   # wd = 바닥 높이에서 그림 가로가 담는 길이(m)
-    if 'orth' in A: cam.type = 'ORTHO'; cam.ortho_scale = float(A.get('wd', 4.45))   # 원근 없이 — 도면 위에 겹쳐 맞는지 볼 때
+    if VIEW == 'plan': cam.type = 'ORTHO'; cam.ortho_scale = float(A.get('wd', 4.10))
 else: o.rotation_euler = (math.radians(90 - CAM.get('pit', 0)), 0, math.radians(CAM['yaw'])); d = math.hypot(W, H); cam.angle_x = 2 * math.atan(math.tan(math.radians(float(A.get('fov', 84)) / 2)) * W / d); cam.shift_y = CAM.get('sh', 0)
 r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y, r.resolution_percentage = W, H, 100; r.image_settings.file_format = 'PNG'; r.filepath = OUT; r.film_transparent = TOP; c = sc.cycles; c.device = 'CPU'; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.use_denoising = True
 try: c.denoiser = 'OPENIMAGEDENOISE'
