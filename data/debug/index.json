@@ -6,7 +6,7 @@
   "status": 200,
   "type": "application/json; charset=utf-8",
   "bytes": 25,
-  "head": "7b226275696c64223a202265",
+  "head": "7b226275696c64223a202264",
   "image": false,
   "file": "kimsangdeok_github_io_gonggo_map_version_json_fcea65.json",
   "resp_headers": {
@@ -15,11 +15,33 @@
   }
  },
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/",
+  "url": "https://kimsangdeok.github.io/gonggo-map/data/room3d.json",
+  "post": "",
+  "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 1378987,
-  "chars": 26546,
-  "hits": []
+  "type": "application/json; charset=utf-8",
+  "bytes": 2236,
+  "head": "7b0a20225f223a2022ec82ac",
+  "image": false,
+  "file": "kimsangdeok_github_io_gonggo_map_data_room3d_json_07972e.json",
+  "resp_headers": {
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
+  }
+ },
+ {
+  "url": "https://kimsangdeok.github.io/gonggo-map/data/room3d/2024177195_0.jpg",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "image/jpeg",
+  "bytes": 186315,
+  "head": "ffd8ffe000104a4649460001",
+  "image": true,
+  "file": null,
+  "resp_headers": {
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
+  }
  }
 ]
