@@ -42,9 +42,9 @@ PREV_E = _load('data/etc.json')
 etc = {'updated': now, 'about': 'HUG 든든전세·청약홈 서울 민간임대 공고(items) · 모집 중인 HUG 서울 집(hug_houses) · 서울주거포털이 모집중이라는 SH 공고(portal, 빠뜨린 것 대조) · 곳마다 마지막으로 읽은 시각(ok)', 'items': [], 'hug_houses': [], 'hug_total': None, 'portal': []}
 prev_items = lambda p: [x for x in (PREV_E.get('items') or []) if x.get('key', '').startswith(p)]
 try:
-    hi_, hh_ = src.hug_notices(PREV_E.get('items')); hh_ = src.hug_keep(hh_, PREV_E.get('hug_houses') or [], src.HUG_TOTAL); etc['items'] += hi_; etc['hug_houses'] = hh_; etc['hug_total'], etc['hug_read'] = src.HUG_TOTAL; OK['hug'] = True
+    hi_, hh_ = src.hug_notices(PREV_E.get('items'), had=PREV_E.get('hug_houses'), had_total=PREV_E.get('hug_total') or 0); hh_ = src.hug_keep(hh_, PREV_E.get('hug_houses') or [], src.HUG_TOTAL); etc['items'] += hi_; etc['hug_houses'] = hh_; etc['hug_total'] = src.HUG_TOTAL[0]; etc['hug_read'] = max(src.HUG_TOTAL[1] or 0, len(hh_)); OK['hug'] = True; etc['hug_at'] = now
 except Exception as e:
-    src.log('HUG failed:', repr(e)); etc['items'] += prev_items('hug:'); etc['hug_houses'] = PREV_E.get('hug_houses') or []
+    src.log('HUG failed:', repr(e)); etc['items'] += prev_items('hug:'); etc.update({k: PREV_E[k] for k in ('hug_houses', 'hug_total', 'hug_read', 'hug_at') if k in PREV_E}); etc.setdefault('hug_houses', [])
 try:
     etc['items'] += src.ah_notices(); OK['ah'] = True
 except Exception as e:

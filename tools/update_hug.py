@@ -12,11 +12,11 @@ def on(x):
     a = str(x.get('apply') or '').split('~'); return len(a) == 2 and a[0] <= day <= (datetime.date.fromisoformat(a[1]) + datetime.timedelta(days=1)).isoformat()   # 마지막 날 다음 날까지(최종 신청자 수)
 if '--force' not in sys.argv and not any(on(x) for x in etc.get('items') or [] if str(x.get('key', '')).startswith('hug:')):
     print('HUG 모집 기간 아님 — 끝'); sys.exit(0)
-try: items, houses = src.hug_notices(etc.get('items'), limit=int(os.environ.get('HUG_LIMIT') or 1200))
+try: items, houses = src.hug_notices(etc.get('items'), limit=int(os.environ.get('HUG_LIMIT') or 1200), had=etc.get('hug_houses'), had_total=etc.get('hug_total') or 0)
 except Exception as e: print('HUG 못 읽음 — 지난 자료 그대로', repr(e)[:160]); sys.exit(0)
 if not houses and etc.get('hug_houses') and any(on(x) for x in items): print('모집 기간인데 0건 — 지난 자료 그대로'); sys.exit(0)
 etc['hug_houses'] = src.hug_keep(houses, etc.get('hug_houses') or [], src.HUG_TOTAL)
 etc['items'] = items + [x for x in etc.get('items') or [] if not str(x.get('key', '')).startswith('hug:')]
-etc['hug_total'], etc['hug_read'] = src.HUG_TOTAL; etc['hug_at'] = now; etc.setdefault('ok', {})['hug'] = now
+etc['hug_total'] = src.HUG_TOTAL[0]; etc['hug_read'] = max(src.HUG_TOTAL[1] or 0, len(etc['hug_houses'])); etc['hug_at'] = now; etc.setdefault('ok', {})['hug'] = now
 json.dump(etc, open(F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('HUG 집', len(etc['hug_houses']), '전체', etc['hug_total'], '읽음', etc['hug_read'])

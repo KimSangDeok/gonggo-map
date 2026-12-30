@@ -1970,7 +1970,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'c126c0155f4d';
+var SITE_BUILD = 'db8a28963812';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -2410,7 +2410,7 @@ function schNext(id, p){ var o = schOf(id, p), t = kstDay(), I = function(v){ va
   return r[0] + ' ' + (on ? '~' : '') + (m[0] !== t.slice(0, 4) ? m[0] + '.' : '') + (+m[1]) + '.' + (+m[2]) + '(' + '일월화수목금토'[new Date(+m[0], +m[1] - 1, +m[2]).getDay()] + ')'; }   // 오늘부터 처음 오는 일정 하나: '당첨 발표 2027.2.26(금)'
 function schText(id, p){ return schSteps(id, p).map(function(x){ return x[0] + ' ' + x[1]; }).join(' → '); }
 function applyOf(id, p){ id = alId(id); var o = schOf(id, p) || {}, sh = /^(H|K|S)\d/.test(id) && !o.raw, lh = /^LH:/.test(id), hug = /^HUG:/.test(id);
-  return o.apply ? { u: o.apply, t: o.an || (/naver\.me|form/.test(o.apply) ? '네이버 폼에서 신청' : '단지 홈페이지에서 신청'), how: o.how || '', tel: o.tel, hours: o.hours } : sh ? { u: 'https://www.i-sh.co.kr/app/index.do', t: 'SH 인터넷청약에서 신청', tel: '1600-3456', how: o.how || '' } : lh ? { u: 'https://apply.lh.or.kr', t: 'LH청약플러스에서 신청', tel: '1600-1004' } : hug ? { u: 'https://www.khug.or.kr/jeonse/index.jsp', t: '안심전세포털에서 신청', how: 'PC로만 신청됨 — 폰 앱 안 됨(HUG 12차 공고문)', tel: '1566-9009' } : null; }
+  return o.apply ? { u: o.apply, t: o.an || (/naver\.me|form/.test(o.apply) ? '네이버 폼에서 신청' : '단지 홈페이지에서 신청'), how: o.how || '', tel: o.tel, hours: o.hours } : sh ? { u: 'https://www.i-sh.co.kr/app/index.do', t: 'SH 인터넷청약에서 신청', tel: '1600-3456', how: o.how || '' } : lh ? { u: 'https://apply.lh.or.kr', t: 'LH청약플러스에서 신청', tel: '1600-1004' } : hug ? { u: 'https://www.khug.or.kr/jeonse/index.jsp', t: '안심전세포털에서 신청', how: o.how || 'PC로만 신청됨 — 폰 앱 안 됨(HUG 13차 공고문 9쪽)', tel: '1566-9009' } : null; }
 function liveKey(id){ var r = NREG[id] || {}, o = nrState(r) === 'open'; return (o ? 0 : 1e14) + +((o ? r.a1 : r.a0) || 0); }   // 접수 중(마감 빠른 순) → 접수 예정(시작 빠른 순)
 function liveIds(p){ var a = (p.jeon || p.mi ? [p.nid] : (p.nids || [p.nid])).filter(function(id){ return id && nrLiveId(id); }), f = a.filter(function(id){ return ntFit(id, p); }); return (f.length ? f : a).sort(function(x, y){ return liveKey(x) - liveKey(y); }); }   // 내 평형이 나온 공고가 있으면 그것만(어반허브: SH 3차는 6~8평뿐인데 SH 신청 줄이 먼저 나오던 것, 2026-12-28)
 function nowRows(p){ return liveIds(p).slice(0, 2).map(function(id, i, a){ var st = schSteps(id, p), ap = applyOf(id, p), o = schOf(id, p) || {}, nm = a.length > 1 ? '<small>' + hesc(String((NREG[id] || {}).name || '').slice(0, 30)) + '</small><br>' : '';
@@ -6328,10 +6328,11 @@ function applyLive(){
   });
   var addJn = function(a){ if (!a.length) return; if (window.nmAddJeon && window.nmMap) { try { window.nmAddJeon(a); } catch(e) { console.error(e); } } else (window.__jnPending = window.__jnPending || []).push(a); };
   liveFetch('data/jeon.json').then(function(j){ addJn((j && j.items) || []); });   // SH 장기전세(공고 중인 회차, 보증금 3억 이하 단지)
-  liveFetch('data/etc.json').then(function(j){ if (!j) return; var by = {}, out = [];   // HUG 든든전세: 모집 중인 서울 집 — 같은 건물은 하나로
+  Promise.all([liveFetch('data/etc.json'), liveFetch('data/hug_geo.json')]).then(function(rs){ var j = rs[0], GE = (rs[1] && rs[1].items) || {}; if (!j) return; var by = {}, out = [];   // HUG 든든전세: 모집 중인 서울 집 — 같은 건물은 하나로 · 좌표는 tools/hug_geo.js 가 미리 구해 둠(400채를 폰이 하나씩 묻지 않게)
+    window.HUG_CNT = { all: (j.hug_houses || []).length, tot: j.hug_total || 0, read: j.hug_read || 0, at: j.hug_at || (j.ok && j.ok.hug) || j.updated || '' };
     (j.items || []).forEach(function(it){ if (!/^hug:h/.test(it.key || '')) return; var a = String(it.apply || '').split('~'); nrPut({ id: nrAlertId(it.key), src: 'HUG 든든전세', name: it.title, url: it.url, posted: it.posted || '', a0: nrDate(a[0]), a1: nrDate(a[1] || a[0], true) }); });
-    (j.hug_houses || []).forEach(function(h){ if (!(h.m2 > 0) || !(h.dep > 0) || !h.base) return; var k = h.date + '|' + h.base, x = by[k];
-      if (!x) { x = by[k] = { key: 'hug:h' + String(h.date || '').replace(/\D/g, ''), kind: 'HUG 든든전세', name: h.bname || h.base.replace(/^서울\S*\s*/, ''), addr: h.base, gu: String(h.gu || '').replace(/구$/, ''), url: h.url, units: [], bt: h.kind || '' }; out.push(x); }
+    (j.hug_houses || []).forEach(function(h){ if (!(h.m2 >= 26.44) || !(h.dep > 0) || h.dep > JN_MAX || !h.base) return; var k = h.date + '|' + h.base, x = by[k];   // 8평 미만·3억 넘는 집은 안 올림(장기전세와 같은 기준 — 청년 버팀목이 3억까지)
+      if (!x) { x = by[k] = { key: 'hug:h' + String(h.date || '').replace(/\D/g, ''), kind: 'HUG 든든전세', name: h.bname || h.base.replace(/^서울\S*\s*/, ''), addr: h.base, gu: String(h.gu || '').replace(/구$/, ''), url: h.url, units: [], bt: h.kind || '', ll: GE[h.base] || null }; out.push(x); }
       if (h.kind && x.bt.indexOf(h.kind) < 0) x.bt += '·' + h.kind; x.units.push({ ty: h.ho || '', m2: h.m2, dep: h.dep, ap: h.n, url: h.url, buy: h.buy }); });
     addJn(out); if (window.renderNoticePanel) window.renderNoticePanel(); });
   liveFetch('data/lh_promo.json').then(function(j){ window.LH_PROMO = (j && j.items) || {}; });   // LH 매입임대 홍보물(호실사진·평면도) 쪽 그림 — tools/lh_promo.py

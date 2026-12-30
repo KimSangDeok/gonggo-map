@@ -553,8 +553,8 @@ def hug_board():
         except Exception as e: log('HUG 글 fail', aid, repr(e))
         out.append(it); time.sleep(0.4)
     return out
-def hug_notices(prev=None, limit=240):
-    """HUG 든든전세주택: 공지 글 + 모집 중이면 서울 집 목록 → (공고 목록, 서울 집 목록). prev = 지난 공고 목록(공지 화면이 안 열리면 그대로 씀 — 2026-12-30 13차 첫날 10시에 503), limit = 기다릴 시간(초)"""
+def hug_notices(prev=None, limit=240, had=None, had_total=0):
+    """HUG 든든전세주택: 공지 글 + 모집 중이면 서울 집 목록 → (공고 목록, 서울 집 목록). prev = 지난 공고 목록(공지 화면이 안 열리면 그대로 씀 — 2026-12-30 13차 첫날 10시에 503), limit = 기다릴 시간(초), had·had_total = 전에 읽어 둔 집과 그때의 총 건수(못 읽은 쪽부터 읽음)"""
     HUG_LIMIT[0] = time.time() + limit; houses = []; old = [x for x in (prev or []) if str(x.get('key', '')).startswith('hug:b')]
     try:
         out = hug_board(); o = {x['key']: x for x in old}
@@ -581,28 +581,26 @@ def hug_notices(prev=None, limit=240):
                 m = re.search(r"(20\d{6})\D+(\d{6,})", u + ' ' + str(tr)); u = f'/jeonse/web/s07/s070103.jsp?dt={m.group(1)}&no={m.group(2)}' if m else ''
             u = HUG + u if u.startswith('/') else HUG_LIST.rsplit('/', 1)[0] + '/' + u if u.startswith('s0') else HUG_LIST + u if u.startswith('?') else u or HUG_LIST
             base, bname, ho = hug_addr(g('주소') if '서울' in g('주소') else g('시도') + ' ' + g('시군구') + ' ' + g('주소'))
-            houses.append({'base': base, 'bname': bname, 'ho': ho, 'date': re.sub(r'^(20\d\d)[.\-]?(\d\d)[.\-]?(\d\d)\.?$', r'\1-\2-\3', g('공고일자').strip()), 'apply': g('청약'), 'gu': re.sub(r'^서울\S*\s+', '', g('시군구')), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': u})
+            houses.append({'no': int(num(g('번호'))), 'base': base, 'bname': bname, 'ho': ho, 'date': re.sub(r'^(20\d\d)[.\-]?(\d\d)[.\-]?(\d\d)\.?$', r'\1-\2-\3', g('공고일자').strip()), 'apply': g('청약'), 'gu': re.sub(r'^서울\S*\s+', '', g('시군구')), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': u})
         return len(seen) > n0
-    take(first); go = None; page = 2; miss = []
-    while seen and len(seen) < total and page <= 120:
-        time.sleep(0.4)
-        if go is None:   # 2쪽: 새 집이 나오는 방법을 찾을 때까지 차례로
-            for f in _hug_pagers(first, form):
+    take(first); per = max(1, len(seen)); last = -(-total // per) if seen else 0; go = None; bad = 0
+    # 못 읽은 쪽부터 → 그다음 이미 읽은 쪽(신청자 수 새로). 쪽은 화면의 '번호'(총 n건에서 거꾸로)로 셈 — 접수 첫날엔 20분에 5쪽밖에 안 열려서 매번 1쪽부터면 끝까지 못 감(2026-12-30)
+    day0 = houses[0]['date'] if houses else ''; got = {h.get('no') for h in (had or []) if h.get('no') and h.get('date') == day0} if had_total == total else set()
+    lack = lambda pg: any(q > 0 and q not in got for q in range(total - pg * per + 1, total - (pg - 1) * per + 1))
+    if last > 1:
+        c = _hug_pagers(first, form); link = first.select_one('.paging a[href*="age=2"]')
+        if link: go = c[0]                 # 화면의 쪽 링크 그대로
+        else:
+            for f in c:                    # 링크가 없으면 2쪽이 열리는 방법을 찾음
                 try:
                     if take(f(2)): go = f; break
                 except Exception as e: log('HUG 쪽 넘김 fail', repr(e)[:80])
                 time.sleep(0.4)
-            if go is None: break
-        else:
-            try:
-                if not take(_hug_retry(lambda: go(page))): break
-            except Exception:   # 한 쪽이 끝내 안 열려도 나머지는 받음(안 열린 쪽은 끝에 한 번 더 · 그래도 모자라면 check_gap 이 '집 목록 덜 읽음'으로 알림)
-                miss.append(page)
-                if len(miss) > 8 or time.time() > HUG_LIMIT[0]: break
-        page += 1
-    for pg in (miss if go and time.time() < HUG_LIMIT[0] else []):
-        try: take(_hug_retry(lambda: go(pg), 2))
-        except Exception as e: log('HUG 못 받은 쪽', pg, repr(e)[:90])
+    for pg in (sorted(range(2, last + 1), key=lambda n: (not lack(n), n)) if go else []):
+        if len(seen) >= total or time.time() > HUG_LIMIT[0] or bad >= 5: break
+        time.sleep(1)
+        try: take(_hug_retry(lambda: go(pg), 3)); bad = 0
+        except Exception as e: bad += 1; log('HUG 못 받은 쪽', pg, repr(e)[:70])
     HUG_TOTAL[1] = len(seen); log(f'HUG 든든전세 집: 전체 {total} · 읽음 {len(seen)} · 서울 {len(houses)}')
     for day in sorted({h['date'] for h in houses if h['date']}):
         hs = [h for h in houses if h['date'] == day]; _seen('hug', 'h' + re.sub(r'\D', '', day)); ds = [x.replace('.', '-') for x in re.findall(r'\d{4}[.\-]\d{1,2}[.\-]\d{1,2}', hs[0]['apply'])]

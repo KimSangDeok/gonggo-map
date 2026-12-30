@@ -143,6 +143,8 @@ def hug_page(url):         # HUG 든든전세 공지 글 — 첨부는 /khugcms/
     for a in soup.select('a[href*="download.jsp"]'):
         name = a.get_text(' ', strip=True); u = a.get('href') or ''
         if name and not any(name == f[0] for f in files): files.append((name, (lambda u='https://www.khug.or.kr' + u if u.startswith('/') else u: get_pdf(u, {'Referer': url}))))
+    for a in soup.select('a[href*="jeonse_notice_"][href$=".pdf"]')[:1]:   # 집 목록 화면(모집 기간)의 '입주자 모집공고문' — 회차마다 jeonse_notice_YYMMDD.pdf
+        u = a.get('href'); u = 'https://www.khug.or.kr' + u if u.startswith('/') else u; files.append(('HUG 든든전세 입주자 모집공고문 ' + u.rsplit('/', 1)[-1], (lambda u=u: get_pdf(u, {'Referer': url}))))
     return t[i if i > 0 else 0: j if j > 0 else len(t)], files
 
 def fetch(e):
