@@ -3,6 +3,8 @@
 const fs = require('fs'), path = require('path'), pw = require('playwright');
 const D = f => path.join(__dirname, '..', 'data', f), read = f => { try { return JSON.parse(fs.readFileSync(D(f), 'utf8')); } catch (e) { return null; } };
 const etc = read('etc.json') || {}, geo = (read('hug_geo.json') || {}).items || {}, all = [...new Set((etc.hug_houses || []).filter(h => h.base && h.m2 >= 26.44 && h.dep > 0 && h.dep <= 3e8).map(h => h.base))];
+// LH 공고 첨부 목록의 집(2026-12-30 집주인임대) — 공고 페이지에 좌표가 없는 8평↑ 집만. 열쇠 = 주소의 '(' 앞
+((read('lh.json') || {}).items || []).forEach(it => (it.houses || []).forEach(h => { const a = String(h.addr || '').replace(/\s*\(.*$/, '').trim(); if (a && !h.lat && h.m2 >= 26.44 && !all.includes(a)) all.push(a); }));
 const need = all.filter(a => !geo[a]);
 if (!need.length) { console.log('새 주소 없음 · 있는 좌표', Object.keys(geo).length); process.exit(0); }
 (async () => {

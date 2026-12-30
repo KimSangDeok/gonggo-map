@@ -35,7 +35,8 @@ jobs:
           python - <<'P' > /tmp/need
           import json, os
           e = json.load(open('data/etc.json', encoding='utf-8')); g = json.load(open('data/hug_geo.json', encoding='utf-8'))['items'] if os.path.exists('data/hug_geo.json') else {}
-          print(len({h['base'] for h in e.get('hug_houses') or [] if h.get('base') and h['m2'] >= 26.44 and 0 < h['dep'] <= 3e8} - set(g)))
+          import re; lh = json.load(open('data/lh.json', encoding='utf-8')); L = {re.sub(r'\s*\(.*$', '', h['addr']).strip() for it in lh.get('items') or [] for h in it.get('houses') or [] if not h.get('lat') and h['m2'] >= 26.44}
+          print(len(({h['base'] for h in e.get('hug_houses') or [] if h.get('base') and h['m2'] >= 26.44 and 0 < h['dep'] <= 3e8} | L) - set(g)))
           P
           echo "좌표 없는 주소 $(cat /tmp/need)"
           if [ "$(cat /tmp/need)" != "0" ]; then npm i --no-save --no-audit --no-fund playwright@1.63.0 > /dev/null && npx playwright install --with-deps chromium > /dev/null && node tools/hug_geo.js; fi

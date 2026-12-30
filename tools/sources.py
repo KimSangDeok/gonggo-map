@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """공고·단지 데이터 수집기 (GitHub Actions에서 실행). 개인정보 없음.
 소스: SH 인터넷청약 공고 게시판, LH 청약플러스 공고 목록, SH 주택정보(houseinfo), K-apt 공동주택관리정보시스템."""
-import re, json, datetime, time
+import os, re, json, datetime, time
 import requests
 from bs4 import BeautifulSoup
 
@@ -285,6 +285,19 @@ def lh_detail(url):
                 k = norm(h['addr'])
                 if k in pt: h['lat'], h['lng'], h['unit'] = pt[k][0]['lat'], pt[k][0]['lng'], pt[k][1]
                 if k in fl: h['promo'] = fl[k]
+            # 집주인임대(2026-12-30 처음): 건물 사진·위치도가 모집단위가 아니라 공고 첨부로 붙음 — '2.서대문구홍은동_주택사진및위치도.pdf' 처럼 파일 이름의 구·동으로 그 동 집에
+            for a in soup.select('a[href*="fileDownLoad"]'):
+                m = re.search(r"fileDownLoad\('(\d+)'\)", a.get('href') or ''); nm = a.get_text(' ', strip=True); q = re.search(r'([가-힣]+구)\s*([가-힣0-9]+동)[^가-힣]*주택\s*사진', nm)
+                if not m or not q or not nm.lower().endswith('.pdf') or any(f['sn'] == m.group(1) for f in out.get('files') or []): continue
+                out.setdefault('files', []).append({'sn': m.group(1), 'kind': '주택사진·위치도', 'name': nm})
+                for h in out['houses']:
+                    if h['gu'] == q.group(1) and re.search(r'\(' + re.escape(q.group(2)) + r'\)', h['addr']): h.setdefault('promo', []).append(m.group(1))
+            try:   # 페이지에 좌표가 없는 집은 네이버 주소 검색으로 구해 둔 좌표(data/hug_geo.json — tools/hug_geo.js)
+                geo = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'hug_geo.json'), encoding='utf-8')).get('items') or {}
+                for h in out['houses']:
+                    g = geo.get(re.sub(r'\s*\(.*$', '', h['addr']).strip())
+                    if g and not h.get('lat'): h['lat'], h['lng'] = g
+            except Exception as e: log('LH 집 좌표 fail', repr(e))
     return out
 
 LH_W = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/'
@@ -323,6 +336,7 @@ def lh_houses_xlsx(data):
     def col(name): return next((i for i, h in enumerate(H) if h.startswith(name)), None)
     c = {k: col(k) for k in ('주택군', '주소', '동', '호', '공급형', '성별', '전용', '방수', '층수', '승강기', '주택유형')}
     if c['주소'] is None or c['전용'] is None: return []
+    end = next((i for i, h in enumerate(rows[hi - 1]) if hi and '종료일' in h), None)   # 집주인임대: LH 가 그 집을 빌린 기간이 끝나는 날 = 최장 거주(2026-12-30)
     money = [i for i, h in enumerate(H) if c['주택유형'] is not None and i > c['주택유형'] and ('보증금' in h or '임대료' in h)]
     if len(money) >= 8: money = money[-4:]
     def num(v):
@@ -340,6 +354,7 @@ def lh_houses_xlsx(data):
         res.append({'grp': g('주택군'), 'addr': addr, 'gu': gu.group(1) if gu else '', 'dong': g('동'), 'ho': g('호'), 'kind': g('공급형'), 'sex': g('성별'),
                     'm2': m2, 'rooms': num(g('방수')), 'floor': g('층수'), 'lift': g('승강기'), 'bld': g('주택유형'),
                     'dep': mv[0], 'rent': mv[1], 'dep_max': mv[2], 'rent_min': mv[3]})
+        if end is not None and end < len(r) and re.match(r'20\d\d-\d\d-\d\d', r[end]): res[-1]['end'] = r[end][:10]
     return res
 
 # ---------------- 기관 공급계획(공고 예고) — 아직 공고 전인 단지를 기관이 미리 밝힌 것 ----------------

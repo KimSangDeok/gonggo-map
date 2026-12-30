@@ -42,6 +42,7 @@ def wanted():
         meta = {}
         for u in it.get('units') or []:
             for f in u.get('files') or []: meta[f['sn']] = f
+        for f in it.get('files') or []: meta[f['sn']] = f   # 집주인임대: 공고에 바로 붙은 건물 사진
         bld = {}
         for h in hs: bld.setdefault(h.get('addr'), []).append(h)
         for addr, g in bld.items():
