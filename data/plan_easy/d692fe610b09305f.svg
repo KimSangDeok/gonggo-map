@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-520 -1812 10385 9538" width="1038" height="954">
-<rect x="-520" y="-1812" width="10385" height="9538" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-520 -1812 10385 9808" width="1038" height="981">
+<rect x="-520" y="-1812" width="10385" height="9808" fill="#FFFFFF"/>
 <text x="-320" y="-1452" font-size="300" font-weight="800" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">효성쉐르빌 비동 3층 301호 — 쉬운 평면도</text>
 <text x="-320" y="-1092" font-size="210" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">전용 44.66㎡(13.5평) · 방 3 · 거실·주방 · 욕실 2 · 다용도실</text>
 <rect x="0" y="0" width="1011" height="2906" fill="#F1F1F1" stroke="none" stroke-width="30"/>
@@ -104,6 +104,7 @@
 <text x="2620" y="6596" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">창</text>
 <path d="M3300 6616 A350 350 0 0 1 3650 6266" fill="none" stroke="#7A8592" stroke-width="22" stroke-dasharray="50 35"/><line x1="3300" y1="6616" x2="3300" y2="6266" stroke="#2B3036" stroke-width="40"/>
 <text x="3780" y="6596" font-size="200" font-weight="700" fill="#1F2328" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">문</text>
-<text x="-320" y="6956" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">도면에 치수가 없어 방 크기는 전용면적과 그림 비율로 어림한 값(±10%)</text>
-<text x="-320" y="7226" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">원본: HUG 집 상세 「호별배치도 및 내부구조도」(기울어진 그림을 바로 세움)</text>
+<text x="-320" y="6956" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">확장한 발코니까지 그려서 전용면적보다 넓음 — 다 합쳐 약 49㎡(15평)</text>
+<text x="-320" y="7226" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">도면에 치수가 없어 방 크기는 전용면적과 그림 비율로 어림한 값(±10%)</text>
+<text x="-320" y="7496" font-size="175" font-weight="600" fill="#69707A" text-anchor="start" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">원본: HUG 집 상세 「호별배치도 및 내부구조도」(기울어진 그림을 바로 세움)</text>
 </svg>

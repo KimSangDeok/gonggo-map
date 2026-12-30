@@ -60,44 +60,29 @@ def text(x, y, s, size, weight=700, fill=INK, anchor='middle'):
     return f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size:.0f}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}" font-family="{FONT}">{esc(s)}</text>'
 
 
-def svg(it):
-    rooms = it['rooms']
-    for r in rooms:   # 비스듬한 방: pts [[x, y], ...] (mm) — 바깥 네모(x·y·w·h)는 글자 자리·그림 크기용
+def frame(it):
+    for r in it['rooms']:   # 비스듬한 방: pts [[x, y], ...] (mm) — 바깥 네모(x·y·w·h)는 글자 자리·그림 크기용
         if r.get('pts'):
             xs, ys = [q[0] for q in r['pts']], [q[1] for q in r['pts']]
             r.update(x=min(xs), y=min(ys), w=max(xs) - min(xs), h=max(ys) - min(ys))
-    body = [r for r in rooms if r['k'] not in ('out', 'fix')]
-    X0 = min(r['x'] for r in body); X1 = max(r['x'] + r['w'] for r in body)
-    Y0 = min(r['y'] for r in rooms); Y1 = max(r['y'] + r['h'] for r in body)
-    pad = 520
-    for d in it.get('doors') or []:   # 바깥으로 열리는 현관문도 그림 안에(잘리거나 제목·설명 글자와 겹치지 않게)
-        wdt = math.hypot(d['dx'], d['dy']); ax, ay = [d['x'], d['x'] + d['dx'], d['x'] + d['sx'] * wdt], [d['y'], d['y'] + d['dy'], d['y'] + d['sy'] * wdt]
-        X0, X1, Y0, Y1 = min(X0, min(ax) + 370), max(X1, max(ax) - 370), min(Y0, min(ay) + 400), max(Y1, max(ay) - 100)
-    W = X1 - X0
-    maxw = W + 2 * pad - 2 * 200
-    # 제목: 폭이 좁은 집은 '— 쉬운 평면도'를 아랫줄로 내리고, 그래도 넘치면 글자를 줄임(2026-12-30 마곡사이언스파크뷰 제목 끝이 잘림)
-    wid = lambda s: sum(cw(c, 300) for c in s) * 0.93   # 실제 한글 폭은 글자 크기의 0.92쯤
-    ttl = f"{it['name']} {it['ty']}{'' if it['ty'].endswith('호') else '형'}"; long = wid(ttl + ' — 쉬운 평면도') > maxw + 180   # 오른쪽 여백 200 까지는 들어감
-    sumL = wrap(('쉬운 평면도 · ' if long else '') + it.get('sum', ''), 210, maxw)
-    noteL = [l for n in (it.get('notes') or []) for l in wrap(n, 175, maxw)]
-    head = 1000 + 290 * len(sumL)
-    foot = 760 + 270 * len(noteL)
-    vx, vy, vw, vh = X0 - pad, Y0 - head, W + 2 * pad, (Y1 - Y0) + head + foot + 320
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.0f} {vy:.0f} {vw:.0f} {vh:.0f}" width="{vw / 10:.0f}" height="{vh / 10:.0f}">',
-         f'<rect x="{vx:.0f}" y="{vy:.0f}" width="{vw:.0f}" height="{vh:.0f}" fill="#FFFFFF"/>']
-    # 머리: 제목 · 한 줄 요약
-    o.append(text(X0 - pad + 200, Y0 - head + 360, ttl + ('' if long else ' — 쉬운 평면도'), min(300, 300 * maxw / wid(ttl)) if long else 300, 800, INK, 'start'))
-    for i_, l in enumerate(sumL):
-        o.append(text(X0 - pad + 200, Y0 - head + 720 + 290 * i_, l, 210, 600, MUTED, 'start'))
+
+
+def draw(it, shut=()):   # 방·붙박이·벽·창·문(글자 없이) — 상상도 옆에 놓는 그림(tools/room3d_sheet.py)도 이걸로. shut = 여는 호 없이 닫힌 문으로 그릴 문 번호(현관문)
+    frame(it); rooms = it['rooms']; body = [r for r in rooms if r['k'] not in ('out', 'fix')]; o = []
     # 방 바탕
     for r in rooms:
         dash = ' stroke-dasharray="60 50"' if r['k'] == 'out' else ''
         if r['k'] == 'fix':
             continue
         if r.get('pts'):
-            o.append('<polygon points="' + ' '.join('%d,%d' % (a, b) for a, b in r['pts']) + f'" fill="{FILL.get(r["k"], "#fff")}"/>')
+            o.append('<polygon points="' + ' '.join('%d,%d' % (a, b) for a, b in r['pts']) + f'" fill="{WALL if r["t"] == "벽" else FILL.get(r["k"], "#fff")}"/>')
             continue
-        o.append(f'<rect x="{r["x"]}" y="{r["y"]}" width="{r["w"]}" height="{r["h"]}" fill="{FILL.get(r["k"], "#fff")}" stroke="{"#B9BEC4" if r["k"] == "out" else "none"}" stroke-width="30"{dash}/>')
+        o.append(f'<rect x="{r["x"]}" y="{r["y"]}" width="{r["w"]}" height="{r["h"]}" fill="{WALL if r["t"] == "벽" else FILL.get(r["k"], "#fff")}" stroke="{"#B9BEC4" if r["k"] == "out" else "none"}" stroke-width="30"{dash}/>')
+    hit = lambda r, q: q['x'] <= r['x'] + r['w'] / 2 <= q['x'] + q['w'] and q['y'] <= r['y'] + r['h'] / 2 <= q['y'] + q['h']
+    gap = lambda a, b: b - a if 0 < b - a < 150 else 0; X1, Y1 = max(q['x'] + q['w'] for q in body), max(q['y'] + q['h'] for q in body)
+    for r in rooms:   # 어느 방에도 안 든 붙박이(현관 옆 신발장)는 밑에 현관 색을 깔아 벽과의 틈이 희게 안 보이게
+        if r['k'] == 'fix' and not any(hit(r, q) for q in body):
+            o.append(f'<rect x="{r["x"]}" y="{r["y"]}" width="{r["w"] + gap(r["x"] + r["w"], X1)}" height="{r["h"] + gap(r["y"] + r["h"], Y1)}" fill="{FILL["entry"]}"/>')
     for r in rooms:   # 붙박이(조리대 등): 벽 없이 옅은 칸
         if r['k'] == 'fix':
             o.append(f'<rect x="{r["x"] + 45}" y="{r["y"] + 45}" width="{r["w"] - 45}" height="{r["h"] - 45}" fill="{FILL["fix"]}" stroke="#B8AA94" stroke-width="20"/>')
@@ -128,8 +113,10 @@ def svg(it):
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{WIN}" stroke-width="130"/>')
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#FFFFFF" stroke-width="40"/>')
     # 문(벽을 비우고 열리는 호)
-    for d in it.get('doors') or []:
+    for i_, d in enumerate(it.get('doors') or []):
         hx, hy, dx, dy, sx, sy = d['x'], d['y'], d['dx'], d['dy'], d['sx'], d['sy']
+        if i_ in shut:
+            o.append(f'<line x1="{hx}" y1="{hy}" x2="{hx + dx}" y2="{hy + dy}" stroke="#FFFFFF" stroke-width="120"/><line x1="{hx}" y1="{hy}" x2="{hx + dx}" y2="{hy + dy}" stroke="#7A8592" stroke-width="56"/>'); continue
         wdt = math.hypot(dx, dy)
         ex, ey = hx + dx, hy + dy                        # 닫힌 문짝 끝
         ox, oy = hx + sx * wdt, hy + sy * wdt            # 열린 문짝 끝
@@ -143,6 +130,11 @@ def svg(it):
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#FFFFFF" stroke-width="120"/>')
         o.append(f'<line x1="{x1 + nx:.0f}" y1="{y1 + ny:.0f}" x2="{x1 + ux * L * 0.58 + nx:.0f}" y2="{y1 + uy * L * 0.58 + ny:.0f}" stroke="{WALL}" stroke-width="34"/>')
         o.append(f'<line x1="{x2 - nx:.0f}" y1="{y2 - ny:.0f}" x2="{x2 - ux * L * 0.58 - nx:.0f}" y2="{y2 - uy * L * 0.58 - ny:.0f}" stroke="{WALL}" stroke-width="34"/>')
+    return o
+
+
+def names(it):
+    rooms = it['rooms']; o = []
     # 이름·크기 글자
     for r in rooms:
         x, y, w, h = r['x'], r['y'], r['w'], r['h']
@@ -172,6 +164,35 @@ def svg(it):
         for s_, fs, fw, col in lines:
             o.append(text(cx, yy, s_, fs, fw, col))
             yy += fs * 1.22
+    return o
+
+
+def svg(it):
+    frame(it); rooms = it['rooms']
+    body = [r for r in rooms if r['k'] not in ('out', 'fix')]
+    X0 = min(r['x'] for r in body); X1 = max(r['x'] + r['w'] for r in body)
+    Y0 = min(r['y'] for r in rooms); Y1 = max(r['y'] + r['h'] for r in body)
+    pad = 520
+    for d in it.get('doors') or []:   # 바깥으로 열리는 현관문도 그림 안에(잘리거나 제목·설명 글자와 겹치지 않게)
+        wdt = math.hypot(d['dx'], d['dy']); ax, ay = [d['x'], d['x'] + d['dx'], d['x'] + d['sx'] * wdt], [d['y'], d['y'] + d['dy'], d['y'] + d['sy'] * wdt]
+        X0, X1, Y0, Y1 = min(X0, min(ax) + 370), max(X1, max(ax) - 370), min(Y0, min(ay) + 400), max(Y1, max(ay) - 100)
+    W = X1 - X0
+    maxw = W + 2 * pad - 2 * 200
+    # 제목: 폭이 좁은 집은 '— 쉬운 평면도'를 아랫줄로 내리고, 그래도 넘치면 글자를 줄임(2026-12-30 마곡사이언스파크뷰 제목 끝이 잘림)
+    wid = lambda s: sum(cw(c, 300) for c in s) * 0.93   # 실제 한글 폭은 글자 크기의 0.92쯤
+    ttl = f"{it['name']} {it['ty']}{'' if it['ty'].endswith('호') else '형'}"; long = wid(ttl + ' — 쉬운 평면도') > maxw + 180   # 오른쪽 여백 200 까지는 들어감
+    sumL = wrap(('쉬운 평면도 · ' if long else '') + it.get('sum', ''), 210, maxw)
+    noteL = [l for n in (it.get('notes') or []) for l in wrap(n, 175, maxw)]
+    head = 1000 + 290 * len(sumL)
+    foot = 760 + 270 * len(noteL)
+    vx, vy, vw, vh = X0 - pad, Y0 - head, W + 2 * pad, (Y1 - Y0) + head + foot + 320
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.0f} {vy:.0f} {vw:.0f} {vh:.0f}" width="{vw / 10:.0f}" height="{vh / 10:.0f}">',
+         f'<rect x="{vx:.0f}" y="{vy:.0f}" width="{vw:.0f}" height="{vh:.0f}" fill="#FFFFFF"/>']
+    # 머리: 제목 · 한 줄 요약
+    o.append(text(X0 - pad + 200, Y0 - head + 360, ttl + ('' if long else ' — 쉬운 평면도'), min(300, 300 * maxw / wid(ttl)) if long else 300, 800, INK, 'start'))
+    for i_, l in enumerate(sumL):
+        o.append(text(X0 - pad + 200, Y0 - head + 720 + 290 * i_, l, 210, 600, MUTED, 'start'))
+    o += draw(it) + names(it)
     # 아래: 축척 막대 · 메모
     by = Y1 + 420
     bar = 1000 * it.get('sc', 1)   # sc: 큰 집을 줄여 그린 비율(글자는 그대로라 폰에서 읽힘)

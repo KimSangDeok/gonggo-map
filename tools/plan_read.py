@@ -105,6 +105,7 @@ def build(c, p):
     for n, *rest in c['F']:
         nu = [float(q) for q in rest if re.match(r'^-?[\d.]+$', q)]; dr = [q for q in rest if not re.match(r'^-?[\d.]+$', q)]
         it['r3'].append([n, *([X(nu[0]), Y(nu[1]), X(nu[2]), Y(nu[3])] if len(nu) >= 4 else [X(nu[0]), Y(nu[1])]), *dr, *([nu[2]] if len(nu) == 3 else [])])
+    if c['E']: Q = [r for r in rs if r['k'] != 'balc' and r['t'] not in SOLID]; z = [q for r in Q for q in r['P']]; it['use'] = round((sum(shoe(r['P']) for r in Q) * s * s - 200 * s * (max(q[0] for q in z) - min(q[0] for q in z) + max(q[1] for q in z) - min(q[1] for q in z))) / 1e6, 1)   # 확장한 발코니까지 넣은 안쪽 넓이
     it['im'] = [p['f'], p['ang'], round(s * p['k'], 3), round(p['b'][0] + x0 / p['k'], 2), round(p['b'][1] + y0 / p['k'], 2)]; return it, s, auto
 
 
@@ -156,6 +157,7 @@ def words(it, c, p, no):   # 한 줄 요약·잰 방법·메모·출처
     it['sum'] = f"전용 {it['m2']:g}㎡({it['m2'] / 3.3058:.1f}평) · 방 {n('bed')} · " + ('거실·주방' if n('live') else '주방(거실 없음)') + f" · 욕실 {n('bath')}" + ''.join(' · ' + t + (f' {ex.count(t)}' if ex.count(t) > 1 else '') for t in dict.fromkeys(ex))
     if c['dim']: it['grid'] = '도면에 적힌 치수로 비율을 재고 벽 가운데 선을 그림 좌표로 읽음'; it['acc'] = '도면에 적힌 치수로 잼(5%쯤 다를 수 있음)'; ms = '방 크기는 도면에 적힌 치수로 비율을 재서 읽은 값(5%쯤 다를 수 있음)'
     else: it['grid'] = '도면에 치수가 없어 벽 가운데 선 넓이를 전용면적에 맞추고 비율로 잼(확장한 발코니는 전용에서 뺌)'; ms = '도면에 치수가 없어 방 크기는 전용면적과 그림 비율로 어림한 값(±10%)'
+    if it.get('use'): c['M'].append(f"확장한 발코니까지 그려서 전용면적보다 넓음 — 다 합쳐 약 {it['use']:.0f}㎡({it['use'] / 3.3058:.0f}평)")
     it['notes'] = c['M'] + [ms] + (['원본: HUG 집 상세 「호별배치도 및 내부구조도」' + ('(기울어진 그림을 바로 세움)' if abs(p['ang']) > 2 else '')] if hug else []); it['src'] = 'HUG 든든전세 집 상세 ' + no if hug else p['f']
 
 
