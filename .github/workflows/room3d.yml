@@ -6,9 +6,11 @@ on:
       views: { description: '그릴 것(JSON) — [이름, 가로, 세로]', default: '[["top",900,2044],["living",1200,900],["enter",1200,900],["kitchen",1200,900],["room",1200,900],["deep",1200,900],["bath1",600,900],["bath2",600,900]]' }
       spp: { description: '한 점에 쏘는 빛 수(많을수록 깨끗·느림)', default: '64' }
       args: { description: '더 넘길 값(예: ev=1.2 sky=3)', default: '' }
-permissions: { contents: write }
+      from: { description: '이미 그린 실행 번호 — 넣으면 그리지 않고 모으기만', default: '' }
+permissions: { contents: write, actions: read }
 jobs:
   render:
+    if: inputs.from == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy: { fail-fast: false, matrix: { v: "${{ fromJSON(inputs.views) }}" } }
@@ -28,11 +30,10 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/room3d.py, sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v4
-        with: { path: got, merge-multiple: true }
-      - run: |
-          git config user.name github-actions; git config user.email actions@github.com
-          git fetch -q origin room3d && git checkout -q FETCH_HEAD -B room3d || git checkout -q --orphan room3d
-          git rm -rq --cached . 2>/dev/null || true; mkdir -p out; mv -f got/*.png out/; git add -f out; git commit -qm "상상도 $(TZ=Asia/Seoul date '+%F %H:%M')"; git push -qf origin room3d; ls -la out
+        with: { path: got, merge-multiple: true, run-id: "${{ inputs.from || github.run_id }}", github-token: "${{ github.token }}" }
+      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir s && cd s && git init -q -b room3d && mkdir out && mv ../got/*.png out/ && git add out && ls -la out
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "상상도 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" room3d
