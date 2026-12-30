@@ -270,9 +270,9 @@ def targets():
     m = re.search(r"var PLACES = (\[.*?\]);\n", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S)
     for p in (json.loads(m.group(1)) if m else []):
         if p.get('kind') == '행복주택' and re.search(r'\d', p.get('addr') or ''): T.setdefault('sh:' + p['name'], {'addr': p['addr'], 'name': p['name']})
-    # 월세 없는 전세(2026-12-25): SH 장기전세 단지(data/jeon.json) · HUG 든든전세 모집 중인 서울 집의 건물(data/etc.json) — 8평↑·3억 이하 집이 있는 곳만
+    # 월세 없는 전세(2026-12-25): SH 장기전세 단지(data/jeon.json) · HUG 든든전세 모집 중인 서울 집의 건물(data/etc.json) — 8평↑·3억 이하 집이 있는 곳만 · 큰 집부터(한 번에 150곳까지라 10평↑이 먼저 채워지게, 2026-12-30)
     for f, get in (('jeon.json', lambda j: [(x.get('addr'), x.get('name'), x.get('pk')) for x in j.get('items') or []]),
-                   ('etc.json', lambda j: [(h.get('base'), h.get('bname'), '') for h in j.get('hug_houses') or [] if (h.get('m2') or 0) >= 26.45 and 0 < (h.get('dep') or 0) <= 300_000_000])):
+                   ('etc.json', lambda j: [(h.get('base'), h.get('bname'), '') for h in sorted(j.get('hug_houses') or [], key=lambda h: -(h.get('m2') or 0)) if (h.get('m2') or 0) >= 26.45 and 0 < (h.get('dep') or 0) <= 300_000_000])):
         try: rows = get(json.load(open(os.path.join(DATA, f), encoding='utf-8')))
         except Exception: rows = []
         for a, n, pk in rows:
