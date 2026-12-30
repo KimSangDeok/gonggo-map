@@ -366,8 +366,20 @@ def count_mixed(use, floors):
     return of, hs
 
 
+def guess_of(sd, floors):
+    """오피스텔 칸에 호수가 없는 건물의 어림 — 주택 층마다 집 수가 똑같이 떨어지면(예: 29세대 = 3집 × 9개 층 + 섞인 층 2) 오피스텔 층도 같은 수로. → (호수, 까닭) 또는 (None, '')
+    2026-12-30 발산역 에스엠파크뷰: '29세대'로 보여 50세대 필터에 걸렸는데 오피스텔 7개 층이 빠진 값(배치도의 한 층 3집과 맞음)"""
+    F = [f for f in floors if not re.search(r'계단|기계|전기|주차|통신|저수|방재|복도|정화|화장실|관리|경비|펌프|창고|제외', f)]
+    hs = lambda f: HOUSING.search(f.replace('오피스텔', '')); n = lambda f: sum(int(x) for x in re.findall(r'(\d+)\s*(?:세대|가구)', f)[-1:])
+    home, both, of = [f for f in F if '오피스텔' not in f and hs(f)], [f for f in F if '오피스텔' in f and hs(f)], [f for f in F if '오피스텔' in f and not hs(f)]
+    if len(home) < 2 or not of or any(re.search(r'\d+\s*(?:호|실)', f) for f in of): return None, ''
+    per = (sd - sum(n(f) for f in both)) / len(home)
+    if per < 1 or per > 30 or abs(per - round(per)) > 0.01: return None, ''
+    per = round(per); return per * len(of) + sum(max(0, per - n(f)) for f in both if n(f)), f'층별 용도로 어림한(오피스텔 칸에 호수가 없음 → 주택 층마다 {per}집 × 오피스텔 {len(of)}개 층' + (' + 섞인 층' if both else '') + ')'
+
+
 def fill_mixed(s, csrf, PI, BI, PW, t0):
-    todo = [k for k, v in PI.items() if v.get('pnu') and v.get('hh') and v.get('of') is None and not v.get('ofx') and mixed_use(BI.get(k))]
+    todo = [k for k, v in PI.items() if v.get('pnu') and v.get('hh') and v.get('of') is None and (not v.get('ofx') or v.get('ofx') is True) and mixed_use(BI.get(k))]   # ofx: True = 아직 어림 안 해 봄 · 2 = 해 봤는데 안 떨어짐
     log(f'주택+오피스텔 건물(오피스텔 호수 더할 곳) {len(todo)}')
     for k in todo:
         if time.time() - t0 > BUDGET: log('  시간 상한 — 다음 번에'); break
@@ -382,11 +394,14 @@ def fill_mixed(s, csrf, PI, BI, PW, t0):
             of, hs = count_mixed(use, fl); b = BI[k]; ty = [x for f in fl if re.search(r'\d+\s*(?:세대|호|실)', f) for x in bt_from_text(f)]   # 주용도에 안 적힌 종류(공동주택 → 도시형)도 층별 용도에서
             if b.get('auto'): b['t'] = list(dict.fromkeys((b.get('t') or []) + ty))
         sd = v['hh']
+        if of is None:
+            of, w = guess_of(sd, fl)
+            if of: hs, why = 0, w; v['ofe'] = True; v.pop('ofx', None); PW.pop(k, None)
         if of == 0: v['of'] = 0; log('  오피스텔 없음(업무시설 = 사무실 등)', k[:60]); continue
         if of and hs and hs + of == sd: v['sd'], v['of'] = hs, of   # 총호수가 이미 둘을 합친 수
         elif of: v['sd'], v['of'], v['hh'] = sd, of, sd + of
         else:
-            v['ofx'] = True; v['per'] = None
+            v['ofx'] = 2; v['per'] = None
             PW[k] = f"[자동] 주차 {v['t']}면을 주택 {sd}세대와 오피스텔이 같이 쓰는데 건축물대장에 오피스텔 호수가 안 적혀 있음 → 세대당 {v['t'] / sd:.2f}대보다 적음(정확한 값은 모름)" if v.get('t') else '[자동] 건축물대장 주차 대수가 0으로 적혀 있음'
             log('  오피스텔 호수 모름', k[:60], sd); continue
         v['ofs'] = why; v['per'] = round(v['t'] / v['hh'], 3) if v.get('t') else None
