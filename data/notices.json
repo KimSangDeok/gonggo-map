@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 15:51 KST",
+ "updated": "2026-12-30 16:17 KST",
  "source": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/list.do",
  "known": {
   "304864": "H26-1",
@@ -9,6 +9,14 @@
   "292541": "K25"
  },
  "items": [
+  {
+   "seq": "315839",
+   "title": "2025년 재개발임대주택 예비8차 당첨자 발표(2025.10.24.공고)",
+   "date": "2026-12-30",
+   "kind": "안내",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315839",
+   "cat": "재개발임대"
+  },
   {
    "seq": "315678",
    "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 유니버설하우징협동조합)",
@@ -320,14 +328,6 @@
    "cat": "매입임대"
   },
   {
-   "seq": "315157",
-   "title": "2025년 3차 청년안심주택(2025. 12. 30. 공고) 예비6차 당첨자 발표",
-   "date": "2026-12-18",
-   "kind": "안내",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315157",
-   "cat": "청년안심"
-  },
-  {
    "seq": "308340",
    "title": "",
    "date": "",
@@ -498,6 +498,7 @@
  ],
  "list_ids": {
   "sh": [
+   "315839",
    "315648",
    "315472",
    "315749",
@@ -526,8 +527,7 @@
    "315238",
    "315241",
    "315216",
-   "315159",
-   "315157"
+   "315159"
   ],
   "lh": [
    "2015122300021248",
@@ -949,21 +949,25 @@
   "sh:315472": "2026-12-30 10:16",
   "hug:h20261230": "2026-12-30 10:34",
   "lh:2015122300021248": "2026-12-30 14:16",
-  "lh:2015122300021247": "2026-12-30 14:16"
+  "lh:2015122300021247": "2026-12-30 14:16",
+  "sh:315839": "2026-12-30 16:26"
  },
  "log": [
   "SH list page 1: 10 rows",
   "SH list page 2: 10 rows",
   "SH list page 3: 10 rows",
   "LH 서울특별시: 20 rows (all types), 서울 20",
-  "LH 전국: 166 rows (all types), 서울 2",
+  "LH 전국: 167 rows (all types), 서울 2",
   "LH details: 15 notices, 16 complexes",
-  "YA notices failed: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='soco.seoul.go.kr', port=443): Max retries exceeded with url: /youth/pgm/home/yohome/bbsListJson.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='soco.seoul.go.kr', port=443) at 0x7fac28cc2c90>, 'Connection to soco.seoul.go.kr timed out. (connect timeout=60)'))\"))",
-  "YA complexes failed: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='soco.seoul.go.kr', port=443): Max retries exceeded with url: /youth/pgm/home/yohome/yoHomeListJson.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='soco.seoul.go.kr', port=443) at 0x7fac29af2c00>, 'Connection to soco.seoul.go.kr timed out. (connect timeout=60)'))\"))",
+  "청년안심 공고: 30",
+  "청년안심 단지 목록: 104",
+  "청년안심 단지(좌표 있음): 101",
   "HUG 든든전세 공지: 10",
-  "HUG 든든전세 집: 전체 446 · 읽음 90 · 서울 90",
+  "HUG 다시 1 ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.khug.or.kr', port=443): Read t",
+  "HUG 다시 1 ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.khug.or.kr', port=443): Read t",
+  "HUG 든든전세 집: 전체 446 · 읽음 180 · 서울 180",
   "청약홈 서울 민간임대: 0",
-  "서울주거포털 failed: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='housing.seoul.go.kr', port=443): Max retries exceeded with url: /site/main/sh/publicLease/list?cp=1&supplyType=publicLease (Caused by ConnectTimeoutError(<HTTPSConnection(host='housing.seoul.go.kr', port=443) at 0x7fac2909f9e0>, 'Connection to housing.seoul.go.kr timed out. (connect timeout=60)'))\"))",
+  "서울주거포털: 20 모집중 8",
   "SH plan 행복주택 2 rows 2026.10. 현재",
   "SH plan 국민임대 1 rows ",
   "SH plan 청년안심주택(공공임대) 7 rows 2026년 4월 기준",
