@@ -2034,7 +2034,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'e89307cd2dfe';
+var SITE_BUILD = '732b0df00587';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -5177,8 +5177,8 @@ function noticeListHtml(){
     (e.m ? (e.inf ? '<small>' + e.inf + '</small>' : '') + '<small class="vw-src">' + hesc(srcOf(o, e.m.__p.name)) + ' · ' + hesc(when1(o)) + '</small>' : '<small>지도에 올린 집 없음 · 누르면 공고문</small><small class="vw-src">' + hesc(when1(o)) + '</small>') + '</button>'; };
   var listH = function(){ if (!ready) return '<p class="vw-n">집 정보를 불러오는 중…</p>'; var L = E.filter(inE); cxFill(L.filter(function(e){ return e.m; }));
     L.sort(V.ord === 'burd' ? byBu : V.ord === 'py' ? byA : V.ord === 'few' ? function(a, b){ return a.k - b.k || byBu(a, b); } : function(a, b){ return a.o.nx - b.o.nx || a.k - b.k || byBu(a, b); });
-    var n = L.reduce(function(s, e){ return s + e.n; }, 0), os = uqArr(L.map(function(e){ return e.o.id; })).length; if (!L.length) return '<p class="vw-n">여기 맞는 집이 지금은 없음 — 위에서 \'1개까지\'나 \'2개까지\'를 눌러 보세요</p>';
-    return '<p class="vw-n">' + n + '곳 · 공고 ' + os + '건' + (os > 1 ? ' 섞어서' : '') + '</p><div class="vw-l">' + L.slice(0, VWN).map(rowH).join('') + '</div>' + (L.length > VWN ? '<button type="button" class="vw-more">나머지 ' + (L.length - VWN) + '줄 더 보기</button>' : ''); };
+    var sumN = function(F){ return L.filter(F).reduce(function(s, e){ return s + e.n; }, 0); }, n = sumN(function(e){ return e.k <= lim; }), nf = sumN(function(e){ return e.k > lim; }), os = uqArr(L.map(function(e){ return e.o.id; })).length; if (!L.length) return '<p class="vw-n">여기 맞는 집이 지금은 없음 — 위에서 \'1개까지\'나 \'2개까지\'를 눌러 보세요</p>';
+    return '<p class="vw-n">' + n + '곳' + (nf ? ' + ★ 즐겨찾기 ' + nf + '곳' : '') + ' · 공고 ' + os + '건' + (os > 1 ? ' 섞어서' : '') + '</p><div class="vw-l">' + L.slice(0, VWN).map(rowH).join('') + '</div>' + (L.length > VWN ? '<button type="button" class="vw-more">나머지 ' + (L.length - VWN) + '줄 더 보기</button>' : ''); };
   var seg = function(k, L, cur, sub){ return '<div class="cx-r' + (k === 'by' ? ' vw-by' : '') + '" role="group">' + L.map(function(x){ return '<button type="button" class="cx-b" data-vw="' + k + ':' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + (sub ? '<b>' + cnt(x[0] === 99 ? 999 : x[0]) + '곳</b>' : '') + '</button>'; }).join('') + '</div>'; };
   var pill = function(k, lab, v, d){ return '<button type="button" class="vw-p' + (d ? ' dim' : '') + '" data-p="' + k + '" aria-haspopup="true" aria-expanded="' + (VWP === k) + '">' + lab + ' <b>' + hesc(v) + '</b> ▾</button>'; };
   var sum = '<div class="vw">' + seg('by', VW_BY, V.by) + (OFF || !ready ? '' : '<span class="cx-h">안 맞는 조건이</span>' + seg('lim', VW_LIM, V.lim, true)) +
