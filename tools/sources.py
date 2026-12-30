@@ -479,7 +479,15 @@ def _hug(url, _post=None, **params):
     r = S.post(url, data=_post, timeout=60, headers=h) if _post else S.get(url, params=params or None, timeout=60, headers=h); r.raise_for_status()
     return BeautifulSoup(r.content.decode('cp949', 'ignore'), 'html.parser')
 # 집 목록 화면의 '조회' 단추가 보내는 값 — 그냥 열어서 0건이면 이걸로 한 번 더(view_Count=N 이면 안 보여 줄 수도 있음)
-HUG_FORM = {'view_Count': 'Y', 'CMB_SIDO': 'ALL', 'sbGugun': 'ALL', 'BJAMT': 'ALL', 'BJAREA': 'ALL', 'BJORDER': 'ALL'}
+# 2026-12-30 13차 첫날: 그냥 열면 0건, 조회 값을 보내야 줄이 나옴. 서울(CMB_SIDO=01)만 받음 — 전국 90쪽 → 서울 45쪽(첫날 10시엔 사이트가 느려 60초에도 안 열리는 쪽이 있음)
+HUG_FORM = {'view_Count': 'Y', 'CMB_SIDO': '01', 'sbGugun': 'ALL', 'BJAMT': 'ALL', 'BJAREA': 'ALL', 'BJORDER': 'ALL'}
+def _hug_retry(fn, tries=4):
+    for i in range(tries):
+        try: return fn()
+        except Exception as e:
+            log('HUG 다시', i + 1, repr(e)[:90])
+            if i == tries - 1: raise
+            time.sleep(5 * (i + 1))
 def _hug_rows(soup):
     """집 목록 표 → [(칸 이름→값, 줄의 a 태그)] — 칸 이름으로 읽음(순서가 바뀌어도)"""
     t = soup.select_one('table.d_list') or soup.find('table'); out = []
@@ -539,8 +547,9 @@ def hug_notices():
             m = re.search(r'공고\s*호수\s*[:：]\s*([^\n]{3,80})', t); it['units'] = m.group(1).strip() if m else ''
         except Exception as e: log('HUG 글 fail', aid, repr(e))
         out.append(it); time.sleep(0.4)
-    first = _hug(HUG_LIST); form = False
-    if not _hug_rows(first): first = _hug(HUG_LIST, HUG_FORM); form = True
+    first = _hug_retry(lambda: _hug(HUG_LIST, HUG_FORM)); form = True
+    if not _hug_rows(first): first = _hug_retry(lambda: _hug(HUG_LIST, {**HUG_FORM, 'CMB_SIDO': 'ALL'}))   # 시도 번호가 바뀌었을 때
+    if not _hug_rows(first): first = _hug_retry(lambda: _hug(HUG_LIST)); form = False
     tot = first.select_one('.total'); total = int(re.sub(r'\D', '', tot.get_text()) or 0) if tot else 0; HUG_TOTAL[0] = total; seen = set()
     def take(soup):
         n0 = len(seen)
@@ -556,9 +565,9 @@ def hug_notices():
                 m = re.search(r"(20\d{6})\D+(\d{6,})", u + ' ' + str(tr)); u = f'/jeonse/web/s07/s070103.jsp?dt={m.group(1)}&no={m.group(2)}' if m else ''
             u = HUG + u if u.startswith('/') else HUG_LIST.rsplit('/', 1)[0] + '/' + u if u.startswith('s0') else HUG_LIST + u if u.startswith('?') else u or HUG_LIST
             base, bname, ho = hug_addr(g('주소') if '서울' in g('주소') else g('시도') + ' ' + g('시군구') + ' ' + g('주소'))
-            houses.append({'base': base, 'bname': bname, 'ho': ho, 'date': g('공고일자').replace('.', '-'), 'apply': g('청약'), 'gu': g('시군구'), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': u})
+            houses.append({'base': base, 'bname': bname, 'ho': ho, 'date': re.sub(r'^(20\d\d)[.\-]?(\d\d)[.\-]?(\d\d)\.?$', r'\1-\2-\3', g('공고일자').strip()), 'apply': g('청약'), 'gu': re.sub(r'^서울\S*\s+', '', g('시군구')), 'addr': g('주소'), 'kind': g('주택유형'), 'buy': g('매입유형'), 'm2': num(g('전용면적')), 'dep': int(num(g('임대보증금'))), 'n': int(num(g('신청자수'))), 'url': u})
         return len(seen) > n0
-    take(first); go = None; page = 2
+    take(first); go = None; page = 2; miss = []
     while seen and len(seen) < total and page <= 120:
         time.sleep(0.4)
         if go is None:   # 2쪽: 새 집이 나오는 방법을 찾을 때까지 차례로
@@ -568,8 +577,16 @@ def hug_notices():
                 except Exception as e: log('HUG 쪽 넘김 fail', repr(e)[:80])
                 time.sleep(0.4)
             if go is None: break
-        elif not take(go(page)): break
+        else:
+            try:
+                if not take(_hug_retry(lambda: go(page))): break
+            except Exception:   # 한 쪽이 끝내 안 열려도 나머지는 받음(안 열린 쪽은 끝에 한 번 더 · 그래도 모자라면 check_gap 이 '집 목록 덜 읽음'으로 알림)
+                miss.append(page)
+                if len(miss) > 8: break
         page += 1
+    for pg in (miss if go else []):
+        try: take(_hug_retry(lambda: go(pg), 2))
+        except Exception as e: log('HUG 못 받은 쪽', pg, repr(e)[:90])
     HUG_TOTAL[1] = len(seen); log(f'HUG 든든전세 집: 전체 {total} · 읽음 {len(seen)} · 서울 {len(houses)}')
     for day in sorted({h['date'] for h in houses if h['date']}):
         hs = [h for h in houses if h['date'] == day]; _seen('hug', 'h' + re.sub(r'\D', '', day)); ds = [x.replace('.', '-') for x in re.findall(r'\d{4}[.\-]\d{1,2}[.\-]\d{1,2}', hs[0]['apply'])]

@@ -39,10 +39,14 @@ if not ya['complexes'] and os.path.exists('data/ya.json'):   # 실패한 날은 
     except Exception: pass
 # 그 밖의 곳(2026-12-25): HUG 든든전세(공지·모집 중인 서울 집) · 청약홈 서울 민간임대 · 서울주거포털 '모집중' 목록(빠뜨린 것 대조용). 못 읽은 곳은 지난 자료 유지
 PREV_E = _load('data/etc.json')
+def hug_keep(now_, old, tot):   # 이번에 덜 읽었으면(사이트가 느려 몇 쪽을 못 받음) 같은 회차에서 전에 읽어 둔 집은 남김 — 지도에서 있다 없다 하지 않게
+    if not now_ or not tot[0] or (tot[1] or 0) >= tot[0]: return now_
+    k = lambda h: (h.get('date'), h.get('addr'), h.get('m2')); have = {k(h) for h in now_}; days = {h.get('date') for h in now_}
+    return now_ + [h for h in old if h.get('date') in days and k(h) not in have]
 etc = {'updated': now, 'about': 'HUG 든든전세·청약홈 서울 민간임대 공고(items) · 모집 중인 HUG 서울 집(hug_houses) · 서울주거포털이 모집중이라는 SH 공고(portal, 빠뜨린 것 대조) · 곳마다 마지막으로 읽은 시각(ok)', 'items': [], 'hug_houses': [], 'hug_total': None, 'portal': []}
 prev_items = lambda p: [x for x in (PREV_E.get('items') or []) if x.get('key', '').startswith(p)]
 try:
-    hi_, hh_ = src.hug_notices(); etc['items'] += hi_; etc['hug_houses'] = hh_; etc['hug_total'], etc['hug_read'] = src.HUG_TOTAL; OK['hug'] = True
+    hi_, hh_ = src.hug_notices(); hh_ = hug_keep(hh_, PREV_E.get('hug_houses') or [], src.HUG_TOTAL); etc['items'] += hi_; etc['hug_houses'] = hh_; etc['hug_total'], etc['hug_read'] = src.HUG_TOTAL; OK['hug'] = True
 except Exception as e:
     src.log('HUG failed:', repr(e)); etc['items'] += prev_items('hug:'); etc['hug_houses'] = PREV_E.get('hug_houses') or []
 try:
