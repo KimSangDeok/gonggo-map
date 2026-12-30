@@ -75,7 +75,10 @@ def svg(it):
         X0, X1, Y0, Y1 = min(X0, min(ax) + 370), max(X1, max(ax) - 370), min(Y0, min(ay) + 400), max(Y1, max(ay) - 100)
     W = X1 - X0
     maxw = W + 2 * pad - 2 * 200
-    sumL = wrap(it.get('sum', ''), 210, maxw)
+    # 제목: 폭이 좁은 집은 '— 쉬운 평면도'를 아랫줄로 내리고, 그래도 넘치면 글자를 줄임(2026-12-30 마곡사이언스파크뷰 제목 끝이 잘림)
+    wid = lambda s: sum(cw(c, 300) for c in s) * 0.93   # 실제 한글 폭은 글자 크기의 0.92쯤
+    ttl = f"{it['name']} {it['ty']}{'' if it['ty'].endswith('호') else '형'}"; long = wid(ttl + ' — 쉬운 평면도') > maxw + 180   # 오른쪽 여백 200 까지는 들어감
+    sumL = wrap(('쉬운 평면도 · ' if long else '') + it.get('sum', ''), 210, maxw)
     noteL = [l for n in (it.get('notes') or []) for l in wrap(n, 175, maxw)]
     head = 1000 + 290 * len(sumL)
     foot = 760 + 270 * len(noteL)
@@ -83,7 +86,7 @@ def svg(it):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.0f} {vy:.0f} {vw:.0f} {vh:.0f}" width="{vw / 10:.0f}" height="{vh / 10:.0f}">',
          f'<rect x="{vx:.0f}" y="{vy:.0f}" width="{vw:.0f}" height="{vh:.0f}" fill="#FFFFFF"/>']
     # 머리: 제목 · 한 줄 요약
-    o.append(text(X0 - pad + 200, Y0 - head + 360, f"{it['name']} {it['ty']}{'' if it['ty'].endswith('호') else '형'} — 쉬운 평면도", 300, 800, INK, 'start'))
+    o.append(text(X0 - pad + 200, Y0 - head + 360, ttl + ('' if long else ' — 쉬운 평면도'), min(300, 300 * maxw / wid(ttl)) if long else 300, 800, INK, 'start'))
     for i_, l in enumerate(sumL):
         o.append(text(X0 - pad + 200, Y0 - head + 720 + 290 * i_, l, 210, 600, MUTED, 'start'))
     # 방 바탕
