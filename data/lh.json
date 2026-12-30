@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 16:17 KST",
+ "updated": "2026-12-30 17:51 KST",
  "source": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do",
  "items": [
   {
@@ -66,7 +66,11 @@
      "dep": 3648000,
      "rent": 304000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2037-08-25",
+     "promo": [
+      "70205624"
+     ]
     },
     {
      "grp": "",
@@ -84,7 +88,11 @@
      "dep": 4104000,
      "rent": 342000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2037-08-25",
+     "promo": [
+      "70205624"
+     ]
     },
     {
      "grp": "",
@@ -102,7 +110,11 @@
      "dep": 7200000,
      "rent": 432000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2040-05-16",
+     "promo": [
+      "70205626"
+     ]
     },
     {
      "grp": "",
@@ -120,7 +132,11 @@
      "dep": 8100000,
      "rent": 486000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2040-05-16",
+     "promo": [
+      "70205626"
+     ]
     },
     {
      "grp": "",
@@ -138,7 +154,11 @@
      "dep": 7200000,
      "rent": 432000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2040-05-16",
+     "promo": [
+      "70205626"
+     ]
     },
     {
      "grp": "",
@@ -156,7 +176,11 @@
      "dep": 7200000,
      "rent": 432000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2040-05-16",
+     "promo": [
+      "70205626"
+     ]
     },
     {
      "grp": "",
@@ -174,7 +198,11 @@
      "dep": 9000000,
      "rent": 540000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2040-05-16",
+     "promo": [
+      "70205626"
+     ]
     },
     {
      "grp": "",
@@ -192,7 +220,11 @@
      "dep": 7200000,
      "rent": 432000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2040-05-16",
+     "promo": [
+      "70205626"
+     ]
     },
     {
      "grp": "",
@@ -210,7 +242,11 @@
      "dep": 7200000,
      "rent": 432000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2040-05-16",
+     "promo": [
+      "70205626"
+     ]
     },
     {
      "grp": "",
@@ -228,7 +264,11 @@
      "dep": 14400000,
      "rent": 417600,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-05-25",
+     "promo": [
+      "70205625"
+     ]
     },
     {
      "grp": "",
@@ -246,7 +286,11 @@
      "dep": 14400000,
      "rent": 417600,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-05-25",
+     "promo": [
+      "70205625"
+     ]
     },
     {
      "grp": "",
@@ -264,7 +308,11 @@
      "dep": 16200000,
      "rent": 469800,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-05-25",
+     "promo": [
+      "70205625"
+     ]
     },
     {
      "grp": "",
@@ -282,7 +330,8 @@
      "dep": 9000000,
      "rent": 630000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-08-31"
     },
     {
      "grp": "",
@@ -300,7 +349,8 @@
      "dep": 9000000,
      "rent": 765000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-08-31"
     },
     {
      "grp": "",
@@ -318,7 +368,8 @@
      "dep": 9000000,
      "rent": 630000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-08-31"
     },
     {
      "grp": "",
@@ -336,7 +387,11 @@
      "dep": 3360000,
      "rent": 306400,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2037-09-22",
+     "promo": [
+      "70205627"
+     ]
     },
     {
      "grp": "",
@@ -354,7 +409,11 @@
      "dep": 3360000,
      "rent": 306400,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2037-09-22",
+     "promo": [
+      "70205627"
+     ]
     },
     {
      "grp": "",
@@ -372,7 +431,11 @@
      "dep": 3360000,
      "rent": 306400,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2037-09-22",
+     "promo": [
+      "70205627"
+     ]
     },
     {
      "grp": "",
@@ -390,7 +453,11 @@
      "dep": 3780000,
      "rent": 344700,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2037-09-22",
+     "promo": [
+      "70205627"
+     ]
     },
     {
      "grp": "",
@@ -408,7 +475,11 @@
      "dep": 7200000,
      "rent": 374400,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-08-09",
+     "promo": [
+      "70205628"
+     ]
     },
     {
      "grp": "",
@@ -426,7 +497,11 @@
      "dep": 7200000,
      "rent": 345600,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-08-09",
+     "promo": [
+      "70205628"
+     ]
     },
     {
      "grp": "",
@@ -444,7 +519,11 @@
      "dep": 7200000,
      "rent": 288000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-08-09",
+     "promo": [
+      "70205628"
+     ]
     },
     {
      "grp": "",
@@ -462,7 +541,11 @@
      "dep": 21600000,
      "rent": 576000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-11-16",
+     "promo": [
+      "70205629"
+     ]
     },
     {
      "grp": "",
@@ -480,7 +563,11 @@
      "dep": 28350000,
      "rent": 729000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-11-16",
+     "promo": [
+      "70205629"
+     ]
     },
     {
      "grp": "",
@@ -498,7 +585,11 @@
      "dep": 25200000,
      "rent": 648000,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-11-16",
+     "promo": [
+      "70205629"
+     ]
     },
     {
      "grp": "",
@@ -516,7 +607,11 @@
      "dep": 10800000,
      "rent": 482400,
      "dep_max": null,
-     "rent_min": null
+     "rent_min": null,
+     "end": "2039-11-16",
+     "promo": [
+      "70205629"
+     ]
     }
    ],
    "houses_src": "집주인임대주택(건설개량형)_공급대상_주택목록_서울지역본부.xlsx"
