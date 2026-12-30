@@ -28,7 +28,8 @@ def blobs(on, W, H, r):
                     if 0 <= i < W and 0 <= j < H and fat[j][i] and not seen[j][i]: seen[j][i] = True; st.append((i, j))
             if xs: out.append((len(xs), min(xs), min(ys), max(xs) + 1, max(ys) + 1))
     return sorted(out, reverse=True)
-def unit_box(im):
+NO_SIDE = {'2024307952'}   # 옆에 따로 그린 것이 이 집 도면이 아니라 기계식 주차장인 그림 — 색칠한 칸을 그대로 자름
+def unit_box(im, side=True):
     """배치도에서 이 집만 잘라 낼 자리(없으면 None = 그림 그대로).
     누런 종이에 그린 것 = 층 전체(색칠만, 글자 없음) 옆이나 아래에 이 집만 따로 그린 도면이 있음 → 그 도면. 흰 종이 = 분홍으로 칠한 칸."""
     k = 260 / max(im.size); W, H = max(1, round(im.width * k)), max(1, round(im.height * k)); px = im.resize((W, H), Image.BOX).load()
@@ -36,7 +37,7 @@ def unit_box(im):
     cs = [c for c in blobs(col, W, H, 2) if c[0] >= W * H * 0.004]; best = cs[0] if cs else None
     c = [px[i, j] for i in range(0, W, 2) for j in range(0, H, 2) if min(px[i, j]) > 215 and max(px[i, j]) - min(px[i, j]) < 30]; cream = sum(q[0] - q[2] for q in c) / max(1, len(c)) > 2
     pad = lambda b, m: (max(0, int((b[1] - m) / k)), max(0, int((b[2] - m) / k)), min(im.width, int((b[3] + m) / k)), min(im.height, int((b[4] + m) / k)))
-    if cream or not best or min(best[3] - best[1], best[4] - best[2]) / k < 150:   # 따로 그린 도면 찾기: 칠한 칸이 든 덩어리(층 전체)를 뺀 가장 큰 덩어리
+    if side and (cream or not best or min(best[3] - best[1], best[4] - best[2]) / k < 150):   # 따로 그린 도면 찾기: 칠한 칸이 든 덩어리(층 전체)를 뺀 가장 큰 덩어리
         T = 665 if cream else 600; dark = [[sum(px[x, y]) < T for x in range(W)] for y in range(H)]; hit = lambda a, b: a[1] < b[3] and a[3] > b[1] and a[2] < b[4] and a[4] > b[2]
         bs = blobs(dark, W, H, 3); ds = [b for b in bs if min(b[3] - b[1], b[4] - b[2]) >= 40]
         if best and ds:
@@ -62,7 +63,7 @@ def crops(it):
             if len(f) > 3: continue
             p = D('hug_plans', f[0] + '.jpg')
             if not os.path.exists(p): continue
-            im = Image.open(p).convert('RGB'); b = unit_box(im)
+            im = Image.open(p).convert('RGB'); b = unit_box(im, f[0].split('_')[0] not in NO_SIDE)
             if b:
                 c = im.crop(b); q = min(2.0, 760 / max(c.size)); c = c.resize((round(c.width * q), round(c.height * q)), Image.LANCZOS) if q > 1 else c; c.save(D('hug_plans', f[0] + '_u.jpg'), 'JPEG', quality=80, optimize=True); n += 1
             f.append(1 if b else 0)
