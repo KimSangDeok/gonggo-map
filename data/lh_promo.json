@@ -1,26 +1,17 @@
 {
  "items": {
   "70205625": {
-   "kind": "",
+   "kind": "공고 첨부",
    "name": "",
    "n": 3,
    "pages": [
-    {
-     "u": "data/lh_promo/70205625_1.jpg",
-     "th": "data/lh_promo/70205625_1_t.jpg",
-     "w": 1100,
-     "h": 1555,
-     "p": 1,
-     "lab": "위치도",
-     "hit": false
-    },
     {
      "u": "data/lh_promo/70205625_2.jpg",
      "th": "data/lh_promo/70205625_2_t.jpg",
      "w": 1100,
      "h": 1555,
      "p": 2,
-     "lab": "2쪽",
+     "lab": "주택사진",
      "hit": false
     },
     {
@@ -29,7 +20,16 @@
      "w": 1100,
      "h": 1555,
      "p": 3,
-     "lab": "3쪽",
+     "lab": "2~3층 평면도",
+     "hit": false
+    },
+    {
+     "u": "data/lh_promo/70205625_1.jpg",
+     "th": "data/lh_promo/70205625_1_t.jpg",
+     "w": 1100,
+     "h": 1555,
+     "p": 1,
+     "lab": "위치도",
      "hit": false
     }
    ],
@@ -41,13 +41,23 @@
    ],
    "miss": true,
    "rep": true,
-   "how": "ocr+txt"
+   "how": "ocr+txt",
+   "memo": "평면도는 2~3층 01호·02호 — 202·301·302호가 다 여기 해당 · '내부4'와 '화장실'은 중구 예장동 집 자료와 똑같은 사진이라 이 집이 아닐 수 있음"
   },
   "70205628": {
-   "kind": "",
+   "kind": "공고 첨부",
    "name": "",
    "n": 2,
    "pages": [
+    {
+     "u": "data/lh_promo/70205628_2.jpg",
+     "th": "data/lh_promo/70205628_2_t.jpg",
+     "w": 1100,
+     "h": 1555,
+     "p": 2,
+     "lab": "주택사진",
+     "hit": false
+    },
     {
      "u": "data/lh_promo/70205628_1.jpg",
      "th": "data/lh_promo/70205628_1_t.jpg",
@@ -55,15 +65,6 @@
      "h": 1555,
      "p": 1,
      "lab": "위치도",
-     "hit": false
-    },
-    {
-     "u": "data/lh_promo/70205628_2.jpg",
-     "th": "data/lh_promo/70205628_2_t.jpg",
-     "w": 1100,
-     "h": 1555,
-     "p": 2,
-     "lab": "2쪽",
      "hit": false
     }
    ],
@@ -78,10 +79,19 @@
    "how": "txt"
   },
   "70205629": {
-   "kind": "",
+   "kind": "공고 첨부",
    "name": "",
    "n": 2,
    "pages": [
+    {
+     "u": "data/lh_promo/70205629_2.jpg",
+     "th": "data/lh_promo/70205629_2_t.jpg",
+     "w": 1100,
+     "h": 1555,
+     "p": 2,
+     "lab": "주택사진",
+     "hit": false
+    },
     {
      "u": "data/lh_promo/70205629_1.jpg",
      "th": "data/lh_promo/70205629_1_t.jpg",
@@ -89,15 +99,6 @@
      "h": 1555,
      "p": 1,
      "lab": "위치도",
-     "hit": false
-    },
-    {
-     "u": "data/lh_promo/70205629_2.jpg",
-     "th": "data/lh_promo/70205629_2_t.jpg",
-     "w": 1100,
-     "h": 1555,
-     "p": 2,
-     "lab": "2쪽",
      "hit": false
     }
    ],

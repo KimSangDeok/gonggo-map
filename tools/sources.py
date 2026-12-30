@@ -289,7 +289,7 @@ def lh_detail(url):
             for a in soup.select('a[href*="fileDownLoad"]'):
                 m = re.search(r"fileDownLoad\('(\d+)'\)", a.get('href') or ''); nm = a.get_text(' ', strip=True); q = re.search(r'([가-힣]+구)\s*([가-힣0-9]+동)[^가-힣]*주택\s*사진', nm)
                 if not m or not q or not nm.lower().endswith('.pdf') or any(f['sn'] == m.group(1) for f in out.get('files') or []): continue
-                out.setdefault('files', []).append({'sn': m.group(1), 'kind': '주택사진·위치도', 'name': nm})
+                out.setdefault('files', []).append({'sn': m.group(1), 'kind': '공고 첨부', 'name': nm})
                 for h in out['houses']:
                     if h['gu'] == q.group(1) and re.search(r'\(' + re.escape(q.group(2)) + r'\)', h['addr']): h.setdefault('promo', []).append(m.group(1))
             try:   # 페이지에 좌표가 없는 집은 네이버 주소 검색으로 구해 둔 좌표(data/hug_geo.json — tools/hug_geo.js)
@@ -477,6 +477,7 @@ def lh_notices():   # 목록 + 공고마다 상세(단지 좌표·주택형 표�
             d = lh_detail(x['url']); x['complexes'] = d['complexes']; x['sched'] = d['sched']; nc += len(d['complexes'])
             if d.get('houses'): x['houses'] = d['houses']; x['houses_src'] = d.get('houses_src', '')
             if d.get('units'): x['units'] = d['units']
+            if d.get('files'): x['files'] = d['files']   # 집주인임대: 공고에 바로 붙은 건물 사진·평면도(tools/lh_promo.py)
         except Exception as e:
             log('LH detail fail', x['panId'], repr(e))
         time.sleep(0.7)

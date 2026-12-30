@@ -94,7 +94,7 @@ def look(t, tg):
     ff = [f for f in fls if f in single or any(a <= f <= b for a, b in rng)]
     rr = [f'{a}~{b}층' for a, b in rng if any(a <= f <= b for f in ff)]
     seen = [f'{a}~{b}층' for a, b in rng] + [f'{f}층' for f in sorted(single)]
-    return {'hh': hh, 'ff': ff, 'rr': rr, 'seen': seen, 'loc': bool(re.search(r'LOCATION|위치도', t, re.I)), 'rep': bool(re.search(r'대표\s*\d*\s*호', t))}
+    return {'hh': hh, 'ff': ff, 'rr': rr, 'seen': seen, 'loc': bool(re.search(r'LOCATION|위치도', t, re.I)), 'plan': bool(re.search(r'평\s*면\s*도', t)), 'pho': bool(re.search(r'주택\s*사진|[내외]부\s*\d', t)), 'rep': bool(re.search(r'대표\s*\d*\s*호', t))}
 
 
 def choose(info):
@@ -103,15 +103,27 @@ def choose(info):
     if hits:
         sel = hits + ([i for i, c in enumerate(info) if i not in hits and not c['seen']] if len(info) <= 3 else [])   # 쪽이 3쪽 이하면 층 표시 없는 쪽(위치도·외관)도 같이
         return sorted(sel, key=lambda i: (0 if i in hits else (2 if info[i]['loc'] else 1), hits.index(i) if i in hits else i)), False
-    return list(range(min(len(info), FALLBACK))), True
+    return sorted(range(min(len(info), FALLBACK)), key=lambda i: (info[i]['loc'], i)), True   # 위치도는 맨 뒤(사진 먼저)
 
 
 def label(c, i):
     if c['hh']: return '·'.join(h + '호' for h in c['hh'])
     if c['ff']: return c['rr'][0] if c['rr'] else f"{c['ff'][0]}층"
     if c['loc']: return '위치도'
+    if c['plan']: return '평면도'
+    if c['pho']: return '주택사진'
     if c['seen']: return '다른 층(' + ', '.join(c['seen'][:2]) + ')'
     return f'{i + 1}쪽'
+
+
+# 사진에 사람이 비친 칸(화장실 거울) — '그림 이름': [(왼쪽, 위, 오른쪽, 아래)] 비율. 그 자리만 뭉갬
+HIDE = {'70205625_2': [(.880, .727, .925, .754)], '70205629_2': [(.880, .727, .925, .754)]}
+
+
+def hide(img, key):
+    for x0, y0, x1, y1 in HIDE.get(key, []):
+        b = tuple(round(v) for v in (x0 * img.width, y0 * img.height, x1 * img.width, y1 * img.height)); p = img.crop(b); img.paste(p.resize((3, 2)).resize(p.size, 0), b)
+    return img
 
 
 def render(sn, meta):
@@ -130,7 +142,7 @@ def render_pdf(sn, meta, data, out=OUT, rel='data/lh_promo/'):
     sel, miss = choose(info); pages = []
     for i in sel:
         pg = pdf[i]; w, h = pg.get_size()
-        img = pg.render(scale=FULLW / max(w, 1)).to_pil().convert('RGB')
+        img = hide(pg.render(scale=FULLW / max(w, 1)).to_pil().convert('RGB'), f'{sn}_{i + 1}')
         fn = f'{sn}_{i + 1}.jpg'; img.save(os.path.join(out, fn), 'JPEG', quality=78, optimize=True, progressive=True)
         t = img.copy(); t.thumbnail((THW, THW * 2)); t.save(os.path.join(out, f'{sn}_{i + 1}_t.jpg'), 'JPEG', quality=70, optimize=True)
         c = info[i]
@@ -150,7 +162,7 @@ def main():
         if old and old.get('v') == VER and old.get('tg') == [x['ho'] for x in meta['tg']] and old.get('pages') and all(os.path.exists(os.path.join(ROOT, p['u'])) for p in old['pages']):
             if not (old.get('miss') and HAS_OCR and 'none' in (old.get('how') or '')): continue   # OCR 없이 못 찾았던 건 OCR 생기면 다시
         try:
-            idx['items'][sn] = render(sn, meta); made += 1; miss += idx['items'][sn]['miss']
+            idx['items'][sn] = dict(render(sn, meta), **({'memo': old['memo']} if old and old.get('memo') else {})); made += 1; miss += idx['items'][sn]['miss']
         except Exception as e:
             fail += 1; log('LH 홍보물 그림 fail', sn, meta.get('name'), repr(e))
         time.sleep(0.5)
