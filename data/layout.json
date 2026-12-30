@@ -3,11 +3,5 @@
  "build": "b138286daa6c",
  "engine": "webkit",
  "cards": 621,
- "items": [
-  {
-   "k": "layout",
-   "what": "미림에이클래스",
-   "why": "접수 전·중인 곳인데 주차 모름 — 찾아서 적을 것"
-  }
- ]
+ "items": []
 }
