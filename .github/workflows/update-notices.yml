@@ -64,6 +64,7 @@ jobs:
         run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
           git add data/notices.json data/lh.json data/ya.json data/rates.json data/sh_files data/alerts.json data/plans.json
+          git fetch -q origin gh-pages && git show origin/gh-pages:data/etc.json > /tmp/etc_now.json && python tools/update_hug.py --merge /tmp/etc_now.json || true   # 그사이 update-hug 가 더 읽었으면 그 값으로
           [ -f data/etc.json ] && git add data/etc.json
           for f in claude_notes jeon mi_special sched_fix mi_pick mi_photos plan_easy plan_easy/index happy_conv kook_conv; do [ -f data/$f.json ] && git add data/$f.json; done   # repost.py 가 글 번호를 바꾼 것(안 바뀌었으면 아무 일도 없음)
           [ -f data/gaps.json ] && git add data/gaps.json

@@ -8,6 +8,13 @@ import sources as src
 F = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'etc.json')
 etc = json.load(open(F, encoding='utf-8')); kst = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
 day = kst.strftime('%Y-%m-%d'); now = kst.strftime('%Y-%m-%d %H:%M KST')
+if '--merge' in sys.argv:   # 공고 수집(update-notices)이 도는 사이 update-hug 가 더 읽어 올렸으면 그 HUG 칸을 씀(옛 자료로 덮어쓰지 않게)
+    o = json.load(open(sys.argv[sys.argv.index('--merge') + 1], encoding='utf-8')); a, b = o.get('hug_houses') or [], etc.get('hug_houses') or []
+    if len(a) > len(b) or (len(a) == len(b) and str(o.get('hug_at') or '') > str(etc.get('hug_at') or '')):
+        etc.update({k: o[k] for k in ('hug_houses', 'hug_total', 'hug_read', 'hug_at') if k in o}); h = [x for x in o.get('items') or [] if str(x.get('key', '')).startswith('hug:')]
+        if h: etc['items'] = h + [x for x in etc.get('items') or [] if not str(x.get('key', '')).startswith('hug:')]
+        json.dump(etc, open(F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('HUG 칸은 더 최근 것으로', len(a))
+    sys.exit(0)
 def on(x):
     a = str(x.get('apply') or '').split('~'); return len(a) == 2 and a[0] <= day <= (datetime.date.fromisoformat(a[1]) + datetime.timedelta(days=1)).isoformat()   # 마지막 날 다음 날까지(최종 신청자 수)
 if '--force' not in sys.argv and not any(on(x) for x in etc.get('items') or [] if str(x.get('key', '')).startswith('hug:')):
