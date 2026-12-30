@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-30 00:19 KST",
+ "updated": "2026-12-30 09:44 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -108,6 +108,22 @@
    ],
    "chars": 48862,
    "tries": 3,
+   "err": "",
+   "one": 0
+  },
+  "sh:308340": {
+   "file": "data/notice_docs/sh-308340.txt",
+   "title": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=308340",
+   "fetched": "2026-12-30 09:44 KST",
+   "pdfs": [
+    {
+     "name": "2026년 국민임대주택 입주자모집공고문(20260820).pdf",
+     "pages": 64
+    }
+   ],
+   "chars": 95099,
+   "tries": 1,
    "err": "",
    "one": 0
   },
