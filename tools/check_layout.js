@@ -4,7 +4,7 @@
 //   건물: '단지 정보' 맨 앞 여덟 줄(준공·세대·건물 종류·방 구조·주차·지하철·관리비·후기) · 목록·맨 위 한 줄에 몇 년식·역 · 역까지 거리
 //   지금 넣을 수 있는 곳(접수 전·접수 중): 맨 위 표에 접수 날짜·일정(발표·계약·입주)·신청하는 곳 · 평면도·사진 · 맨 위 한 줄에 '모름'이 없음(찾아봐도 없는 것은 아래 NONE 에 날짜와 함께 적음 — 30일 뒤 다시 물음)
 // 즐겨찾기가 살아 있는지도 눌러 봄(favTry)
-// 쓰는 법: node tools/check_layout.js  (ENGINE=webkit|chromium, 기본 webkit)
+// 쓰는 법: node tools/check_layout.js  (ENGINE=webkit|chromium, 기본 webkit · QUICK=1 이면 단지 카드는 빼고 화면·즐겨찾기·제외·공고 묶음만, 결과 저장 안 함)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), ENGINE = process.env.ENGINE || 'webkit', pw = require('playwright');
 const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
@@ -41,6 +41,7 @@ function scan(sel) {
 const NONE = {
   '초행지붕-역촌|주차': '2026-12-28', '정목빌|주차': '2026-12-28', '도곡로62길 11-8|주차': '2026-12-28',   // 역촌 = 사용승인 전이라 대장 없음(공고문 18쪽) · 정목빌 = 대장을 지번으로 못 찾음 · 도곡로62길 = 대장 주차 칸이 0 — 세 곳 다 공고문 표엔 '자주식'만 있고 대수 없음
   '수명산롯데캐슬|평면도': '2026-12-28',   // SH 주택정보에 평면도·사진 칸이 비어 있고 52차 공고문에도 없음(웹 검색 0)
+  '마곡그린필|몇 년식인지 모름 — 자료를 찾아 BUILT_FIX 에 적을 것': '2026-12-30', '마곡그린필|몇 년식인지': '2026-12-30', '마곡그린필|세대수': '2026-12-30', '마곡그린필|주차': '2026-12-30',   // HUG 집(방화동 323-3 외 1필지): 323-3·323-5 둘 다 대장 목록이 비어 있음
   '상도 청석채|종류': '2026-12-28', '상도 청석채|주차': '2026-12-28',   // 새 건물이라 건축물대장에 아직 없음(bld_reg 가 자동으로 다시 찾음) · 공고문·검색에도 없음
 };
 // 카드에 꼭 있어야 하는 것이 빠졌나
@@ -88,6 +89,17 @@ function exTry() {
   return r;
 }
 function exDone() { const g = document.querySelector('#nm-selnote button[data-k]'), a = document.getElementById('ex-all'); if (!a) return ["'전부 다시 넣기'가 없음"]; if (g) g.click(); document.getElementById('ex-all').click(); const k = Object.keys(PREF.mget('ex')); k.forEach(x => exPut(x, 0)); if (k.length) __applyFilter(); return k.length || exOn() || document.querySelector('[data-own="ex"] b').textContent !== '0' ? ['다 다시 넣어도 보통 지도로 안 돌아옴'] : []; }
+// 공고 카드 안 '단지별 안 맞는 조건'(2026-12-30): 묶음 숫자의 합이 그 공고 단지 수와 같은지, 누르면 단지가 나오는지 — 이어서 단지를 누르면 지도에 뜨고, 돌아오면 펼친 그대로인지(cxGo·cxBack)
+function cxTry() {
+  const r = [], C = [...document.querySelectorAll('#alerts-list .n2-cx')]; if (!C.length) return ['묶음이 있는 공고가 하나도 없음'];
+  C.forEach(c => { const S = __cxS[c.dataset.cx], n = [...c.querySelectorAll('.cx-b b')].reduce((a, b) => a + parseInt(b.textContent, 10), 0), f = c.closest('details'); if (f) f.open = true;
+    if (n !== S.tot) r.push(S.s + ' — 묶음 합 ' + n + '곳인데 단지는 ' + S.tot + '곳'); const b = [...c.querySelectorAll('.cx-b')].find(x => +x.dataset.k), k = +b.dataset.k; b.click();
+    const m = c.querySelectorAll('.cx-i').length; if (m < Math.min(20, S.g[k].length)) r.push(S.s + ' — ' + k + '개 묶음을 눌러도 단지가 ' + m + '곳만 나옴'); });
+  return r;
+}
+const cxGo = () => { const b = document.querySelector('#alerts-list .n2-cx .cx-i'), t = b.querySelector('b').textContent.replace(/^★ | ×\d+$/g, ''); b.click(); return t; };
+const cxAt = t => { const d = document.getElementById('nm-detail'); return location.hash === '#map' && d.getClientRects().length && d.textContent.indexOf(t) >= 0 && nmMarkers.some(m => m.__vis && m.__p.name === t) ? [] : ['단지를 눌러도 지도에 안 뜸: ' + t]; };
+const cxBack = () => { const n = document.querySelectorAll('#alerts-list .n2-cx .cx-i').length; CXO = {}; sessionStorage.removeItem('kkk-cx'); return n ? [] : ['지도에 다녀오면 펼친 묶음이 접힘']; };
 // 상세 맨 위가 머리줄(이름·바로가기) 밑에 깔리거나 벌어지는지(2026-12-29 사용자 지적 '위에 잘리는데' — PC에서 목록을 접은 채 핀을 누르면 21px 가려짐). PC 는 목록을 접은 채로도 몇 곳 새로 열어 봄
 const topCut = i => { const d = document.getElementById('nm-detail'), t = d.querySelector('.det-top') || d.querySelector('.detail-bar'), b = d.querySelector('.detail-bar').getBoundingClientRect(), n = document.getElementById('det-nav').getBoundingClientRect(), c = document.getElementById('nm-detail-body').firstElementChild.getBoundingClientRect(), e = Math.max(b.bottom, n.height ? n.bottom : 0);
   return d.scrollTop ? [] : [c.top < e - 1.5 ? '상세 맨 위가 머리줄에 ' + Math.round(e - c.top) + 'px 가려짐' : '', n.height && Math.abs(n.top - b.bottom) > 1.5 ? '상세 이름 줄과 바로가기 줄 사이가 ' + Math.round(n.top - b.bottom) + 'px 벌어짐' : ''].filter(Boolean); };
@@ -113,18 +125,23 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
     (await p.evaluate(exTry)).forEach(x => bad.push('제외 — ' + x));
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('제외한 단지', '폰 ' + w, await p.evaluate(scan, q)); }
     (await p.evaluate(exDone)).forEach(x => bad.push('제외 — ' + x));
+    { const hh = v => p.evaluate(v => { const s = document.getElementById('nm-hh'); s.value = v; s.dispatchEvent(new Event('change')); }, v), go = h => p.evaluate(h => { location.hash = h; }, h);   // 필터가 없으면 다 맞아서 묶음이 안 생김 → 50세대 이상으로
+      await hh('50'); await go('#calendar'); await p.waitForTimeout(2000); (await p.evaluate(cxTry)).forEach(x => bad.push('공고 단지별 조건 — ' + x));
+      for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); add('공고 단지별 조건', '폰 ' + w, await p.evaluate(scan, '#alerts-list')); }
+      const t = await p.evaluate(cxGo); await p.waitForTimeout(2500); (await p.evaluate(cxAt, t)).concat(await go('#calendar') || []).forEach(x => bad.push('공고 단지별 조건 — ' + x)); await p.waitForTimeout(1200); (await p.evaluate(cxBack)).forEach(x => bad.push('공고 단지별 조건 — ' + x)); await go('#map'); await p.evaluate(() => { if (window.__FOC) nmFocusEnd(true); }); await hh('0'); await p.waitForTimeout(800); }
     for (const g of (await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-g]')].map(e => e.getAttribute('data-g')))])).filter(g => g !== 'map')) {
       await p.evaluate(g => { const v = [...document.querySelectorAll('[data-g="' + g + '"]')]; (v.find(x => x.getClientRects().length) || v[0]).click(); }, g); await p.waitForTimeout(1500);
       for (const s of await p.evaluate(() => [...document.querySelectorAll('[id^="view-"]')].filter(v => v.id !== 'view-map' && v.getClientRects().length).map(v => '#' + v.id))) for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(400); add('화면 ' + g, '폰 ' + w, await p.evaluate(scan, s)); if (w === 440) { await p.evaluate(unfold, s); await p.waitForTimeout(400); add('화면 ' + g + '(다 폄)', '폰 ' + w, await p.evaluate(scan, s)); } } }
     await c.close(); }
   let cards = 0;
-  for (const [w, pc, fold] of [[440, false, false], [440, false, true], [375, false, true], [1440, true, true]]) {   // 단지 카드 전부
+  await Promise.all((process.env.QUICK ? [] : [[440, false, false], [440, false, true], [375, false, true], [1440, true, true]]).map(async ([w, pc, fold]) => {   // 단지 카드 전부 — 네 화면을 한꺼번에(차례로 돌면 HUG 모집 때 24분, 2026-12-30)
     const { c, p } = await open(w, pc), n = await p.evaluate(() => nmMarkers.length), hug = await p.evaluate(() => nmMarkers.map(m => /^HUG/.test(m.__p.kind || ''))); let hg = 0; cards = n;   // HUG 모집 땐 같은 틀의 카드가 200곳 넘게 늘어 25분 안에 못 끝남(2026-12-30) → 빠진 정보는 첫 바퀴에서 다 보고, 나머지 바퀴는 12곳에 하나만
     for (let i = 0; i < n; i++) { if (hug[i] && (pc || fold) && hg++ % 12) continue; const nm = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); (await p.evaluate(topCut, i)).forEach(x => add(nm, (pc ? 'PC ' : '폰 ') + w, [[x, 'top', 'detail', nm]])); if (!pc && !fold) (await p.evaluate(rowsMiss, i)).forEach(x => { const o = NONE[nm + '|' + ((x.match(/인데 (.+?) 모름/) || [])[1] || x)]; if (o && Date.now() - Date.parse(o) < 30 * 864e5) return; (miss[x] = miss[x] || []).push(nm); }); if (fold) await p.evaluate(unfold, '#nm-detail'); add(nm, (pc ? 'PC ' : '폰 ') + w, await p.evaluate(scan, '#nm-detail')); }
     if (pc) { await p.evaluate(() => { hideDetail(); __listFold(true); }); for (let i = 0; i < n; i += 16) { const nm = await p.evaluate(i => { hideDetail(); nmFocusMarker(nmMarkers[i]); return nmMarkers[i].__p.name; }, i); (await p.evaluate(topCut, i)).forEach(x => add(nm, 'PC ' + w + ' 목록 접음', [[x, 'top', 'detail', nm]])); } }   // 목록을 접은 채 새로 열기
-    await c.close(); }
+    await c.close(); }));
   await b.close(); srv.close();
   const items = Object.values(found).sort((a, z) => z.n - a.n).map(f => ({ k: 'layout', what: f.ex, why: '글자가 잘리거나 겹침 — 카드 ' + f.n + '번(' + [...f.scr].join('·') + ')' })).concat(Object.keys(miss).map(x => ({ k: 'layout', what: miss[x].slice(0, 6).join(' · ') + (miss[x].length > 6 ? ' 외 ' + (miss[x].length - 6) + '곳' : ''), why: x }))).concat([...new Set(bad)].slice(0, 8).map(x => ({ k: 'layout', what: '화면 검사', why: x.slice(0, 200) })));
+  if (process.env.QUICK) { items.forEach(x => console.log(x.what, '|', x.why)); console.log('빠른 검사(카드 빼고) · 무리', items.length); return; }
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), build = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).build;
   fs.writeFileSync(path.join(ROOT, 'data/layout.json'), JSON.stringify({ day, build, engine: ENGINE, cards, items }, null, 1)); items.forEach(x => console.log(x.what, '|', x.why)); console.log('엔진', ENGINE, '· 카드', cards, '· 잘리거나 겹치거나 빠진 무리', items.length);
 })().catch(e => { console.error(e); process.exit(1); });

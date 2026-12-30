@@ -360,10 +360,19 @@ def mixed_use(b):   # b = bldtype.json 한 곳(주용도 raw · 층별 용도 fl
     return bool(('오피스텔' in x or re.search(r'(?<!공공)업무시설', raw)) and HOUSING.search(x.replace('오피스텔', '')))
 
 
-def count_mixed(use, floors):
+def hug_opst():
+    """HUG 가 '오피스텔(주거용)'으로 올린 집이 있는 건물 — 대장에 '업무시설(3호)'로만 적혀 있어도 그 업무시설은 오피스텔"""
+    try: return {'jn:' + h['base'] for h in json.load(open(os.path.join(DATA, 'etc.json'), encoding='utf-8')).get('hug_houses') or [] if '오피스텔' in (h.get('kind') or '')}
+    except Exception: return set()
+
+
+def count_mixed(use, floors, opst=False):
     """→ (오피스텔 호수 · 오피스텔이 아예 없으면 0 · 있는데 호수를 모르면 None, 주택 세대수 합 또는 0)"""
     of = hs = miss = 0
     for f in floors:
+        u = re.search(r'업무시설\s*\(\s*(\d+)\s*(?:호|실)\s*\)', f) if opst and '오피스텔' not in f else None
+        if u:   # '아파트(6세대)및업무시설(3호)' — 2026-12-30 남광아파트: 오피스텔 42호를 빼먹고 '84세대·주차 1.23대'라고 적었음(실제 126집·0.82대)
+            h = re.search(r'(\d+)\s*세대', f); of += int(u.group(1)); hs += int(h.group(1)) if h else 0; continue
         if '오피스텔' in f or ('오피스텔(주거용)' in use and re.search(r'\d+\s*호\s*\(주거용\)', f)):
             m = re.search(r'오피스텔[^\d]{0,9}(\d+)\s*(?:호|실)', f) or re.search(r'(\d+)\s*호\s*\(주거용\)', f)
             if m: of += int(m.group(1))
@@ -392,6 +401,7 @@ def guess_of(sd, floors):
 
 def fill_mixed(s, csrf, PI, BI, PW, t0):
     todo = [k for k, v in PI.items() if v.get('pnu') and v.get('hh') and v.get('of') is None and v.get('ofx') != 3 and mixed_use(BI.get(k))]   # ofx: 3 = 지금 방식으로 어림해 봤는데 안 떨어짐(그 밖의 값 = 예전 방식 → 한 번 더)
+    ho = hug_opst(); todo += [k for k, v in PI.items() if k in ho and v.get('of') == 0 and v.get('pnu') and v.get('hh') and k not in todo and not v.get('of2')]   # of 0 = '업무시설(사무실)뿐'이라 본 곳인데 HUG 는 오피스텔로 올림 → 한 번 더
     log(f'주택+오피스텔 건물(오피스텔 호수 더할 곳) {len(todo)}')
     for k in todo:
         if time.time() - t0 > BUDGET: log('  시간 상한 — 다음 번에'); break
@@ -403,13 +413,13 @@ def fill_mixed(s, csrf, PI, BI, PW, t0):
                 for r in [r for r in rows if r['kind'] != '1'][:12]: fl += parse_title(kras_title(s, v['pnu'], r)).get('floors') or []; time.sleep(0.8)
             except Exception as e: log('  실패', k[:50], repr(e)[:100]); continue
             if not fl: log('  층별 용도 없음', k[:60]); continue
-            of, hs = count_mixed(use, fl); b = BI[k]; ty = [x for f in fl if re.search(r'\d+\s*(?:세대|호|실)', f) for x in bt_from_text(f)]   # 주용도에 안 적힌 종류(공동주택 → 도시형)도 층별 용도에서
+            of, hs = count_mixed(use, fl, k in ho); b = BI[k]; ty = [x for f in fl if re.search(r'\d+\s*(?:세대|호|실)', f) for x in bt_from_text(f)]   # 주용도에 안 적힌 종류(공동주택 → 도시형)도 층별 용도에서
             if b.get('auto'): b['t'] = list(dict.fromkeys((b.get('t') or []) + ty))
         sd = v['hh']
         if of is None:
             of, w = guess_of(sd, fl)
             if of: hs, why = 0, w; v['ofe'] = True; v.pop('ofx', None); PW.pop(k, None)
-        if of == 0: v['of'] = 0; log('  오피스텔 없음(업무시설 = 사무실 등)', k[:60]); continue
+        if of == 0: v['of'] = 0; v['of2'] = 1; log('  오피스텔 없음(업무시설 = 사무실 등)', k[:60]); continue
         if of and hs and hs + of == sd: v['sd'], v['of'] = hs, of   # 총호수가 이미 둘을 합친 수
         elif of: v['sd'], v['of'], v['hh'] = sd, of, sd + of
         else:
