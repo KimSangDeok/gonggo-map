@@ -3,7 +3,7 @@ name: room3d
 on:
   workflow_dispatch:
     inputs:
-      views: { description: '그릴 것(JSON) — [이름, 가로, 세로]', default: '[["top",900,2044],["living",1200,900],["enter",1200,900],["kitchen",1200,900],["room",1200,900],["deep",1200,900],["bath1",600,900],["bath2",600,900]]' }
+      views: { description: '그릴 것(JSON) — [이름, 가로, 세로]', default: '[["plan",1000,2260]]' }
       spp: { description: '한 점에 쏘는 빛 수(많을수록 깨끗·느림)', default: '64' }
       args: { description: '더 넘길 값(예: ev=1.2 sky=3)', default: '' }
       from: { description: '이미 그린 실행 번호 — 넣으면 그리지 않고 모으기만', default: '' }

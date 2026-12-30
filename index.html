@@ -466,8 +466,8 @@ html.lb-open,html.lb-open body{overflow:hidden!important;overscroll-behavior:non
 .iw-strip a.hit::after{content:'';position:absolute;inset:0;border:3px solid #1a7f5a;border-radius:8px;pointer-events:none}
 .iw-strip img{width:100%;height:100%;object-fit:cover;display:block}
 .iw-strip a.pl img{object-fit:cover;object-position:top}
-.iw-strip.r3 a{width:208px;height:156px}
-.iw-strip.r3 a span{font-size:12px;padding:3px 6px}
+.iw-strip.r3 a{width:min(100%,440px);height:auto;border:1px solid #e5e9ef;background:#fff}
+.iw-strip.r3 img{height:auto}
 .iw-strip a span{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iw-pam a{height:110px;background:#fff;border:1px solid #e5e9ef}
 .iw-pam img{object-fit:cover;object-position:top}
@@ -2036,7 +2036,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'f6283732ac5a';
+var SITE_BUILD = '5486f74c04d3';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -4615,9 +4615,9 @@ function jeonHtml(p){   // 월세 없는 전세 상세 — SH 장기전세 · HU
   if (tiles.length || jf.tiles.length) body += '<div class="iw-sec"><div class="iw-sh">' + (tiles.length ? '평면도' : '') + (tiles.length && jf.tiles.length ? '·' : '') + (jf.tiles.length ? '사진' : '') + ' <small class="k">' + (tiles.length ? (hug ? 'HUG 집 상세' : 'SH 전자팸플릿') : '') + (tiles.length && jf.tiles.length ? ' · ' : '') + (jf.tiles.length ? 'SH 주택정보' : '') + '</small></div><div class="iw-strip" data-lb="1">' + tiles.concat(jf.tiles).join('') + '</div>' + jf.note + (tiles.length ? '' : '<div class="iw-nophoto">평면도 없음 — SH 전자팸플릿·SH 주택정보에 이 단지 평면도가 없음</div>') + (jf.tiles.length ? '' : hug ? '<div class="iw-nophoto"><b>실내 사진 없음</b> — HUG는 배치도만 올림 · <a href="' + hesc((us[0] && us[0].url) || x.url || '') + '" target="_blank" rel="noopener">HUG에서 보기 ↗</a></div>' : '<div class="iw-nophoto"><b>실내 사진 없음</b> — SH 주택정보에 이 단지 사진이 없음</div>') + (!hug && us.some(function(u){ return (u.plans || []).length > 1; }) ? notes('같은 형 안의 종류(예: 49A·49B)는 고를 수 없고 당첨 뒤 추첨으로 정해짐 — 공고문 13쪽') : '') + '</div>';
   else if (!hug) body += '<div class="iw-sec"><div class="iw-sh">평면도·사진</div><div class="iw-nophoto"><b>평면도·사진 없음</b> — SH 전자팸플릿·SH 주택정보에 이 단지 평면도와 사진이 없음</div></div>';
   else if (hug) body += '<div class="iw-sec"><div class="iw-sh">평면도·사진</div><div class="iw-nophoto"><b>실내 사진 없음</b> — 평면도(배치도)는 HUG 집 상세에 있음 · <a href="' + hesc((us[0] && us[0].url) || x.url || '') + '" target="_blank" rel="noopener">HUG에서 보기 ↗</a></div></div>';
-  us.forEach(function(u){ var R = u.r3; if (!R) return;   // 사진 없는 집을 도면 비율대로 그린 상상도(2026-12-30 '평면도 있는데 대부분 실제 사진은 없잖아. 너가 대략 어떤느낌인지 그려서' → '마곡사이언스파크뷰 이것만 완성시켜봐') — 실제 사진으로 오해하지 않게 칸을 따로 두고 그림 안에도 적음
-    body += '<div class="iw-sec"><div class="iw-sh">상상도' + (us.length > 1 ? ' · ' + hesc(u.ty) : '') + '</div><div class="iw-strip r3" data-lb="1">' + R.pics.map(function(q, i){ var s = (q.n ? '①②③④⑤⑥⑦⑧⑨'.charAt(q.n - 1) + ' ' : '') + q.t; return '<a href="' + q.u + '" target="_blank" rel="noopener" class="rm" title="' + hesc(u.ty + ' 상상도(실제 모습 아님) — ' + s) + '"><img src="' + q.th + '" alt="' + hesc('상상도 — ' + s) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + q.u + '\'"><span>' + hesc(s) + '</span></a>'; }).join('') + '</div>' +
-      '<p style="margin:0;font-size:13px;line-height:1.55;color:#5b6675"><b>실제 모습 아님</b> — 사진이 없어서 도면 비율대로 그려 본 그림. 크기와 자리만 도면대로이고 색·마감·가구는 지어낸 것 · ' + hesc(R.none) + '</p>' + '<ul class="iw-fn"><li>도면대로: ' + hesc(R.plan) + '</li><li>지어낸 것: ' + hesc(R.made) + '</li><li>넣어 본 가구: ' + hesc(R.furn) + '</li></ul>' + '</div>'; });
+  us.forEach(function(u){ var R = u.r3; if (!R) return;   // 사진 없는 집의 상상도 한 장 = 원본 도면 | 같은 크기로 위에서 본 입체(2026-12-30 '도면하고 같이 보여줄래' → '방마다 상세까지는 필요 없겠다'로 한 장만). 실제 사진으로 오해하지 않게 칸을 따로 두고 그림 안에도 적음
+    body += '<div class="iw-sec"><div class="iw-sh">상상도' + (us.length > 1 ? ' · ' + hesc(u.ty) : '') + '</div><div class="iw-strip r3" data-lb="1"><a href="' + R.u + '" target="_blank" rel="noopener" title="' + hesc(u.ty + ' 상상도(실제 모습 아님) — 도면과 나란히') + '"><img src="' + R.th + '" alt="' + hesc(u.ty + ' — 왼쪽 원본 도면, 오른쪽 상상도') + '" width="' + R.w + '" height="' + R.h + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + R.u + '\'"></a></div>' +
+      '<p style="margin:0;font-size:13px;line-height:1.55;color:#5b6675"><b>실제 모습 아님</b> — 사진이 없어서 도면 비율대로 그려 본 그림. 크기와 자리만 도면대로이고 색·마감·가구는 지어낸 것 · ' + hesc(R.none) + '</p><ul class="iw-fn"><li>도면대로: ' + hesc(R.plan) + '</li><li>지어낸 것: ' + hesc(R.made) + '</li><li>넣어 본 가구: ' + hesc(R.furn) + '</li></ul></div>'; });
   body += bldSec(p, jf.src || '건축물대장', jf.rows, { cost: jf.cost, nocost: hug ? 'HUG 집 목록에 관리비가 없음' : 'SH 주택정보에 관리비 실적 없음', hh: hhInfo(p) ? '' : '<b>' + hhShort(p) + '</b>' });
   var pb = (PARK.items || {})[pkKey(p)] || {}, aptMix = hug && pb.sd && pb.of && ((BTYPE.items[pkKey(p)] || {}).t || []).indexOf('apt') >= 0;   // 아파트와 오피스텔이 한 건물
   body += '<div class="iw-sec"><div class="iw-sh">집·전세금 <small class="k">' + (hug ? 'HUG 집 목록' : '공고문 단지표') + '</small></div><table class="iw-t">' + us.slice(0, 40).map(function(u){
