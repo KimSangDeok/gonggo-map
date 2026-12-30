@@ -1,380 +1,43 @@
 [
  {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=마에스트로&pageIndex=1",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070103.jsp?dt=20261230&no=2023106167",
+  "post": "",
+  "referer": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
   "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 148464,
-  "head": "7b22706167696e67496e666f",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 54454,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_45b849.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070103_jsp_dt_20261230_no_2023106167_a93cd9.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=1",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp?BJAMT=ALL&sbGugun=ALL&view_Count=Y&BJAREA=ALL&BJORDER=ALL&CMB_SIDO=01&cur_page=1",
+  "post": "",
+  "referer": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
   "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 69916,
-  "head": "7b22706167696e67496e666f",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 97047,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_6ba0f5.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_BJAMT_ALL_sbGugun_ALL_view_Count_Y_BJA_249f3f.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=2",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp?BJAMT=ALL&sbGugun=ALL&view_Count=Y&BJAREA=ALL&BJORDER=ALL&CMB_SIDO=01&cur_page=2",
+  "post": "",
+  "referer": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
   "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 66408,
-  "head": "7b22706167696e67496e666f",
+  "type": "text/html; charset=euc-kr",
+  "bytes": 97732,
+  "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_9804d2.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_BJAMT_ALL_sbGugun_ALL_view_Count_Y_BJA_1948e7.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=3",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 67951,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_7383c4.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=4",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 63683,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_cdefe4.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=5",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 68160,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_51a8e5.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=6",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 74426,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_8198e8.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=7",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 65679,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_c41f6f.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=8",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 68306,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_46d6cd.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=9",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 69268,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_da93d2.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=10",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 93436,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_c556a1.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=11",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 93519,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_79c082.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=12",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 121686,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_59bc7c.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=13",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 70154,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_c24a8d.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=14",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 68364,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_0781a8.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=15",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 69390,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_7e49b8.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=16",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 74193,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_8fe63f.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=17",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 72521,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_f62501.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=18",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 68976,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_5642e1.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=19",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 70309,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_5c9f49.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=20",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 67618,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_d65273.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=21",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 64824,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_d1b7b9.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=22",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 61654,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_1ef830.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=23",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 63821,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_d2ce23.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=24",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 58556,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_1bd267.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=25",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 65235,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_46ce1b.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&searchAdresGu=&searchCondition=&optn2=2&optn5=2&searchKeyword=&pageIndex=26",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 62364,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_425142.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp?BJAMT=ALL&sbGugun=ALL&view_Count=Y&BJAREA=ALL&BJORDER=ALL&CMB_SIDO=01&cur_page=45",
+  "post": "",
+  "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.khug.or.kr', port=443): Read timed out. (read timeout=90)\"))"
  }
 ]
