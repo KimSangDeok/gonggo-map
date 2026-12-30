@@ -93,13 +93,26 @@ function exDone() { const g = document.querySelector('#nm-selnote button[data-k]
 function cxTry() {
   const r = [], C = [...document.querySelectorAll('#alerts-list .n2-cx')]; if (!C.length) return ['묶음이 있는 공고가 하나도 없음'];
   C.forEach(c => { const S = __cxS[c.dataset.cx], n = [...c.querySelectorAll('.cx-b b')].reduce((a, b) => a + parseInt(b.textContent, 10), 0), f = c.closest('details'); if (f) f.open = true;
-    if (n !== S.tot) r.push(S.s + ' — 묶음 합 ' + n + '곳인데 단지는 ' + S.tot + '곳'); const b = [...c.querySelectorAll('.cx-b')].find(x => +x.dataset.k), k = +b.dataset.k; b.click();
+    if (n !== S.tot) r.push(S.s + ' — 묶음 합 ' + n + '곳인데 단지는 ' + S.tot + '곳'); const b = [...c.querySelectorAll('.cx-b')].find(x => +x.dataset.k), k = +b.dataset.k; if (b.getAttribute('aria-expanded') !== 'true') b.click();
     const m = c.querySelectorAll('.cx-i').length; if (m < Math.min(20, S.g[k].length)) r.push(S.s + ' — ' + k + '개 묶음을 눌러도 단지가 ' + m + '곳만 나옴'); });
   return r;
 }
 const cxGo = () => { const b = document.querySelector('#alerts-list .n2-cx .cx-i'), t = b.querySelector('b').textContent.replace(/^★ | ×\d+$/g, ''); b.click(); return t; };
 const cxAt = t => { const d = document.getElementById('nm-detail'); return location.hash === '#map' && d.getClientRects().length && d.textContent.indexOf(t) >= 0 && nmMarkers.some(m => m.__vis && m.__p.name === t) ? [] : ['단지를 눌러도 지도에 안 뜸: ' + t]; };
 const cxBack = () => { const n = document.querySelectorAll('#alerts-list .n2-cx .cx-i').length; CXO = {}; sessionStorage.removeItem('kkk-cx'); return n ? [] : ['지도에 다녀오면 펼친 묶음이 접힘']; };
+// 공고 탭 보기(2026-12-30 '1.5룸으로 바꿨는데 허그는 공고탭 어디에서도 안나오는데' · '내 맘대로 다양하게 보고싶은데'): 무엇을 고르든 접수 중·곧 접수인 공고가 목록에서 안 빠지는지 · 집별 줄 수가 단추 숫자와 같은지 · 순서대로인지 · 여기서 방을 바꾸면 지도 필터도 바뀌고 메뉴가 안 닫히는지
+function vwTry() {
+  const r = [], B = '#alerts-list ', $ = q => document.querySelector(B + q), $$ = q => [...document.querySelectorAll(B + q)], ids = () => $$('> .nc.n2').map(c => c.dataset.id).concat($$('> details.vw-th').map(d => d.dataset.ok.slice(3)));
+  const must = Object.keys(NREG).filter(id => nrLiveId(id) && nrMarkers(id).length), all = __vwOrgN.all, nm = l => ({ 0: '없음', 1: '1개까지', 2: '2개까지', 99: '전부' })[l], back = () => { vwSet('by', 'n'); vwSet('lim', 1); vwSet('ord', 'end'); vwSet('org', 'all'); };
+  vwSet('by', 'n'); vwSet('org', 'all');
+  [0, 1, 2, 99].forEach(l => { vwSet('lim', l); const L = ids(), no = must.filter(id => L.indexOf(id) < 0); if (L.length !== all || new Set(L).size !== all) r.push(nm(l) + " 보기 — 공고 " + all + '건인데 ' + L.length + '줄'); if (no.length) r.push(nm(l) + ' 보기에서 빠진 공고: ' + no.map(id => NREG[id].name).join(', ')); });
+  vwSet('lim', 0); ['burd', 'py', 'few'].forEach(o => { vwSet('ord', o); if (ids().length !== all) r.push('순서를 바꾸면 공고 수가 달라짐: ' + o); });
+  vwSet('by', 'h'); VWN = 9999; const T = e => e.textContent.replace(/\s+/g, ' '), num = (e, re, f) => { const a = [...T(e).matchAll(re)].map(x => +x[1].replace(/,/g, '')); return a.length ? f(...a) : null; };
+  [0, 1, 2, 99].forEach(l => { vwSet('lim', l); VWN = 9999; renderNoticePanel(); const L = $$('.vw-l .cx-i'), n = L.reduce((a, e) => a + +((e.querySelector('b').textContent.match(/ ×(\d+)$/) || [0, 1])[1]), 0), k = parseInt($('[data-vw="lim:' + l + '"] b').textContent, 10); if (n !== k) r.push('집별 ' + nm(l) + ' — 단추는 ' + k + '곳인데 줄은 ' + n + '곳'); });
+  [['burd', /월부담 ([\d.,]+)만/g, 1, '월부담 적은 순'], ['py', /([\d.]+)㎡/g, -1, '평수 큰 순']].forEach(([o, re, s, t]) => { vwSet('ord', o); VWN = 9999; renderNoticePanel(); const V = $$('.vw-l .cx-i').map(e => num(e.querySelector('small') || e, re, Math.max)).filter(v => v != null), i = V.findIndex((v, i) => i && (v - V[i - 1]) * s < -0.06); if (i > 0) r.push(t + '이 아님: ' + V[i - 1] + ' 다음 ' + V[i]); });
+  VWN = 30; back(); renderNoticePanel();
+  $('.vw-p[data-p="rm"]').click(); const c = $('[data-vrm="two"]'), was = RM_ON.two; if (!c) return r.concat('방 메뉴가 안 열림'); c.click(); return new Promise(ok => setTimeout(() => { if (RM_ON.two === was) r.push('여기서 방을 바꿔도 지도 필터가 안 바뀜'); const d = $('[data-vrm="two"]'); if (!d) r.push('방을 바꾸면 메뉴가 닫힘'); else d.click(); if (/목록에서 뺀 공고|모든 공고 단지/.test(document.getElementById('alerts-list').textContent)) r.push('없앤 칸 이름이 남아 있음'); setTimeout(() => { document.body.click(); if ($('.vw-m')) r.push('바깥을 눌러도 메뉴가 안 닫힘'); ok(r); }, 900); }, 900));
+}
 // 상세 맨 위가 머리줄(이름·바로가기) 밑에 깔리거나 벌어지는지(2026-12-29 사용자 지적 '위에 잘리는데' — PC에서 목록을 접은 채 핀을 누르면 21px 가려짐). PC 는 목록을 접은 채로도 몇 곳 새로 열어 봄
 const topCut = i => { const d = document.getElementById('nm-detail'), t = d.querySelector('.det-top') || d.querySelector('.detail-bar'), b = d.querySelector('.detail-bar').getBoundingClientRect(), n = document.getElementById('det-nav').getBoundingClientRect(), c = document.getElementById('nm-detail-body').firstElementChild.getBoundingClientRect(), e = Math.max(b.bottom, n.height ? n.bottom : 0);
   return d.scrollTop ? [] : [c.top < e - 1.5 ? '상세 맨 위가 머리줄에 ' + Math.round(e - c.top) + 'px 가려짐' : '', n.height && Math.abs(n.top - b.bottom) > 1.5 ? '상세 이름 줄과 바로가기 줄 사이가 ' + Math.round(n.top - b.bottom) + 'px 벌어짐' : ''].filter(Boolean); };
@@ -126,7 +139,9 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('제외한 단지', '폰 ' + w, await p.evaluate(scan, q)); }
     (await p.evaluate(exDone)).forEach(x => bad.push('제외 — ' + x));
     { const hh = v => p.evaluate(v => { const s = document.getElementById('nm-hh'); s.value = v; s.dispatchEvent(new Event('change')); }, v), go = h => p.evaluate(h => { location.hash = h; }, h);   // 필터가 없으면 다 맞아서 묶음이 안 생김 → 50세대 이상으로
-      await hh('50'); await go('#calendar'); await p.waitForTimeout(2000); (await p.evaluate(cxTry)).forEach(x => bad.push('공고 단지별 조건 — ' + x));
+      await hh('50'); await go('#calendar'); await p.waitForTimeout(2000); (await p.evaluate(vwTry)).forEach(x => bad.push('공고 보기 — ' + x));
+      for (const v of [['by', 'h'], ['lim', 99], ['ord', 'burd'], ['by', 'n']]) { await p.evaluate(v => { vwSet(v[0], v[1]); vwOpen(v[0] === 'ord' ? 'py' : ''); }, v); for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(400); add('공고 보기 ' + v[1], '폰 ' + w, await p.evaluate(scan, '#alerts-list')); } } await p.evaluate(() => { vwOpen(''); vwSet('lim', 1); vwSet('ord', 'end'); });
+      (await p.evaluate(cxTry)).forEach(x => bad.push('공고 단지별 조건 — ' + x));
       for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); add('공고 단지별 조건', '폰 ' + w, await p.evaluate(scan, '#alerts-list')); }
       const t = await p.evaluate(cxGo); await p.waitForTimeout(2500); (await p.evaluate(cxAt, t)).concat(await go('#calendar') || []).forEach(x => bad.push('공고 단지별 조건 — ' + x)); await p.waitForTimeout(1200); (await p.evaluate(cxBack)).forEach(x => bad.push('공고 단지별 조건 — ' + x)); await go('#map'); await p.evaluate(() => { if (window.__FOC) nmFocusEnd(true); }); await hh('0'); await p.waitForTimeout(800); }
     for (const g of (await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-g]')].map(e => e.getAttribute('data-g')))])).filter(g => g !== 'map')) {
