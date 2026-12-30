@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""상상도 한 장: 원본 도면(선만 또렷하게) 옆에 같은 크기로 바로 위에서 본 입체(tools/room3d.py) — 넓은 집은 위아래로
+"""상상도 한 장: 원본 도면 옆에 같은 크기로 바로 위에서 본 입체(tools/room3d.py) — 넓은 집은 위아래로
 쓰는 법: python tools/room3d_sheet.py <그림(png·json) 폴더> [열쇠 …]        만들어 data/room3d/ 와 data/room3d.json 에
         python tools/room3d_sheet.py check <낼 폴더> [열쇠 …] [src=자료.json]  도면 위에 읽은 벽·문·창·가구를 겹쳐 봄(그리기 전에 꼭)
 자료 = data/plan_easy.json(쉬운 평면도가 있는 집)·data/room3d_src.json(원본이 이미 쉬운 집) 의 그 집: im = [원본 그림, 바로 세운 각도, 1px 가 몇 mm, 왼쪽 위 벽 중심선 자리 x, y(px)] · r3 = 가구·설비(끝에 '?' = 도면에 없어 넣어 본 자리) · by = 도면 낸 곳
@@ -57,14 +57,15 @@ def rect(x, y, d, w, dp, mid=False):   # mid = 가운데를 적는 것(식탁·�
     return {'s': (x - w / 2, y, x + w / 2, y + dp), 'n': (x - w / 2, y - dp, x + w / 2, y), 'e': (x, y - w / 2, x + dp, y + w / 2), 'w': (x - dp, y - w / 2, x, y + w / 2)}[d]
 
 
-def cad(it, box, W, H):   # 원본 도면을 입체와 같은 자리·크기로 — 선만 또렷하게, 옆집·복도는 흐리게
-    f, a, mm, ox, oy = it['im'][:5]; im = crop(upright(it), it, box, W, H, 2); col = len(it['im']) > 5   # 색으로 그린 도면은 그대로
-    if not col: r = max(.6, W * 2 / (box[2] - box[0]) * mm * .55); v = np.asarray(im.convert('L').filter(ImageFilter.GaussianBlur(r))).astype(float); v = np.clip((v - 78) / 112, 0, 1); v = 34 + v * v * (3 - 2 * v) * 221
-    m = Image.new('L', (W * 2, H * 2), 0); g = ImageDraw.Draw(m); k = W * 2 / (box[2] - box[0])
-    for q in G.body(it): g.polygon([((x - box[0]) * k, (y - box[1]) * k) for x, y in G.poly(q)], fill=255)
-    e = round(190 * k); m = m.resize((m.width // 4, m.height // 4)).filter(ImageFilter.MaxFilter(max(3, e // 4 * 2 + 1))).resize(im.size); m = .22 + np.asarray(m).astype(float) / 255 * .78
-    if col: return Image.fromarray((255 - (255 - np.asarray(im).astype(float)) * (m[..., None] if it['im'][5] == 'dim' else 1)).astype('uint8')).resize((W, H), Image.LANCZOS)
-    return Image.fromarray((255 - (255 - v) * m).astype('uint8')).resize((W, H), Image.LANCZOS).convert('RGB')
+def cad(it, box, W, H):   # 원본 도면을 입체와 같은 자리·크기로 — 한 층 전체 도면(HUG)은 옆집·복도를 흐리게
+    im = crop(upright(it), it, box, W, H, 2); k = W * 2 / (box[2] - box[0]); up = k * it['im'][2]; im = im.filter(ImageFilter.UnsharpMask(max(1, up * .7), 70, 2)); one = len(it['im']) > 5   # 'c' = 이 집만 그린 색 도면
+    if not one:
+        m = Image.new('L', (W * 2, H * 2), 0); g = ImageDraw.Draw(m)
+        for q in G.body(it): g.polygon([((x - box[0]) * k, (y - box[1]) * k) for x, y in G.poly(q)], fill=255)
+        for q in it['rooms']:
+            if q['k'] == 'fix': g.polygon([((x - box[0]) * k, (y - box[1]) * k) for x, y in G.poly(q)], fill=255)
+        e = round(190 * k); m = m.resize((m.width // 4, m.height // 4)).filter(ImageFilter.MaxFilter(max(3, e // 4 * 2 + 1))).resize(im.size); m = (.25 + np.asarray(m).astype(float) / 255 * .75)[..., None]; im = Image.fromarray((255 - (255 - np.asarray(im).astype(float)) * m).astype('uint8'))
+    return im.resize((W, H), Image.LANCZOS)
 
 
 def labels(it, k, big):   # 입체 위 이름표 [글, 덧글, 도면 mm x, y, 글자 크기]
@@ -80,12 +81,13 @@ def labels(it, k, big):   # 입체 위 이름표 [글, 덧글, 도면 mm x, y, �
         if G.solid(r): continue
         q = r.get('l3') or [0, 0]; bw = max(p[0] for p in P) - min(p[0] for p in P); bh = max(p[1] for p in P) - min(p[1] for p in P)
         if r['k'] == 'fix':
-            if '싱크' in r['t'] or '레인지' in r['t'] or r.get('l3') is False: continue
+            if any(k in r['t'] for k in ('싱크', '레인지', '가스', '책상')) or r.get('l3') is False: continue
             fs = big - 9; w = FN(fs - 4).getlength(r['t']) + 10
             if max(bw, bh) * k > w * .62 and min(bw, bh) * k > 20: put(r['t'], '', cx + q[0], cy + q[1], fs, False)
             continue
         s = r.get('sub3') or ''
         if not s and r.get('sz') and not r.get('nosz') and r['k'] in ('live', 'bed', 'kit'): s = '%.1f×%.1fm' % (r['sz'][0] / 1000, r['sz'][1] / 1000)
+        if not s and 'w' in r and not r.get('sz') and not r.get('nosz') and r['k'] == 'bed': s = '%.1f×%.1fm' % ((r['w'] - 130) / 1000, (r['h'] - 130) / 1000)
         small = r['k'] not in ('live', 'bed', 'kit'); fs = big - (7 if small else 0); w = FN(fs).getlength(r['t']) + 14
         while w > bw * k * 1.12 and fs > 21: fs -= 1; w = FN(fs).getlength(r['t']) + 14
         if s and FN(fs - 5).getlength(s) + 14 > bw * k * 1.25: s = ''
@@ -93,19 +95,16 @@ def labels(it, k, big):   # 입체 위 이름표 [글, 덧글, 도면 mm x, y, �
     return out
 
 
-def words(it):   # 무엇이 도면이고 무엇이 지어낸 것인지
-    R = it.get('r3') or []; NM = {'wc': '변기', 'ba': '세면대', 'tub': '욕조', 'si': '개수대', 'ho': '레인지', 'ho2': '레인지', 'wa': '세탁기', 'bo': '보일러', 'fr': '냉장고', 'cl': '붙박이장', 'ct': '싱크대'}; q = lambda c: '?' in c; uniq = lambda L: list(dict.fromkeys(L))
-    fx = [r['t'] for r in it['rooms'] if r['k'] == 'fix' and not r.get('g')]; gu = [r['t'] for r in it['rooms'] if r['k'] == 'fix' and r.get('g')]; dr = uniq(fx + [NM[c[0]] for c in R if c[0] in NM and not q(c)]); no = uniq(gu + [NM[c[0]] for c in R if c[0] in NM and q(c)])
-    F = []; m = lambda v: ('%.1f' % (v / 1000)).rstrip('0').rstrip('.')
-    for c in R:
-        N, d, w, dp = size(c); n = {'bq': '침대 1.5×2.0m', 'bs': '침대 1.1×2.0m', 'so': '소파 폭 %sm' % m(w), 'dk': '책상 폭 %sm' % m(w), 'lo': '서랍장 폭 %sm' % m(w), 'bk': '책장 폭 %sm' % m(w), 'hn': '옷걸이 폭 %sm' % m(w), 'dt': '2인 식탁', 'rt': '작은 탁자'}.get(c[0])
-        if n: F.append(n)
-    return dict(plan='방 크기와 자리, 창과 문' + (', ' + '·'.join(dr) + ' 자리' if dr else '') + '(' + (it.get('acc') or '도면에 치수 숫자가 없어 전용면적에 맞춰 잰 값 — 10%쯤 다를 수 있음') + ')', made='벽·바닥·타일 색과 모양, 샤워기' + (', ' + '·'.join(no) + ' 자리(도면에 안 나옴)' if no else ''), furn=', '.join(uniq(F)) + ' — 들어가는지 보려고 실제 크기로 넣음', none=it['none3'] if 'none3' in it else '' if any(c[0] == 'wa' for c in R) or any('세탁' in x for x in fx) else '세탁기 자리는 도면에 안 나와 안 그림')
+def words(it):   # 무엇이 도면이고 무엇이 지어낸 것인지 — 짧게
+    R = it.get('r3') or []; NM = {'wc': '변기', 'ba': '세면대', 'tub': '욕조', 'si': '싱크대', 'ho': '싱크대', 'ho2': '싱크대', 'ct': '싱크대', 'wa': '세탁기', 'bo': '보일러', 'fr': '냉장고', 'cl': '붙박이장'}; q = lambda c: '?' in c; uniq = lambda L: list(dict.fromkeys(L)); FT = lambda t: '싱크대' if any(k in t for k in ('싱크', '레인지', '조리', '가스')) else '붙박이장' if any(k in t for k in ('장', '선반', '수납')) and '신발' not in t and '냉장' not in t else t
+    fx = [FT(r['t']) for r in it['rooms'] if r['k'] == 'fix']; dr = uniq(fx + [NM[c[0]] for c in R if c[0] in NM and not q(c)]); no = [n for n in uniq([NM[c[0]] for c in R if c[0] in NM and q(c)]) if n not in dr]
+    m = lambda v: ('%.1f' % (v / 1000)).rstrip('0').rstrip('.'); K = [c[0] for c in R]; F = [n for k, n in (('bq', '2인 침대 1.5×2.0m'), ('bs', '1인 침대 1.1×2.0m')) if k in K]; so = [size(c)[2] for c in R if c[0] == 'so']; F += ['소파 폭 %sm' % m(so[0])] if so else []; dt = [size(c)[2] for c in R if c[0] == 'dt']; F += ['식탁'] if dt else []; F += [n for k, n in (('dk', '책상'), ('hn', '옷걸이'), ('lo', '서랍장'), ('bk', '책장')) if k in K]
+    return dict(**({'nt': it['nt3']} if it.get('nt3') else {}), plan='방 크기, 창과 문' + (', ' + '·'.join(dr) + ' 자리' if dr else '') + ' — ' + (it.get('acc') or '도면에 치수가 없어 전용면적에 맞춰 잼(10%쯤 다를 수 있음)'), made='벽·바닥·타일 색, 샤워기' + (', ' + '·'.join(no) + ' 자리(도면에 안 나옴)' if no else ''), furn=' · '.join(F) + ' — 들어가는지 보려고 실제 크기로', none=it['none3'] if 'none3' in it else '' if 'wa' in K or any('세탁' in x for x in fx) else '세탁기 자리는 도면에 없음')
 
 
 def sheet(key, it, src, out, scale=1):
     sl = slug(key); M = json.load(open(f'{src}/{sl}.json')); W, H = M['W'], M['H']; box = [M['x0'] * 1000, M['y0'] * 1000, (M['x0'] + M['w']) * 1000, (M['y0'] + M['h']) * 1000]; side = W / H <= 1.12; PWd = 1680; mg = 46; gap = 48
-    pw = (PWd - 2 * mg - gap) / 2 if side else PWd - 2 * mg; ph = pw * H / W; lim = 1800 if side else 1180
+    pw = (PWd - 2 * mg - gap) / 2 if side else PWd - 2 * mg; ph = pw * H / W; lim = 1800 if side else 1040
     if ph > lim: pw, ph = lim * W / H, lim
     y0 = 172; col = (PWd - 2 * mg - gap) / 2; px = [mg + (col - pw) / 2, mg + col + gap + (col - pw) / 2] if side else [(PWd - pw) / 2] * 2; py = [y0, y0] if side else [y0, y0 + ph + 84]; HH = round(py[1] + ph + 78); k = pw / (box[2] - box[0]); w = words(it)
     with tempfile.TemporaryDirectory() as d:
@@ -114,7 +113,7 @@ def sheet(key, it, src, out, scale=1):
         for i, (a, c) in enumerate(((by + ' 원본 도면', '#1F2328'), ('상상도 · 실제 모습 아님', '#B3262B'))): h += f'<div style="position:absolute;left:{px[i] if side else 0:.0f}px;width:{pw if side else PWd:.0f}px;top:{py[i] - 68:.0f}px;text-align:center;font-size:40px;font-weight:800;color:{c}"><span style="white-space:nowrap">{a}</span></div>'
         h += f'<img src="file://{d}/cad.png" style="position:absolute;left:{px[0]:.0f}px;top:{py[0]:.0f}px;width:{pw:.0f}px;height:{ph:.0f}px"><img src="file://{os.path.abspath(src)}/{sl}.png" style="position:absolute;left:{px[1]:.0f}px;top:{py[1]:.0f}px;width:{pw:.0f}px;height:{ph:.0f}px">'
         for a, b, x, y, fs in labels(it, k, 34 if k > .15 else 30 if k > .1 else 27): h += f'<div style="position:absolute;left:{px[1] + (x - box[0]) * k:.0f}px;top:{py[1] + (y - box[1]) * k:.0f}px;transform:translate(-50%,-50%);background:rgba(255,255,255,.88);border-radius:8px;padding:1px 7px 3px;font-size:{fs}px;font-weight:800;line-height:1.2;text-align:center;white-space:nowrap">{a}{"<br><span style=font-weight:600;font-size:" + str(fs - 5) + "px>" + b + "</span>" if b else ""}</div>'
-        h += f'<div style="position:absolute;left:0;right:0;top:{py[1] + ph + 12:.0f}px;text-align:center;font-size:31px;font-weight:600;color:#4A5563;white-space:nowrap">{"같은 크기로 나란히 놓음" if side else "위아래를 같은 크기로 놓음"} {"" if len(it["im"]) > 5 else " · 도면은 선만 또렷하게 함"} · 가구는 넣어 본 것{" · 욕실 설비 자리는 어림" if "변기" in w["made"] else ""}</div></div>'
+        h += f'<div style="position:absolute;left:0;right:0;top:{py[1] + ph + 12:.0f}px;text-align:center;font-size:31px;font-weight:600;color:#4A5563;white-space:nowrap">{"같은 크기로 나란히 놓음" if side else "위아래를 같은 크기로 놓음"} {"" if len(it["im"]) > 5 else " · 도면의 옆집은 흐리게 함"} · 가구는 넣어 본 것{" · 욕실 설비 자리는 어림" if "변기" in w["made"] else ""}</div></div>'
         open(d + '/a.html', 'w', encoding='utf-8').write("<!doctype html><meta charset=\"utf-8\"><style>*{box-sizing:border-box;margin:0}body{background:#fff;font-family:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;color:#1F2328;word-break:keep-all}</style>" + h)
         js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch({{args:['--allow-file-access-from-files']}});const p=await b.newPage({{viewport:{{width:{PWd},height:{HH}}},deviceScaleFactor:{scale}}});await p.goto('file://{d}/a.html');await p.waitForTimeout(300);await p.screenshot({{path:'{d}/a.png'}});await b.close()}})().catch(e=>{{console.error(e);process.exit(1)}})"
         subprocess.run(['node', '-e', js], check=True); im = Image.open(d + '/a.png').convert('RGB'); im.save(out, 'JPEG', quality=84, optimize=True, progressive=True)

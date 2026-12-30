@@ -97,6 +97,9 @@ for x0, y0, x1, y1, th, t, o0, o1, ex in G.walls(IT):
         P, _ = seg(*q, mm(th), 0, .90, WALL); seg(*q, mm(th) * 1.02, .90, .915, FR); L = math.hypot(q[2] - q[0], q[3] - q[1]); n = max(2, round(L / .75)); ux, uy = (q[2] - q[0]) / L, (q[3] - q[1]) / L
         seg(*q, .055, .915, .965, FR); seg(*q, .012, .965, CUT, GLASS)
         for i in range(n + 1): c = min(max(i * L / n, .025), L - .025); seg(q[0] + ux * (c - .025), q[1] + uy * (c - .025), q[0] + ux * (c + .025), q[1] + uy * (c + .025), .07, .915, CUT - .001, FR)
+for q in IT.get('rails') or []:   # 바깥 베란다 난간(벽이 아니라 1.1m)
+    x0, y0, x1, y1 = [mm(v) for v in q]; seg(x0, y0, x1, y1, .10, -.06, .12, WALL); seg(x0, y0, x1, y1, .045, 1.05, 1.09, HANDLE); L = math.hypot(x1 - x0, y1 - y0); n = max(2, round(L / .13)); ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    for i in range(n + 1): a = min(L - .01, max(.01, i * L / n)); seg(x0 + ux * (a - .008), y0 + uy * (a - .008), x0 + ux * (a + .008), y0 + uy * (a + .008), .016, .12, 1.05, HANDLE)
 # ----- 문
 for d in IT.get('doors') or []:
     x, y, dx, dy, sx, sy = (d[k] for k in ('x', 'y', 'dx', 'dy', 'sx', 'sy')); x, y, dx, dy = mm(x), mm(y), mm(dx), mm(dy); L = math.hypot(dx, dy); ux, uy = dx / L, dy / L
@@ -175,7 +178,8 @@ for r in IT['rooms']:   # 붙박이 칸: 이름으로 무엇인지
     if r['k'] != 'fix': continue
     b = [r['x'], r['y'], r['x'] + r['w'], r['y'] + r['h']]; q = [mm(v) for v in b]; t = r['t']
     if '냉장고' in t: fridge(*q, r.get('fd') or FRONT(*b))
-    elif any(k in t for k in ('싱크', '개수', '조리', '레인지', '주방')): counter(*q, holes=[h for h in holes if h[0] < q[2] and h[2] > q[0] and h[1] < q[3] and h[3] > q[1]])
+    elif '책상' in t: d = r.get('fd') or FRONT(*b); desk(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d), max(q[2] - q[0], q[3] - q[1]) - .02 if d in 'ns' and q[2] - q[0] >= q[3] - q[1] or d in 'ew' and q[3] - q[1] >= q[2] - q[0] else min(q[2] - q[0], q[3] - q[1]))
+    elif any(k in t for k in ('싱크', '개수', '조리', '레인지', '주방', '가스')): counter(*q, holes=[h for h in holes if h[0] < q[2] and h[2] > q[0] and h[1] < q[3] and h[3] > q[1]])
     elif '세탁' in t: d = r.get('fd') or FRONT(*b); washer(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d))
     elif '보일러' in t: d = r.get('fd') or FRONT(*b); boiler(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d))
     elif '욕조' in t: tub(*q)
