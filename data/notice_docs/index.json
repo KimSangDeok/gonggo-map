@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-30 11:04 KST",
+ "updated": "2026-12-30 14:17 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -147,6 +147,51 @@
    "tries": 3,
    "err": "",
    "one": 0
+  },
+  "lh:2015122300021247": {
+   "file": "data/notice_docs/lh-2015122300021247.txt",
+   "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021247&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36",
+   "fetched": "2026-12-30 14:17 KST",
+   "pdfs": [
+    {
+     "name": "집주인임대주택(건설개량형)_예비입주자_모집공고문_서울지역본부.pdf",
+     "pages": 12
+    },
+    {
+     "name": "1.강동구암사동_주택사진및위치도.pdf",
+     "pages": 2
+    },
+    {
+     "name": "집주인임대주택(건설개량형)_공급대상_주택목록_서울지역본부.xlsx",
+     "pages": 0,
+     "xls": true
+    }
+   ],
+   "chars": 29691,
+   "tries": 1,
+   "err": "",
+   "one": null
+  },
+  "lh:2015122300021248": {
+   "file": "data/notice_docs/lh-2015122300021248.txt",
+   "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&panId=2015122300021248&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=37",
+   "fetched": "2026-12-30 14:17 KST",
+   "pdfs": [
+    {
+     "name": "집주인임대주택(매입형)_예비입주자_모집공고문_서울지역본부.pdf",
+     "pages": 10
+    },
+    {
+     "name": "강서구화곡동_평면도.pdf",
+     "pages": 2
+    }
+   ],
+   "chars": 22009,
+   "tries": 1,
+   "err": "",
+   "one": null
   },
   "sh:308340": {
    "file": "data/notice_docs/sh-308340.txt",
