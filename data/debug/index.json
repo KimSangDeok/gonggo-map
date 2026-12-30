@@ -1,84 +1,26 @@
 [
  {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=하트리움",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 68036,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_47db19.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=포레나",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 96212,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_6f9b62.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=베르디움",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 72744,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_d1aabe.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=골드타워",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 43996,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_a711e1.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
-  "url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json",
-  "post": "bbsId=BMSR00015&pageIndex=1&searchAdresGu=&searchCondition=&optn2=&optn5=&searchKeyword=해링턴타워",
-  "referer": "https://soco.seoul.go.kr/youth/pgm/home/yohome/list.do?menuNo=400002",
-  "status": 200,
-  "type": "application/json;charset=UTF-8",
-  "bytes": 168725,
-  "head": "7b22706167696e67496e666f",
-  "image": false,
-  "file": "soco_seoul_go_kr_youth_pgm_home_yohome_bbsListJson_json_9822f5.json",
-  "resp_headers": {
-   "Cache-Control": "no-store"
-  }
- },
- {
   "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
   "post": "view_Count=Y&CMB_SIDO=ALL&sbGugun=ALL&BJAMT=ALL&BJAREA=ALL&BJORDER=ALL",
   "referer": "https://www.khug.or.kr/jeonse/index.jsp",
   "status": 200,
   "type": "text/html; charset=euc-kr",
-  "bytes": 82176,
+  "bytes": 95454,
   "head": "0a3c6c696e6b2072656c3d22",
   "image": false,
   "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_088396.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
+  "post": "",
+  "referer": "https://www.khug.or.kr/jeonse/index.jsp",
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 82174,
+  "head": "0a3c6c696e6b2072656c3d22",
+  "image": false,
+  "file": "www_khug_or_kr_jeonse_web_s07_s070102_jsp_eadcff.html",
   "resp_headers": {}
  },
  {
