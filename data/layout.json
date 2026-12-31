@@ -1,13 +1,7 @@
 {
  "day": "2026-12-31",
- "build": "d03fd1e86094",
+ "build": "7c738a48ff3c",
  "engine": "webkit",
  "cards": 621,
- "items": [
-  {
-   "k": "layout",
-   "what": "래미안베라힐즈 · DMCSK뷰 · 홍제역 해링턴플레이스",
-   "why": "쉬운 평면도는 있는데 실내 사진도 상상도도 없음 — data/plan_easy.json 그 집에 r3(가구·설비)를 적고 깃허브 room3d → tools/room3d_sheet.py"
-  }
- ]
+ "items": []
 }
