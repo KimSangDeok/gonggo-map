@@ -107,6 +107,21 @@ def is_entry(it, d):   # 바깥벽에 달린 문 = 현관문
     f = lambda p: any(inside(p, poly(r)) and not solid(r) for r in B); return not (f((m[0] + n[0], m[1] + n[1])) and f((m[0] - n[0], m[1] - n[1])))
 
 
+def dims(r):   # 꺾인 방의 크기 글자 '3.7×2.5m' — 방 안에 드는 가장 큰 네모(방 넓이의 3/4 넘게 덮을 때) 아니면 바깥 네모. 손으로 적은 sub3 은 둘 중 하나와 맞을 때만 씀(2026-12-30 비율을 고친 뒤 옛 크기가 그대로 남아 3곳이 틀렸음)
+    P = poly(r); n = len(P); xs, ys = sorted({p[0] for p in P}), sorted({p[1] for p in P}); A = abs(sum(P[i][0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * P[i][1] for i in range(n))) / 2; W, H = xs[-1] - xs[0], ys[-1] - ys[0]; best = (0, 0, 0)
+    for i, a in enumerate(xs):
+        for b in xs[i + 1:]:
+            for j, c in enumerate(ys):
+                for d in ys[j + 1:]:
+                    if (b - a) * (d - c) > best[0] and all(inside((a + (b - a) * (u + .5) / 12, c + (d - c) * (v + .5) / 12), P) for u in range(12) for v in range(12)): best = ((b - a) * (d - c), b - a, d - c)
+    f = lambda w, h: '%.1f×%.1fm' % ((w - 130) / 1000, (h - 130) / 1000); ok = lambda w, h: abs(t[0] * 1000 + 130 - w) <= 170 and abs(t[1] * 1000 + 130 - h) <= 170
+    if r.get('sub3'):
+        t = [float(v) for v in r['sub3'].rstrip('m').split('×')]
+        if ok(best[1], best[2]) or ok(W, H): return r['sub3']
+        print('  ! 적힌 크기가 그림과 다름 →', r['t'], r['sub3'], '/ 그림', f(best[1], best[2]), f(W, H))
+    return f(best[1], best[2]) if best[0] >= .75 * A else f(W, H) if A >= .8 * W * H else ''
+
+
 def bbox(it):
     P = [p for r in body(it) for p in poly(r)]; return min(p[0] for p in P), min(p[1] for p in P), max(p[0] for p in P), max(p[1] for p in P)
 
