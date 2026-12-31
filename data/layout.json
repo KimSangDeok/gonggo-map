@@ -1,7 +1,13 @@
 {
- "day": "2026-12-30",
- "build": "952d75c11cc3",
+ "day": "2026-12-31",
+ "build": "d03fd1e86094",
  "engine": "webkit",
  "cards": 621,
- "items": []
+ "items": [
+  {
+   "k": "layout",
+   "what": "이문 아이파크 자이 · e편한세상 청계센트럴포레 · 아크로타워스퀘어 · 마포자이더센트리지 · e편한세상신촌 · 래미안루센티아 외 10곳",
+   "why": "쉬운 평면도는 있는데 실내 사진도 상상도도 없음 — data/plan_easy.json 그 집에 r3(가구·설비)를 적고 깃허브 room3d → tools/room3d_sheet.py"
+  }
+ ]
 }
