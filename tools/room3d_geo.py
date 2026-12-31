@@ -96,6 +96,10 @@ def walls(it):
         L = math.dist(a, b); n = (-(b[1] - a[1]) / L, (b[0] - a[0]) / L); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); e = ext((m[0] + n[0] * 170, m[1] + n[1] * 170)) or ext((m[0] - n[0] * 170, m[1] - n[1] * 170))
         W = [(max(0, min(t)), min(L, max(t))) for t in ([((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L for p in w] for w in win if all(abs((p[0] - a[0]) * n[0] + (p[1] - a[1]) * n[1]) < 120 for p in w)) if max(t) > 0 and min(t) < L]
         parts = [[0, L, 'full']]
+        for s in sub:   # 비스듬한 벽에 달린 문·미닫이·트인 곳
+            if any(abs((p[0] - a[0]) * n[0] + (p[1] - a[1]) * n[1]) >= 120 for p in s): continue
+            c, d = sorted(max(0, min(L, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L)) for p in s)
+            if d - c > 60: parts = [[u, v, 'full'] for u, v in cut([[u, v] for u, v, _ in parts], [(c, d)])]
         for wa, wb in W: parts = [q for x, y, t in parts for q in ([[x, wa, 'full'], [wa, wb, 'win'], [wb, y, 'full']] if t == 'full' and wa >= x and wb <= y else [[x, y, t]]) if q[1] - q[0] > 5]
         at = lambda t: (a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L)
         for x, y, t in parts: out.append((*at(x), *at(y), 200 if e else 110, t, x < 1, y > L - 1, (e, e)))

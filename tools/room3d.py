@@ -116,10 +116,15 @@ for s in IT.get('slides') or []:   # 미닫이: 두 짝을 한쪽으로 반쯤 �
         ox, oy = nx * (.028 - .056 * i), ny * (.028 - .056 * i); p = lambda t: (x0 + ux * t + ox, y0 + uy * t + oy); P, _ = seg(*p(a), *p(a + w), .016, .08, CUT, GLASS); capbox(P, CAPG); [seg(*p(b), *p(b + .05), .034, .01, CUT - .001, FR) for b in (a, a + w - .05)]; seg(*p(a), *p(a + w), .034, .01, .09, FR)
 # ----- 가구·설비: B(u, v) = 벽에 붙은 가운데에서 옆으로 u, 앞으로 v
 class Fr:
-    def __init__(s, x, y, d): s.x, s.y, s.d = x, y, d
-    def p(s, u, v): return {'s': (s.x + u, s.y + v), 'n': (s.x - u, s.y - v), 'e': (s.x + v, s.y - u), 'w': (s.x - v, s.y + u)}[s.d]
-    def box(s, u0, v0, z0, u1, v1, z1, m, bev=0, **k): a, b = s.p(u0, v0), s.p(u1, v1); return box(a[0], a[1], z0, b[0], b[1], z1, m, bev, **k)
-    def soft(s, u0, v0, z0, u1, v1, z1, m, *a, **k): p, q = s.p(u0, v0), s.p(u1, v1); return soft(p[0], p[1], z0, q[0], q[1], z1, m, *a, **k)
+    def __init__(s, x, y, d): s.x, s.y = x, y; s.d = 's' if d.isdigit() else d; s.a = math.radians(int(d) - 90) if d.isdigit() else 0   # 숫자 = 비스듬한 방: 앞이 보는 각도(0 동 · 90 남 · 135 남서 · 225 북서 · 315 북동)
+    def b(s, u, v): return {'s': (s.x + u, s.y + v), 'n': (s.x - u, s.y - v), 'e': (s.x + v, s.y - u), 'w': (s.x - v, s.y + u)}[s.d]
+    def r(s, q): x, y, c, n = q[0] - s.x, q[1] - s.y, math.cos(s.a), math.sin(s.a); return (s.x + x * c - y * n, s.y + x * n + y * c)
+    def p(s, u, v): return s.r(s.b(u, v))
+    def t(s, o):   # 바로 놓고 만든 것을 그 자리에서 돌림
+        if o and s.a: q = s.r((o.location.x, -o.location.y)); o.location.x, o.location.y = q[0], -q[1]; o.rotation_euler.z -= s.a
+        return o
+    def box(s, u0, v0, z0, u1, v1, z1, m, bev=0, **k): a, b = s.b(u0, v0), s.b(u1, v1); return s.t(box(a[0], a[1], z0, b[0], b[1], z1, m, bev, **k))
+    def soft(s, u0, v0, z0, u1, v1, z1, m, *a, **k): p, q = s.b(u0, v0), s.b(u1, v1); return s.t(soft(p[0], p[1], z0, q[0], q[1], z1, m, *a, **k))
     def cyl(s, u, v, z0, z1, r, m, seg=40): a = s.p(u, v); return cyl(a[0], a[1], z0, z1, r, m, seg)
     def ell(s, R, m, name): return loft([(z, *s.p(u, v), rx if s.d in 'ns' else ry, ry if s.d in 'ns' else rx) for z, u, v, rx, ry in R], m, name)
 def loft(R, m, name='loft', seg=56, p=2.35):
