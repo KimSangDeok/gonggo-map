@@ -86,12 +86,15 @@ def seg(x0, y0, x1, y1, th, z0, z1, m, e0=0, e1=0, name='seg'):   # 두 점 사�
 # ----- 바닥
 for r in G.body(IT):
     P = [(mm(x), mm(y)) for x, y in G.poly(r)]
-    if G.solid(r): prism(P, 0, CUT, WALL, 'solid'); capbox(P, CAPW); continue
+    if G.solid(r):   # 배관·기둥: 바깥을 보는 쪽은 바깥벽 두께 반만큼 내어 벽 사이에 틈이 안 생기게
+        a, b, c1, d1 = min(q[0] for q in P), min(q[1] for q in P), max(q[0] for q in P), max(q[1] for q in P); o = lambda x, y: not any(G.inside((x * 1000, y * 1000), G.poly(q)) for q in G.body(IT)); mx, my = (a + c1) / 2, (b + d1) / 2
+        if not r.get('pts'): P = [(a - .1 * o(a - .17, my), b - .1 * o(mx, b - .17)), (c1 + .1 * o(c1 + .17, my), b - .1 * o(mx, b - .17)), (c1 + .1 * o(c1 + .17, my), d1 + .1 * o(mx, d1 + .17)), (a - .1 * o(a - .17, my), d1 + .1 * o(mx, d1 + .17))]
+        prism(P, 0, CUT, WALL, 'solid'); capbox(P, CAPW); continue
     k = r['k']; z = {'bath': -.03, 'entry': -.04, 'balc': -.03, 'util': -.02}.get(k, 0); c = (sum(p[0] for p in G.poly(r)) / len(P), sum(p[1] for p in G.poly(r)) / len(P)); z = .003 if z and any(q is not r and G.inside(c, G.poly(q)) for q in G.body(IT)) else z   # 거실 안에 겹쳐 적은 현관은 거실 바닥에 안 묻히게
     prism(P, z - .08, z, FLOOR if r.get('fl') == 'wood' else {'bath': TF, 'entry': ENT, 'balc': BALT, 'util': BALT}.get(k, FLOOR), 'floor')
 # ----- 벽·창
 for x0, y0, x1, y1, th, t, o0, o1, ex in G.walls(IT):
-    q = [mm(v) for v in (x0, y0, x1, y1)]; e = mm(th) / 2 * .98
+    q = [mm(v) for v in (x0, y0, x1, y1)]; e = mm(th) / 2 * .98 * (.42 if abs(x0 - x1) > 1 and abs(y0 - y1) > 1 else 1)   # 비스듬한 벽은 45도 이음만큼만 늘림(모서리가 튀어나오지 않게)
     if t == 'full': P, _ = seg(*q, mm(th), 0, CUT, WALL, e if o0 else 0, e if o1 else 0); capbox(P, CAPW)
     else:
         P, _ = seg(*q, mm(th), 0, .90, WALL); seg(*q, mm(th) * 1.02, .90, .915, FR); L = math.hypot(q[2] - q[0], q[3] - q[1]); n = max(2, round(L / .75)); ux, uy = (q[2] - q[0]) / L, (q[3] - q[1]) / L
@@ -180,19 +183,30 @@ def FRONT(x0, y0, x1, y1):   # 붙박이가 보는 쪽 = 같은 방 안에서 �
         if ok: return max(ok, key=lambda t: t[1])[0]
     return 's'
 
+WL = G.walls(IT)
+def snap(a, b, c, d):   # 붙박이 네모(mm)의 벽 쪽 변을 벽 안쪽 면에 딱 맞춤 — 벽 위로 올라타거나 벽과의 사이에 검은 틈이 생기지 않게(2026-12-31)
+    E = [a, b, c, d]
+    for x0, y0, x1, y1, th, *_ in WL:
+        v = abs(x0 - x1) < 1
+        if not v and abs(y0 - y1) >= 1: continue
+        w = x0 if v else y0; lo, hi = sorted((y0, y1) if v else (x0, x1)); p, q = (b, d) if v else (a, c)
+        if min(hi, q) - max(lo, p) < .4 * (q - p): continue
+        i = (0 if w < (a + c) / 2 else 2) if v else (1 if w < (b + d) / 2 else 3); f = w + th / 2 if i < 2 else w - th / 2
+        if abs(E[i] - f) <= 140: E[i] = f
+    return E
 done = {q[0] for q in R3}
 for r in IT['rooms']:   # 붙박이 칸: 이름으로 무엇인지
     if r['k'] != 'fix': continue
-    b = [r['x'], r['y'], r['x'] + r['w'], r['y'] + r['h']]; q = [mm(v) for v in b]; t = r['t']
+    b = [r['x'], r['y'], r['x'] + r['w'], r['y'] + r['h']]; q = [mm(v) for v in snap(*b)]; t = r['t']
     if '냉장고' in t: fridge(*q, r.get('fd') or FRONT(*b))
     elif '책상' in t: d = r.get('fd') or FRONT(*b); desk(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d), max(q[2] - q[0], q[3] - q[1]) - .02 if d in 'ns' and q[2] - q[0] >= q[3] - q[1] or d in 'ew' and q[3] - q[1] >= q[2] - q[0] else min(q[2] - q[0], q[3] - q[1]), r.get('ch', True))   # ch: false = 침대를 놓으면 의자 놓을 자리가 없는 붙박이 책상
-    elif any(k in t for k in ('싱크', '개수', '조리', '레인지', '주방', '가스')): counter(*q, holes=[h for h in holes if h[0] < q[2] and h[2] > q[0] and h[1] < q[3] and h[3] > q[1]])
+    elif any(k in t for k in ('싱크', '개수', '조리', '레인지', '인덕션', '주방', '가스')): counter(*q, holes=[h for h in holes if h[0] < q[2] and h[2] > q[0] and h[1] < q[3] and h[3] > q[1]])
     elif '세탁' in t: d = r.get('fd') or FRONT(*b); washer(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d))
     elif '보일러' in t: d = r.get('fd') or FRONT(*b); boiler(Fr((q[0] + q[2]) / 2 if d in 'ns' else (q[0] if d == 'e' else q[2]), (q[1] + q[3]) / 2 if d in 'ew' else (q[1] if d == 's' else q[3]), d))
     elif '욕조' in t: tub(*q)
     else: closet(*q, r.get('fd') or FRONT(*b))
 for q in R3:
-    n = q[0]; N = [v for v in q[1:] if not isinstance(v, str)]; d = next((v for v in q[1:] if isinstance(v, str)), 's'); M = [mm(v) for v in N]; f = Fr(M[0], M[1], d)
+    n = q[0]; N = [v for v in q[1:] if not isinstance(v, str)]; N = snap(*N[:4]) + N[4:] if n in ('cl', 'fr', 'ct') else N; d = next((v for v in q[1:] if isinstance(v, str)), 's'); M = [mm(v) for v in N]; f = Fr(M[0], M[1], d)
     if n == 'wc': wc(f)
     elif n == 'ba': basin(f, *([M[2]] if len(M) > 2 else []))
     elif n == 'sh': shower(f)
