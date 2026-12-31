@@ -1,40 +1,47 @@
 [
  {
-  "url": "https://www.banksalad.com/articles/%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8%EB%8C%80%EC%B6%9C%EC%9D%98-%EC%9E%90%EA%B2%A9-%EC%9D%80%ED%96%89%EB%B3%84-%EA%B8%88%EB%A6%AC-%ED%95%9C%EB%8F%84-%EC%83%81%ED%99%98%EB%B0%A9%EC%8B%9D%EA%B9%8C%EC%A7%80-%EC%99%84%EB%B2%BD-%EC%A0%95%EB%A6%AC",
+  "url": "https://kimsangdeok.github.io/gonggo-map/version.json",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 213576,
-  "head": "3c21444f4354595045206874",
+  "type": "application/json; charset=utf-8",
+  "bytes": 25,
+  "head": "7b226275696c64223a202237",
   "image": false,
-  "file": "www_banksalad_com_articles_EC_83_88_ED_9D_AC_EB_A7_9D_ED_99_80_EC_94_A8_EB_8C_80_29012b.html",
+  "file": "kimsangdeok_github_io_gonggo_map_version_json_fcea65.json",
   "resp_headers": {
-   "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
   }
  },
  {
-  "url": "https://portal.kfb.or.kr/compare/loan_hope.php",
+  "url": "https://kimsangdeok.github.io/gonggo-map/data/claude_notes.json",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html",
-  "bytes": 2099,
-  "head": "3c21444f4354595045206874",
+  "type": "application/json; charset=utf-8",
+  "bytes": 66552,
+  "head": "7b0a20227570646174656422",
   "image": false,
-  "file": "portal_kfb_or_kr_compare_loan_hope_php_8c396d.html",
-  "resp_headers": {}
+  "file": "kimsangdeok_github_io_gonggo_map_data_claude_notes_json_0eceb6.json",
+  "resp_headers": {
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
+  }
  },
  {
-  "url": "https://portal.kfb.or.kr/compare/lowincome.php",
+  "url": "https://kimsangdeok.github.io/gonggo-map/data/layout.json",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html",
-  "bytes": 2099,
-  "head": "3c21444f4354595045206874",
+  "type": "application/json; charset=utf-8",
+  "bytes": 100,
+  "head": "7b0a2022646179223a202232",
   "image": false,
-  "file": "portal_kfb_or_kr_compare_lowincome_php_df5deb.html",
-  "resp_headers": {}
+  "file": "kimsangdeok_github_io_gonggo_map_data_layout_json_e538ba.json",
+  "resp_headers": {
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
+  }
  }
 ]
