@@ -105,6 +105,9 @@ def draw(it, shut=()):   # 방·붙박이·벽·창·문(글자 없이) — 상�
         x1, y1, x2, y2 = op[:4]
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{FILL[op[4] if len(op) > 4 else "live"]}" stroke-width="110"/>')
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#9AA2AC" stroke-width="28" stroke-dasharray="90 80"/>')
+    for r in rooms:   # 점선에 걸친 붙박이(냉장고·신발장)는 점선 위에 다시
+        if r['k'] == 'fix' and any(min(p[0], p[2]) < r['x'] + r['w'] - 60 and max(p[0], p[2]) > r['x'] + 60 and min(p[1], p[3]) < r['y'] + r['h'] - 60 and max(p[1], p[3]) > r['y'] + 60 for p in it.get('opens') or []):
+            o.append(f'<rect x="{r["x"] + 45}" y="{r["y"] + 45}" width="{r["w"] - 45}" height="{r["h"] - 45}" fill="{FILL["fix"]}" stroke="#B8AA94" stroke-width="20"/>')
     for x1, y1, x2, y2 in it.get('walls') or []:   # 더 그을 벽(walls: 이음매로 지운 변에 남아 있는 벽)
         o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{WALL}" stroke-width="90" stroke-linecap="square"/>')
     # 창(벽 위 하늘색 두 줄)
@@ -115,7 +118,7 @@ def draw(it, shut=()):   # 방·붙박이·벽·창·문(글자 없이) — 상�
     # 문(벽을 비우고 열리는 호)
     for i_, d in enumerate(it.get('doors') or []):
         hx, hy, dx, dy, sx, sy = d['x'], d['y'], d['dx'], d['dy'], d['sx'], d['sy']
-        if i_ in shut:
+        if i_ in shut or d.get('shut'):   # shut: 원본에 여는 쪽이 안 그려진 문
             o.append(f'<line x1="{hx}" y1="{hy}" x2="{hx + dx}" y2="{hy + dy}" stroke="#FFFFFF" stroke-width="120"/><line x1="{hx}" y1="{hy}" x2="{hx + dx}" y2="{hy + dy}" stroke="#7A8592" stroke-width="56"/>'); continue
         wdt = math.hypot(dx, dy)
         ex, ey = hx + dx, hy + dy                        # 닫힌 문짝 끝
@@ -149,7 +152,7 @@ def names(it):
             else:
                 o.append(text(cx + 22, cy + 75, r['t'], max(90, min(150, 150 * (w - 100) / tw)), 700, '#6B5E4A'))
             continue
-        if r['t'] in ('배관', '벽') and (w < 520 or h < 250):   # 좁은 배관 자리는 이름이 안 들어감(회색 칸만)
+        if r.get('nolab') or r['t'] in ('배관', '벽') and (w < 520 or h < 250):   # 좁은 배관 자리는 이름이 안 들어감(회색 칸만)
             continue
         sz = r.get('sz') or ([w, h] if r['k'] not in ('out',) else None)
         lines = [(r['t'], min(big, big * (w - 110) / max(1, sum(cw(c, big) for c in r['t']) * 0.93)) if small and not r.get('pts') else big, 800, INK)]   # 칸보다 긴 이름은 줄임
@@ -167,13 +170,28 @@ def names(it):
     return o
 
 
+def shrink(it):   # sc: 큰 집은 그림을 줄여 글자가 폰에서 읽히게(자료는 실제 mm 그대로)
+    it = json.loads(json.dumps(it)); c = it['sc']; f = lambda v: round(v * c); frame(it)
+    for r in it['rooms']:
+        if not r.get('nosz') and not r.get('sz'): r['sz'] = [r['w'], r['h']]
+        for q in ('x', 'y', 'w', 'h', 'dx', 'dy'):
+            if q in r: r[q] = f(r[q])
+        if r.get('pts'): r['pts'] = [[f(a), f(b)] for a, b in r['pts']]
+    for d in it.get('doors') or []:
+        for q in ('x', 'y', 'dx', 'dy'): d[q] = f(d[q])
+    for q in ('wins', 'slides', 'opens', 'walls'):
+        if it.get(q): it[q] = [[f(v) if isinstance(v, (int, float)) else v for v in l] for l in it[q]]
+    return it
+
+
 def svg(it):
+    if it.get('sc'): it = shrink(it)
     frame(it); rooms = it['rooms']
     body = [r for r in rooms if r['k'] not in ('out', 'fix')]
     X0 = min(r['x'] for r in body); X1 = max(r['x'] + r['w'] for r in body)
     Y0 = min(r['y'] for r in rooms); Y1 = max(r['y'] + r['h'] for r in body)
     pad = 520
-    for d in it.get('doors') or []:   # 바깥으로 열리는 현관문도 그림 안에(잘리거나 제목·설명 글자와 겹치지 않게)
+    for d in [q for q in it.get('doors') or [] if not q.get('shut')]:   # 바깥으로 열리는 현관문도 그림 안에(잘리거나 제목·설명 글자와 겹치지 않게)
         wdt = math.hypot(d['dx'], d['dy']); ax, ay = [d['x'], d['x'] + d['dx'], d['x'] + d['sx'] * wdt], [d['y'], d['y'] + d['dy'], d['y'] + d['sy'] * wdt]
         X0, X1, Y0, Y1 = min(X0, min(ax) + 370), max(X1, max(ax) - 370), min(Y0, min(ay) + 400), max(Y1, max(ay) - 100)
     W = X1 - X0

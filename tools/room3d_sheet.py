@@ -40,6 +40,8 @@ def check(key, it, d):
         N, dr, w, dp = size(q)
         if q[0] == 'gl': g.line([X(N[0]), Y(N[1]), X(N[2]), Y(N[3])], fill=(0, 170, 220, 255), width=5); c = (X(N[0]), Y(N[1]))
         elif len(N) >= 4: g.rectangle([X(min(N[0], N[2])), Y(min(N[1], N[3])), X(max(N[0], N[2])), Y(max(N[1], N[3]))], outline=(150, 0, 200, 255), width=3); c = (X((N[0] + N[2]) / 2), Y((N[1] + N[3]) / 2))
+        elif dr.isdigit():   # 비스듬히 놓은 것
+            a = math.radians(int(dr) - 90); B = [(X(N[0] + u * math.cos(a) - v * math.sin(a)), Y(N[1] + u * math.sin(a) + v * math.cos(a))) for u, v in ((-w / 2, 0), (w / 2, 0), (w / 2, dp), (-w / 2, dp))]; g.polygon(B, outline=(150, 0, 200, 255), width=3); c = (sum(p[0] for p in B) / 4, sum(p[1] for p in B) / 4)
         else: B = rect(N[0], N[1], dr, w, dp, q[0] in ('rt', 'dt', 'pl')); g.rectangle([X(B[0]), Y(B[1]), X(B[2]), Y(B[3])], outline=(150, 0, 200, 255), width=3); c = (X((B[0] + B[2]) / 2), Y((B[1] + B[3]) / 2))
         g.text((c[0] - 12, c[1] - 12), q[0], fill=(150, 0, 200, 255), font=FN(18))
     im = Image.alpha_composite(im.convert('RGBA'), o).convert('RGB'); ImageDraw.Draw(im).text((8, 4), f"{it['name']} {it['ty']} {it['m2']}㎡", fill=(200, 0, 0), font=FN(24)); im.save(os.path.join(d, 'chk_' + slug(key) + '.png')); return im
@@ -49,7 +51,7 @@ SZ = {'wc': (370, 660), 'ba': (500, 400), 'sh': (170, 160), 'bq': (1580, 2050), 
 
 
 def size(q):   # r3 한 줄 → (숫자들 mm, 방향, 폭, 깊이)
-    N = [v for v in q[1:] if not isinstance(v, str)]; dr = next((v for v in q[1:] if v in ('n', 'e', 's', 'w')), 's'); w, dp = SZ.get(q[0], (0, 0)); return N, dr, (N[2] if len(N) == 3 else w), dp
+    N = [v for v in q[1:] if not isinstance(v, str)]; dr = next((v for v in q[1:] if v in ('n', 'e', 's', 'w') or isinstance(v, str) and v.isdigit()), 's'); w, dp = SZ.get(q[0], (0, 0)); return N, dr, (N[2] if len(N) == 3 else w), dp
 
 
 def rect(x, y, d, w, dp, mid=False):   # mid = 가운데를 적는 것(식탁·탁자·화분)
@@ -60,9 +62,9 @@ def rect(x, y, d, w, dp, mid=False):   # mid = 가운데를 적는 것(식탁·�
 def names(it, k):   # 쉬운 평면도의 이름·크기·넓이 — 이 그림에서 읽히는 크기(px)로, 벽·붙박이·문 여는 자리를 비켜 빈 곳에
     x0, y0, x1, y1 = G.bbox(it); c = 40; X, Y = lambda x: (x - x0) / c + 6, lambda y: (y - y0) / c + 6; S = (int((x1 - x0) / c) + 13, int((y1 - y0) / c) + 13); out = []; cover = []; R = it['rooms']
     pg = lambda P: abs(sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P)))) / 2; sq = lambda v: f'{v:.1f}㎡·{v / 3.3058:.1f}평'
-    def text(L, x, y):   # L = [(글, px, 굵기, 색)] 가운데 맞춤
-        t = y - sum(f * 1.2 for _, f, *_ in L) / k / 2
-        for g, f, w, col in L: out.append(f'<text x="{x:.0f}" y="{t + f * .98 / k:.0f}" font-size="{f / k:.1f}" font-weight="{w}" fill="{col}" text-anchor="middle">{g}</text>'); t += f * 1.2 / k
+    def text(L, x, y, lh=1.2):   # L = [(글, px, 굵기, 색)] 가운데 맞춤
+        t = y - sum(f * lh for _, f, *_ in L) / k / 2
+        for g, f, w, col in L: out.append(f'<text x="{x:.0f}" y="{t + f * .98 / k:.0f}" font-size="{f / k:.1f}" font-weight="{w}" fill="{col}" text-anchor="middle">{g}</text>'); t += f * lh / k
     def spot(free, w, h, cx, cy):   # free(참 = 빈 칸)에 w×h(mm)가 들어가는 자리 — 둘레가 넉넉한 곳 먼저, 그다음 가운데에 가까운 곳
         I = np.pad(np.cumsum(np.cumsum(~free, 0), 1), ((1, 0), (1, 0)))
         for g in (260, 160, 80, 0):
@@ -74,7 +76,8 @@ def names(it, k):   # 쉬운 평면도의 이름·크기·넓이 — 이 그림�
         if r['k'] in ('fix', 'out') or r['t'] in ('', '벽'): continue
         P = G.poly(r); m = Image.new('L', S, 0); g = ImageDraw.Draw(m); g.polygon([(X(x), Y(y)) for x, y in P], fill=255); m = m.filter(ImageFilter.MinFilter(5)); bare = np.asarray(m) > 0; g = ImageDraw.Draw(m); A = pg(P)
         for q in R:
-            if q is not r and (q['k'] == 'fix' or pg(G.poly(q)) < A): z = G.poly(q); g.rectangle([X(min(p[0] for p in z)) - 1, Y(min(p[1] for p in z)) - 1, X(max(p[0] for p in z)) + 1, Y(max(p[1] for p in z)) + 1], fill=0)
+            if q is not r and q.get('pts') and q['k'] != 'fix' and pg(G.poly(q)) < A: g.polygon([(X(x), Y(y)) for x, y in q['pts']], fill=0)
+            elif q is not r and (q['k'] == 'fix' or pg(G.poly(q)) < A): z = G.poly(q); g.rectangle([X(min(p[0] for p in z)) - 1, Y(min(p[1] for p in z)) - 1, X(max(p[0] for p in z)) + 1, Y(max(p[1] for p in z)) + 1], fill=0)
         for a, b, e, d in it.get('walls') or []: g.line([(X(a), Y(b)), (X(e), Y(d))], fill=0, width=5)   # 방 안에 서 있는 벽
         hard = np.asarray(m) > 0
         for i, d in enumerate(it.get('doors') or []):
@@ -84,7 +87,7 @@ def names(it, k):   # 쉬운 평면도의 이름·크기·넓이 — 이 그림�
         soft = np.asarray(m) > 0; big = r['k'] in ('live', 'bed', 'kit'); f = (44, 33, 28) if big else (33, 25, 25); ink, mut = PE.INK, '#4A5563'
         if G.solid(r) or r['k'] == 'entry': add = []
         elif r.get('sub') and '×' in r['sub'] or r.get('sub') and not r.get('pts'): add = r['sub'].split(' · ')
-        elif r.get('pts'): per = sum(math.dist(P[i], P[(i + 1) % len(P)]) for i in range(len(P))); z = G.dims(r) if r['k'] in ('bed', 'kit') else ''; add = ([z] if z else []) + (['약 ' + sq((A - per * 65) / 1e6)] if big else [])
+        elif r.get('pts'): per = sum(math.dist(P[i], P[(i + 1) % len(P)]) for i in range(len(P))); z = G.dims(r, .9 if r['k'] == 'kit' else .75) if r['k'] in ('bed', 'kit') else ''; add = ([z] if z else []) + (['약 ' + sq((A - per * 65) / 1e6)] if big else [])
         else: z = r.get('sz') or [r['w'] - 130, r['h'] - 130]; add = [f'{z[0] / 1000:.1f}×{z[1] / 1000:.1f}m'] + ([sq(z[0] * z[1] / 1e6)] if big else [])
         L0 = [(r['t'], f[0], 800, ink)] + [(t, f[1] if i == 0 and '㎡' not in t else f[2], 700, '#2F3743' if i == 0 and '㎡' not in t else mut) for i, t in enumerate(add)]
         cx, cy = (min(p[0] for p in P) + max(p[0] for p in P)) / 2, (min(p[1] for p in P) + max(p[1] for p in P)) / 2; done = False
@@ -101,7 +104,7 @@ def names(it, k):   # 쉬운 평면도의 이름·크기·넓이 — 이 그림�
         if t in seen and t.startswith('싱크'): continue
         f = next((f for f in (24, 22, 20, 18) if FN(f).getlength(t) <= w - 5 and f * 1.2 <= h), 0); v = next((f for f in (24, 22, 20, 18) if len(t.replace(' ', '')) * f * 1.05 <= h - 6 and f <= w - 3), 0) if len(t) < 6 else 0
         if f and f >= v - 2: text([(t, f, 700, '#5E523F')], cx, cy); seen[t] = (cx, cy)
-        elif v: text([(ch, v, 700, '#5E523F') for ch in t if ch != ' '], cx, cy); seen[t] = (cx, cy)
+        elif v: text([(ch, v, 700, '#5E523F') for ch in t if ch != ' '], cx, cy, 1.05); seen[t] = (cx, cy)
     return out
 
 

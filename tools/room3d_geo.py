@@ -96,6 +96,10 @@ def walls(it):
         L = math.dist(a, b); n = (-(b[1] - a[1]) / L, (b[0] - a[0]) / L); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); e = ext((m[0] + n[0] * 170, m[1] + n[1] * 170)) or ext((m[0] - n[0] * 170, m[1] - n[1] * 170))
         W = [(max(0, min(t)), min(L, max(t))) for t in ([((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L for p in w] for w in win if all(abs((p[0] - a[0]) * n[0] + (p[1] - a[1]) * n[1]) < 120 for p in w)) if max(t) > 0 and min(t) < L]
         parts = [[0, L, 'full']]
+        for s in sub:   # 비스듬한 벽에 달린 문·미닫이·트인 곳
+            if any(abs((p[0] - a[0]) * n[0] + (p[1] - a[1]) * n[1]) >= 120 for p in s): continue
+            c, d = sorted(max(0, min(L, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L)) for p in s)
+            if d - c > 60: parts = [[u, v, 'full'] for u, v in cut([[u, v] for u, v, _ in parts], [(c, d)])]
         for wa, wb in W: parts = [q for x, y, t in parts for q in ([[x, wa, 'full'], [wa, wb, 'win'], [wb, y, 'full']] if t == 'full' and wa >= x and wb <= y else [[x, y, t]]) if q[1] - q[0] > 5]
         at = lambda t: (a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L)
         for x, y, t in parts: out.append((*at(x), *at(y), 200 if e else 110, t, x < 1, y > L - 1, (e, e)))
@@ -107,7 +111,7 @@ def is_entry(it, d):   # 바깥벽에 달린 문 = 현관문
     f = lambda p: any(inside(p, poly(r)) and not solid(r) for r in B); return not (f((m[0] + n[0], m[1] + n[1])) and f((m[0] - n[0], m[1] - n[1])))
 
 
-def dims(r):   # 꺾인 방의 크기 글자 '3.7×2.5m' — 방 안에 드는 가장 큰 네모(방 넓이의 3/4 넘게 덮을 때) 아니면 바깥 네모. 손으로 적은 sub3 은 둘 중 하나와 맞을 때만 씀(2026-12-30 비율을 고친 뒤 옛 크기가 그대로 남아 3곳이 틀렸음)
+def dims(r, m=.75):   # 꺾인 방의 크기 글자 '3.7×2.5m' — 방 안에 드는 가장 큰 네모(방 넓이의 m 넘게 덮을 때 — 주방은 9/10: '4.3×2.2m 약 12.3㎡'처럼 둘이 안 맞아 보여서) 아니면 바깥 네모. 손으로 적은 sub3 은 둘 중 하나와 맞을 때만 씀(2026-12-30 비율을 고친 뒤 옛 크기가 그대로 남아 3곳이 틀렸음)
     P = poly(r); n = len(P); xs, ys = sorted({p[0] for p in P}), sorted({p[1] for p in P}); A = abs(sum(P[i][0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * P[i][1] for i in range(n))) / 2; W, H = xs[-1] - xs[0], ys[-1] - ys[0]; best = (0, 0, 0)
     for i, a in enumerate(xs):
         for b in xs[i + 1:]:
@@ -119,7 +123,7 @@ def dims(r):   # 꺾인 방의 크기 글자 '3.7×2.5m' — 방 안에 드는 �
         t = [float(v) for v in r['sub3'].rstrip('m').split('×')]
         if ok(best[1], best[2]) or ok(W, H): return r['sub3']
         print('  ! 적힌 크기가 그림과 다름 →', r['t'], r['sub3'], '/ 그림', f(best[1], best[2]), f(W, H))
-    return f(best[1], best[2]) if best[0] >= .75 * A else f(W, H) if A >= .8 * W * H else ''
+    return f(best[1], best[2]) if best[0] >= m * A else f(W, H) if A >= max(.8, m) * W * H else ''
 
 
 def bbox(it):
