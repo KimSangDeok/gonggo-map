@@ -152,9 +152,9 @@ def place(it):   # 방 이름 글자가 벽·싱크대·문 여는 자리와 안
 def words(it, c, p, no):   # 한 줄 요약·잰 방법·메모·출처
     R = it['rooms']; n = lambda k: sum(r['k'] == k for r in R); ex = [r['t'] for r in R if r['k'] in ('balc', 'util', 'out') and r['t'] not in SOLID]; hug = c['key'].startswith('hug:')
     for r in R:
-        if r.get('pts'): P = poly(r); a = (shoe(P) - 65 * sum(math.dist(P[i], P[(i + 1) % len(P)]) for i in range(len(P)))) / 1e6; r['nosz'] = True; r['sub'] = f'약 {a:.1f}㎡·{a / 3.3058:.1f}평'
-        elif r['k'] == 'entry' or r['t'] in SOLID: r['nosz'] = True
-    it['sum'] = f"전용 {it['m2']:g}㎡({it['m2'] / 3.3058:.1f}평) · 방 {n('bed')} · " + ('거실·주방' if n('live') else '주방(거실 없음)') + f" · 욕실 {n('bath')}" + ''.join(' · ' + t + (f' {ex.count(t)}' if ex.count(t) > 1 else '') for t in dict.fromkeys(ex))
+        if r['k'] == 'entry' or r['t'] in SOLID: r['nosz'] = True   # 현관·배관은 꺾여 있어도 이름만(넓이까지 적으면 벽을 넘어감)
+        elif r.get('pts'): P = poly(r); a = (shoe(P) - 65 * sum(math.dist(P[i], P[(i + 1) % len(P)]) for i in range(len(P)))) / 1e6; r['nosz'] = True; r['sub'] = f'약 {a:.1f}㎡·{a / 3.3058:.1f}평'
+    it['sum'] = f"전용 {round(it['m2'], 2):g}㎡({it['m2'] / 3.3058:.1f}평) · 방 {n('bed')} · " + ('거실·주방' if n('live') else '주방(거실 없음)') + f" · 욕실 {n('bath')}" + ''.join(' · ' + t + (f' {ex.count(t)}' if ex.count(t) > 1 else '') for t in dict.fromkeys(ex))
     if c['dim']: it['grid'] = '도면에 적힌 치수로 비율을 재고 벽 가운데 선을 그림 좌표로 읽음'; it['acc'] = '도면에 적힌 치수로 잼(5%쯤 다를 수 있음)'; ms = '방 크기는 도면에 적힌 치수로 비율을 재서 읽은 값(5%쯤 다를 수 있음)'
     else: it['grid'] = '도면에 치수가 없어 벽 가운데 선 넓이를 전용면적에 맞추고 비율로 잼(확장한 발코니는 전용에서 뺌)'; ms = '도면에 치수가 없어 방 크기는 전용면적과 그림 비율로 어림한 값(±10%)'
     if it.get('use'): c['M'].append(f"확장한 발코니까지 그려서 전용면적보다 넓음 — 다 합쳐 약 {it['use']:.0f}㎡({it['use'] / 3.3058:.0f}평)")

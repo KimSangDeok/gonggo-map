@@ -125,7 +125,7 @@ def labels(it, k, big):   # 입체 위 이름표 [글, 도면 mm x, y, 글자 �
         if G.solid(r) or not r['t'] or r['k'] == 'out': continue   # 공용 복도는 집 밖이라 안 적음(제목을 덮었음)
         q = r.get('l3') or [0, 0]; bw = max(p[0] for p in P) - min(p[0] for p in P); bh = max(p[1] for p in P) - min(p[1] for p in P)
         if r['k'] == 'fix':
-            if any(k in r['t'] for k in ('싱크', '레인지', '인덕션', '가스', '책상')) or r.get('l3') is False: continue
+            if any(k in r['t'] for k in ('싱크', '조리', '레인지', '인덕션', '가스', '책상')) or r.get('l3') is False: continue
             fs = big - 9; w = FN(fs - 4).getlength(r['t']) + 10
             if max(bw, bh) * k > w * .62 and min(bw, bh) * k > 20: put(r['t'], cx + q[0], cy + q[1], fs, False)
             continue
@@ -150,7 +150,7 @@ def sheet(key, it, src, out, scale=1.5):   # 왼쪽 쉬운 평면도 · 오른�
     sl = slug(key); M = json.load(open(f'{src}/{sl}.json')); W, H = M['W'], M['H']; box = [M['x0'] * 1000, M['y0'] * 1000, (M['x0'] + M['w']) * 1000, (M['y0'] + M['h']) * 1000]; PWd = 1680; mg = 26; gap = 34; y0 = 172
     col = (PWd - 2 * mg - gap) / 2; pw = col; ph = pw * H / W
     if ph > 1800: pw, ph = 1800 * W / H, 1800
-    px = [mg + (col - pw) / 2, mg + col + gap + (col - pw) / 2]; HH = round(y0 + ph + 78); k = pw / (box[2] - box[0]); w = words(it); m2 = it['m2']
+    px = [mg + (col - pw) / 2, mg + col + gap + (col - pw) / 2]; HH = round(y0 + ph + 78); k = pw / (box[2] - box[0]); w = words(it); m2 = round(it['m2'], 2)
     with tempfile.TemporaryDirectory() as d:
         h = f'<div style="position:relative;width:{PWd}px;height:{HH}px"><div style="position:absolute;left:{mg}px;right:{mg}px;top:22px;font-size:44px;font-weight:800;white-space:nowrap"><span id="t">{it["name"]} {it["ty"]} <span style="font-size:.77em;font-weight:600;color:#4A5563">전용 {m2}㎡({m2 / 3.3058:.1f}평){wide(it)}</span></span></div>'
         for x, (a, c) in zip(px, (('쉬운 평면도', '#1F2328'), ('상상도 · 실제 모습 아님', '#B3262B'))): h += f'<div style="position:absolute;left:{x:.0f}px;width:{pw:.0f}px;top:{y0 - 68}px;text-align:center;font-size:40px;font-weight:800;white-space:nowrap;color:{c}">{a}</div>'

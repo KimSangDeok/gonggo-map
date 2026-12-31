@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: { description: 'names = zip 안 파일 이름만 · cand = 후보 그림 모으기', required: false, default: 'cand', type: string }
+      zoom: { description: "도면 한 자리를 크게: '주소 조각|쪽|x0,y0,x1,y1(비율)' 을 ; 로", required: false, default: '', type: string }
       links: { description: "구=링크번호 를 공백으로(비우면 mi_round.json 의 zips)", required: false, default: '', type: string }
 permissions:
   contents: write
@@ -21,9 +22,10 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q requests beautifulsoup4 pdfplumber pillow pymupdf
       - run: |
-          if [ "$MODE" = "names" ]; then python tools/mi_photos.py --names; else python tools/mi_photos.py --cand; fi
+          if [ -n "$ZOOM" ]; then python tools/mi_photos.py --zoom "$ZOOM"; elif [ "$MODE" = "names" ]; then python tools/mi_photos.py --names; else python tools/mi_photos.py --cand; fi
         env:
           MODE: ${{ inputs.mode }}
+          ZOOM: ${{ inputs.zoom }}
           LINKS: ${{ inputs.links }}
       - name: push to photo-audit branch
         if: inputs.mode != 'names'

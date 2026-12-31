@@ -5,6 +5,7 @@ zip 안 이름이 '[도면] 관악구 이도파크빌(남부순환로159길 35, 
 사용: python tools/mi_photos.py --names   → zip 안 파일 이름만 data/debug/mi_zip.json
       python tools/mi_photos.py --cand    → audit_out/mi/<번호>/NN.jpg(PDF 쪽 그림·사진) + audit_out/mi/index.json — photo-audit 갈래로만 올림(사이트에는 안 들어감).
         사람이(Claude) 보고 고른 것만 data/mi_photos/·data/mi_photos.json 으로 옮김
+      python tools/mi_photos.py --zoom '자동차시장3길 93|6|.3,.6,.5,.75'   → 그 쪽의 그 자리만 크게 audit_out/mi/zoom_<n>.png
 환경변수 LINKS='관악구=<lid> …' 를 주면 그 링크만"""
 import io, json, os, re, sys, time, zipfile, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -194,6 +195,23 @@ def cand():
     print('집', len(T), '· 자료 있는 집', sum(1 for t in T if t.get('items')), '· 그림', sum(len(t.get('items') or []) for t in T), '· 안 맞은 파일', len(lost))
 
 
+def zoom(q):   # 층 전체를 한 장에 그려 한 집이 손톱만 한 도면을 크게(2026-12-31 자동차시장3길 93: 44m 건물이 595px). q = '주소 조각|쪽|x0,y0,x1,y1(그림 비율)' 을 ; 로
+    import fitz
+    os.makedirs(OUT, exist_ok=True); W = [x.split('|') for x in q.split(';') if x.strip()]
+    for gu, lid in links().items():
+        p, n, ct = fetch(lid); z = zipfile.ZipFile(p)
+        for i in z.infolist():
+            fn = name_of(i)
+            if not fn.lower().endswith('.pdf') or not any(sq(w[0]) in sq(fn) for w in W): continue
+            d = fitz.open(stream=z.read(i), filetype='pdf')
+            for k, w in enumerate(W):
+                if sq(w[0]) not in sq(fn) or int(w[1]) > len(d): continue
+                pg = d[int(w[1]) - 1]; r = pg.rect; a = [float(v) for v in w[2].split(',')]; c = fitz.Rect(r.x0 + r.width * a[0], r.y0 + r.height * a[1], r.x0 + r.width * a[2], r.y0 + r.height * a[3]); s = 2200 / max(c.width, c.height)
+                pg.get_pixmap(matrix=fitz.Matrix(s, s), clip=c).save(os.path.join(OUT, 'zoom_%d.png' % k)); log('크게', fn, w[1], w[2], round(s, 1))
+        os.remove(p)
+
+
 if __name__ == '__main__':
-    if '--names' in sys.argv: names()
+    if '--zoom' in sys.argv: zoom(sys.argv[sys.argv.index('--zoom') + 1])
+    elif '--names' in sys.argv: names()
     else: cand()
