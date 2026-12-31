@@ -1,76 +1,57 @@
 [
  {
-  "url": "https://www.kakaobank.com/products/loanCredit",
+  "url": "https://www.kakaobank.com/products/loanComparisonCredit",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 83312,
-  "head": "3c21444f4354595045206874",
+  "bytes": 107147,
+  "head": "0d0a0d0a3c21444f43545950",
   "image": false,
-  "file": "www_kakaobank_com_products_loanCredit_50aee8.html",
+  "file": "www_kakaobank_com_products_loanComparisonCredit_c5c499.html",
   "resp_headers": {
    "Access-Control-Allow-Origin": "*"
   }
  },
  {
-  "url": "https://www.kakaobank.com/products/loanMiddle",
+  "url": "https://www.kakaobank.com/products/refinanceLoan",
   "post": "",
   "referer": null,
-  "status": 404,
+  "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 24754,
-  "head": "3c21646f6374797065206874",
+  "bytes": 93810,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_kakaobank_com_products_loanMiddle_49291b.html",
-  "resp_headers": {}
+  "file": "www_kakaobank_com_products_refinanceLoan_ff489b.html",
+  "resp_headers": {
+   "Access-Control-Allow-Origin": "*"
+  }
  },
  {
-  "url": "https://www.kakaobank.com/products/loanCreditMiddle",
+  "url": "https://www.kakaobank.com/Help/Guide/Faq",
   "post": "",
   "referer": null,
-  "status": 404,
-  "type": "text/html; charset=utf-8",
-  "bytes": 24754,
-  "head": "3c21646f6374797065206874",
-  "image": false,
-  "file": "www_kakaobank_com_products_loanCreditMiddle_cf9a56.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.kakaobank.com/products",
-  "post": "",
-  "referer": null,
-  "status": 404,
-  "type": "text/html; charset=utf-8",
-  "bytes": 24754,
-  "head": "3c21646f6374797065206874",
-  "image": false,
-  "file": "www_kakaobank_com_products_a66bd5.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.kakaobank.com/view/faq",
-  "post": "",
-  "referer": null,
-  "status": 404,
+  "status": 200,
   "type": "text/html;charset=UTF-8",
-  "bytes": 11125,
+  "bytes": 59553,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "www_kakaobank_com_view_faq_0506f4.html",
-  "resp_headers": {}
+  "file": "www_kakaobank_com_Help_Guide_Faq_58094f.html",
+  "resp_headers": {
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+   "X-Frame-Options": "DENY"
+  }
  },
  {
-  "url": "https://search.naver.com/search.naver?query=%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+3%EA%B0%9C%EC%9B%94+%EC%B0%A8+%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC+%EB%8C%80%EC%B6%9C+%EC%9E%AC%EC%A7%81%EA%B8%B0%EA%B0%84+%EC%9E%85%EB%A0%A5+%EC%9C%84%EC%B4%89%EC%9D%BC",
+  "url": "https://search.naver.com/search.naver?query=%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+%EB%8C%80%EC%B6%9C%EB%B9%84%EA%B5%90+%EA%B7%BC%EB%AC%B4%EC%8B%9C%EC%9E%91%EC%9D%BC+%EC%9E%85%EC%82%AC%EC%9D%BC+%EB%AD%90%EB%9D%BC%EA%B3%A0+%EC%93%B0%EB%82%98%EC%9A%94+%EC%82%AC%EC%97%85%EC%86%8C%EB%93%9D%EC%9E%90",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 484271,
+  "bytes": 541024,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "search_naver_com_search_naver_query_ED_94_84_EB_A6_AC_EB_9E_9C_EC_84_9C_3_EA_B0__327ca9.html",
+  "file": "search_naver_com_search_naver_query_ED_94_84_EB_A6_AC_EB_9E_9C_EC_84_9C_EB_8C_80_6da89d.html",
   "resp_headers": {
    "x-frame-options": "DENY",
    "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
