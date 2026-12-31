@@ -4355,5 +4355,5 @@
 "m2": 26.52
 }
 },
-"about": "HUG 든든전세 집 번호 → 호별배치도 그림(data/hug_plans/<f>.jpg · 작은 것 _t · 넷째 값이 1이면 이 집만 자른 것 _u) — tools/hug_plans.py · 방 수는 hug_rooms.json"
+"about": "HUG 든든전세 집 번호 → 호별배치도 그림(data/hug_plans/<f>.jpg · 작은 것 _t · 넷째 값이 1이면 이 집만 자른 것 _u) — tools/hug_plans.py · 방 수는 hug_rooms.json(원본 그림을 보고 셀 것)"
 }
