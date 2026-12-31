@@ -1,6 +1,6 @@
 {
  "about": "알림 대상 공고의 공고문 사본(tools/notice_docs.py, GitHub 러너가 받음) — 매일 Claude 요약이 웹사이트를 열지 않고 이걸로 확인. [p.N] = 첨부 공고문 N쪽",
- "updated": "2026-12-31 23:52 KST",
+ "updated": "2027-01-01 00:16 KST",
  "items": {
   "hug:b38843": {
    "file": "data/notice_docs/hug-b38843.txt",
@@ -552,6 +552,22 @@
    "tries": 1,
    "err": "",
    "one": 36
+  },
+  "sh:315887": {
+   "file": "data/notice_docs/sh-315887.txt",
+   "title": "2027년도 건설사업관리 건설엔지니어링 상호 공동도급 제한 시행 안내",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S1T294C295/www/brd/m_241/view.do?multi_itm_seqs=1%2C2%2C4%2C8%2C16%2C32%2C64%2C128%2C256&seq=315887",
+   "fetched": "2027-01-01 00:16 KST",
+   "pdfs": [
+    {
+     "name": "2027년도 건설사업관리 건설엔지니어링 상호 공동도급 제한 안내.pdf",
+     "pages": 4
+    }
+   ],
+   "chars": 3027,
+   "tries": 1,
+   "err": "",
+   "one": null
   },
   "ya:6420": {
    "file": "data/notice_docs/ya-6420.txt",
