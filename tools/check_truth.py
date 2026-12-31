@@ -68,7 +68,8 @@ def youth(out, key, c, t):   # 청년안심 u 칸 ↔ 공고문 그 쪽
         if '%g' % x['m2'] not in pg: bad.append(f"{x['m2']}㎡")
         if x.get('ho') and x['ho'] not in sq(b): bad.append(x['ho'])
         for d, r in x.get('p') or []:
-            if not any(f'{d:,} {v}' in pg for v in {'%g' % r, f'{r:.1f}', f'{r:.2f}'}): bad.append(f'{d:,}/{r:g}')
+            won = f'{d * 10000:,} {round(r * 10000):,}'   # 표가 원 단위인 공고문(서초꽃마을·루체스테이션 2026-12-31: '67,000,000 522,000') — 만원 단위만 보아 맞는 값이 걸렸음
+            if not any(f'{d:,} {v}' in pg for v in {'%g' % r, f'{r:.1f}', f'{r:.2f}'}) and not re.search(rf'(?<![\d,]){re.escape(won)}(?![\d,])', pg): bad.append(f'{d:,}/{r:g}')
         if i < 0 or bad: out.append({'k': 'diff', 'what': (c.get('title') or key) + f" {x.get('ho') or x.get('ty') or ''}", 'why': f"{key} u 칸 값이 공고문 {x.get('pg')}쪽에 없음: {', '.join(bad) or '쪽 번호'}"})
 
 
