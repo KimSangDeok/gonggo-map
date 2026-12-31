@@ -198,7 +198,7 @@ def svg(it):
     maxw = W + 2 * pad - 2 * 200
     # 제목: 폭이 좁은 집은 '— 쉬운 평면도'를 아랫줄로 내리고, 그래도 넘치면 글자를 줄임(2026-12-30 마곡사이언스파크뷰 제목 끝이 잘림)
     wid = lambda s: sum(cw(c, 300) for c in s) * 0.93   # 실제 한글 폭은 글자 크기의 0.92쯤
-    ttl = f"{it['name']} {it['ty']}{'' if it['ty'].endswith('호') else '형'}"; long = wid(ttl + ' — 쉬운 평면도') > maxw + 180   # 오른쪽 여백 200 까지는 들어감
+    ttl = it['name'] if it['ty'] == '-' else f"{it['name']} {it['ty']}{'' if it['ty'].endswith('호') else '형'}"; long = wid(ttl + ' — 쉬운 평면도') > maxw + 180   # 오른쪽 여백 200 까지는 들어감
     sumL = wrap(('쉬운 평면도 · ' if long else '') + it.get('sum', ''), 210, maxw)
     noteL = [l for n in (it.get('notes') or []) for l in wrap(n, 175, maxw)]
     head = 1000 + 290 * len(sumL)

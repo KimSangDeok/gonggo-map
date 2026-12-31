@@ -83,7 +83,7 @@ def main(src, sheet=None):
             mine = sorted(h for _, hs in tys for h in hs if (h in hh if hh else h // 100 in f)); hit = [ty for ty, hs in tys if set(hs) & set(mine)]
             if not hit: continue
             if hh: f = sorted({h // 100 for h in mine})
-            u, th = put(path(x), '%s-%s' % (t['id'], x['f'][:-4]), 1700, 45, (.05, .14, .95, .95) if x['k'] == '전자팸플릿' else None); got |= set(f); o.append({'u': u, 'th': th, 'c': '원본 도면 · ' + ('·'.join(map(str, mine)) + '호' if hh else rng(f)), 'pl': 1, 'ty': sorted(set(hit))})
+            u, th = put(path(x), '%s-%s' % (t['id'], x['f'][:-4]), 1700, 45, (.05, .14, .95, .95) if x['k'] == '전자팸플릿' else None); got |= set(f); o.append({'u': u, 'th': th, 'c': '원본 도면 · ' + (CAP[t['id'] + '/' + x['f']] + ' ' if t['id'] + '/' + x['f'] in CAP else '') + ('·'.join(map(str, mine)) + '호' if hh else rng(f)), 'pl': 1, 'ty': sorted(set(hit))})
         miss = {h // 100 for _, hs in tys for h in hs} - got
         if miss: warn.append('%s %s 도면 없는 층 %s' % (t['id'], t['name'], sorted(miss)))
         cr = CROP.get(t['id']) or []; cf = {c['f'] for c in cr}; pam = lambda x: '팸플릿' in x['src'] or x['src'].endswith('_청년 매입임대.pdf'); n0 = len(o)

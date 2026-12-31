@@ -150,9 +150,9 @@ def sheet(key, it, src, out, scale=1.5):   # 왼쪽 쉬운 평면도 · 오른�
     sl = slug(key); M = json.load(open(f'{src}/{sl}.json')); W, H = M['W'], M['H']; box = [M['x0'] * 1000, M['y0'] * 1000, (M['x0'] + M['w']) * 1000, (M['y0'] + M['h']) * 1000]; PWd = 1680; mg = 26; gap = 34; y0 = 172
     col = (PWd - 2 * mg - gap) / 2; pw = col; ph = pw * H / W
     if ph > 1800: pw, ph = 1800 * W / H, 1800
-    px = [mg + (col - pw) / 2, mg + col + gap + (col - pw) / 2]; HH = round(y0 + ph + 78); k = pw / (box[2] - box[0]); w = words(it); m2 = round(it['m2'], 2)
+    px = [mg + (col - pw) / 2, mg + col + gap + (col - pw) / 2]; HH = round(y0 + ph + 78); k = pw / (box[2] - box[0]); w = words(it); m2 = round(it['m2'] + 1e-9, 2)
     with tempfile.TemporaryDirectory() as d:
-        h = f'<div style="position:relative;width:{PWd}px;height:{HH}px"><div style="position:absolute;left:{mg}px;right:{mg}px;top:22px;font-size:44px;font-weight:800;white-space:nowrap"><span id="t">{it["name"]} {it["ty"]} <span style="font-size:.77em;font-weight:600;color:#4A5563">전용 {m2}㎡({m2 / 3.3058:.1f}평){wide(it)}</span></span></div>'
+        h = f'<div style="position:relative;width:{PWd}px;height:{HH}px"><div style="position:absolute;left:{mg}px;right:{mg}px;top:22px;font-size:44px;font-weight:800;white-space:nowrap"><span id="t">{it["name"]}{"" if it["ty"] == "-" else " " + it["ty"]} <span style="font-size:.77em;font-weight:600;color:#4A5563">전용 {m2}㎡({m2 / 3.3058:.1f}평){wide(it)}</span></span></div>'
         for x, (a, c) in zip(px, (('쉬운 평면도', '#1F2328'), ('상상도 · 실제 모습 아님', '#B3262B'))): h += f'<div style="position:absolute;left:{x:.0f}px;width:{pw:.0f}px;top:{y0 - 68}px;text-align:center;font-size:40px;font-weight:800;white-space:nowrap;color:{c}">{a}</div>'
         h += f'<div style="position:absolute;left:{px[0]:.0f}px;top:{y0}px">{plan(it, box, pw, ph)}</div><img src="file://{os.path.abspath(src)}/{sl}.png" style="position:absolute;left:{px[1]:.0f}px;top:{y0}px;width:{pw:.0f}px;height:{ph:.0f}px">'
         for a, x, y, fs in labels(it, k, 36 if k > .15 else 33 if k > .1 else 31): h += f'<div style="position:absolute;left:{px[1] + (x - box[0]) * k:.0f}px;top:{y0 + (y - box[1]) * k:.0f}px;transform:translate(-50%,-50%);background:rgba(255,255,255,.88);border-radius:8px;padding:1px 7px 3px;font-size:{fs}px;font-weight:800;line-height:1.2;white-space:nowrap">{a}</div>'
