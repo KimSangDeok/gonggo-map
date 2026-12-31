@@ -193,6 +193,8 @@ def snap(a, b, c, d):   # 붙박이 네모(mm)의 벽 쪽 변을 벽 안쪽 면�
         if min(hi, q) - max(lo, p) < .4 * (q - p): continue
         i = (0 if w < (a + c) / 2 else 2) if v else (1 if w < (b + d) / 2 else 3); f = w + th / 2 if i < 2 else w - th / 2
         if abs(E[i] - f) <= 140: E[i] = f
+    for i in (0, 1):   # 벽 사이에 낀 얕은 칸(신발장)은 그대로 — 맞추면 없어짐
+        if E[i + 2] - E[i] < .55 * ([a, b, c, d][i + 2] - [a, b, c, d][i]): E[i], E[i + 2] = [a, b, c, d][i], [a, b, c, d][i + 2]
     return E
 done = {q[0] for q in R3}
 for r in IT['rooms']:   # 붙박이 칸: 이름으로 무엇인지
