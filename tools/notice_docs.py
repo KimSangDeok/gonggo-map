@@ -53,6 +53,17 @@ def pick(files):
     return (main + rest)[:2], [f[0] for f in files if f not in (main + rest)[:2]]
 
 def pdf_text(data):
+    try: return pdf_plumb(data)
+    except Exception as e:   # pdfplumber 가 'Unexpected EOF' 로 못 여는 파일(2026-12-31 청년안심 9건 중 3건) → 다른 것으로 읽음. 가로로 긴 쪽은 왼쪽 반·오른쪽 반 순서로
+        import fitz
+        pages = []
+        for i, pg in enumerate(fitz.open(stream=data, filetype='pdf'), 1):
+            r = pg.rect; h = [fitz.Rect(r.x0, r.y0, r.x0 + r.width / 2, r.y1), fitz.Rect(r.x0 + r.width / 2, r.y0, r.x1, r.y1)] if r.width > r.height else [r]
+            pages.append(f'[p.{i}]\n' + clean('\n'.join(pg.get_text('text', clip=c, sort=True) for c in h)))
+        if not any(len(p) > 60 for p in pages): raise RuntimeError(f'글자 없는 PDF(그림) — {e!r}')
+        return pages
+
+def pdf_plumb(data):
     import pdfplumber
     pages = []
     with pdfplumber.open(io.BytesIO(data)) as pdf:
