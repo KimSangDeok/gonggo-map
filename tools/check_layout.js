@@ -55,6 +55,8 @@ function rowsMiss(i) {
   const st = stnOf(p).L[0]; if (p.ya && st && st.ln && !st.g && st.ln > st.d + 400) r.push('지도 위치가 서울시 글과 안 맞음(역까지 글 ' + st.d + 'm · 지도 ' + Math.round(st.ln) + 'm) — 주소로 좌표를 확인해 data/ya_fix.json ll 에');
   if (!stnOf(p).L.length) r.push('역까지 거리 모름'); else { if (!/역[^·]* \d/.test(T(bar))) r.push('상세 맨 위 한 줄에 역 없음'); if (it && !/역[^·]* \d/.test(T(it))) r.push('목록 줄에 역 없음'); }
   const r3 = d.querySelector('.iw-strip.r3'); if (r3 && !/실제 모습 아님/.test(T(r3.closest('.iw-sec')))) r.push("상상도 칸에 '실제 모습 아님'이 없음");   // 상상도는 사진으로 안 셈(아래 A)
+  const im = [...d.querySelectorAll('.iw-strip:not(.r3) a')], inn = im.filter(x => !x.classList.contains('pl') && !/평면|도면|배치|층 전체|입체|위치|조감|투시|전경|겉모습|외관|건물|단지/.test(x.title || T(x))).length;   // inn = 실제 실내 사진
+  if (!r3 && !inn && im.some(x => /plan_easy\//.test(x.getAttribute('href')))) r.push('쉬운 평면도는 있는데 실내 사진도 상상도도 없음 — data/plan_easy.json 그 집에 r3(가구·설비)를 적고 깃허브 room3d → tools/room3d_sheet.py');   // 2026-12-31 디딤하우스 방배
   if (liveIds(p).length) {
     const top = [...d.querySelectorAll('table.iw-t')].filter(t => !t.closest('.iw-sec')), row = n => { const h = top.flatMap(t => [...t.querySelectorAll('th')]).find(x => T(x) === n); return h ? T(h.nextElementSibling) : ''; }, a = row('일정'), b = row('신청');
     if (!/접수\D*\d/.test(row('공고'))) r.push('접수 전·중인 곳인데 공고 줄에 접수 날짜 없음');

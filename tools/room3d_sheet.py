@@ -119,10 +119,10 @@ def labels(it, k, big):   # 입체 위 이름표 [글, 도면 mm x, y, 글자 �
         if must: B.append(q); out.append([t, x, y, fs - 8])
     for r in sorted(it['rooms'], key=lambda r: r['k'] == 'fix'):
         P = G.poly(r); n = len(P); A = sum(P[i][0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * P[i][1] for i in range(n)) / 2; cx, cy = (sum((P[i][j] + P[(i + 1) % n][j]) * (P[i][0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * P[i][1]) for i in range(n)) / (6 * A) for j in (0, 1))
-        if G.solid(r) or not r['t']: continue
+        if G.solid(r) or not r['t'] or r['k'] == 'out': continue   # 공용 복도는 집 밖이라 안 적음(제목을 덮었음)
         q = r.get('l3') or [0, 0]; bw = max(p[0] for p in P) - min(p[0] for p in P); bh = max(p[1] for p in P) - min(p[1] for p in P)
         if r['k'] == 'fix':
-            if any(k in r['t'] for k in ('싱크', '레인지', '가스', '책상')) or r.get('l3') is False: continue
+            if any(k in r['t'] for k in ('싱크', '레인지', '인덕션', '가스', '책상')) or r.get('l3') is False: continue
             fs = big - 9; w = FN(fs - 4).getlength(r['t']) + 10
             if max(bw, bh) * k > w * .62 and min(bw, bh) * k > 20: put(r['t'], cx + q[0], cy + q[1], fs, False)
             continue
@@ -133,7 +133,7 @@ def labels(it, k, big):   # 입체 위 이름표 [글, 도면 mm x, y, 글자 �
 
 
 def words(it):   # 무엇이 도면이고 무엇이 지어낸 것인지 — 짧게
-    R = it.get('r3') or []; NM = {'wc': '변기', 'ba': '세면대', 'tub': '욕조', 'si': '싱크대', 'ho': '싱크대', 'ho2': '싱크대', 'ct': '싱크대', 'wa': '세탁기', 'bo': '보일러', 'fr': '냉장고', 'cl': '붙박이장'}; q = lambda c: '?' in c; uniq = lambda L: list(dict.fromkeys(L)); FT = lambda t: '싱크대' if any(k in t for k in ('싱크', '레인지', '조리', '가스')) else '붙박이장' if any(k in t for k in ('장', '선반', '수납')) and '신발' not in t and '냉장' not in t else t
+    R = it.get('r3') or []; NM = {'wc': '변기', 'ba': '세면대', 'tub': '욕조', 'si': '싱크대', 'ho': '싱크대', 'ho2': '싱크대', 'ct': '싱크대', 'wa': '세탁기', 'bo': '보일러', 'fr': '냉장고', 'cl': '붙박이장'}; q = lambda c: '?' in c; uniq = lambda L: list(dict.fromkeys(L)); FT = lambda t: '싱크대' if any(k in t for k in ('싱크', '레인지', '인덕션', '조리', '가스')) else '붙박이장' if any(k in t for k in ('장', '선반', '수납')) and '신발' not in t and '냉장' not in t else t
     fx = [FT(r['t']) for r in it['rooms'] if r['k'] == 'fix']; dr = uniq(fx + [NM[c[0]] for c in R if c[0] in NM and not q(c)]); no = [n for n in uniq([NM[c[0]] for c in R if c[0] in NM and q(c)]) if n not in dr]
     m = lambda v: ('%.1f' % (v / 1000)).rstrip('0').rstrip('.'); K = [c[0] for c in R]; F = [n for k, n in (('bq', '2인 침대 1.5×2.0m'), ('bs', '1인 침대 1.1×2.0m')) if k in K]; so = [size(c)[2] for c in R if c[0] == 'so']; F += ['소파 폭 %sm' % m(so[0])] if so else []; dt = [size(c)[2] for c in R if c[0] == 'dt']; F += ['식탁'] if dt else []; F += [n for k, n in (('dk', '책상'), ('hn', '옷걸이'), ('lo', '서랍장'), ('bk', '책장')) if k in K]
     return dict(**({'nt': it['nt3']} if it.get('nt3') else {}), plan='방 크기, 창과 문' + (', ' + '·'.join(dr) + ' 자리' if dr else '') + ' — ' + (it.get('acc') or '도면에 치수가 없어 전용면적에 맞춰 잼(10%쯤 다를 수 있음)') + wide(it), made='벽·바닥·타일 색, 샤워기' + (', ' + '·'.join(no) + ' 자리(도면에 안 나옴)' if no else ''), furn=' · '.join(F) + ' — 들어가는지 보려고 실제 크기로', none=it['none3'] if 'none3' in it else '' if 'wa' in K or any('세탁' in x for x in fx) else '세탁기 자리는 도면에 없음')

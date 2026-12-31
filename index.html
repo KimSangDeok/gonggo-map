@@ -2038,7 +2038,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = '952d75c11cc3';
+var SITE_BUILD = 'd03fd1e86094';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -3257,6 +3257,7 @@ function r3Secs(L){ var A = L.filter(function(q){ return q[1]; }); return A.map(
   return '<div class="iw-sec"><div class="iw-sh">상상도' + ty + '</div><div class="iw-strip r3" data-lb="1"><a style="--ar:' + (R.w / R.h).toFixed(2) + '" href="' + R.u + '" target="_blank" rel="noopener" title="' + hesc(q[0] + ' 상상도(실제 모습 아님) · 왼쪽은 쉬운 평면도') + '"><img src="' + R.th + '" alt="' + hesc(q[0] + ' — 쉬운 평면도와 상상도') + '" width="' + R.w + '" height="' + R.h + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + R.u + '\'"></a></div>' +
     '<p style="margin:0;font-size:13px;line-height:1.55;color:#5b6675"><b>실제 모습 아님</b> — 사진이 없어서 도면 비율대로 그려 본 그림. 크기와 자리만 도면대로이고 색·마감·가구는 지어낸 것' + (R.none ? ' · ' + hesc(R.none) : '') + '</p><ul class="iw-fn">' + (R.nt ? '<li>' + hesc(R.nt) + '</li>' : '') + '<li>도면대로: ' + hesc(R.plan) + '</li><li>지어낸 것: ' + hesc(R.made) + '</li><li>넣어 본 가구: ' + hesc(R.furn) + '</li></ul></div>'; }).join(''); }
 function r3Of(pre){ return Object.keys(R3D).filter(function(k){ return k.indexOf(pre) === 0; }).map(function(k){ return [k.slice(pre.length), R3D[k]]; }); }   // 이 단지(열쇠 앞부분)의 상상도 전부
+function r3Ez(svg){ var k = svg && Object.keys(PLAN_EASY).filter(function(q){ return PLAN_EASY[q] === svg; })[0]; return k ? R3D[k] : null; }   // 쉬운 평면도 그림 → 같은 집의 상상도(특화형은 집마다 쉬운 평면도 파일만 적혀 있음)
 function miRd(p){ return (p.src && p.src.label) || '2026년 1차'; }   // 이 집이 나온 회차
 function rankMi(p){ var M = nwMiPast(), pg = (p.src && p.src.pg) || {}; return '<b>3순위</b> — 본인 소득·자산만 봄(부모 안 봄. 부모를 보는 2순위와 가점 \'부모 무주택 2점\'은 뺌) · 1순위는 수급자·차상위·한부모만' + (p.src && p.src.label && M ? '<br>' + (M.f3 ? '지난번(' + M.lab + ') ' + selLabel() + ' ' + M.n + '호 중 3순위까지 ' + M.f3 + '호 내려옴' : '<b>지난번(' + M.lab + ')엔 3순위까지 내려온 집이 0호</b> — ' + selLabel() + ' ' + M.n + '호가 전부 1·2순위에서 끝남') : '') +
   ' <small class="k">근거: SH ' + miRd(p) + ' 청년 매입임대 공고문(2순위 = 본인+부모 소득' + (pg.pt ? ' · ' + pg.pt + '쪽 가점' : p.src && p.src.label ? '' : ' · 27쪽 가점') + ')' + (M && p.src && p.src.label ? ' · 지난 결과: 2026 1차 최종 청약 경쟁률 PDF' : '') + '</small>'; }
@@ -4164,7 +4165,7 @@ function factParts(p){
     ph += '<div class="iw-nophoto"><b>전자팸플릿 없음</b> — SH 전자팸플릿 목록(' + (window.PAM.count || 572) + '건)에 이 단지 없음</div>';
   }
   if (!tiles.length && !/iw-nophoto/.test(ph)) ph = '<div class="iw-nophoto"><b>이 형 평면도·사진 없음</b>' + (pam && pam.length ? ' — <a href="' + pam[0].pdf + '" target="_blank" rel="noopener">SH 전자팸플릿 PDF로 보기 ↗</a>' : '') + '</div>' + ph;
-  var photos = '<div class="iw-sec"><div class="iw-sh">사진 <small class="k">SH 주택정보 · 전자팸플릿 · 이 형만</small></div>' + ph + '</div>';
+  var photos = '<div class="iw-sec"><div class="iw-sh">사진 <small class="k">SH 주택정보 · 전자팸플릿 · 이 형만</small></div>' + ph + '</div>' + (shPlan && !nRm ? r3Secs([[planTy ? planTy + '형' : '이 형', R3D[f.plan]]]) : '');
   var rows = [];
   var k = f.k;
   if (noFact) return { photos: photos, info: bldSec(p, hs, [], { pre: h, nocost: 'SH 주택정보에 이 단지가 아직 없음' }) };
@@ -4652,6 +4653,7 @@ function miHtml(p){
     var usO = ok.concat(p.units.filter(function(x){ return ok.indexOf(x) < 0; })), many = p.units.length > 1;   // 내 평형인 집 먼저
     var pz = usO.filter(function(x){ return x.plan; }).map(function(x){ return [x.plan, x.plan, x.ho + ' 쉬운 평면도', 'pl']; }), pzS = {}; usO.forEach(function(x){ (x.photos || []).forEach(function(y){ if (!pzS[y[0]]) { pzS[y[0]] = 1; pz.push([y[0], y[1], y[2], /평면|배치/.test(y[2]) ? 'pl' : '']); } }); });
     if (pz.length) body += '<div class="iw-sec"><div class="iw-sh">사진 <small class="k">' + pgOf('photo', '공고문') + '</small></div><div class="iw-strip" data-lb="1">' + pz.map(function(x){ return '<a href="' + x[0] + '" target="_blank" rel="noopener" class="' + x[3] + '" title="' + hesc(x[2]) + '"><img src="' + x[1] + '" alt="' + hesc(x[2]) + '" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'"><span>' + hesc(x[2]) + '</span></a>'; }).join('') + '</div>' + (u.site ? '<div class="iw-nophoto">' + (usO.some(function(x){ return (x.photos || []).length; }) ? '' : '공고문엔 사진 없음 — ') + '건물·실내 사진과 원본 도면은 <a href="' + u.site + '" target="_blank" rel="noopener">운영기관 누리집 ↗</a>(어느 호실 사진인지는 안 적혀 있음)</div>' : '') + '</div>';
+    body += r3Secs(usO.map(function(x){ return [x.ho, r3Ez(x.plan)]; }));   // 2026-12-31 '얘는 왜 없냐 상상 사진' — 이 갈래에만 상상도 칸이 없었음
     body += '<div class="iw-sec"><div class="iw-sh">임대조건 <small class="k">공고문 ' + u.page + '쪽' + (u.dep_max ? ' · 보증금↔월세 상호전환' : '') + '</small></div><table class="iw-m iw-pair"><tr><th></th><th>보증금</th><th>' + (u.dep_max ? '그때 ' : '') + '월세</th></tr>' +
       (u.dep_max ? [u] : usO).map(function(x){ return '<tr><th>' + (x.dep_max ? '기본 임대' : hesc(hoTy(x).split(' · ')[0])) + (many && !x.dep_max ? '<br><small class="k">' + x.m2 + '㎡(' + py(x.m2) + ')</small>' : '') + '</th><td><b>' + won(x.dep) + '</b>' + (x.dep_max ? ' <span class="tag">최소</span>' : '') + '</td><td>월 <b>' + rentT(x.rent) + '</b>' + (x.dep_max ? ' <span class="tag">최대</span>' : '') + '</td></tr>'; }).join('') +
       (u.dep_max ? '<tr><th>보증금 최대</th><td><b>' + won(u.dep_max) + '</b> <span class="tag">최대</span></td><td>월 <b>' + rentT(u.rent_min) + '</b> <span class="tag">최소</span></td></tr>' : '') + '</table>' + (n.kind ? '<p style="margin:4px 0 0;font-size:13.5px;line-height:1.55">' + hesc(u.mc) + '</p>' : '') + notes(n.conv + '. ' + n.loan + '.' + (n.kind ? '' : ' 관리비 ' + u.mc + '.')) + '</div>';
@@ -6387,7 +6389,7 @@ buildNoticeTable();
 // 사진 띠 칸에는 작은 그림(data/thumbs, 384×288) — 없으면 원본. 크게 보기(라이트박스)는 늘 원본(a href)
 function TH(u){ var t = window.THUMBS && window.THUMBS[u]; return t ? t.t : u; }
 function liveFetch(path){ return fetch(path + '?t=' + Math.floor(Date.now() / 1800000), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(e){ if (e && e.name === 'SyntaxError') errLog('net', '자료 파일 형식 오류(JSON)', path); return null; }); }
-var R3D = {}, R3P = liveFetch('data/room3d.json').then(function(j){ R3D = (j && j.items) || {}; return j; });   // 상상도(열쇠 = hug:<집 번호> · jeon:<단지>|<형> · ya:<단지>|<형> · mi:<주소>|<호>)
+var R3D = {}, R3P = liveFetch('data/room3d.json').then(function(j){ R3D = (j && j.items) || {}; return j; });   // 상상도(열쇠 = hug:<집 번호> · jeon:<단지>|<형> · ya:<단지>|<형> · mi:<주소>|<호> · 원본 평면도 주소 = 행복주택·특화형)
 function applyLive(){
   liveFetch('data/notices.json').then(function(j){
     var st = document.getElementById('live-stamp');
