@@ -1,36 +1,20 @@
 [
  {
-  "url": "https://search.naver.com/search.naver?query=%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC+%EC%8B%A0%EC%9A%A9%EB%8C%80%EC%B6%9C+%EA%B7%BC%EB%AC%B4+%EC%8B%9C%EC%9E%91%EC%9B%94+%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 521350,
-  "head": "3c21646f6374797065206874",
-  "image": false,
-  "file": "search_naver_com_search_naver_query_EC_B9_B4_EC_B9_B4_EC_98_A4_EB_B1_85_ED_81_AC_ee587d.html",
-  "resp_headers": {
-   "x-frame-options": "DENY",
-   "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
-   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
-  }
- },
- {
-  "url": "https://www.kakaobank.com/products/creditLoan",
+  "url": "https://www.kakaobank.com/products/loanCredit",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 55,
-  "head": "3c7363726970743e0d0a2020",
+  "bytes": 83312,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_kakaobank_com_products_creditLoan_b25621.html",
+  "file": "www_kakaobank_com_products_loanCredit_50aee8.html",
   "resp_headers": {
    "Access-Control-Allow-Origin": "*"
   }
  },
  {
-  "url": "https://www.kakaobank.com/products/middleRateLoan",
+  "url": "https://www.kakaobank.com/products/loanMiddle",
   "post": "",
   "referer": null,
   "status": 404,
@@ -38,22 +22,58 @@
   "bytes": 24754,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "www_kakaobank_com_products_middleRateLoan_f6d30a.html",
+  "file": "www_kakaobank_com_products_loanMiddle_49291b.html",
   "resp_headers": {}
  },
  {
-  "url": "https://m.search.naver.com/search.naver?query=%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC+%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+%EC%8B%A0%EC%9A%A9%EB%8C%80%EC%B6%9C+%EC%9E%AC%EC%A7%81%EA%B8%B0%EA%B0%84+%EC%9C%84%EC%B4%89%EC%A6%9D%EB%AA%85%EC%84%9C",
+  "url": "https://www.kakaobank.com/products/loanCreditMiddle",
+  "post": "",
+  "referer": null,
+  "status": 404,
+  "type": "text/html; charset=utf-8",
+  "bytes": 24754,
+  "head": "3c21646f6374797065206874",
+  "image": false,
+  "file": "www_kakaobank_com_products_loanCreditMiddle_cf9a56.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.kakaobank.com/products",
+  "post": "",
+  "referer": null,
+  "status": 404,
+  "type": "text/html; charset=utf-8",
+  "bytes": 24754,
+  "head": "3c21646f6374797065206874",
+  "image": false,
+  "file": "www_kakaobank_com_products_a66bd5.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.kakaobank.com/view/faq",
+  "post": "",
+  "referer": null,
+  "status": 404,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 11125,
+  "head": "3c21646f6374797065206874",
+  "image": false,
+  "file": "www_kakaobank_com_view_faq_0506f4.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://search.naver.com/search.naver?query=%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+3%EA%B0%9C%EC%9B%94+%EC%B0%A8+%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC+%EB%8C%80%EC%B6%9C+%EC%9E%AC%EC%A7%81%EA%B8%B0%EA%B0%84+%EC%9E%85%EB%A0%A5+%EC%9C%84%EC%B4%89%EC%9D%BC",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 430120,
+  "bytes": 484271,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "m_search_naver_com_search_naver_query_EC_B9_B4_EC_B9_B4_EC_98_A4_EB_B1_85_ED_81__6e370a.html",
+  "file": "search_naver_com_search_naver_query_ED_94_84_EB_A6_AC_EB_9E_9C_EC_84_9C_3_EA_B0__327ca9.html",
   "resp_headers": {
    "x-frame-options": "DENY",
-   "cache-control": "no-cache, must-revalidate, max-age=0",
+   "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
    "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
   }
  }
