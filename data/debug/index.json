@@ -1,14 +1,14 @@
 [
  {
-  "url": "https://search.naver.com/search.naver?query=%EC%A0%84%EB%B6%81%EC%9D%80%ED%96%89+JB+%EC%9E%90%EB%8F%99%EC%B0%A8+%EB%8B%B4%EB%B3%B4%EB%8C%80%EC%B6%9C+%EC%83%81%ED%99%98%EB%B0%A9%EB%B2%95+%EB%8C%80%EC%B6%9C%EA%B8%B0%EA%B0%84+%EB%8B%A8%EB%8F%85%EB%AA%85%EC%9D%98",
+  "url": "https://search.naver.com/search.naver?query=%EC%9A%B0%EB%A6%AC%EC%9D%80%ED%96%89+%EC%9A%B0%EB%A6%AC+%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8+%E2%85%A1+%EB%8C%80%EC%B6%9C%EB%8C%80%EC%83%81+%EC%82%AC%EC%97%85%EC%86%8C%EB%93%9D%EC%9E%90+%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+%EC%98%81%EC%97%85%EC%A0%90",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 530779,
+  "bytes": 475235,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "search_naver_com_search_naver_query_EC_A0_84_EB_B6_81_EC_9D_80_ED_96_89_JB_EC_9E_4f359a.html",
+  "file": "search_naver_com_search_naver_query_EC_9A_B0_EB_A6_AC_EC_9D_80_ED_96_89_EC_9A_B0_c44254.html",
   "resp_headers": {
    "x-frame-options": "DENY",
    "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
@@ -16,15 +16,15 @@
   }
  },
  {
-  "url": "https://m.search.naver.com/search.naver?query=%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8+%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+%EC%82%AC%EC%97%85%EC%86%8C%EB%93%9D+%EC%86%8C%EB%93%9D%EA%B8%88%EC%95%A1%EC%A6%9D%EB%AA%85+%EA%B0%80%EB%8A%A5+2026",
+  "url": "https://m.search.naver.com/search.naver?query=%EC%82%AC%EC%9E%87%EB%8F%8C%EB%8C%80%EC%B6%9C+%ED%94%84%EB%A6%AC%EB%9E%9C%EC%84%9C+%EC%82%AC%EC%97%85%EC%86%8C%EB%93%9D%EC%9E%90+%EC%97%B0%EC%86%8C%EB%93%9D+1%EC%B2%9C%EB%A7%8C%EC%9B%90+%EC%9D%80%ED%96%89+2026+%EC%84%9C%EC%9A%B8%EB%B3%B4%EC%A6%9D%EB%B3%B4%ED%97%98",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 476742,
+  "bytes": 495007,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "m_search_naver_com_search_naver_query_EC_83_88_ED_9D_AC_EB_A7_9D_ED_99_80_EC_94__7bdac0.html",
+  "file": "m_search_naver_com_search_naver_query_EC_82_AC_EC_9E_87_EB_8F_8C_EB_8C_80_EC_B6__a44b46.html",
   "resp_headers": {
    "x-frame-options": "DENY",
    "cache-control": "no-cache, must-revalidate, max-age=0",
@@ -32,53 +32,70 @@
   }
  },
  {
-  "url": "https://www.kinfa.or.kr/financialProduct/hopeSeed.do",
+  "url": "https://www.jbbank.co.kr/EFINANCE_LOAN_0025.act",
   "post": "",
   "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 1028,
-  "head": "0d0a0d0a0d0a3c21444f4354",
+  "status": 404,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 1259,
+  "head": "0d0a0d0a0d0a0d0a3c21444f",
   "image": false,
-  "file": "www_kinfa_or_kr_financialProduct_hopeSeed_do_ab0d54.html",
+  "file": "www_jbbank_co_kr_EFINANCE_LOAN_0025_act_415239.html",
+  "resp_headers": {
+   "Cache-Control": "no-cache"
+  }
+ },
+ {
+  "url": "https://www.kjbank.com/ib20/mnu/FPMLON030000000",
+  "post": "",
+  "referer": null,
+  "status": 400,
+  "type": "text/html",
+  "bytes": 154,
+  "head": "3c21444f4354595045204854",
+  "image": false,
+  "file": "www_kjbank_com_ib20_mnu_FPMLON030000000_79fcf0.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.kinfa.or.kr/financialProduct/hessalLoanYouth.do",
+  "url": "https://www.sgic.co.kr/chp/iutf/mchp/CHPMAIN001VM0.mvc",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 1028,
-  "head": "0d0a0d0a0d0a3c21444f4354",
+  "type": "text/html",
+  "bytes": 5822,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_kinfa_or_kr_financialProduct_hessalLoanYouth_do_22ef81.html",
+  "file": "www_sgic_co_kr_chp_iutf_mchp_CHPMAIN001VM0_mvc_3fe8f2.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.kinfa.or.kr/financialProduct/hessalLoanWorker.do",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 1028,
-  "head": "0d0a0d0a0d0a3c21444f4354",
-  "image": false,
-  "file": "www_kinfa_or_kr_financialProduct_hessalLoanWorker_do_803e28.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://spot.wooribank.com/pot/Dream?withyou=POLON0055&cc=c010528:c010531;c012425:c012399&PRD_CD=P020000022",
+  "url": "https://obank.kbstar.com/quics?page=C103557&cc=b104363:b104516&isNew=N&prcode=LN20000085",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 124112,
-  "head": "0d0a0d0a3c21444f43545950",
+  "bytes": 234362,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "spot_wooribank_com_pot_Dream_withyou_POLON0055_cc_c010528_c010531_c012425_c01239_804ee9.html",
+  "file": "obank_kbstar_com_quics_page_C103557_cc_b104363_b104516_isNew_N_prcode_LN20000085_4d1b02.html",
   "resp_headers": {
-   "Cache-Control": "no-store, no-cache"
+   "Cache-Control": "no-cache"
+  }
+ },
+ {
+  "url": "https://www.fss.or.kr/fss/main/contents.do?menuNo=200559",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 668432,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_fss_or_kr_fss_main_contents_do_menuNo_200559_cfa8fe.html",
+  "resp_headers": {
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
   }
  }
 ]
