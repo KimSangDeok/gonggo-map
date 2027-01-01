@@ -86,6 +86,25 @@ def main():
             j = json.load(urllib.request.urlopen(API + '/route/v1/foot/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson&steps=true' % (lo, la, e[1], e[0]), timeout=60))['routes'][0]
             out.append({'nm': nm, 'st': st[i]['n'], 'ex': ex, 'm': round(m), 'steps': [[x['name'], round(x['distance'])] for x in j['legs'][0]['steps']], 'line': j['geometry']['coordinates']})
         return print(json.dumps(out, ensure_ascii=False))
+    if a[0] == 'probe':   # 시험: 집마다 가까운 역 셋 × 출구(직선 가까운 넷)의 직선·걷는 길·붙은 거리
+        st = stations_q(); out = []
+        for k, la, lo, nm in json.load(open(a[1], encoding='utf-8')):
+            c = sorted((dist(la, lo, x['la'], x['lo']), i) for i, x in enumerate(st))[:5]; pts = []; who = []
+            for d, i in c:
+                for e in sorted(st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')], key=lambda e: dist(la, lo, e[0], e[1])): pts.append(e[:2]); who.append((i, e))
+            dm, snap, ds = table(la, lo, pts); g = {}
+            for (i, e), m, sn in zip(who, dm, ds): g.setdefault(i, []).append([e[2], round(dist(la, lo, e[0], e[1])), None if m is None else round(m), round(sn)])
+            out.append([nm, k, round(snap), [[st[i]['n'], len(st[i]['e']), round(d), g[i][:8]] for d, i in c]])
+        return print(json.dumps(out, ensure_ascii=False))
+    if a[0] == 'routes':   # 시험: '이름' 들의 가장 가까운 역까지 길 모양
+        st = stations_q(); out = []
+        for k, la, lo, nm in json.load(open(a[1], encoding='utf-8')):
+            if nm not in a[2:]: continue
+            L, snap = near(la, lo, st)
+            for m, i, ex in L[:2]:
+                e = min((x for x in st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')] if x[2] == ex), key=lambda x: table(la, lo, [x[:2]])[0][0] or 9e9)
+                j = json.load(urllib.request.urlopen(API + '/route/v1/foot/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson' % (lo, la, e[1], e[0]), timeout=60))['routes'][0]; out.append({'nm': nm, 'st': st[i]['n'], 'ex': ex, 'm': round(m), 'line': j['geometry']['coordinates']})
+        return print(json.dumps(out, ensure_ascii=False))
     pos = json.load(open(a[1], encoding='utf-8'))
     if a[0] == 'need':
         o = load(); n = sum(1 for p in pos if p[0] not in (o.get('items') or {})); now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m')

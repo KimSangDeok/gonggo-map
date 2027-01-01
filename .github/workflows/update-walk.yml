@@ -26,15 +26,14 @@ jobs:
           osmium extract -b 126.822,37.538,126.842,37.553 s.osm.pbf -o su.osm --overwrite; ls -la
       - name: 시험
         run: |
-          cp pbf/su.osm su.osm
-          for v in "a 1 1 .6 .7" "b .5 1 .6 .7" "c .5 .7 .5 .7" "d .3 .5 .4 .6"; do set -- $v; d=run_$1; mkdir -p $d; cp pbf/s.osm.pbf $d/; python3 tools/walk.py lua osm/foot0.lua $d/foot.lua $2 $3 $4 $5
+          cp pbf/ent.geojson ent.geojson
+          for v in "a 1 1 .6 .7" "d .3 .5 .4 .6" "e .3 .35 .3 .6"; do set -- $v; d=run_$1; mkdir -p $d; cp pbf/s.osm.pbf $d/; python3 tools/walk.py lua osm/foot0.lua $d/foot.lua $2 $3 $4 $5
             docker run --rm -v "$PWD/$d:/data" -v "$PWD/$d/foot.lua:/opt/walk.lua" "$IMG" osrm-extract -p /opt/walk.lua /data/s.osm.pbf 2>&1 | tail -1
             docker run --rm -v "$PWD/$d:/data" "$IMG" osrm-partition /data/s.osrm | tail -1; docker run --rm -v "$PWD/$d:/data" "$IMG" osrm-customize /data/s.osrm | tail -1
             docker run -d --name o$1 -p 5000:5000 -v "$PWD/$d:/data" "$IMG" osrm-routed --algorithm mld --max-table-size 2000 /data/s.osrm > /dev/null
             for i in $(seq 1 30); do curl -sf "http://127.0.0.1:5000/nearest/v1/foot/126.97,37.56" > /dev/null && break; sleep 1; done
-            ENT=pbf/ent.geojson DBG=dbg_$1.json python3 tools/walk.py run pos.json --all
-            ENT=pbf/ent.geojson python3 tools/walk.py route pos.json 수명산롯데캐슬 이든채 힐스테이트신촌 백련산해모로 남광아파트 > route_$1.json
+            ENT=pbf/ent.geojson python3 tools/walk.py probe pos.json > probe_$1.json
             docker rm -f o$1 > /dev/null; done
       - run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
-          git checkout -q -- data/walk.json; git add -f dbg_*.json route_*.json su.osm; git commit -qm "시험 결과"; git push -q origin HEAD:walk-src
+          git checkout -q -- data/walk.json; git add -f probe_*.json ent.geojson; git commit -qm "시험 결과"; git push -q origin HEAD:walk-src
