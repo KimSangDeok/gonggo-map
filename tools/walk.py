@@ -41,32 +41,41 @@ def stations_q():
     import io, contextlib
     with contextlib.redirect_stdout(io.StringIO()): return stations()
 
-def table(la, lo, pts):
-    u = API + '/table/v1/foot/' + ';'.join(['%.6f,%.6f' % (lo, la)] + ['%.6f,%.6f' % (b, a) for a, b in pts]) + '?sources=0&destinations=' + ';'.join(str(i + 1) for i in range(len(pts))) + '&annotations=distance,duration'
-    j = json.load(urllib.request.urlopen(u, timeout=60)); return j['distances'][0], j['sources'][0]['distance'], [d['distance'] for d in j['destinations']]
+def get(u): return json.load(urllib.request.urlopen(API + u, timeout=60))
+def starts(la, lo):   # 집에서 나서는 자리 = 집 좌표 둘레의 길들(가장 가까운 길 + 30m 안, 많아야 60m) — 좌표는 건물 한가운데라 어느 쪽으로 나오는지 모름: 가장 가까운 길이 뒷골목이면 큰길로 나오는 사람도 돌아가는 것으로 나왔음(역 앞 건물이 200~400m)
+    W = [(w['distance'], w['location'][1], w['location'][0]) for w in get('/nearest/v1/foot/%.6f,%.6f?number=40' % (lo, la))['waypoints']]; lim = max(W[0][0], min(W[0][0] + 30, 60)) + .01; out = []
+    for d, y, x in W:
+        if d <= lim and all(dist(y, x, q[1], q[2]) > 6 for q in out): out.append((d, y, x))
+    return out[:10]
 
-def near(la, lo, st):
+def table(la, lo, pts, one=False):   # 출구마다 (m, 나선 자리에서 길까지) — 여러 자리 가운데 걸리는 시간이 가장 짧은 것(산길·단지 안 길은 느리게 셈)
+    S = starts(la, lo); S = S[:1] if one else S; n = len(S); c = ';'.join('%.6f,%.6f' % (x, y) for y, x in [q[1:] for q in S] + [p[:2] for p in pts])
+    j = get('/table/v1/foot/' + c + '?sources=' + ';'.join(map(str, range(n))) + '&destinations=' + ';'.join(str(n + i) for i in range(len(pts))) + '&annotations=distance,duration'); out = []
+    for k in range(len(pts)):
+        sn = min(j['destinations'][k]['distance'], 60); q = [(j['durations'][i][k] + (S[i][0] + sn) / .7, S[i][0] + sn + j['distances'][i][k], i) for i in range(n) if j['distances'][i][k] is not None]
+        out.append(min(q) + (S[min(q)[2]],) if q else None)
+    return out   # [(무게, m, 자리 번호, 자리)]
+
+def near(la, lo, st, one=False):
     c = sorted((dist(la, lo, s['la'], s['lo']), i) for i, s in enumerate(st)); c = [x for x in c if x[0] < max(2500, c[0][0] * 2.2)][:9]; pts = []; who = []
     for d, i in c:
-        for e in (st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')]): pts.append(e[:2]); who.append((i, e[2]))
-    dm, snap, ds = table(la, lo, pts); best = {}
-    for (i, ex), m, s in zip(who, dm, ds):
-        if m is None: continue
-        m = m + snap + min(s, 60)
-        if i not in best or m < best[i][0]: best[i] = (m, ex)
-    L = sorted((m, i, ex) for i, (m, ex) in best.items()); return L, snap
+        for e in (st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')]): pts.append(e[:2]); who.append((i, e[2], e))
+    best = {}
+    for (i, ex, e), r in zip(who, table(la, lo, pts, one)):
+        if r and (i not in best or r[0] < best[i][0]): best[i] = (r[0], r[1], ex, r[3], e)
+    return sorted((m, i, ex, a, e) for i, (w, m, ex, a, e) in best.items())   # [(m, 역, 출구, 나선 자리, 출구 자리)]
 
 def run(pos, every):
     old = load(); items = {} if every else dict(old.get('items') or {}); st = stations(); dbg = []; miss = []
     for k, la, lo, nm in pos:
         if k in items: continue
-        try: L, snap = near(la, lo, st)
+        try: L = near(la, lo, st)
         except Exception as e: miss.append((nm, str(e)[:80])); continue
         if not L: miss.append((nm, '길 없음')); continue
         A = [L[0]]; B = next((x for x in L[1:] if x[0] < max(2000, L[0][0] * 1.35) and set(st[x[1]]['l']) - set(st[L[0][1]]['l'])), None)   # 둘째 역 = 다른 호선
         if B: A.append(B)
-        items[k] = [[st[i]['n'], int(round(m / 10.0) * 10), ex, st[i]['l']] for m, i, ex in A]
-        s0 = st[L[0][1]]; dbg.append([nm, k, s0['n'], int(L[0][0]), int(dist(la, lo, s0['la'], s0['lo'])), int(snap), L[0][2]])
+        items[k] = [[st[x[1]]['n'], int(round(x[0] / 10.0) * 10), x[2], st[x[1]]['l']] for x in A]
+        s0 = st[L[0][1]]; dbg.append([nm, k, s0['n'], int(L[0][0]), int(dist(la, lo, s0['la'], s0['lo'])), L[0][2]])
     keep = {p[0] for p in pos}; kst = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     if len(items) < .9 * len(keep): sys.exit('잰 집이 너무 적음 %d/%d %s' % (len(items), len(keep), miss[:5]))
     out = {'updated': kst.strftime('%Y-%m-%d'), 'osm': os.environ.get('OSM_DAY') or old.get('osm') or '', 'source': '오픈스트리트맵(ODbL) 길 자료 · OSRM 걷기 길찾기 — 역 출구까지', 'items': {k: items[k] for k in sorted(items) if k in keep}}
@@ -78,32 +87,13 @@ def run(pos, every):
 def main():
     a = sys.argv[1:]
     if a[0] == 'lua': return lua(a[1], a[2], *[float(x) for x in a[3:7]])
-    if a[0] == 'route':
+    if a[0] == 'probe':   # 시험: 집마다 가까운 역 넷 — 자리 하나로 잰 것과 여럿으로 잰 것, 출구까지 직선, 길 모양(길이가 직선의 1.9배를 넘을 때)
         st = stations_q(); out = []
         for k, la, lo, nm in json.load(open(a[1], encoding='utf-8')):
-            if not any(nm.startswith(x) for x in a[2:]): continue
-            L, snap = near(la, lo, st); m, i, ex = L[0]; e = min((x for x in st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')] if x[2] == ex), key=lambda x: table(la, lo, [x[:2]])[0][0] or 9e9)
-            j = json.load(urllib.request.urlopen(API + '/route/v1/foot/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson&steps=true' % (lo, la, e[1], e[0]), timeout=60))['routes'][0]
-            out.append({'nm': nm, 'st': st[i]['n'], 'ex': ex, 'm': round(m), 'steps': [[x['name'], round(x['distance'])] for x in j['legs'][0]['steps']], 'line': j['geometry']['coordinates']})
-        return print(json.dumps(out, ensure_ascii=False))
-    if a[0] == 'probe':   # 시험: 집마다 가까운 역 셋 × 출구(직선 가까운 넷)의 직선·걷는 길·붙은 거리
-        st = stations_q(); out = []
-        for k, la, lo, nm in json.load(open(a[1], encoding='utf-8')):
-            c = sorted((dist(la, lo, x['la'], x['lo']), i) for i, x in enumerate(st))[:5]; pts = []; who = []
-            for d, i in c:
-                for e in sorted(st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')], key=lambda e: dist(la, lo, e[0], e[1])): pts.append(e[:2]); who.append((i, e))
-            dm, snap, ds = table(la, lo, pts); g = {}
-            for (i, e), m, sn in zip(who, dm, ds): g.setdefault(i, []).append([e[2], round(dist(la, lo, e[0], e[1])), None if m is None else round(m), round(sn)])
-            out.append([nm, k, round(snap), [[st[i]['n'], len(st[i]['e']), round(d), g[i][:8]] for d, i in c]])
-        return print(json.dumps(out, ensure_ascii=False))
-    if a[0] == 'routes':   # 시험: '이름' 들의 가장 가까운 역까지 길 모양
-        st = stations_q(); out = []
-        for k, la, lo, nm in json.load(open(a[1], encoding='utf-8')):
-            if nm not in a[2:]: continue
-            L, snap = near(la, lo, st)
-            for m, i, ex in L[:2]:
-                e = min((x for x in st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')] if x[2] == ex), key=lambda x: table(la, lo, [x[:2]])[0][0] or 9e9)
-                j = json.load(urllib.request.urlopen(API + '/route/v1/foot/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson' % (lo, la, e[1], e[0]), timeout=60))['routes'][0]; out.append({'nm': nm, 'st': st[i]['n'], 'ex': ex, 'm': round(m), 'line': j['geometry']['coordinates']})
+            A, B = near(la, lo, st), near(la, lo, st, True); o = lambda L: [[st[x[1]]['n'], x[2], round(x[0]), round(dist(la, lo, x[4][0], x[4][1])), round(x[3][0])] for x in L[:4]]; r = {'nm': nm, 'k': k, 'many': o(A), 'one': o(B)}; x = A[0]; d = dist(la, lo, x[4][0], x[4][1])
+            if (x[0] > 1.8 * d and x[0] - d > 200) or nm in a[2:]:
+                r['line'] = [get('/route/v1/foot/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson' % (y[3][2], y[3][1], y[4][1], y[4][0]))['routes'][0]['geometry']['coordinates'] for y in A[:2]]
+            out.append(r)
         return print(json.dumps(out, ensure_ascii=False))
     pos = json.load(open(a[1], encoding='utf-8'))
     if a[0] == 'need':

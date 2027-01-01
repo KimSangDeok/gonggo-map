@@ -26,14 +26,20 @@ jobs:
           osmium extract -b 126.822,37.538,126.842,37.553 s.osm.pbf -o su.osm --overwrite; ls -la
       - name: 시험
         run: |
-          cp pbf/ent.geojson ent.geojson
-          for v in "a 1 1 .6 .7" "d .3 .5 .4 .6" "e .3 .35 .3 .6"; do set -- $v; d=run_$1; mkdir -p $d; cp pbf/s.osm.pbf $d/; python3 tools/walk.py lua osm/foot0.lua $d/foot.lua $2 $3 $4 $5
+          for v in "d .3 .5 .4 .6"; do set -- $v; d=run_$1; mkdir -p $d; cp pbf/s.osm.pbf $d/; python3 tools/walk.py lua osm/foot0.lua $d/foot.lua $2 $3 $4 $5
             docker run --rm -v "$PWD/$d:/data" -v "$PWD/$d/foot.lua:/opt/walk.lua" "$IMG" osrm-extract -p /opt/walk.lua /data/s.osm.pbf 2>&1 | tail -1
             docker run --rm -v "$PWD/$d:/data" "$IMG" osrm-partition /data/s.osrm | tail -1; docker run --rm -v "$PWD/$d:/data" "$IMG" osrm-customize /data/s.osrm | tail -1
-            docker run -d --name o$1 -p 5000:5000 -v "$PWD/$d:/data" "$IMG" osrm-routed --algorithm mld --max-table-size 2000 /data/s.osrm > /dev/null
+            docker run -d --name o$1 -p 5000:5000 -v "$PWD/$d:/data" "$IMG" osrm-routed --algorithm mld --max-table-size 4000 /data/s.osrm > /dev/null
             for i in $(seq 1 30); do curl -sf "http://127.0.0.1:5000/nearest/v1/foot/126.97,37.56" > /dev/null && break; sleep 1; done
-            ENT=pbf/ent.geojson python3 tools/walk.py probe pos.json > probe_$1.json
+            ENT=pbf/ent.geojson python3 tools/walk.py probe pos.json 수명산롯데캐슬 남광아파트 이든채 > probe_$1.json
             docker rm -f o$1 > /dev/null; done
+          which osmium > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool > /dev/null); mkdir -p box
+          python3 - <<'P' > box.sh
+          import json
+          for i, r in enumerate([r for r in json.load(open('probe_d.json', encoding='utf-8')) if r.get('line')]):
+              X = [p for l in r['line'] for p in l]; a = [min(p[0] for p in X) - .002, min(p[1] for p in X) - .002, max(p[0] for p in X) + .002, max(p[1] for p in X) + .002]; print('osmium extract -b %.4f,%.4f,%.4f,%.4f pbf/s.osm.pbf -o box/%02d.osm.pbf --overwrite' % (*a, i))
+          P
+          bash box.sh; ls -la box | tail -5; du -sh box
       - run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
-          git checkout -q -- data/walk.json; git add -f probe_*.json ent.geojson; git commit -qm "시험 결과"; git push -q origin HEAD:walk-src
+          git checkout -q -- data/walk.json; git rm -q --cached probe_a.json probe_e.json || true; git add -f probe_d.json box; git commit -qm "시험 결과"; git push -q origin HEAD:walk-src
