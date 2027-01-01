@@ -37,4 +37,4 @@ jobs:
             docker rm -f o$1 > /dev/null; done
       - run: |
           git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
-          git add -f dbg_*.json route_*.json su.osm; git commit -qm "시험 결과"; git pull -q --rebase -X theirs origin walk-src; git push -q origin HEAD:walk-src
+          git checkout -q -- data/walk.json; git add -f dbg_*.json route_*.json su.osm; git commit -qm "시험 결과"; git push -q origin HEAD:walk-src
