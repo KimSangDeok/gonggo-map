@@ -1,46 +1,86 @@
 [
  {
-  "url": "https://search.naver.com/search.naver?query=%EC%A3%BC%ED%83%9D%EB%8F%84%EC%8B%9C%EA%B8%B0%EA%B8%88+%EC%A0%84%EC%84%B8%EC%9E%90%EA%B8%88%EB%8C%80%EC%B6%9C+%EC%88%9C%EC%9E%90%EC%82%B0+%EA%B8%B0%EC%A4%80+3%EC%96%B5+7%2C400%EB%A7%8C%EC%9B%90+2027%EB%85%84+1%EC%9B%94+1%EC%9D%BC+%EC%A0%91%EC%88%98%EB%B6%84%EB%B6%80%ED%84%B0+%EB%B3%80%EA%B2%BD+%EC%95%88%EB%82%B4",
+  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795990",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 152197,
-  "head": "3c21646f6374797065206874",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 149232,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "search_naver_com_search_naver_query_EC_A3_BC_ED_83_9D_EB_8F_84_EC_8B_9C_EA_B8_B0_c2e0d9.html",
-  "resp_headers": {
-   "x-frame-options": "DENY",
-   "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
-   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
-  }
- },
- {
-  "url": "https://kbthink.com/loan-guide/beotimok-youth.html",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 114063,
-  "head": "0a3c21444f43545950452048",
-  "image": false,
-  "file": "kbthink_com_loan_guide_beotimok_youth_html_737583.html",
+  "file": "www_korea_kr_briefing_pressReleaseView_do_newsId_156795990_0615be.html",
   "resp_headers": {}
  },
  {
-  "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EB%85%84+%EB%B2%84%ED%8C%80%EB%AA%A9+1%EC%9B%94+28%EC%9D%BC%EB%B6%80%ED%84%B0+%EB%B3%B4%EC%A6%9D%EA%B8%88+4%EC%96%B5+%EB%A7%8C+39%EC%84%B8+%EC%8B%9C%ED%96%89+%EA%B5%AD%ED%86%A0%EB%B6%80",
+  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793428",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 124066,
-  "head": "3c21646f6374797065206874",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 152574,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "m_search_naver_com_search_naver_query_EC_B2_AD_EB_85_84_EB_B2_84_ED_8C_80_EB_AA__75948d.html",
-  "resp_headers": {
-   "x-frame-options": "DENY",
-   "cache-control": "no-cache, must-revalidate, max-age=0",
-   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
-  }
+  "file": "www_korea_kr_briefing_pressReleaseView_do_newsId_156793428_9813bf.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793786",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 150268,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseView_do_newsId_156793786_7bf527.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795220",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 149824,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseView_do_newsId_156795220_9fa9ef.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=19119",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 51072,
+  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "image": false,
+  "file": "www_molit_go_kr_USR_I0204_m_45_dtl_jsp_idx_19119_74ad7d.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 162088,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EB_AF_BC_EC_83_9D_ED_94_84_EB_fdb802.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EC%A3%BC%EA%B1%B0+%EC%95%88%EC%8B%AC",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 161871,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EC_A3_BC_EA_B1_B0_EC_95_88_EC_944cbc.html",
+  "resp_headers": {}
  }
 ]
