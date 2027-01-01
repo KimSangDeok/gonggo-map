@@ -57,7 +57,7 @@ jobs:
           docker run -d --name osrm -p 5000:5000 -v "$PWD/osm:/data" "$IMG" osrm-routed --algorithm mld --max-table-size 4000 /data/s.osrm
           for i in $(seq 1 30); do curl -sf "http://127.0.0.1:5000/nearest/v1/foot/126.97,37.56" > /dev/null && break; sleep 2; done
           OSM_DAY=$(cat osm/day.txt) python3 tools/walk.py run pos.json $ALL
-          [ "$REF" = walk-src ] && { python3 tools/walk.py probe pos.json 수명산롯데캐슬 남광아파트 > probe_d.json; cp osm/ent.geojson .; which osmium > /dev/null || sudo apt-get install -y -qq osmium-tool > /dev/null; rm -rf box; mkdir box
+          [ "$REF" = walk-src ] && { python3 tools/walk.py probe pos.json 수명산롯데캐슬 남광아파트 헤리움팰리스 혜성팰리스 창경궁롯데캐슬시그니처 목동센트럴아이파크위브 푸른주택2 월드파크뷰 '더 원 남산' 광채빌라 '항동 하버라인' 팔라이스아파트먼트 > probe_d.json; cp osm/ent.geojson .; which osmium > /dev/null || sudo apt-get install -y -qq osmium-tool > /dev/null; rm -rf box; mkdir box
             python3 -c "
           import json
           for i, r in enumerate([r for r in json.load(open('probe_d.json', encoding='utf-8')) if r.get('line')]):

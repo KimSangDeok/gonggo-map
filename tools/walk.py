@@ -2,7 +2,7 @@
 """집에서 지하철역 출구까지 실제로 걷는 길 → data/walk.json {updated, osm, source, items:{'위도,경도(다섯 자리)': [[역, m, 출구, [호선…]], …]}}
 왜(2027-01-02 사용자 "걸어서15분은 무슨근거?"): 화면의 '걸어 14분'이 직선거리(SH 주택정보 920m)를 1분 67m 로 나눈 값이었음 — 수명산롯데캐슬 → 우장산역은 실제 1.6km · 24분(네이버 지도 도보, 3번 출구)
 방법: 오픈스트리트맵 길 자료(Geofabrik 한국)를 OSRM 걷기 길찾기에 넣어, 가까운 역들의 출구까지 가장 빠른 길의 길이를 잼. 분 = 길이 ÷ 67m(시속 4km — 네이버 도보 1.6km=24분과 같은 빠르기)
-  공원길·단지 안 길·계단·산길은 느리게 셈(LUA 의 .3 .5 .4 .6) → 네이버 '추천'처럼 큰길로 감. 이 값으로 수명산롯데캐슬 → 우장산역이 네이버와 똑같이 3번 출구 1.6km 로 나옴(느리게 안 세면 산을 넘어 1번 출구 1.3km)
+  산(지도의 wood·forest) 안 길은 두 배로 느리게, 공원길·계단·오솔길·주차장 길도 조금 느리게 셈(lua) → 네이버 '추천'처럼 산을 안 넘고 큰길로 감. 이 값으로 수명산롯데캐슬 → 우장산역이 네이버와 똑같이 3번 출구 1.6km 로 나옴(느리게 안 세면 수명산을 넘어 1번 출구 1.3km)
   나서는 자리: 좌표는 건물 한가운데라 어느 쪽으로 나오는지 모름 → 작은 건물은 바로 옆 길(가장 가까운 길 + 12m 안), 100세대가 넘는 단지는 사방의 바깥 길까지(R — 단지 안 길이 지도에서 끊겨 있으면 몇백 m 를 돌았음. 철길·물길 너머는 뺌)
 사용: python tools/walk.py need pos.json  → 아직 안 잰 집 수(GITHUB_OUTPUT need=)   ·   python tools/walk.py run pos.json [--all]   ·   python tools/walk.py lua <foot.lua 원본> <나올 파일>   ·   python tools/walk.py streets <s.osm.pbf> <나올 파일>
       python tools/walk.py probe pos.json [이름…]  → 길이 직선보다 너무 긴 집의 길 모양까지(눈으로 볼 때)
@@ -18,28 +18,53 @@ def load():
     except Exception: return {'items': {}}
 def get(u): return json.load(urllib.request.urlopen(API + u, timeout=60))
 
-def lua(src, dst, svc=.3, foot=.5, path=.4, steps=.6):
+def lua(src, dst, svc=.7, path=.6, steps=.6):   # hill.lua = streets() 가 적은 '산·공원 안 길 번호 → 빠르기'
     s = open(src, encoding='utf-8').read(); n = 0
     for k, f in (('path', path), ('track', path), ('steps', steps)):
         s, c = re.subn(r'(\n\s*%s\s*=\s*)walking_speed(\s*,)' % k, r'\g<1>walking_speed*%s\2' % f, s); n += c
     m = re.search(r'\n(\s*)WayHandlers\.run\(profile, way, result, data, handlers\)\n', s)
     if n < 3 or not m: sys.exit('foot.lua 모양이 바뀜 — 못 고침')
-    add = '\n  local hw, fw, k = way:get_value_by_key("highway"), way:get_value_by_key("footway"), 1\n  if hw == "service" then k = %s elseif hw == "footway" and fw ~= "sidewalk" and fw ~= "crossing" and fw ~= "traffic_island" then k = %s end\n  if k ~= 1 then\n    if result.forward_speed and result.forward_speed > 0 then result.forward_speed = result.forward_speed * k end\n    if result.backward_speed and result.backward_speed > 0 then result.backward_speed = result.backward_speed * k end\n  end\n' % (svc, foot)
-    s = s[:m.end()] + add + s[m.end():]
+    add = '\n  local k = HILL[way:id()] or (way:get_value_by_key("highway") == "service" and %s) or 1\n  if k ~= 1 then\n    if result.forward_speed and result.forward_speed > 0 then result.forward_speed = result.forward_speed * k end\n    if result.backward_speed and result.backward_speed > 0 then result.backward_speed = result.backward_speed * k end\n  end\n' % svc
+    s = 'local HILL = dofile("/data/hill.lua")\n' + s[:m.end()] + add + s[m.end():]
     open(dst, 'w', encoding='utf-8').write(s)
 
 PUB = set('residential living_street unclassified tertiary tertiary_link secondary secondary_link primary primary_link trunk pedestrian road'.split())
-def streets(pbf, dst):   # 바깥 길(차도·골목·보도)과 못 건너는 것(땅 위 철길·물길·고속도로)의 선 조각
-    import osmium; pub, bar = [], []
+def streets(pbf, dst):   # 바깥 길(차도·골목·보도)과 못 건너는 것(땅 위 철길·물길·고속도로)의 선 조각 + 산·공원 안 길(hill.lua)
+    import osmium; pub, bar, A, G, hill = [], [], [], {}, {}
+    class Ar(osmium.SimpleHandler):
+        def area(s, a):
+            t = a.tags; k = .5 if t.get('natural') in ('wood', 'scrub') or t.get('landuse') == 'forest' else .8 if t.get('leisure') in ('park', 'nature_reserve') else None
+            if not k: return
+            for r in a.outer_rings():
+                p = [(n.lat, n.lon) for n in r]; kx = math.cos(p[0][0] * math.pi / 180) * 111320; z = abs(sum((b[1] - p[0][1]) * (c[0] - p[0][0]) - (c[1] - p[0][1]) * (b[0] - p[0][0]) for b, c in zip(p, p[1:]))) / 2 * kx * 110950
+                if z < 10000: continue   # 1만㎡(동네 놀이터·화단)보다 작으면 안 봄
+                n = len(A); A.append((k, p)); la, lo = [q[0] for q in p], [q[1] for q in p]
+                for i in range(int(min(la) / .004), int(max(la) / .004) + 1):
+                    for j in range(int(min(lo) / .004), int(max(lo) / .004) + 1): G.setdefault((i, j), []).append(n)
+    Ar().apply_file(pbf, locations=True)
+    def slow(y, x):
+        best = 1
+        for n in G.get((int(y / .004), int(x / .004)), ()):
+            k, p = A[n]
+            if k >= best: continue
+            c = False
+            for (a, b), (d, e) in zip(p, p[1:]):
+                if (a > y) != (d > y) and x < (e - b) * (y - a) / (d - a) + b: c = not c
+            if c: best = k
+        return best
     class H(osmium.SimpleHandler):
         def way(s, w):
+            hw = w.tags.get('highway')
+            if hw in ('footway', 'path', 'track', 'steps', 'pedestrian', 'cycleway', 'service', 'bridleway') and w.tags.get('footway') not in ('sidewalk', 'crossing') and w.tags.get('tunnel', 'no') == 'no':
+                q = sorted(slow(n.lat, n.lon) for n in w.nodes if n.location.valid())
+                if q and q[len(q) // 2] < 1: hill[w.id] = q[len(q) // 2]   # 가운데값 = 절반 넘게 산·공원 안
             t = w.tags; hw = t.get('highway'); up = t.get('tunnel', 'no') != 'no' or t.get('bridge', 'no') != 'no' or t.get('covered') == 'yes' or t.get('layer', '0').startswith('-')
             if up: return
             L = pub if hw in PUB or (hw == 'footway' and t.get('footway') == 'sidewalk') else bar if t.get('railway') in ('rail', 'light_rail', 'subway') or t.get('waterway') in ('river', 'stream', 'canal') or hw in ('motorway', 'motorway_link') else None
             if L is None or (L is pub and (t.get('access') in ('private', 'no') or t.get('foot') in ('no', 'private')) ): return
             p = [(round(n.lat, 6), round(n.lon, 6)) for n in w.nodes if n.location.valid()]
             L.extend([a[0], a[1], b[0], b[1]] for a, b in zip(p, p[1:]))
-    H().apply_file(pbf, locations=True); json.dump({'pub': pub, 'bar': bar}, gzip.open(dst, 'wt'), separators=(',', ':')); print('바깥 길 조각', len(pub), '· 못 건너는 것', len(bar))
+    H().apply_file(pbf, locations=True); open(os.path.join(os.path.dirname(os.path.abspath(dst)), 'hill.lua'), 'w').write('return {' + ','.join('[%d]=%s' % q for q in sorted(hill.items())) + '}\n'); print('산·공원', len(A), '· 그 안 길', len(hill)); json.dump({'pub': pub, 'bar': bar}, gzip.open(dst, 'wt'), separators=(',', ':')); print('바깥 길 조각', len(pub), '· 못 건너는 것', len(bar))
 
 class Sides:   # 8방향마다 가장 가까운 바깥 길
     C = .002
@@ -132,7 +157,7 @@ def probe(pos, names):   # 시험: 집마다 가까운 역 셋, 길이 직선의
 
 def main():
     a = sys.argv[1:]
-    if a[0] == 'lua': return lua(a[1], a[2], *[float(x) for x in a[3:7]])
+    if a[0] == 'lua': return lua(a[1], a[2], *[float(x) for x in a[3:6]])
     if a[0] == 'streets': return streets(a[1], a[2])
     pos = json.load(open(a[1], encoding='utf-8'))
     if a[0] == 'probe': return probe(pos, a[2:])
