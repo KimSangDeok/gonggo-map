@@ -1,37 +1,59 @@
 [
  {
-  "url": "https://www.kinfa.or.kr/financialProduct/newHopeSpore.do",
-  "post": "",
-  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.kinfa.or.kr', port=443): Max retries exceeded with url: /financialProduct/newHopeSpore.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kinfa.or.kr', port=443) at 0x7fab2af959d0>, 'Connection to www.kinfa.or.kr timed out. (connect timeout=90)'))\"))"
- },
- {
-  "url": "https://www.banksalad.com/articles/%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8",
-  "post": "",
-  "referer": null,
-  "status": 404,
-  "type": "text/html; charset=utf-8",
-  "bytes": 12327,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "www_banksalad_com_articles_EC_83_88_ED_9D_AC_EB_A7_9D_ED_99_80_EC_94_A8_c6bed4.html",
-  "resp_headers": {
-   "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
-  }
- },
- {
-  "url": "https://m.search.naver.com/search.naver?query=%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8+%ED%95%9C%EB%8F%84+3500%EB%A7%8C%EC%9B%90+%ED%8F%89%EA%B7%A0%EA%B8%88%EB%A6%AC+%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EC%9B%90",
+  "url": "https://m.search.naver.com/search.naver?where=m_news&query=%EA%B8%88%EA%B0%90%EC%9B%90+%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8+2025%EB%85%84+%EA%B3%B5%EA%B8%89%EC%8B%A4%EC%A0%81+%ED%8F%89%EA%B7%A0%EA%B8%88%EB%A6%AC+6.7%25",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 520318,
+  "bytes": 290312,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "m_search_naver_com_search_naver_query_EC_83_88_ED_9D_AC_EB_A7_9D_ED_99_80_EC_94__f898ad.html",
+  "file": "m_search_naver_com_search_naver_where_m_news_query_EA_B8_88_EA_B0_90_EC_9B_90_EC_e9b886.html",
   "resp_headers": {
    "x-frame-options": "DENY",
    "cache-control": "no-cache, must-revalidate, max-age=0",
    "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
+  }
+ },
+ {
+  "url": "https://portal.kfb.or.kr/compare/loan_household_new.php",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=euc-kr",
+  "bytes": 66493,
+  "head": "0d0a0d0a3c21444f43545950",
+  "image": false,
+  "file": "portal_kfb_or_kr_compare_loan_household_new_php_5dc2ed.html",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-cache, must-revalidate"
+  }
+ },
+ {
+  "url": "https://portal.kfb.or.kr/compare/new_hope.php",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html",
+  "bytes": 2099,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "portal_kfb_or_kr_compare_new_hope_php_cfcd68.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218&searchCnd=1&searchWrd=%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 678056,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_fss_or_kr_fss_bbs_B0000188_list_do_menuNo_200218_searchCnd_1_searchWrd_EC_83_88b9d1.html",
+  "resp_headers": {
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
   }
  }
 ]
