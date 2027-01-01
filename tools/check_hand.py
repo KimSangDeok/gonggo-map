@@ -490,7 +490,7 @@ def yafix(bad, OK):   # 도면에서 읽은 전용면적 ↔ 두 번째 근거(�
     return tot
 
 
-OLD = re.compile(r'예상|예정|미발표|아직|접수 끝|대비(?=\.|<|$)|만료 전|개정 때')
+OLD = re.compile(r'예상|예정|미발표|아직|접수 끝|대비(?=\.|<|$)|만료 전|개정 때|발표 전|이르면|예고 중')
 def old(bad, OK):
     h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(); i = h.index('<body'); b = h[i:h.index('var PLACES = ')]; b = re.sub(r'<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->', ' ', b + '</script>', flags=re.S)
     b = re.sub(r'<(small|span)[^>]*data-next[^>]*>.*?</\1>', ' ', b, flags=re.S); b = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', b)); ok = OK.get('old') or {}; tot = 0

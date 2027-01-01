@@ -9,6 +9,7 @@
   miss = 서울주거포털(서울시가 따로 정리한 목록)이 '모집중'이라는 SH 공고가 우리 기록(data/alerts.json — 알림 또는 이유와 함께 뺀 것)에 없음
   note = 알림 대상으로 잡았는데 하루 넘게 공고문 확인(data/claude_notes.json)을 안 씀 → 형님한테 말이 안 간 공고
   ask  = 규칙으로 분류가 안 된 글(처음 보는 종류)을 아직 안 읽음 — 읽고 모집이 아니면 data/claude_notes.json 'read' 목록에 key 를 넣음
+  gov  = 제도가 바뀌는 글(정책브리핑 국토부·금융위 보도자료, 국토부 행정규칙·행정예고, LH 공지)을 하루 넘게 안 읽음 — 2026-12-22 발표(LH 빈집 모집·버팀목 4억)를 열흘 늦게 안 뒤로 넣음
   unit = 접수 안 끝난 청년안심 공고인데 공고문 확인 글에 u 칸(이번에 나온 집의 평형·금액)이 없음 → 지도가 건물 전체 표로 셈(2026-12-27 노량진역 더써밋타워)
   diff = 지도에 적은 금액·평형·모집 수가 공고문과 다르거나 공고문 단지표의 청년·8평↑ 줄이 지도에 없음(check_truth.py)
   hand = 손으로 적은 숫자가 원문과 다르거나, 붙박이로 적은 '예상·미발표' 글의 날짜가 지남(check_hand.py)
@@ -49,8 +50,9 @@ def notices(out, now):
         end = (e.get('apply') or '').split('~')[-1][:10]
         if e.get('send') and e['key'] not in notes and (not end or end >= today): out.append({'k': 'note', 'what': e.get('title') or '', 'why': e['key'] + ' 알림 대상인데 공고문 확인을 안 씀(접수 ~' + (end or '?') + ')'})
         if e['key'].startswith('ya:') and e['key'] in notes and not notes[e['key']].get('u') and end and end >= today and '확인 필요' not in str(notes[e['key']].get('verdict')): out.append({'k': 'unit', 'what': e.get('title') or '', 'why': e['key'] + ' 이번에 나온 집(u 칸: 평형·보증금·월세)을 안 적음(접수 ~' + end + ')'})
+        if e.get('k') == 'gov' and e['key'] not in read: out.append({'k': 'gov', 'what': e.get('title') or '', 'why': e['key'] + ' ' + (e.get('src') or '') + ' ' + (e.get('posted') or '') + ' 제도 글 — 아직 안 읽음(읽고 data/claude_notes.json read 에) ' + (e.get('url') or '')})
         if e.get('k') == 'ask' and e['key'] not in notes and e['key'] not in read: out.append({'k': 'ask', 'what': e.get('title') or '', 'why': e['key'] + ' 처음 보는 종류의 글 — 아직 안 읽음'})
-    name = {'sh': 'SH 게시판', 'lh': 'LH 청약플러스', 'ya': '서울시 청년안심 게시판', 'hug': 'HUG 든든전세', 'ah': '청약홈 민간임대', 'portal': '서울주거포털'}
+    name = {'sh': 'SH 게시판', 'lh': 'LH 청약플러스', 'ya': '서울시 청년안심 게시판', 'hug': 'HUG 든든전세', 'ah': '청약홈 민간임대', 'portal': '서울주거포털', 'gov': '제도 글(정책브리핑·국토부·LH 공지)'}
     for k, n in name.items():
         t = (etc.get('ok') or {}).get(k)
         if etc and (not t or (now - datetime.datetime.strptime(t[:16], '%Y-%m-%d %H:%M')).total_seconds() > 86400): out.append({'k': 'src', 'what': n, 'why': '하루 넘게 못 읽음 — 마지막 ' + (t or '없음')})

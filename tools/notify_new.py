@@ -9,6 +9,7 @@ data/notices.json(SH 게시판)·lh.json(LH 청약플러스 서울)·ya.json(서
 - target: 신청 대상이 아님(신혼·고령자·수급자·대학생·창업자… sources.drop_reason — 공고문 신청자격으로 확인한 유형만, 모르면 빼지 않음)
 - small : 청년안심 민간인데 청년 자격 형이 전부 전용 8평(26.45㎡) 미만(지도와 같은 규칙 — 사용자가 정한 8평 기준)
 - ask   : 규칙으로 분류가 안 되는 글(처음 보는 종류) — 버리지 않고 올림, Claude 가 읽고 모집이면 알림
+- gov   : 모집공고가 아니라 제도가 바뀌는 글(정책브리핑·국토부·LH 공지, data/etc.json watch) — 화면엔 안 나오고 Claude 가 매일 읽음(2027-01-01)
 - late  : 접수가 끝난 뒤에 찾은 공고 · fix: 이미 알린 공고의 정정본 · dup: 같은 사회주택을 다시 올린 글(처음 것은 알림) · sh: 청년안심 공공은 SH 게시판 공고로 알림
 첫 실행(alerts.json 없음)은 지금 있는 공고를 '본 것'으로만 기록하고 보내지 않음.
 사용: python tools/notify_new.py [--dry-run] [--test]"""
@@ -219,6 +220,8 @@ def collect():
         if not why and it.get('kind') == '예고' and any(o.get('kind') == '공고' and (o.get('apply') or 'x')[:10] == (it.get('apply') or '')[:10] for o in etc['items'] if o['key'].startswith('hug:h')): continue   # 모집이 시작돼 집 목록이 뜨면 사전안내 글은 새로 알리지 않음(같은 회차)
         out.append({'key': it['key'], 'src': it.get('src') or '', 'title': title, 'url': it.get('url'), 'cat': it.get('cat') or '', 'posted': it.get('posted') or '', 'apply': it.get('apply') or '', 'fit': '',
                     'k': k, 'why': why, 'send': not why, 'prio': 4, 'judge': '' if why else (judge_hug(it, etc.get('hug_houses') or []) if it['key'].startswith('hug:') else '서울 민간임대(청약홈) — 자격·금액은 사업자 공고문 확인')})
+    for w in etc.get('watch') or []:   # 제도가 바뀌는 글 — 알림도 화면도 아니고 Claude 가 매일 읽을 목록(안 읽으면 check_gap.py 'gov')
+        if w.get('key') and w.get('title'): out.append({'key': w['key'], 'src': w.get('src') or '', 'title': w['title'], 'url': w.get('url'), 'cat': '제도', 'posted': w.get('posted') or '', 'apply': '', 'fit': '', 'k': 'gov', 'why': '제도 글 — 읽고 바뀌는 것이 있으면 요약에', 'send': False, 'prio': 3, 'judge': ''})
     ya = apply_ya_fix(load(D('ya.json'), {}))   # 형 이름 ≠ 전용면적인 단지는 평면도의 전용면적으로
     comps = ya.get('complexes') or []
     for n in ya.get('notices') or []:

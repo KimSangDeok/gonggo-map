@@ -56,9 +56,10 @@ DROPS = [
     (r'예술인|연극인', '예술인 대상', False),
     (r'종사자', '지정 업종 종사자 대상', False)]
 DROPS = [(re.compile(a), b, c) for a, b, c in DROPS]
+OPEN = re.compile(r'공실|빈집|미임대|(?:자격|기준|요건|조건|대상)\s*완화|완화\s*(?:모집|공급)|소득\s*[·ㆍ‧,/]?\s*자산[^)\]]{0,8}(?:무관|미적용|없이|안\s*보|배제|폐지)|누구나')   # 2027년 1월부터: 3개월 넘게 빈 공공임대는 소득·자산을 안 보고, 신혼부부·고령자용 빈집도 청년이 신청(국토부 2026.12.23) → 제목에 '신혼'이 있어도 안 뺌
 def drop_reason(title):
     """신청 대상이 아니면 이유, 신청할 수 있거나 모르면 ''(모르면 빼지 않고 알림)"""
-    t = title or ''; youth = '청년' in t
+    t = title or ''; youth = '청년' in t or bool(OPEN.search(t))
     for rx, why, always in DROPS:
         if rx.search(t) and (always or not youth): return why
     return ''
@@ -193,7 +194,7 @@ LH_INFO = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do'
 OTHER_REGION = re.compile(r'경기|인천|부산|대구|대전|광주|울산|세종|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주')
 def lh_seoul(x):   # LH 는 서울 공고도 지역을 '전국'으로 올림(2026-11-24 [서울지역본부] 일반 매입임대 — 지역 '서울'만 읽어서 놓침)
     reg, ti = x.get('region') or '', x.get('title') or ''
-    if '서울' in reg or '서울' in ti: return True
+    if '서울' in reg or '서울' in ti or '수도권' in reg or '수도권' in ti: return True   # '수도권' = 서울이 들어 있을 수 있음(2027-01-01 — LH 빈집 모집을 수도권으로 묶어 올릴 수 있어서)
     return reg in ('', '전국') and not OTHER_REGION.search(ti)
 def lh_drop(x):   # 신청 대상이 아닌 LH 공고의 이유('' = 알림) — 2026-10-26 유형 셋만, 12-13 '청년'만 받던 것을 없앰(2026-12-25)
     ty, ti = x.get('type') or '', x.get('title') or ''
@@ -832,3 +833,52 @@ def ya_complexes(details=True):
             time.sleep(0.4)
     log('청년안심 단지(좌표 있음):', sum(1 for c in comps.values() if c.get('lat')))
     return list(comps.values())
+
+# ---------------- 제도가 바뀌는 글 지켜보기(2027-01-01) ----------------
+# 2026-12-22~23 국토부 발표(빈 공공임대를 소득·자산 안 보고 모집 · 버팀목 대상 집 4억 · 보편형 임대)를 열흘 늦게 앎 — 공고 게시판만 봤기 때문.
+# 모집공고가 아니라 '읽을 글'로만 올림: data/etc.json 'watch' → alerts.json k='gov'(알림·화면에는 안 나옴) → 매일 요약 때 Claude 가 읽고 data/claude_notes.json 'read' 에 넣음(안 읽으면 check_gap.py 가 잡음)
+GOV_LIST = 'https://www.korea.kr/briefing/pressReleaseList.do'
+GOV_WORDS = ('전세임대', '공공임대', '공적임대', '든든전세', '버팀목')
+GOV_BY = re.compile(r'국토교통부|금융위원회|재정경제부|국무조정실|기획예산처')
+GOV_T = re.compile(r'임대|전세|월세|버팀목|행복주택|주거|주택 ?공급|청년.{0,14}(?:지원|정책|예산)|민생 ?프로젝트|경제정책방향|달라지')
+LAW_LIST = (('https://www.molit.go.kr/USR/I0204/m_45/lst.jsp', 'https://www.molit.go.kr/USR/I0204/m_45/', '국토부 행정규칙'), ('https://www.molit.go.kr/USR/law/m_46/lst.jsp', 'https://www.molit.go.kr/USR/law/m_46/', '국토부 입법·행정예고'))
+LAW_T = re.compile(r'공공주택|임대주택|전세임대|매입임대|주택도시기금|주거급여|민간임대')
+LH_NOTI = 'https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079'
+LH_NOTI_T = re.compile(r'공실|빈집|예정\s*단지|모집\s*(?:예정|계획)|(?:자격|기준|요건)\s*완화|소득.{0,4}자산|보편형')
+def gov_parse(html):   # 정책브리핑 보도자료 검색 결과
+    out = []
+    for a in BeautifulSoup(html, 'html.parser').select('a[href*="pressReleaseView.do"]'):
+        m = re.search(r'newsId=(\d+)', a.get('href') or ''); s = a.find('strong'); sp = [x.get_text(' ', strip=True) for x in a.select('.source span')]
+        if m and s and len(sp) >= 2: out.append({'key': 'gov:' + m.group(1), 'src': sp[1], 'title': ' '.join(s.get_text('', strip=False).split()), 'url': 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=' + m.group(1), 'posted': sp[0][:10]})
+    return out
+def law_parse(html, base, src):   # 국토부 행정규칙 / 입법·행정예고 목록
+    out = []
+    for tr in BeautifulSoup(html, 'html.parser').select('table tbody tr'):
+        a = tr.find('a', href=True); m = a and re.search(r'[?&](idx|r_id)=(\d+)', a['href']); d = re.search(r'20\d\d-\d\d-\d\d', tr.get_text(' '))
+        if m: out.append({'key': 'law:' + ('r' if m.group(1) == 'r_id' else '') + m.group(2), 'src': src, 'title': ' '.join(a.get_text(' ', strip=True).split()), 'url': f'{base}dtl.jsp?{m.group(1)}={m.group(2)}', 'posted': d.group(0) if d else ''})
+    return out
+def lhnoti_parse(html):   # LH 청약플러스 공지사항(예정단지 공개 등)
+    out = []
+    for tr in BeautifulSoup(html, 'html.parser').select('table tbody tr'):
+        a = tr.select_one('a[data-id1]'); d = re.search(r'20\d\d\.\d\d\.\d\d', tr.get_text(' ')); tds = [td.get_text(' ', strip=True) for td in tr.find_all('td')]
+        if a: out.append({'key': 'lhn:' + a['data-id1'], 'src': 'LH 공지 ' + (tds[4] if len(tds) > 4 else ''), 'title': ' '.join(a.get_text(' ', strip=True).split()), 'url': LH_NOTI, 'posted': d.group(0).replace('.', '-') if d else ''})
+    return out
+def gov_watch(days=21):
+    cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat(); got, ok, seen = [], 0, set()
+    for w in GOV_WORDS:
+        try:
+            r = S.get(GOV_LIST, params={'srchWord': w}, timeout=40); r.raise_for_status(); L = gov_parse(r.text); ok += bool(L)
+            got += [x for x in L if GOV_BY.search(x['src']) and GOV_T.search(x['title'])]; time.sleep(0.6)
+        except Exception as e: log('정책브리핑', w, repr(e)[:120])
+    for url, base, src in LAW_LIST:
+        try: r = S.get(url, timeout=40); r.raise_for_status(); L = law_parse(r.text, base, src); ok += bool(L); got += [x for x in L if LAW_T.search(x['title'])]
+        except Exception as e: log(src, repr(e)[:120])
+    try: r = S.get(LH_NOTI, timeout=40); r.raise_for_status(); L = lhnoti_parse(r.text); ok += bool(L); got += [x for x in L if LH_NOTI_T.search(x['title']) and not OTHER_REGION.search(x['title'] + x['src'])]
+    except Exception as e: log('LH 공지', repr(e)[:120])
+    if not ok: raise RuntimeError('정책브리핑·국토부·LH 공지를 하나도 못 읽음')
+    out = []
+    for x in sorted(got, key=lambda x: x['posted'], reverse=True):
+        nt = re.sub(r'[^0-9A-Za-z가-힣]', '', x['title'])
+        if x['posted'] and x['posted'] < cut or nt in seen: continue
+        seen.add(nt); out.append(x)
+    log('제도 글:', len(out), '· 읽은 곳', ok); return out

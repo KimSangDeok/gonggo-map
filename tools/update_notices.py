@@ -39,7 +39,7 @@ if not ya['complexes'] and os.path.exists('data/ya.json'):   # 실패한 날은 
     except Exception: pass
 # 그 밖의 곳(2026-12-25): HUG 든든전세(공지·모집 중인 서울 집) · 청약홈 서울 민간임대 · 서울주거포털 '모집중' 목록(빠뜨린 것 대조용). 못 읽은 곳은 지난 자료 유지
 PREV_E = _load('data/etc.json')
-etc = {'updated': now, 'about': 'HUG 든든전세·청약홈 서울 민간임대 공고(items) · 모집 중인 HUG 서울 집(hug_houses) · 서울주거포털이 모집중이라는 SH 공고(portal, 빠뜨린 것 대조) · 곳마다 마지막으로 읽은 시각(ok)', 'items': [], 'hug_houses': [], 'hug_total': None, 'portal': []}
+etc = {'updated': now, 'about': 'HUG 든든전세·청약홈 서울 민간임대 공고(items) · 모집 중인 HUG 서울 집(hug_houses) · 서울주거포털이 모집중이라는 SH 공고(portal, 빠뜨린 것 대조) · 제도가 바뀌는 글(watch) · 곳마다 마지막으로 읽은 시각(ok)', 'items': [], 'hug_houses': [], 'hug_total': None, 'portal': []}
 prev_items = lambda p: [x for x in (PREV_E.get('items') or []) if x.get('key', '').startswith(p)]
 try:
     hi_, hh_ = src.hug_notices(PREV_E.get('items'), had=PREV_E.get('hug_houses'), had_total=PREV_E.get('hug_total') or 0); hh_ = src.hug_keep(hh_, PREV_E.get('hug_houses') or [], src.HUG_TOTAL); etc['items'] += hi_; etc['hug_houses'] = hh_; etc['hug_total'] = src.HUG_TOTAL[0]; etc['hug_read'] = max(src.HUG_TOTAL[1] or 0, len(hh_)); OK['hug'] = True; etc['hug_at'] = now
@@ -53,6 +53,10 @@ try:
     etc['portal'] = src.portal_open(); OK['portal'] = True
 except Exception as e:
     src.log('서울주거포털 failed:', repr(e)); etc['portal'] = PREV_E.get('portal') or []
+try:
+    etc['watch'] = src.gov_watch(); OK['gov'] = True   # 제도가 바뀌는 글(정책브리핑·국토부 행정규칙·LH 공지) — 모집공고가 아니라 Claude 가 읽을 글(2027-01-01)
+except Exception as e:
+    src.log('제도 글 failed:', repr(e)); etc['watch'] = PREV_E.get('watch') or []
 etc['ok'] = dict(PREV_E.get('ok') or {}, **{k: now for k in OK})   # 곳마다 마지막으로 읽은 시각 — 하루 넘게 못 읽으면 check_gap.py 가 알림
 json.dump(etc, open('data/etc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # 기관 공급계획(공고 예고): SH 청약 공급계획(행복주택·국민임대·청년안심주택) + LH 공급계획(임대, 서울) — 실패한 날은 기존 것 유지
