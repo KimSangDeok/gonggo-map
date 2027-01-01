@@ -1,50 +1,72 @@
 [
  {
-  "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=10234",
+  "url": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=law&fileName=%28%EA%B0%9C%EC%A0%95%EC%A0%84%EB%AC%B8%29_%EA%B8%B0%EC%A1%B4%EC%A3%BC%ED%83%9D_%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8.pdf",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 62927,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "type": "application/x-msdownload;charset=utf-8",
+  "bytes": 353398,
+  "head": "255044462d312e360d25ffff",
   "image": false,
-  "file": "www_molit_go_kr_USR_law_m_46_dtl_jsp_r_id_10234_829b1e.html",
-  "resp_headers": {}
+  "file": "www_molit_go_kr_LCMS_DWN_jsp_fold_law_fileName_28_EA_B0_9C_EC_A0_95_EC_A0_84_EB__1f6b72.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment; filename=\"%28%EA%B0%9C%EC%A0%95%EC%A0%84%EB%AC%B8%29_%EA%B8%B0%EC%A1%B4%EC%A3%BC%ED%83%9D_%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8.pdf\""
+  }
  },
  {
-  "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=10254",
+  "url": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=law&fileName=2-1._%28%EA%B0%9C%EC%A0%95%EC%95%88%29_%EA%B8%B0%EC%A1%B4%EC%A3%BC%ED%83%9D_%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%ED%9B%88%EB%A0%B9%EC%95%88.pdf",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 57033,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "type": "application/x-msdownload;charset=utf-8",
+  "bytes": 118053,
+  "head": "255044462d312e360d25ffff",
   "image": false,
-  "file": "www_molit_go_kr_USR_law_m_46_dtl_jsp_r_id_10254_632c0a.html",
-  "resp_headers": {}
+  "file": "www_molit_go_kr_LCMS_DWN_jsp_fold_law_fileName_2_1_28_EA_B0_9C_EC_A0_95_EC_95_88_77d9cd.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment; filename=\"2-1._%28%EA%B0%9C%EC%A0%95%EC%95%88%29_%EA%B8%B0%EC%A1%B4%EC%A3%BC%ED%83%9D_%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%ED%9B%88%EB%A0%B9%EC%95%88.pdf\""
+  }
  },
  {
-  "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=10255",
+  "url": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=award&fileName=%28%ED%96%89%EC%A0%95%EC%98%88%EA%B3%A0%EB%AC%B8%29_%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EB%93%B1_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95.pdf",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 56856,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "type": "application/x-msdownload;charset=utf-8",
+  "bytes": 146705,
+  "head": "255044462d312e340a25aaab",
   "image": false,
-  "file": "www_molit_go_kr_USR_law_m_46_dtl_jsp_r_id_10255_10a7ac.html",
-  "resp_headers": {}
+  "file": "www_molit_go_kr_LCMS_DWN_jsp_fold_award_fileName_28_ED_96_89_EC_A0_95_EC_98_88_E_bf3e72.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment; filename=\"%28%ED%96%89%EC%A0%95%EC%98%88%EA%B3%A0%EB%AC%B8%29_%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EB%93%B1_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95.pdf\""
+  }
  },
  {
-  "url": "https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=19073",
+  "url": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=award&fileName=%28%EC%9E%85%EB%B2%95%EC%98%88%EA%B3%A0%29%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%ED%8A%B9%EB%B3%84%EB%B2%95_%EC%8B%9C%ED%96%89%EB%A0%B9_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EB%A0%B9%EC%95%88.pdf",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 52138,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "type": "application/x-msdownload;charset=utf-8",
+  "bytes": 152320,
+  "head": "255044462d312e340a25aaab",
   "image": false,
-  "file": "www_molit_go_kr_USR_I0204_m_45_dtl_jsp_idx_19073_47fe7a.html",
-  "resp_headers": {}
+  "file": "www_molit_go_kr_LCMS_DWN_jsp_fold_award_fileName_28_EC_9E_85_EB_B2_95_EC_98_88_E_890e7f.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment; filename=\"%28%EC%9E%85%EB%B2%95%EC%98%88%EA%B3%A0%29%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%ED%8A%B9%EB%B3%84%EB%B2%95_%EC%8B%9C%ED%96%89%EB%A0%B9_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EB%A0%B9%EC%95%88.pdf\""
+  }
+ },
+ {
+  "url": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=award&fileName=%28%EC%9E%85%EB%B2%95%EC%98%88%EA%B3%A0%29%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%ED%8A%B9%EB%B3%84%EB%B2%95_%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EB%A0%B9%EC%95%88%281%29.pdf",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "application/x-msdownload;charset=utf-8",
+  "bytes": 160758,
+  "head": "255044462d312e340a25aaab",
+  "image": false,
+  "file": "www_molit_go_kr_LCMS_DWN_jsp_fold_award_fileName_28_EC_9E_85_EB_B2_95_EC_98_88_E_50c301.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment; filename=\"%28%EC%9E%85%EB%B2%95%EC%98%88%EA%B3%A0%29%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%ED%8A%B9%EB%B3%84%EB%B2%95_%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EB%A0%B9%EC%95%88%281%29.pdf\""
+  }
  }
 ]
