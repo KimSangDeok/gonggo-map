@@ -514,7 +514,7 @@ html.lb-open,html.lb-open body{overflow:hidden!important;overscroll-behavior:non
 .nc.unseen{box-shadow:inset 3px 0 0 #FB8C00}
 .nl-head{margin:8px 12px!important}
 .nl-foot{margin:10px 12px 16px!important}
-.al-all{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent-ink);cursor:pointer}
+.al-all{min-height:44px;font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent-ink);cursor:pointer}
 #alerts-list.cal{margin-top:0}
 #alerts-list.cal .grp{position:static}
 /* 건물 종류 필터 · ⓘ 작은 창 · 목록 꼬리표 */
@@ -1308,7 +1308,7 @@ td.k-fold.k-on > .k-tg{margin-bottom:2px}
 .n2-p:hover{background:var(--accent-soft)}
 .n2-p small{color:var(--muted);font-size:12.5px}
 .n2-ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
-.n2-ft .n2-go{min-height:40px}
+.n2-ft .n2-go{min-height:44px}
 .n2-src{margin-left:auto}
 .n2-src > summary{cursor:pointer;padding:6px 2px;font-size:13px;font-weight:700;color:var(--accent);list-style-position:inside}
 .n2-src[open]{flex-basis:100%;margin-left:0}
@@ -1333,7 +1333,7 @@ td.k-fold.k-on > .k-tg{margin-bottom:2px}
 .nc .n2-vl.cv-in{background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok)}
 .nc .n2-vl.cv-k{background:var(--accent-soft);color:var(--accent-ink)}
 .n2-kf{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:600;word-break:keep-all}
-.n2-tg{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.n2-tg{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .n2-tg:hover{background:var(--accent-soft)}
 .nc.fold .n2-tg{margin-left:auto}
 /* 내 공급(상세 맨 위 띠 · 목록 색 알약) — 2026-11-26 '우선인지 일반인지 청년인지 눈에 안 띄니까 바꿔' */
@@ -1586,6 +1586,14 @@ html.pano-open,html.pano-open body{overflow:hidden}
 #fv-toast span{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 #fv-toast button{flex:none;min-height:40px;margin-right:-10px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:700 14px/1 var(--font-body);cursor:pointer;white-space:nowrap}
 @media (max-width:760px){ #fv-toast{bottom:calc(var(--bn-h) + env(safe-area-inset-bottom,0px) + 12px)} }
+/* 누르는 자리 44pt — 애플 HIG(Buttons · Accessibility): 눌리는 칸은 44×44pt 이상. 보이는 크기는 그대로 두고 눌리는 칸만 넓힘
+   2027-01-01 아이폰 크기로 재 보니 '신청'·'공고문' 22pt · 필터 단추 38pt · 상세 바로가기 36pt 였음. 새 단추가 작으면 check-layout 의 tapTry 가 찾음 */
+.vw-p,.n2-hd .n2-doc,.ls-bar button,.af-reset,.det-nav button,#detail-back,.k-tgl,.k-tg,.bt-i,.iw-btn,#lg-sum-txt .own-seg button{position:relative}
+.vw-p::after,.n2-hd .n2-doc::after,.ls-bar button::after,.af-reset::after,.det-nav button::after,#detail-back::after,.k-tgl::after,.k-tg::after,.bt-i::after,.iw-btn::after,#lg-sum-txt .own-seg button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+#lg-sum-txt .own-seg{overflow:visible}
+#nm-detail td a,#nm-detail .iw-t a{position:relative;z-index:1}   /* 넓힌 칸이 바로 옆 글 링크를 가리지 않게 */
+.iw-more > summary{min-height:44px;box-sizing:border-box}
+@media (max-width:760px){ #lg-sum-txt{padding:2px 0;margin:-2px 0} .iw-nav{row-gap:7px} }
 </style>
 </head>
 <body>
@@ -2059,7 +2067,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'd405ca83393c';
+var SITE_BUILD = 'cd9d6b415c75';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -4946,11 +4954,14 @@ function cxByB(a, b){ return a.b - b.b || a.own - b.own || b.a - a.a; }   // 월
 // 옆에 적는 한 줄(구·역·형·월부담): 내 평형 형이 있는 단지는 그 형으로, 평형이 안 맞는 단지는 8평 이상 형으로
 function cxFill(L){ var t = L.filter(function(e){ return e.inf === undefined; }), run = function(na, sel){ var x = t.filter(function(e){ return !!e.m.__mwNa === na; }); if (x.length) withMyCond(function(){ x.forEach(function(e){ try { e.inf = cxInfo(e); } catch(er) { e.inf = ''; e.b = 9e9; e.own = 9e15; e.a = 0; } }); }, sel); };
   run(false, window.__cxSel); run(true); }
-function cxInner(id){ var S = (window.__cxS || {})[id]; if (!S) return ''; var o = CXO[id], ks = Object.keys(S.g).map(Number).sort(function(a, b){ return a - b; }), k = o ? (ks.indexOf(o[0]) >= 0 ? o[0] : null) : S.auto ? ks[0] : null, sum = function(L){ return L.reduce(function(t, e){ return t + e.n; }, 0); };
-  var h = '<span class="cx-h">단지별 안 맞는 조건' + (S.ex ? ' <small>· 제외한 단지 ' + S.ex + '곳은 안 셈</small>' : '') + '</span><div class="cx-r">' + ks.map(function(j){ return '<button type="button" class="cx-b" data-k="' + j + '" aria-expanded="' + (j === k) + '">' + (j === 99 ? '신청 불가' : j ? j + '개' : '다 맞음') + '<b>' + sum(S.g[j]) + '곳</b></button>'; }).join('') + '</div>';
+// 나란한 칸은 5개까지(애플 HIG Segmented controls: 아이폰에서 5개쯤까지, 2027-01-01) — 넘으면 많이 안 맞는 쪽을 '4개↑' 한 칸으로
+function cxG(S){ var ks = Object.keys(S.g).map(Number).sort(function(a, b){ return a - b; }), na = ks.filter(function(k){ return k === 99; }), nn = ks.filter(function(k){ return k !== 99; }), cap = 5 - na.length, one = function(k){ return { k: k, L: S.g[k] }; };
+  if (nn.length <= cap) return ks.map(one); var t = nn.slice(cap - 1); return nn.slice(0, cap - 1).map(one).concat([{ k: t[0], up: 1, L: t.reduce(function(a, k){ return a.concat(S.g[k]); }, []) }], na.map(one)); }
+function cxInner(id){ var S = (window.__cxS || {})[id]; if (!S) return ''; var o = CXO[id], G = cxG(S), ks = G.map(function(x){ return x.k; }), k = o ? (ks.indexOf(o[0]) >= 0 ? o[0] : null) : S.auto ? ks[0] : null, sum = function(L){ return L.reduce(function(t, e){ return t + e.n; }, 0); };
+  var h = '<span class="cx-h">단지별 안 맞는 조건' + (S.ex ? ' <small>· 제외한 단지 ' + S.ex + '곳은 안 셈</small>' : '') + '</span><div class="cx-r">' + G.map(function(x){ var j = x.k; return '<button type="button" class="cx-b" data-k="' + j + '" aria-expanded="' + (j === k) + '">' + (j === 99 ? '신청 불가' : j ? j + '개' + (x.up ? '↑' : '') : '다 맞음') + '<b>' + sum(x.L) + '곳</b></button>'; }).join('') + '</div>';
   if (S.g[1] && k !== 1) { var Q = {}; S.g[1].forEach(function(e){ var q = ftKey(e.y[0]); Q[q] = (Q[q] || 0) + e.n; }); if (Object.keys(Q).join() !== '기대 낮음') h += '<p class="cx-1">하나만 안 맞는 까닭: ' + Object.keys(Q).sort(function(a, b){ return Q[b] - Q[a]; }).map(function(q){ return hesc(q) + '만 ' + Q[q] + '곳'; }).join(' · ') + '</p>'; }
   if (k === null) return h;
-  o = o || [k, 0]; var L = S.g[k]; cxFill(L);   // S.auto = 흐린 줄을 눌러 연 카드: 가장 적게 걸린 묶음을 처음부터 펼쳐 둠(왜 안 맞는지 한 번에)
+  o = o || [k, 0]; var L = G[ks.indexOf(k)].L; cxFill(L);   // S.auto = 흐린 줄을 눌러 연 카드: 가장 적게 걸린 묶음을 처음부터 펼쳐 둠(왜 안 맞는지 한 번에)
   L = L.slice().sort(vwGet().ord === 'py' ? function(a, b){ return b.a - a.a || cxByB(a, b); } : cxByB);   // 월부담 적은 순 · 위에서 '평수 큰 순'을 고르면 넓은 순(2026-12-30 '역 가까운 순은 필요없고')
   var row = function(e){ var i = window.__nwPicks.push(e.m) - 1; return '<button type="button" class="cx-i" data-pk="' + i + '"><b>' + (isFav(e.m.__p) ? '★ ' : '') + hesc(e.m.__p.name) + (e.n > 1 ? ' ×' + e.n : '') + '</b>' + (e.y.length ? '<span class="cx-w">' + cxWhy(e.y) + '</span>' : '') + (e.inf ? '<small>' + e.inf + '</small>' : '') + '</button>'; }, body, more = 0;
   if (k === 1) { var K = {}; L.forEach(function(e){ var q = ftKey(e.y[0]); (K[q] = K[q] || []).push(e); }); var qs = Object.keys(K).sort(function(a, b){ return sum(K[b]) - sum(K[a]); });   // 하나만 안 맞는 곳은 어느 조건인지로 나눔 — 그 필터만 풀면 보임
