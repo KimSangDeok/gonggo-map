@@ -1,26 +1,46 @@
 [
  {
-  "url": "https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079",
+  "url": "https://search.naver.com/search.naver?query=%EC%A3%BC%ED%83%9D%EB%8F%84%EC%8B%9C%EA%B8%B0%EA%B8%88+%EC%A0%84%EC%84%B8%EC%9E%90%EA%B8%88%EB%8C%80%EC%B6%9C+%EC%88%9C%EC%9E%90%EC%82%B0+%EA%B8%B0%EC%A4%80+3%EC%96%B5+7%2C400%EB%A7%8C%EC%9B%90+2027%EB%85%84+1%EC%9B%94+1%EC%9D%BC+%EC%A0%91%EC%88%98%EB%B6%84%EB%B6%80%ED%84%B0+%EB%B3%80%EA%B2%BD+%EC%95%88%EB%82%B4",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 161671,
-  "head": "0d0a0d0a0d0a0d0a0d0a3c21",
+  "bytes": 152197,
+  "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_apply_noti_an_list_do_slBbsKdCd_03_mi_1079_82b6a4.html",
+  "file": "search_naver_com_search_naver_query_EC_A3_BC_ED_83_9D_EB_8F_84_EC_8B_9C_EA_B8_B0_c2e0d9.html",
+  "resp_headers": {
+   "x-frame-options": "DENY",
+   "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
+  }
+ },
+ {
+  "url": "https://kbthink.com/loan-guide/beotimok-youth.html",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 114063,
+  "head": "0a3c21444f43545950452048",
+  "image": false,
+  "file": "kbthink_com_loan_guide_beotimok_youth_html_737583.html",
   "resp_headers": {}
  },
  {
-  "url": "https://apply.lh.or.kr/lhapply/apply/noti/bfh/list.do?slBbsKdCd=03&mi=1276",
+  "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EB%85%84+%EB%B2%84%ED%8C%80%EB%AA%A9+1%EC%9B%94+28%EC%9D%BC%EB%B6%80%ED%84%B0+%EB%B3%B4%EC%A6%9D%EA%B8%88+4%EC%96%B5+%EB%A7%8C+39%EC%84%B8+%EC%8B%9C%ED%96%89+%EA%B5%AD%ED%86%A0%EB%B6%80",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 125840,
-  "head": "0d0a0d0a0d0a0d0a0d0a3c21",
+  "bytes": 124066,
+  "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "apply_lh_or_kr_lhapply_apply_noti_bfh_list_do_slBbsKdCd_03_mi_1276_b32d4e.html",
-  "resp_headers": {}
+  "file": "m_search_naver_com_search_naver_query_EC_B2_AD_EB_85_84_EB_B2_84_ED_8C_80_EB_AA__75948d.html",
+  "resp_headers": {
+   "x-frame-options": "DENY",
+   "cache-control": "no-cache, must-revalidate, max-age=0",
+   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
+  }
  }
 ]
