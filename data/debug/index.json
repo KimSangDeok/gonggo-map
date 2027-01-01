@@ -1,50 +1,50 @@
 [
  {
-  "url": "https://www.molit.go.kr/USR/law/m_46/lst.jsp?srch_usr_titl=Y&search=%EC%9E%84%EB%8C%80&psize=30",
+  "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=10234",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 74879,
+  "bytes": 62927,
   "head": "0a0a0a0a0a0a0a0a0a0a3c21",
   "image": false,
-  "file": "www_molit_go_kr_USR_law_m_46_lst_jsp_srch_usr_titl_Y_search_EC_9E_84_EB_8C_80_ps_f5069c.html",
+  "file": "www_molit_go_kr_USR_law_m_46_dtl_jsp_r_id_10234_829b1e.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.molit.go.kr/USR/law/m_46/lst.jsp?srch_usr_titl=Y&search=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80&psize=30",
+  "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=10254",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 74780,
+  "bytes": 57033,
   "head": "0a0a0a0a0a0a0a0a0a0a3c21",
   "image": false,
-  "file": "www_molit_go_kr_USR_law_m_46_lst_jsp_srch_usr_titl_Y_search_EC_A0_84_EC_84_B8_EC_95c73a.html",
+  "file": "www_molit_go_kr_USR_law_m_46_dtl_jsp_r_id_10254_632c0a.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.molit.go.kr/USR/I0204/m_45/lst.jsp?srch_usr_titl=Y&search=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80&psize=30",
+  "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=10255",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 77574,
+  "bytes": 56856,
   "head": "0a0a0a0a0a0a0a0a0a0a3c21",
   "image": false,
-  "file": "www_molit_go_kr_USR_I0204_m_45_lst_jsp_srch_usr_titl_Y_search_EC_A0_84_EC_84_B8__f6dd45.html",
+  "file": "www_molit_go_kr_USR_law_m_46_dtl_jsp_r_id_10255_10a7ac.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.molit.go.kr/USR/law/m_46/lst.jsp",
+  "url": "https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=19073",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 60232,
+  "bytes": 52138,
   "head": "0a0a0a0a0a0a0a0a0a0a3c21",
   "image": false,
-  "file": "www_molit_go_kr_USR_law_m_46_lst_jsp_729926.html",
+  "file": "www_molit_go_kr_USR_I0204_m_45_dtl_jsp_idx_19073_47fe7a.html",
   "resp_headers": {}
  }
 ]

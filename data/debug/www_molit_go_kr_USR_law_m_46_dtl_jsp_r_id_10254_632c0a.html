@@ -625,7 +625,7 @@ function searchWordKeyPress(event) {
 									
 									
 									
-										class='on' title='선택됨'>
+										>
 									
 										<i>
 											입법예고·행정예고
@@ -996,333 +996,266 @@ function searchWordKeyPress(event) {
 
 
 
-<!--### /WEB-INF/jsp/notify/awardTarget_lst.jsp-->
+
+
+
+
+
+
+
+		
+<script type="text/javascript" language="javascript">
+//<![CDATA[
+			function sub_mit(){
+				var thisFrm = document.mainFrm;
+				thisFrm.flag.value = "M";
+				
+				thisFrm.method = "POST";
+				thisFrm.action = 'mng.jsp';
+				thisFrm.submit();
+			}
+		
+			function talk_win(r_id){
+			   var go_url;   
+			   go_url = "pop.jsp?r_id=" + r_id;
+			   window.open(go_url,"talkPop","resizable=1,scrollbars=1 ,width=640,height=500");
+			}
+			
+			function talk_goAuth(){
+				//alert(getMessage('로그인이나 실명인증 후 이용 가능합니다.'));
+				location.href='/USR/LOGN/m_114/FRM.jsp?flag=3&rtUrl=/USR/law/m_46/dtl.jsp?r_id=10254';
+
+				
+			}
+			
+			// 페이지 로드 시 특정 조건을 만족하는 요소들의 title 속성을 제거하는 함수
+	        function removeTitleFromFileLinks() {
+	            // li 클래스가 'file'인 요소 내의 span 태그의 a 태그 선택
+	            var fileLinks = document.querySelectorAll('li.file span a');
+
+	            fileLinks.forEach(function(a) {
+	                // title 속성 제거
+	                a.removeAttribute('title');
+	            });
+	        }
+
+	        // 페이지 로드 시 title 속성 제거 함수 실행
+	        document.addEventListener('DOMContentLoaded', removeTitleFromFileLinks);
+			
+//]]>
+var getmenuid = 46;
+
+if(getmenuid == 84){
+		document.title='공공주택 특별법 시행령 일부개정령안 입법예고'+" 정부포상 상세보기";
+	}else if(getmenuid == 46){
+		document.title='공공주택 특별법 시행령 일부개정령안 입법예고'+" 입법예고·행정예고 상세보기";
+	}
+	
+//document.title='L'+" 정부포상 상세보기";
+</script>
+			
+<form name="mainFrm" enctype="multipart/form-data" action="lst.jsp" method="get" style="display:block;">
+
+	<!-- 게시판 : 상세보기 -- 2019.11.19 디자인변경 -->
+	<div class="bd_view">
+		<h4>공공주택 특별법 시행령 일부개정령안 입법예고</h4>
+		<ul class="bd_view_ul_info">
+			<li><strong>담당부서</strong><span>주택정책과</span></li>
+			<li><strong>담당자</strong><span>김형민</span></li>
+			
+				<li><strong>예고기간</strong><span>2026-12-31 ~ 2027-02-10</span></li>
+			
+			
+			<!-- 첨부파일 -->
+			 
+			<li class="file">
+				<strong>첨부파일</strong>
+				
+				<span>
+					<a  title="&#44277;&#44277;&#51452;&#53469;_&#53945;&#48324;&#48277;_&#49884;&#54665;&#47161;_&#51068;&#48512;&#44060;&#51221;&#47161;&#50504;(2).hwpx" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%ED%8A%B9%EB%B3%84%EB%B2%95_%EC%8B%9C%ED%96%89%EB%A0%B9_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EB%A0%B9%EC%95%88%282%29.hwpx"><i><img src='/images/www2019/board/ico_hwpx.gif' alt='HWPX'></i>&nbsp;&#44277;&#44277;&#51452;&#53469;_&#53945;&#48324;&#48277;_&#49884;&#54665;&#47161;_&#51068;&#48512;&#44060;&#51221;&#47161;&#50504;(2).hwpx</a>
+					(40Kbyte)
+					
+						<a href='/USR/viewer.do?mode=pc&type=awardTarget&id=10254&num=1' target='_blank' class='icon_docu' title='공공주택_특별법_시행령_일부개정령안(2).hwpx 파일 미리보기 새창열림'>바로보기</a>	
+						
+				</span>
+				
+				<span>
+					<a  title="&#44508;&#51228;&#50689;&#54693;&#48516;&#49437;&#49436;_&#48120;&#52392;&#48512;_&#54869;&#51064;&#49436;(116).pdf" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%EA%B7%9C%EC%A0%9C%EC%98%81%ED%96%A5%EB%B6%84%EC%84%9D%EC%84%9C_%EB%AF%B8%EC%B2%A8%EB%B6%80_%ED%99%95%EC%9D%B8%EC%84%9C%28116%29.pdf"><i><img src='/images/www2019/board/ico_pdf.gif' alt='PDF'></i>&nbsp;&#44508;&#51228;&#50689;&#54693;&#48516;&#49437;&#49436;_&#48120;&#52392;&#48512;_&#54869;&#51064;&#49436;(116).pdf</a>
+					(56Kbyte)
+					
+						<a href='/USR/viewer.do?mode=pc&type=awardTarget&id=10254&num=2' target='_blank' class='icon_docu' title='규제영향분석서_미첨부_확인서(116).pdf 파일 미리보기 새창열림'>바로보기</a>	
+						
+				</span>
+				
+				<span>
+					<a  title="(&#51077;&#48277;&#50696;&#44256;)&#44277;&#44277;&#51452;&#53469;_&#53945;&#48324;&#48277;_&#49884;&#54665;&#47161;_&#51068;&#48512;&#44060;&#51221;&#47161;&#50504;.hwpx" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%EC%9E%85%EB%B2%95%EC%98%88%EA%B3%A0%29%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%ED%8A%B9%EB%B3%84%EB%B2%95_%EC%8B%9C%ED%96%89%EB%A0%B9_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EB%A0%B9%EC%95%88.hwpx"><i><img src='/images/www2019/board/ico_hwpx.gif' alt='HWPX'></i>&nbsp;(&#51077;&#48277;&#50696;&#44256;)&#44277;&#44277;&#51452;&#53469;_&#53945;&#48324;&#48277;_&#49884;&#54665;&#47161;_&#51068;&#48512;&#44060;&#51221;&#47161;&#50504;.hwpx</a>
+					(42Kbyte)
+					
+						<a href='/USR/viewer.do?mode=pc&type=awardTarget&id=10254&num=3' target='_blank' class='icon_docu' title='(입법예고)공공주택_특별법_시행령_일부개정령안.hwpx 파일 미리보기 새창열림'>바로보기</a>	
+						
+				</span>
+				
+				<span>
+					<a  title="(&#51077;&#48277;&#50696;&#44256;)&#44277;&#44277;&#51452;&#53469;_&#53945;&#48324;&#48277;_&#49884;&#54665;&#47161;_&#51068;&#48512;&#44060;&#51221;&#47161;&#50504;.pdf" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%EC%9E%85%EB%B2%95%EC%98%88%EA%B3%A0%29%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%ED%8A%B9%EB%B3%84%EB%B2%95_%EC%8B%9C%ED%96%89%EB%A0%B9_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EB%A0%B9%EC%95%88.pdf"><i><img src='/images/www2019/board/ico_pdf.gif' alt='PDF'></i>&nbsp;(&#51077;&#48277;&#50696;&#44256;)&#44277;&#44277;&#51452;&#53469;_&#53945;&#48324;&#48277;_&#49884;&#54665;&#47161;_&#51068;&#48512;&#44060;&#51221;&#47161;&#50504;.pdf</a>
+					(148Kbyte)
+						
+				</span>
+				
+			</li>
+			
+			
+			
+		</ul>
+		
+		<!-- 게시판 내용 -->
+		<div class="bd_view_cont">
+			<span style="font-family:돋움;"><span style="font-size:12px;"><span style="line-height:195%">국토교통부 공고 제2026-1742호</span><br />
+<span style="line-height:195%"> </span><br />
+<span style="line-height:195%"><span style="letter-spacing:0pt">「</span>공공주택 특별법 시행령<span style="letter-spacing:0pt">」</span>을 일부개정함에 있어<span lang="EN-US"><span style="letter-spacing:0pt">, </span></span>그 이유와 주요내용을 국민에게 미리 알려 이에 대한 의견을 듣기 위하여 <span style="letter-spacing:0pt">「</span>행정절차법<span style="letter-spacing:0pt">」 제41</span>조에 따라 다음과 같이 공고합니다<span lang="EN-US"><span style="letter-spacing:0pt">.</span></span></span><br />
+<span style="line-height:195%"> </span><br />
+<span style="line-height:195%"><span style="word-break:keep-all">2026년 12월 31일<br />
+국토교통부장관</span></span></span></span>
+<div class="hwp_editor_board_content" data-hjsonver="1.0" data-jsonlen="11707" id="hwpEditorBoardContent"></div>
+		</div>
+	</div>
+	
+	<!-- 버튼 디자인 변경 -- 19.11.19 -->
+	<p class="btn_area right">
+		<a href="javascript:document.mainFrm.submit();" class="btn_st large bg_gray_dark"><i>목록</i></a>
+	</p>
+	
+	<!-- 게시판 : 의견 목록 -->
+	<h4 class="tit_h5"><i>의견 리스트</i></h4>
+	<table class="table line_no bd_tbl bd_tbl_ul">
+		<caption>의견 목록</caption>
+		<colgroup>
+			<col class="bd_name_writer" />
+			<col class="bd_cont" />
+		</colgroup>
+		<thead>
+			<tr>
+				<th scope="col" class="bd_name_writer">작성자</th>	
+				<th scope="col" class="bd_cont">내용</th>		
+			</tr>
+		</thead>
+		<tbody>
+		<tr>
+<td colspan='2'>데이타가 존재하지 않습니다</td>
+</tr>
+	
+		</tbody>
+	</table>
+	
+	<p class="btn_area right">
+		<a  href="tmg.jsp?flag=I&amp;gubun_id=10254" class="btn_st large bg_gray_dark"><i>의견등록</i></a>
+	</p>
+	
+	<input type="hidden" name="flag" value="I"/>
+	<input type="hidden" name="r_id" value="10254"/>
+	<input type="hidden" name="lcmspage" value="1"/>
+	<input type="hidden" name="psize" value="10"/>
+	<input type="hidden" name="st" value=""/>
+	<input type="hidden" name="en" value=""/>
+	<input type="hidden" name="searchopt" value=""/>
+	<input type="hidden" name="searchword" value=""/>	
+</form>
+
+<div id="passFormDiv" style="display:none; z-index:20;">
+<form name="passForm" action="#" enctype="multipart/form-data">
+	<input type="hidden" name="r_id" value=""/>
+	<input type="hidden" name="flag" value=""/>
+	<input type="hidden" name="gubun_id" value=""/>
+	
+	<div class="search_left">
+		<div class="search_top"></div>
+		<div class="search_center">
+			<div class="center_view">
+				<fieldset class="pb3">
+				<legend>비밀번호입력</legend>
+					<label for="passwd" class="fb">비밀번호</label>
+					<input type="password" id="passwd" name="passwd" value="" class="w150" title="비밀번호입력"  style="vertical-align:middle" />
+					
+					<a href="#none"><img src="/images/place/common/bt_ok01.gif" alt="확인" style="vertical-align:middle" onclick="submitPassForm()" /></a>					
+					<a href="#none"><img src="/images/place/common/bt_del.gif" alt="취소" style="vertical-align:middle" onclick="hidePassForm()" /></a>
+				</fieldset>
+			</div>
+		</div>
+		<div class="search_bottom"></div>
+	</div>
+	<p class="pwd-lose-msg">※ 비밀번호 분실시 ☎ 044-201-3083 로 문의해 주시기 바랍니다.</p> 
+</form> 
+</div>
+
+
 
 <script type="text/javascript" language="javascript">
 //<![CDATA[
-			function sub_mit(flag){
-				var thisFrm = document.searchFrm;
-				
-				if (flag==null || flag==""){
-					thisFrm.method = "POST";
-					thisFrm.action = "lst.jsp";
-					thisFrm.submit();
-				} else {
-					thisFrm.flag.value=flag;
-					if (flag=="I"){
-					thisFrm.r_id.value="";
-					}
-					thisFrm.method = "POST";
-					thisFrm.action = "mng.jsp";
-					thisFrm.submit();
-				}
-				
+//비밀번호 입력창
+function showPassForm(e, mode, id) {
+	//xOffset= (action=="comment") ? -280 : 10; yOffset=0;
+	xOffset = 10; yOffset = 0;
+	/*
+	if(ie||ns6) {
+		crossobj=document.getElementById? document.getElementById("passFormDiv") : document.all.passFormDiv;
+		crossobj.style.left=ns6? pageXOffset+e.clientX+xOffset: document.documentElement.scrollLeft+event.clientX+xOffset;
+		crossobj.style.top=ns6? pageYOffset+e.clientY+yOffset: document.documentElement.scrollTop+event.clientY+yOffset;
+	}else if(ns) {
+		document.passFormDiv.left=e.x+xOffset; document.passFormDiv.top=e.y+yOffset;
+	}
+	*/
+	crossobj=document.getElementById? document.getElementById("passFormDiv") : document.all.passFormDiv;
+	crossobj.style.display="block";
 
-			}
-			
-			function dtl(r_id){
-				var thisFrm = document.searchFrm;
-				thisFrm.r_id.value = r_id;
-				thisFrm.method = "POST";
-				thisFrm.action = "dtl.jsp";
-				thisFrm.submit();
-			}
-			
-			function psize_sub_mit(){
-				var thisFrm = document.searchFrm;
-				thisFrm.psize.value = thisFrm.r_psize.value;
-				
-				sub_mit();
-			}
-			//]]>
-			</script>
+	if (mode == "modify") {
+		document.passForm.flag.value = "M";
+		document.passForm.r_id.value = id;
+		document.passForm.gubun_id.value = "10254";
+	} else if (mode == "delete") {
+		document.passForm.flag.value = "D";
+		document.passForm.r_id.value = id;
+		document.passForm.gubun_id.value = "10254";
+	}
+	
+	document.passForm.passwd.focus();
+}
+
+function hidePassForm() {
+	crossobj=document.getElementById? document.getElementById("passFormDiv"):document.passFormDiv; crossobj.style.display="none";
+}
+
+
+function submitPassForm() {
+	
+	var ss = "/" + document.passForm.flag.value;
+	ss += "/" + document.passForm.r_id.value;
+	ss += "/" + document.passForm.gubun_id.value;
+	ss += "/"; 
+
+	if(document.passForm.flag.value == 'M'){
+		//sLink = "tmg.jsp?flag=M&amp;r_id=" + document.passForm.r_id.value + "&amp;gubun_id=10254&amp;passwd=" + document.passForm.passwd.value ;
+		document.passForm.method = "POST";
+		document.passForm.action = 'tmg.jsp';
+		document.passForm.submit();
+		//if(""=="122172"){alert(ss)}
 		
-									<!--검색-->
-<form name="searchFrm" action="./list.jsp" onsubmit="sub_mit(null);return false;">
-	<div class="bd_search">
-		<fieldset>
-			<legend>검색</legend>
-			<div class="sear_part">
-				<label for="search_dept_nm">부서</label>
-				<input type="hidden" name="search_dept_id" id="search_dept_id" value="" /> 
-                <input type="text" name="search_dept_nm" id="search_dept_nm" value="" title="부서입력" /> 
-				<button type="button" title="새창열기" onclick="selectDept('searchFrm', 'search_dept_id', 'search_dept_nm', '', '1613000', 'Y');return false;"><i>부서찾기</i></button>
-			</div>
-			
-			<div class="sear_date">
-				<label>등록일자</label>
-				<span>
-					<input type="text" name="st" id="st" value="" title="등록일자 검색시작일" />
-					<a href="/LCMS/calendar/calendar_standard.jsp" onclick='window.open("/LCMS/calendar/calendar_standard.jsp?retObj=st","_calendar","width=220, height=230");return false;' target="_blank">달력</a>
-				</span>
-				<span>
-					<input type="text" name="en" id="en"  value="" title="등록일자 검색종료일" />
-				 	<a href="/LCMS/calendar/calendar_standard.jsp" onclick='window.open("/LCMS/calendar/calendar_standard.jsp?retObj=en","_calendar","width=220, height=230");return false;' target="_blank">달력</a>
-				</span>
-				( 예 : 2009-02-08 )
-			</div>
-			
-			<div class="sear_word">
-				<label for="searchword">주제어</label>
-				<div class="sear_sel_btn">
-					<input type="hidden" name="flag" value="I"/>
-					<input type="hidden" name="r_id" value=""/>
-					<input type="hidden" name="lcmspage" value="1"/>
-					<input type="hidden" name="chkFlag" value="" />
-					<input type="hidden" name="chkValue" value="" />
-					<i><input type="checkbox" name="searchopt" id="title" value="title" checked="checked" /><label for="title">제목</label></i>
-					<i><input type="checkbox" name="searchopt" id="content" value="content" /><label for="content">내용</label></i>
-					<i><input type="checkbox" name="searchopt" id="name" value="name" /><label for="name">담당자</label></i>
-				</div>
-				<div class="sear_word_txt">
-					<input type="text" name="searchword" id="searchword" value="" title="주제어입력" />
-					<button type="submit"><i>검색</i></button>
-				</div>
-			</div>
-		</fieldset>
-	</div>
-	<!--검색 끝--><!-- 
-	<ul class="list_box">
-		<li class="fl">총 <span id="point_color_b">7736개</span>의 게시물이 있습니다.</li>
-	    <li class="fr">
-	    	<fieldset class="vm fl">
-	        	<legend>화면당목록개수 설정</legend>
-	            <label for="psize"><span class="list_icon mr5">화면당 목록개수</span></label>
-	            <input name="psize" id="psize" type="text" class="w30" value="10" title="목록갯수입력"/>
-	            <input type="image" src="/images/place/common/bt_change.gif" alt="변경" />
-	        </fieldset>
-		</li>
-	</ul> -->
-	
-	<div class="bd_info">전체 <strong>7736</strong>건</div>
+	}else if(document.passForm.flag.value == 'D'){
+		if(confirm('삭제 하시겠습니까?')== false){
+			return;			
+		}			
+		//sLink = "tpc.jsp?flag=D&amp;r_id=" + document.passForm.r_id.value + "&amp;gubun_id=10254&amp;passwd=" + document.passForm.passwd.value ;
+		document.passForm.method = "POST";
+		document.passForm.action = 'tpc.jsp';
+		document.passForm.submit();
+		//if(""=="122172"){alert(ss)}
+	}
+	return;
+}
+//]]>
+</script>
 
-</form>
-									
-<!--게시판-->
-	
-<table class="table line_no bd_tbl bd_tbl_ul">
-	<caption>입법예고·행정예고 목록으로 번호, 제목, 담당부서, 등록일자, 조회정보가 확인되고, 제목을 선택시 선택한 정보의 상세페이지로 이동합니다.</caption>
-	<colgroup>
-		<col class="bd_num" />
-		<col class="bd_title" />
-		<!-- <col class="attach_viewer"> -->
-		
-			<col class="bd_part">				
-		
-		
-			<col class="bd_date_period">				
-		
-		<col class="bd_inquiry" />
-	</colgroup>
-	<thead>
-		<tr>
-			<th scope="col" class="bd_num">번호</th>
-			<th scope="col" class="bd_title">제목</th>
-			<!-- <th scope="col" class="attach_viewer"></th> -->
-			
-				<th scope="col" class="bd_part">담당부서</th>				
-			
-			
-				<th scope="col" class="bd_date_period">예고기간</th>				
-			
-			<th scope="col" class="bd_inquiry">조회</th>
-		</tr> 
-	</thead>
-	<tbody>
-    
-    	<tr>
-        	<td class="bd_num">7736</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10262" class="">자율주행자동차 안전 확보 및 상용화 지원을 위한 전담기관 지정 ...</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10262&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">자율주행실증추진단</td>				
-			
-            
-            	<td class="bd_date_period">2027-01-01 ~<br />2027-01-22</td>
-            
-            <td class="bd_inquiry">467</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7735</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10259" class="">도로법 시행령 일부개정안 입법예고</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10259&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">도로정책과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-02-09</td>
-            
-            <td class="bd_inquiry">598</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7734</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10257" class="">여객자동차터미널 구조 및 설비기준에 관한 규칙 일부개정령안 입법...</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10257&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">교통서비스정책과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-02-12</td>
-            
-            <td class="bd_inquiry">565</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7733</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10256" class="">산업입지 및 개발에 관한 법률 시행령 일부개정안 입법예고</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10256&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">산업입지정책과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-02-10</td>
-            
-            <td class="bd_inquiry">624</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7732</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10255" class="">공공주택 특별법 시행규칙 일부개정령안 입법예고</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10255&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">주택정책과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-02-10</td>
-            
-            <td class="bd_inquiry">749</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7731</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10254" class="">공공주택 특별법 시행령 일부개정령안 입법예고</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10254&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">주택정책과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-02-10</td>
-            
-            <td class="bd_inquiry">768</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7730</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10253" class="">주택법 시행령 일부개정령안 재입법예고</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10253&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">신도시정비기획과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-02-10</td>
-            
-            <td class="bd_inquiry">875</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7729</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10252" class="">「자동차 및 자동차부품의 성능과 기준 시행세칙」 일부개정안 행정...</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10252&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">자동차정책과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-01-22</td>
-            
-            <td class="bd_inquiry">711</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7728</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10251" class="">건설기계관리법 시행령 개정령안 입법예고</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10251&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">건설산업과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-02-10</td>
-            
-            <td class="bd_inquiry">522</td>
-		</tr> 
-	
-    	<tr>
-        	<td class="bd_num">7727</td>
-            <td class="bd_title">
-            	<a href="dtl.jsp?r_id=10250" class="">[행정예고] 학교용지 복합개발 등 심의위원회 운영세칙 제정안</a>
-               	
-               	
-			</td>
-            <!-- <td><a href="/USR/viewer.do?mode=pc&type=awardTarget&id=10250&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-            
-				<td class="bd_part">공공택지지원과</td>				
-			
-            
-            	<td class="bd_date_period">2026-12-31 ~<br />2027-01-20</td>
-            
-            <td class="bd_inquiry">582</td>
-		</tr> 
-	
-	</tbody> 
-</table>
-
-<!-- 페이징 -->
-<div class="bd_pagination">
-	<li class="start"><img src="/cyber/imgs/board/btn_start.gif" alt="맨 처음 페이지로"/></li><li class="prev"><img src="/cyber/imgs/board/btn_pre.gif" alt="이전 페이지로 "/></li>
-<li class="select"><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=1" title="현재 페이지">1</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=2 " title='2페이지' >2</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=3 " title='3페이지' >3</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=4 " title='4페이지' >4</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=5 " title='5페이지' >5</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=6 " title='6페이지' >6</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=7 " title='7페이지' >7</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=8 " title='8페이지' >8</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=9 " title='9페이지' >9</a></li>
-<li><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=10 " title='10페이지' >10</a></li>
-<li class="next"><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=11"><img src="/cyber/imgs/board/btn_next.gif" alt="다음 페이지로" /></a></li><li class="end"><a href="./lst.jsp?search_dept_id=&amp;search_dept_nm=&amp;searchopt=&amp;searchword=&amp;psize=10&amp;st=&amp;en=&amp;old_search_dept_nm=&amp;lcmspage=774"><img src="/cyber/imgs/board/btn_end.gif" alt="마지막 페이지로" /></a></li>
-
-</div>
-
-<!--게시판 끝-->
-			
-
+<!-- 
+/
+ -->
 
 
 

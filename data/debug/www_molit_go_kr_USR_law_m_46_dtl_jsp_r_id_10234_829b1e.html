@@ -13,7 +13,7 @@
 <!--[if IE 9]> <html lang="ko" class="ie9"> <![endif]-->
 <!--[if !IE]><!--> <html lang="ko"> <!--<![endif]-->
 <head>
-	<title>행정규칙(훈령·예규·고시)
+	<title>입법예고·행정예고
 	</title>
 	<meta charset="utf-8">
 	
@@ -270,7 +270,7 @@ function enterkey(){
 	    <div class="krds_header_banner">
 	        <div class="krds_inner">
 	            <div class="krds_gov_id">
-	                <img src="/images/www2026/eg_logo.png" alt="정부 로고">
+	                <img src="/images/www2026/eg_logo.png;jsessionid=mS5lNVUDVJmJU6ralIIuygBC1kNX5WaWAzWD42JaYkFrJlcSjBiY3uKSXc1Eg07A.mltmwas1_servlet_molit" alt="정부 로고">
 	                <span>이 누리집은 대한민국 공식 전자정부 누리집입니다.</span>
 	            </div>
 	        </div>
@@ -606,7 +606,7 @@ function searchWordKeyPress(event) {
 									
 									
 									
-										class='on' title='선택됨'>
+										>
 									
 										<i>
 											행정규칙(훈령·예규·고시)
@@ -979,11 +979,11 @@ function searchWordKeyPress(event) {
 			<div class="wrap-content">
 				<div class="wrap-breadcrumb">
 					<ul class="breadcrumb">
-						<li class='home'><a href="/portal.do" target="_self">Home</a></li><li><a href="/USR/ordinance/m_15019/lst.jsp" target="_self">정책자료</a></li><li><a href="/USR/ordinance/m_15019/lst.jsp" target="_self">법령정보</a></li><li class='on' title='선택됨'><a href="#" target="_self">행정규칙(훈령·예규·고시)</a></li>
+						<li class='home'><a href="/portal.do" target="_self">Home</a></li><li><a href="/USR/ordinance/m_15019/lst.jsp" target="_self">정책자료</a></li><li><a href="/USR/ordinance/m_15019/lst.jsp" target="_self">법령정보</a></li><li class='on' title='선택됨'><a href="#" target="_self">입법예고·행정예고</a></li>
 					</ul>
 				</div>
 				<div class="cont-head">            
-					<h3><i>행정규칙(훈령·예규·고시)</i></h3>
+					<h3><i>입법예고·행정예고</i></h3>
 					<button title="새 창 열림" class="print" onclick="window.open('/print_portal_2016.jsp?src_folder=content-area' + '&' + 'minwon', 'printPage', 'scrollbars=yes width=642 height=600');return false;" ><i>프린트</i></button>
 				</div>        
 				<article id="cont-body" class="cont-body">
@@ -999,519 +999,275 @@ function searchWordKeyPress(event) {
 
 
 
-		<script type="text/javascript" language="javascript">
-		//<![CDATA[
-			function sub_mit(flag){
-				var thisFrm = document.searchForm;
+
+
+
+
+		
+<script type="text/javascript" language="javascript">
+//<![CDATA[
+			function sub_mit(){
+				var thisFrm = document.mainFrm;
+				thisFrm.flag.value = "M";
+				
 				thisFrm.method = "POST";
-				thisFrm.action = "lst.jsp";
-				thisFrm.lcmspage.value="1";
+				thisFrm.action = 'mng.jsp';
 				thisFrm.submit();
 			}
-
-			function psize_sub_mit(){
-				var thisFrm = document.searchForm;
-				thisFrm.psize.value = thisFrm.r_psize.value;
-
-				sub_mit();
+		
+			function talk_win(r_id){
+			   var go_url;   
+			   go_url = "pop.jsp?r_id=" + r_id;
+			   window.open(go_url,"talkPop","resizable=1,scrollbars=1 ,width=640,height=500");
 			}
+			
+			function talk_goAuth(){
+				//alert(getMessage('로그인이나 실명인증 후 이용 가능합니다.'));
+				location.href='/USR/LOGN/m_114/FRM.jsp?flag=3&rtUrl=/USR/law/m_46/dtl.jsp?r_id=10234';
 
-			function chk_hidden(flag, Obj){
-				var values	= "";
-				var temp	= "";
-				var thisFrm = document.searchForm;
-
-				if (Obj!=undefined){
-
-					if (Obj.length!=undefined){
-
-						for(var i=0; i<Obj.length;i++){
-							if (Obj[i].checked){
-								if (values.length>0){
-									values += "," +Obj[i].value;
-								} else {
-									values += Obj[i].value;
-								}
-							}
-						}
-
-					} else {
-						values += Obj.value;
-					}
-
-					if (values.length>0){
-						if (flag=="hidden"){
-							temp = "숨김";
-						} else if (flag=="show") {
-							temp = "복구";
-						} else if (flag=="delete") {
-							temp = "삭제";
-						}
-
-						if(confirm('선택하신 게시물을 ' + temp + ' 처리하시겠습니까?')== true)
-						{
-						   thisFrm.flag.value="hidden";
-						   thisFrm.chkFlag.value=flag;
-						   thisFrm.chkValue.value=values;
-						   thisFrm.action="prc.jsp";
-						   thisFrm.method="POST";
-						   thisFrm.submit();
-						}
-
-					} else {
-						alert('선택하신 게시물이 없습니다.');
-						return;
-					}
-				} else {
-						alert('선택하신 게시물이 없습니다');
-						return;
-				}
+				
 			}
+			
+			// 페이지 로드 시 특정 조건을 만족하는 요소들의 title 속성을 제거하는 함수
+	        function removeTitleFromFileLinks() {
+	            // li 클래스가 'file'인 요소 내의 span 태그의 a 태그 선택
+	            var fileLinks = document.querySelectorAll('li.file span a');
 
-			function gubun(num){
-				document.searchForm.gubun.value = num;
-				document.searchForm.lcmspage.value="1";
-				document.searchForm.submit();
-			}
-			//]]>
-			</script>
+	            fileLinks.forEach(function(a) {
+	                // title 속성 제거
+	                a.removeAttribute('title');
+	            });
+	        }
+
+	        // 페이지 로드 시 title 속성 제거 함수 실행
+	        document.addEventListener('DOMContentLoaded', removeTitleFromFileLinks);
+			
+//]]>
+var getmenuid = 46;
+
+if(getmenuid == 84){
+		document.title='공공주택 업무처리지침 등 일부개정안 행정예고'+" 정부포상 상세보기";
+	}else if(getmenuid == 46){
+		document.title='공공주택 업무처리지침 등 일부개정안 행정예고'+" 입법예고·행정예고 상세보기";
+	}
+	
+//document.title='L'+" 정부포상 상세보기";
+</script>
+			
+<form name="mainFrm" enctype="multipart/form-data" action="lst.jsp" method="get" style="display:block;">
+
+	<!-- 게시판 : 상세보기 -- 2019.11.19 디자인변경 -->
+	<div class="bd_view">
+		<h4>공공주택 업무처리지침 등 일부개정안 행정예고</h4>
+		<ul class="bd_view_ul_info">
+			<li><strong>담당부서</strong><span>주거복지지원과</span></li>
+			<li><strong>담당자</strong><span>권도훈</span></li>
+			
+				<li><strong>예고기간</strong><span>2026-12-24 ~ 2027-01-04</span></li>
+			
+			
+			<!-- 첨부파일 -->
+			 
+			<li class="file">
+				<strong>첨부파일</strong>
+				
+				<span>
+					<a  title="(&#44060;&#51221;&#50504;)_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#51068;&#48512;&#44060;&#51221;.hwpx" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%EA%B0%9C%EC%A0%95%EC%95%88%29_%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95.hwpx"><i><img src='/images/www2019/board/ico_hwpx.gif' alt='HWPX'></i>&nbsp;(&#44060;&#51221;&#50504;)_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#51068;&#48512;&#44060;&#51221;.hwpx</a>
+					(32Kbyte)
+					
+						<a href='/USR/viewer.do?mode=pc&type=awardTarget&id=10234&num=1' target='_blank' class='icon_docu' title='(개정안)_공공주택_업무처리지침_일부개정.hwpx 파일 미리보기 새창열림'>바로보기</a>	
+						
+				</span>
+				
+				<span>
+					<a  title="(&#44060;&#51221;&#50504;)_&#44592;&#51316;&#51452;&#53469;&#46321;_&#47588;&#51077;&#51076;&#45824;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#51068;&#48512;&#44060;&#51221;.hwpx" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%EA%B0%9C%EC%A0%95%EC%95%88%29_%EA%B8%B0%EC%A1%B4%EC%A3%BC%ED%83%9D%EB%93%B1_%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95.hwpx"><i><img src='/images/www2019/board/ico_hwpx.gif' alt='HWPX'></i>&nbsp;(&#44060;&#51221;&#50504;)_&#44592;&#51316;&#51452;&#53469;&#46321;_&#47588;&#51077;&#51076;&#45824;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#51068;&#48512;&#44060;&#51221;.hwpx</a>
+					(32Kbyte)
+					
+						<a href='/USR/viewer.do?mode=pc&type=awardTarget&id=10234&num=2' target='_blank' class='icon_docu' title='(개정안)_기존주택등_매입임대주택_업무처리지침_일부개정.hwpx 파일 미리보기 새창열림'>바로보기</a>	
+						
+				</span>
+				
+				<span>
+					<a  title="(&#54665;&#51221;&#50696;&#44256;&#47928;)_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#46321;_&#51068;&#48512;&#44060;&#51221;.hwpx" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%ED%96%89%EC%A0%95%EC%98%88%EA%B3%A0%EB%AC%B8%29_%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EB%93%B1_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95.hwpx"><i><img src='/images/www2019/board/ico_hwpx.gif' alt='HWPX'></i>&nbsp;(&#54665;&#51221;&#50696;&#44256;&#47928;)_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#46321;_&#51068;&#48512;&#44060;&#51221;.hwpx</a>
+					(40Kbyte)
+					
+						<a href='/USR/viewer.do?mode=pc&type=awardTarget&id=10234&num=3' target='_blank' class='icon_docu' title='(행정예고문)_공공주택_업무처리지침_등_일부개정.hwpx 파일 미리보기 새창열림'>바로보기</a>	
+						
+				</span>
+				
+				<span>
+					<a  title="(&#54665;&#51221;&#50696;&#44256;&#47928;)_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#46321;_&#51068;&#48512;&#44060;&#51221;.pdf" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%ED%96%89%EC%A0%95%EC%98%88%EA%B3%A0%EB%AC%B8%29_%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8_%EB%93%B1_%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95.pdf"><i><img src='/images/www2019/board/ico_pdf.gif' alt='PDF'></i>&nbsp;(&#54665;&#51221;&#50696;&#44256;&#47928;)_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;_&#46321;_&#51068;&#48512;&#44060;&#51221;.pdf</a>
+					(143Kbyte)
+						
+				</span>
+				
+				<span>
+					<a  title="(&#50577;&#49885;)_&#44508;&#51228;&#50689;&#54693;&#48516;&#49437;&#49436;_&#48120;&#52392;&#48512;_&#54869;&#51064;&#49436;_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;.hwpx" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%EC%96%91%EC%8B%9D%29_%EA%B7%9C%EC%A0%9C%EC%98%81%ED%96%A5%EB%B6%84%EC%84%9D%EC%84%9C_%EB%AF%B8%EC%B2%A8%EB%B6%80_%ED%99%95%EC%9D%B8%EC%84%9C_%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8.hwpx"><i><img src='/images/www2019/board/ico_hwpx.gif' alt='HWPX'></i>&nbsp;(&#50577;&#49885;)_&#44508;&#51228;&#50689;&#54693;&#48516;&#49437;&#49436;_&#48120;&#52392;&#48512;_&#54869;&#51064;&#49436;_&#44277;&#44277;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;.hwpx</a>
+					(25Kbyte)
+						
+				</span>
+				
+				<span>
+					<a  title="(&#50577;&#49885;)_&#44508;&#51228;&#50689;&#54693;&#48516;&#49437;&#49436;_&#48120;&#52392;&#48512;_&#54869;&#51064;&#49436;_&#44592;&#51316;&#51452;&#53469;&#46321;_&#47588;&#51077;&#51076;&#45824;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;.hwpx" href="/LCMS/DWN.jsp?fold=award&amp;fileName=%28%EC%96%91%EC%8B%9D%29_%EA%B7%9C%EC%A0%9C%EC%98%81%ED%96%A5%EB%B6%84%EC%84%9D%EC%84%9C_%EB%AF%B8%EC%B2%A8%EB%B6%80_%ED%99%95%EC%9D%B8%EC%84%9C_%EA%B8%B0%EC%A1%B4%EC%A3%BC%ED%83%9D%EB%93%B1_%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D_%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8.hwpx"><i><img src='/images/www2019/board/ico_hwpx.gif' alt='HWPX'></i>&nbsp;(&#50577;&#49885;)_&#44508;&#51228;&#50689;&#54693;&#48516;&#49437;&#49436;_&#48120;&#52392;&#48512;_&#54869;&#51064;&#49436;_&#44592;&#51316;&#51452;&#53469;&#46321;_&#47588;&#51077;&#51076;&#45824;&#51452;&#53469;_&#50629;&#47924;&#52376;&#47532;&#51648;&#52840;.hwpx</a>
+					(26Kbyte)
+						
+				</span>
+				
+			</li>
+			
+			
+			
+		</ul>
 		
-
-
-
-
-
-
-
-<!-- tab 디자인 변경 -- 2019.10.25 -->
-<div class="tab_device">
-	<a href="#tab_device_ti" class="tab_device_ti"></a>
-	<ul class='tab_menu'>
-		<li class='on' title='선택됨'><a href="./lst.jsp?gubun=">전체</a></li>
-		<li ><a href="./lst.jsp?gubun=1">훈령</a></li>
-		<li ><a href="./lst.jsp?gubun=2">예규</a></li>
-		<li ><a href="./lst.jsp?gubun=3">지침</a></li>
-		
-		<li ><a href="./lst.jsp?gubun=4">고시</a></li>
-		<li ><a href="./lst.jsp?gubun=5">공고</a></li>
-		
-	</ul>
-</div>
-
-<!--검색-->
-<form name="searchForm" action="./lst.jsp" method="get">
-<input type="hidden" name="gubun" value="" />
-<input type="hidden" name="flag" value="I"/>
-<input type="hidden" name="r_id" value=""/>
-<input type="hidden" name="lcmspage" value="1"/>
-
-<div class="bd_search">
-	<fieldset>
-		<legend>검색</legend>
-		<div class="sear_part">
-			<label for="search_dept_nm">부서</label>
-			<input type="hidden" name="search_dept_id" id="search_dept_id" value="" /> 
-            <input type="text" name="search_dept_nm" id="search_dept_nm" value="" title="부서입력" /> 
-            <button type="button" title="새창열림" onclick="selectDept('searchForm', 'search_dept_id', 'search_dept_nm', '', '1613000', 'Y');return false;"><i>부서찾기</i></button>
+		<!-- 게시판 내용 -->
+		<div class="bd_view_cont">
+			<span style="line-height:190%"><span style="text-autospace:none"><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="letter-spacing:0pt">◉ </span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="font-weight:bold">국토교통부</span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="font-weight:bold">공고 제</span></span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt"><span style="font-weight:bold">2026</span></span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt"><span style="font-weight:bold">-1699</span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="font-weight:bold">호</span></span></span></span></span><br />
+<span style="font-size:14.0pt"><span style="line-height:190%"><span style="text-autospace:none"> </span></span></span><br />
+<span style="line-height:190%"><span style="text-autospace:none"><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="letter-spacing:0pt">｢</span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">공공주택 업무처리지침</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="letter-spacing:0pt">｣</span></span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt">, </span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="letter-spacing:0pt">｢</span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">기존주택등 매입임대주택 업무처리지침</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="letter-spacing:0pt">｣</span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">을 </span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">개정</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">함에 있어</span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt">, </span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">그 </span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">제정</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">이유와 주요내용을 미리 국민에게 알려 이에 대한 의견을 듣고자 </span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="letter-spacing:0pt">「</span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">행정절차법</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조"><span style="letter-spacing:0pt">」</span></span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">제</span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt">46</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">조에 따라 다음과 같이 공고합니다</span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt">.</span></span></span></span><br />
+<span style="font-size:14.0pt"><span style="line-height:190%"><span style="text-autospace:none"> </span></span></span><br />
+<span style="line-height:190%"><span style="word-break:keep-all"><span style="text-autospace:none"><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt">2026</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">년 </span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt">12</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">월 </span></span><span lang="EN-US" style="font-size:14.0pt"><span style="letter-spacing:0pt">24</span></span><span style="font-size:14.0pt"><span style="font-family:한양신명조">일</span></span></span></span></span><br />
+<span style="line-height:190%"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:14.0pt"><span style="font-family:한양신명조">국토교통부장관</span></span></span></span></span>
+<div class="hwp_editor_board_content" data-hjsonver="1.0" data-jsonlen="14808" id="hwpEditorBoardContent"></div>
 		</div>
-		
-		<div class="sear_date">
-			<label for="search_regdate_s">게시일자</label>
-			<span>
-				<input type="text" name="search_regdate_s" id="search_regdate_s" value="" title="게시일자 검색시작일" />
-				<a href="/LCMS/calendar/calendar_standard.jsp" onclick='window.open("/LCMS/calendar/calendar_standard.jsp?retObj=search_regdate_s","_calendar","width=220, height=230");return false;' target="_blank">달력</a>
-			</span>
-			<span>
-				<input type="text" name="search_regdate_e" id="search_regdate_e"  value="" title="게시일자 검색종료일" />
-				<a href="/LCMS/calendar/calendar_standard.jsp" onclick='window.open("/LCMS/calendar/calendar_standard.jsp?retObj=search_regdate_e","_calendar","width=220, height=230");return false;' target="_blank">달력</a>
-			</span>
-			( 예 : 2009-02-08 )
-		</div>
-		
-		<div class="sear_gosi">
-			<label for="srch_usr_year">고시번호</label>
-			<span><i>제</i><input type="number" id="srch_usr_year" name="srch_usr_year" value="" title="고시번호 첫번째번호 입력" maxlength="15" /></span>
-			<span><input type="number" id="srch_usr_num" name="srch_usr_num" value="" title="고시번호 두번째번호 입력" maxlength="15" /><i>호</i></span>
-		</div>
-		
-		<div class="sear_word">
-			<label for="searchBox">주제어</label>
-			<div class="sear_sel_btn">
-				<i><input type="checkbox" name="srch_usr_nm" id="srch_usr_nm" value="Y" /><label for="srch_usr_nm">작성자</label></i>
-				<i><input type="checkbox" name="srch_usr_titl" id="srch_usr_titl" value="Y" checked="checked"/><label for="srch_usr_titl">제목</label></i>
-				<i><input type="checkbox" name="srch_usr_ctnt" id="srch_usr_ctnt" value="Y" /><label for="srch_usr_ctnt">내용</label></i>
-			</div>		
-			<div class="sear_word_txt">
-				<input type="text" id="searchBox" name="search" value="&#51204;&#49464;&#51076;&#45824;" title="주제어입력" />
-				<button type="submit"><i>검색</i></button>
-			</div>
-		</div>
-	</fieldset>	
-</div>
-<!--검색 끝-->
-
-
-<!-- 
-<ul class="list_box">
-
-	<li class="fl">총 <span id="point_color_b">52개</span>의 게시물이 있습니다.</li>
-    <li class="fr">
-    	<fieldset class="vm fl">
-        	<legend>화면당목록개수 설정</legend>
-            <label for="psize"><span class="list_icon mr5">화면당 목록개수</span></label>
-            <input name="psize" id="psize" type="text" class="w30" value="30" title="목록갯수입력"/>
-            <input type="image" src="/images/place/common/bt_change.gif" alt="변경" />
-        </fieldset>
-	</li>
-</ul> 
- -->
-
-<div class="bd_info">전체 <strong>52</strong>건</div> 
+	</div>
+	
+	<!-- 버튼 디자인 변경 -- 19.11.19 -->
+	<p class="btn_area right">
+		<a href="javascript:document.mainFrm.submit();" class="btn_st large bg_gray_dark"><i>목록</i></a>
+	</p>
+	
+	<!-- 게시판 : 의견 목록 -->
+	<h4 class="tit_h5"><i>의견 리스트</i></h4>
+	<table class="table line_no bd_tbl bd_tbl_ul">
+		<caption>의견 목록</caption>
+		<colgroup>
+			<col class="bd_name_writer" />
+			<col class="bd_cont" />
+		</colgroup>
+		<thead>
+			<tr>
+				<th scope="col" class="bd_name_writer">작성자</th>	
+				<th scope="col" class="bd_cont">내용</th>		
+			</tr>
+		</thead>
+		<tbody>
+		<tr>
+<td colspan='2'>데이타가 존재하지 않습니다</td>
+</tr>
+	
+		</tbody>
+	</table>
+	
+	<p class="btn_area right">
+		<a  href="tmg.jsp?flag=I&amp;gubun_id=10234" class="btn_st large bg_gray_dark"><i>의견등록</i></a>
+	</p>
+	
+	<input type="hidden" name="flag" value="I"/>
+	<input type="hidden" name="r_id" value="10234"/>
+	<input type="hidden" name="lcmspage" value="1"/>
+	<input type="hidden" name="psize" value="10"/>
+	<input type="hidden" name="st" value=""/>
+	<input type="hidden" name="en" value=""/>
+	<input type="hidden" name="searchopt" value=""/>
+	<input type="hidden" name="searchword" value=""/>	
 </form>
 
-<!--게시판-->
-				
-<table class="table line_no bd_tbl bd_tbl_ul">
-	<caption>행정규칙(훈령·예규·고시) 목록으로 번호, 제목, 담당부서, 게시일자, 조회정보가 확인되고, 제목을 선택시 선택한 정보의 상세페이지로 이동합니다.</caption>
-	<colgroup>
-		
-		<col class="bd_num" />
-		<col class="bd_title" />
-		<!-- <col class="attach_viewer" /> -->
-		<col class="bd_part" />
-		<col class="bd_date_publish" />
-		<col class="bd_inquiry" />
-	</colgroup>
-	<thead>
-		<tr>
-			
-			<th scope="col" class="bd_num">번호</th>
-			<th scope="col" class="bd_title">제목</th>
-			<!-- <th scope="col" class="attach_viewer"></th> -->
-			<th scope="col" class="bd_part">담당부서</th>
-			<th scope="col" class="bd_date_publish">게시일자</th>
-			<th scope="col" class="bd_inquiry">조회</th>
-		</tr>
-	</thead>
-	<tbody>
+<div id="passFormDiv" style="display:none; z-index:20;">
+<form name="passForm" action="#" enctype="multipart/form-data">
+	<input type="hidden" name="r_id" value=""/>
+	<input type="hidden" name="flag" value=""/>
+	<input type="hidden" name="gubun_id" value=""/>
 	
-		<tr>
-			
-			<td class="bd_num">52</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=19073">기존주택 전세임대 업무처리지침 일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=19073&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2026-12-08</td>
-			<td class="bd_inquiry">1350</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">51</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=18731">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=18731&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2025-12-22</td>
-			<td class="bd_inquiry">1600</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">50</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=18659">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=18659&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2025-09-20</td>
-			<td class="bd_inquiry">1374</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">49</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=18504">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=18504&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2025-04-11</td>
-			<td class="bd_inquiry">2847</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">48</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=18169">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=18169&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2024-04-05</td>
-			<td class="bd_inquiry">3186</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">47</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=18017">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=18017&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2023-12-27</td>
-			<td class="bd_inquiry">2664</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">46</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=17923">기존주택 전세임대주택 업무처리지침  일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=17923&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2023-09-05</td>
-			<td class="bd_inquiry">18990</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">45</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=17416">기존주택 전세임대 업무처리지침 일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=17416&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지지원과</td>
-			<td class="bd_date_publish">2022-03-24</td>
-			<td class="bd_inquiry">4457</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">44</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=16734">기존주택 전세임대 업무처리지침 일부 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=16734&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택지원과</td>
-			<td class="bd_date_publish">2021-02-17</td>
-			<td class="bd_inquiry">3491</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">43</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=16599">기존주택 전세임대 업무처리지침 일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=16599&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택지원과</td>
-			<td class="bd_date_publish">2020-10-19</td>
-			<td class="bd_inquiry">2919</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">42</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=16303">기존주택 전세임대 업무처리지침 일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=16303&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택지원과</td>
-			<td class="bd_date_publish">2019-12-31</td>
-			<td class="bd_inquiry">3458</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">41</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=16270">기존주택 전세임대 업무처리지침 일부 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=16270&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택총괄과</td>
-			<td class="bd_date_publish">2019-12-26</td>
-			<td class="bd_inquiry">3375</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">40</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=16126">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=16126&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택지원과</td>
-			<td class="bd_date_publish">2019-07-31</td>
-			<td class="bd_inquiry">3677</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">39</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=16011">기존주택 전세임대 업무처리지침 일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=16011&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택지원과</td>
-			<td class="bd_date_publish">2019-04-05</td>
-			<td class="bd_inquiry">4476</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">38</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=15769">기존주택 전세임대 업무처리지침 일부개정(국토부 훈령 제1109호)</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=15769&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택지원과</td>
-			<td class="bd_date_publish">2018-11-22</td>
-			<td class="bd_inquiry">3460</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">37</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=15710">기존주택 전세임대 업무처리지침 일부개정(국토교통부훈령 제1089호)</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=15710&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택지원과</td>
-			<td class="bd_date_publish">2018-10-18</td>
-			<td class="bd_inquiry">3677</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">36</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=15384">기존주택 전세임대 업무처리지침 일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=15384&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2018-03-14</td>
-			<td class="bd_inquiry">6268</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">35</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=15346">기존주택전세임대업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=15346&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2018-01-25</td>
-			<td class="bd_inquiry">3778</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">34</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=15264">기존주택전세임대 업무처리지침 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=15264&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2017-12-19</td>
-			<td class="bd_inquiry">3631</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">33</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=15225">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=15225&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2017-11-30</td>
-			<td class="bd_inquiry">5747</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">32</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=14954">기존주택전세임대 업무처리지침 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=14954&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2017-05-18</td>
-			<td class="bd_inquiry">5473</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">31</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=14829">기존주택 전세임대 업무처리지침 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=14829&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2017-03-09</td>
-			<td class="bd_inquiry">3499</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">30</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=14778">기존주택전세임대업무처리지침 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=14778&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2017-01-13</td>
-			<td class="bd_inquiry">3257</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">29</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=14711">기존주택 전세임대 업무처리지침 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=14711&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2016-12-14</td>
-			<td class="bd_inquiry">3135</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">28</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=14662">기존주택전세임대 업무처리지침 개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=14662&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2016-11-24</td>
-			<td class="bd_inquiry">4421</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">27</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=14480">기존주택 전세임대 업무처리지침 일부개정</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=14480&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">공공주택정책과</td>
-			<td class="bd_date_publish">2016-06-20</td>
-			<td class="bd_inquiry">3935</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">26</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=14162">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=14162&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지기획과</td>
-			<td class="bd_date_publish">2015-12-31</td>
-			<td class="bd_inquiry">3564</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">25</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=13820">기존주택 전세임대 업무처리지침</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=13820&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지기획과</td>
-			<td class="bd_date_publish">2015-11-02</td>
-			<td class="bd_inquiry">3812</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">24</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=13655">기존주택 전세임대 업무처리지침 일부개정안</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=13655&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주거복지기획과</td>
-			<td class="bd_date_publish">2015-08-28</td>
-			<td class="bd_inquiry">3467</td>
-		</tr>
-	
-		<tr>
-			
-			<td class="bd_num">23</td>
-			<td class="bd_title left"><a href="dtl.jsp?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1&amp;idx=13246">기존주택 전세임대 업무처리지침 일부개정안</a></td>
-			<!-- <td><a href="/USR/viewer.do?mode=pc&type=I0204&id=13246&num=" target="_blank" title="첨부파일 미리보기"><img src="/images/www2016/icon_viewer.png" alt="첨부파일 미리보기" /></a></td> -->
-			<td class="bd_part">주택토지실</td>
-			<td class="bd_date_publish">2015-05-08</td>
-			<td class="bd_inquiry">4162</td>
-		</tr>
-	
-	</tbody>
-</table>
-	
-
-
-<!-- 페이징 -->
-<div class="bd_pagination">
-	<li class="start"><img src="/cyber/imgs/board/btn_start.gif" alt="맨 처음 페이지로"/></li><li class="prev"><img src="/cyber/imgs/board/btn_pre.gif" alt="이전 페이지로 "/></li>
-<li class="select"><a href="?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=1" title="현재 페이지">1</a></li>
-<li><a href="?gubun=&amp;search=&#51204;&#49464;&#51076;&#45824;&amp;search_dept_id=&amp;search_dept_nm=&amp;old_search_dept_nm=&amp;psize=30&amp;search_regdate_s=&amp;search_regdate_e=&amp;srch_usr_nm=&amp;srch_usr_num=&amp;srch_usr_year=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;lcmspage=2 " title='2페이지' >2</a></li>
-<li class="next"><img src="/cyber/imgs/board/btn_next.gif" alt="다음 페이지로" /></li><li class="end"><img src="/cyber/imgs/board/btn_end.gif" alt="마지막 페이지로" /></li>
-
+	<div class="search_left">
+		<div class="search_top"></div>
+		<div class="search_center">
+			<div class="center_view">
+				<fieldset class="pb3">
+				<legend>비밀번호입력</legend>
+					<label for="passwd" class="fb">비밀번호</label>
+					<input type="password" id="passwd" name="passwd" value="" class="w150" title="비밀번호입력"  style="vertical-align:middle" />
+					
+					<a href="#none"><img src="/images/place/common/bt_ok01.gif" alt="확인" style="vertical-align:middle" onclick="submitPassForm()" /></a>					
+					<a href="#none"><img src="/images/place/common/bt_del.gif" alt="취소" style="vertical-align:middle" onclick="hidePassForm()" /></a>
+				</fieldset>
+			</div>
+		</div>
+		<div class="search_bottom"></div>
+	</div>
+	<p class="pwd-lose-msg">※ 비밀번호 분실시 ☎ 044-201-3083 로 문의해 주시기 바랍니다.</p> 
+</form> 
 </div>
-<!--게시판 끝-->
-									
 
 
+
+<script type="text/javascript" language="javascript">
+//<![CDATA[
+//비밀번호 입력창
+function showPassForm(e, mode, id) {
+	//xOffset= (action=="comment") ? -280 : 10; yOffset=0;
+	xOffset = 10; yOffset = 0;
+	/*
+	if(ie||ns6) {
+		crossobj=document.getElementById? document.getElementById("passFormDiv") : document.all.passFormDiv;
+		crossobj.style.left=ns6? pageXOffset+e.clientX+xOffset: document.documentElement.scrollLeft+event.clientX+xOffset;
+		crossobj.style.top=ns6? pageYOffset+e.clientY+yOffset: document.documentElement.scrollTop+event.clientY+yOffset;
+	}else if(ns) {
+		document.passFormDiv.left=e.x+xOffset; document.passFormDiv.top=e.y+yOffset;
+	}
+	*/
+	crossobj=document.getElementById? document.getElementById("passFormDiv") : document.all.passFormDiv;
+	crossobj.style.display="block";
+
+	if (mode == "modify") {
+		document.passForm.flag.value = "M";
+		document.passForm.r_id.value = id;
+		document.passForm.gubun_id.value = "10234";
+	} else if (mode == "delete") {
+		document.passForm.flag.value = "D";
+		document.passForm.r_id.value = id;
+		document.passForm.gubun_id.value = "10234";
+	}
+	
+	document.passForm.passwd.focus();
+}
+
+function hidePassForm() {
+	crossobj=document.getElementById? document.getElementById("passFormDiv"):document.passFormDiv; crossobj.style.display="none";
+}
+
+
+function submitPassForm() {
+	
+	var ss = "/" + document.passForm.flag.value;
+	ss += "/" + document.passForm.r_id.value;
+	ss += "/" + document.passForm.gubun_id.value;
+	ss += "/"; 
+
+	if(document.passForm.flag.value == 'M'){
+		//sLink = "tmg.jsp?flag=M&amp;r_id=" + document.passForm.r_id.value + "&amp;gubun_id=10234&amp;passwd=" + document.passForm.passwd.value ;
+		document.passForm.method = "POST";
+		document.passForm.action = 'tmg.jsp';
+		document.passForm.submit();
+		//if(""=="122172"){alert(ss)}
+		
+	}else if(document.passForm.flag.value == 'D'){
+		if(confirm('삭제 하시겠습니까?')== false){
+			return;			
+		}			
+		//sLink = "tpc.jsp?flag=D&amp;r_id=" + document.passForm.r_id.value + "&amp;gubun_id=10234&amp;passwd=" + document.passForm.passwd.value ;
+		document.passForm.method = "POST";
+		document.passForm.action = 'tpc.jsp';
+		document.passForm.submit();
+		//if(""=="122172"){alert(ss)}
+	}
+	return;
+}
+//]]>
+</script>
+
+<!-- 
+/
+ -->
 
 
 
