@@ -1,33 +1,45 @@
 [
  {
-  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=215974&menuNo=200218",
+  "url": "https://kimsangdeok.github.io/gonggo-map/version.json",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 656036,
-  "head": "3c21444f4354595045206874",
+  "type": "application/json; charset=utf-8",
+  "bytes": 25,
+  "head": "7b226275696c64223a202235",
   "image": false,
-  "file": "www_fss_or_kr_fss_bbs_B0000188_view_do_nttId_215974_menuNo_200218_426fc3.html",
+  "file": "kimsangdeok_github_io_gonggo_map_version_json_fcea65.json",
   "resp_headers": {
-   "X-Frame-Options": "SAMEORIGIN",
-   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
+   "Access-Control-Allow-Origin": "*",
+   "Cache-Control": "max-age=600"
   }
  },
  {
-  "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=501ff73fed30478282f410f7d6ed4a40&fileSn=2&bbsId=",
-  "post": "",
-  "referer": null,
+  "url": "https://kimsangdeok.github.io/gonggo-map/index.html",
   "status": 200,
-  "type": "application/octet-stream;charset=UTF-8",
-  "bytes": 549409,
-  "head": "255044462d312e360d25ffff",
-  "image": false,
-  "file": "www_fss_or_kr_fss_cmmn_file_fileDown_do_menuNo_200218_atchFileId_501ff73fed30478_77c07e.pdf",
-  "resp_headers": {
-   "X-Frame-Options": "SAMEORIGIN",
-   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
-   "Content-Disposition": "attachment; filename=\"260323_(%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C) %EC%84%9C%EB%AF%BC, %EC%B7%A8%EC%95%BD%EA%B3%84%EC%B8%B5%EC%9D%98 %EA%B8%88%EC%9C%B5%EC%95%A0%EB%A1%9C %ED%95%B4%EC%86%8C%EB%A5%BC %EC%9C%84%ED%95%B4 %EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8 %EA%B3%B5%EA%B8%89 %ED%99%95%EB%8C%80%EB%A5%BC %EC%A0%81%EA%B7%B9 %EC%A7%80%EC%9B%90%ED%95%98%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4..pdf\""
-  }
+  "type": "text/html; charset=utf-8",
+  "bytes": 1415343,
+  "chars": 28768,
+  "hits": []
+ },
+ {
+  "url": "=",
+  "post": "",
+  "error": "MissingSchema(\"Invalid URL '=': No scheme supplied. Perhaps you meant https://=?\")"
+ },
+ {
+  "url": "'[0-9a-f]+'",
+  "post": "",
+  "error": "InvalidURL('Failed to parse: \"\\'[0-9a-f]+\\'\" is not a valid host or port')"
+ },
+ {
+  "url": "https://kimsangdeok.github.io/gonggo-map/data/walk.json",
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 56491,
+  "chars": 43258,
+  "hits": [
+   "{\"updated\":\"2027-01-02\",\"osm\":\"2026-12-31\",\"source\":\"오픈스트리트맵(ODbL) 길 자료 · OSRM 걷기 길찾기 — 역 출구까지\",\"items\":{\"37.44929,126.90156\":[[\"금천구청\",1220,\"1\",[\"1호선\"]]]"
+  ]
  }
 ]
