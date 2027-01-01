@@ -1,58 +1,62 @@
 [
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198621273&tblKey=GMN",
+  "url": "https://www.nngroup.com/articles/filters-vs-facets/",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/x-download",
-  "bytes": 270127,
-  "head": "255044462d312e360d25ffff",
+  "type": "text/html; charset=utf-8",
+  "bytes": 192842,
+  "head": "0a0a0a0a0a0a3c21444f4354",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198621273_tblKey_GMN_754b52.pdf",
+  "file": "www_nngroup_com_articles_filters_vs_facets__cc8b9b.html",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261231(ì¡°ê°)_êµ­ë¯¼_ì£¼ê±°ìì ì_ìí_ê³µì ìëì£¼í_ê³µê¸ì_ìëë¥¼_ë¸ë¤(ì£¼íê¸°ê¸ê³¼_ë±).pdf\";"
+   "Cache-Control": "max-age=691200",
+   "x-frame-options": "SAMEORIGIN"
   }
  },
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198621272&tblKey=GMN",
+  "url": "https://www.nngroup.com/articles/applying-filters/",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/x-download",
-  "bytes": 177513,
-  "head": "504b03041400000000000000",
+  "type": "text/html; charset=utf-8",
+  "bytes": 201906,
+  "head": "0a0a0a0a0a0a3c21444f4354",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198621272_tblKey_GMN_56e6f3.html",
+  "file": "www_nngroup_com_articles_applying_filters__a1f1ce.html",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261231(ì¡°ê°)_êµ­ë¯¼_ì£¼ê±°ìì ì_ìí_ê³µì ìëì£¼í_ê³µê¸ì_ìëë¥¼_ë¸ë¤(ì£¼íê¸°ê¸ê³¼_ë±).hwpx\";"
+   "Cache-Control": "max-age=691200",
+   "x-frame-options": "SAMEORIGIN"
   }
  },
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198608821&tblKey=GMN",
+  "url": "https://baymard.com/blog/how-to-design-applied-filters",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/x-download",
-  "bytes": 6164254,
-  "head": "504b03041400000000000000",
+  "type": "text/html; charset=utf-8",
+  "bytes": 549401,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198608821_tblKey_GMN_6bcf68.html",
+  "file": "baymard_com_blog_how_to_design_applied_filters_00a304.html",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261211_ì²­ëì ì± ê´ê³ì¥ê´íì ê²¸ ì²­ëì ì±ì¡°ì ììí ë³´ëìë£.hwpx\";"
+   "Cache-Control": "public, max-age=0, must-revalidate",
+   "content-security-policy": "frame-ancestors 'self'; object-src 'none';"
   }
  },
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198608822&tblKey=GMN",
+  "url": "https://www.nngroup.com/articles/common-region/",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/x-download",
-  "bytes": 2177758,
-  "head": "255044462d312e360d25ffff",
+  "type": "text/html; charset=utf-8",
+  "bytes": 205058,
+  "head": "0a0a0a0a0a0a3c21444f4354",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198608822_tblKey_GMN_150157.pdf",
+  "file": "www_nngroup_com_articles_common_region__4148ca.html",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261211_ì²­ëì ì± ê´ê³ì¥ê´íì ê²¸ ì²­ëì ì±ì¡°ì ììí ë³´ëìë£.pdf\";"
+   "Cache-Control": "max-age=691200",
+   "x-frame-options": "SAMEORIGIN"
   }
  }
 ]
