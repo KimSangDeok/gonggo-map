@@ -1,0 +1,63 @@
+name: update-walk
+# 집에서 역 출구까지 실제로 걷는 길(data/walk.json) — 날마다 새로 오른 집만, 달이 바뀌면 길 자료를 새로 받아 전부. 2027-01-02 "걸어서15분은 무슨근거?"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '52 6 * * *'       # 매일 15:52 KST — 15:23 update-notices 가 새 집을 올린 뒤, 17:33 요약 전
+  push:
+    branches: [gh-pages, walk-src]
+    paths: ['tools/walk.py', 'tools/walk_pos.js', '.github/workflows/update-walk.yml']
+permissions:
+  contents: write
+concurrency:
+  group: update-walk-${{ github.ref_name }}
+  cancel-in-progress: false
+env:
+  IMG: ghcr.io/project-osrm/osrm-backend:v5.27.1
+  BOX: '126.70,37.40,127.27,37.74'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium > /dev/null
+      - run: node tools/walk_pos.js pos.json
+      - id: n
+        run: python3 tools/walk.py need pos.json
+      - id: c
+        if: steps.n.outputs.need != '0'
+        uses: actions/cache@v4
+        with: { path: osm, key: 'osm-walk-1-${{ steps.n.outputs.month }}' }
+      - name: 길 자료 받기(달마다 한 번)
+        if: steps.n.outputs.need != '0' && steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool > /dev/null
+          mkdir -p osm && cd osm
+          curl -sSfL --retry 3 -o kr.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf; ls -la kr.pbf
+          osmium fileinfo -g header.option.osmosis_replication_timestamp kr.pbf | cut -c1-10 > day.txt; cat day.txt
+          osmium extract -b "$BOX" -s smart kr.pbf -o s.osm.pbf --overwrite; rm kr.pbf
+          osmium tags-filter s.osm.pbf n/railway=subway_entrance n/railway=train_station_entrance -o ent.pbf --overwrite; osmium export ent.pbf -f geojson -o ent.geojson --overwrite; rm ent.pbf
+          docker run --rm "$IMG" cat /opt/foot.lua > foot0.lua; python3 ../tools/walk.py lua foot0.lua foot.lua
+          docker run --rm -v "$PWD:/data" -v "$PWD/foot.lua:/opt/walk.lua" "$IMG" osrm-extract -p /opt/walk.lua /data/s.osm.pbf 2>&1 | tail -4
+          docker run --rm -v "$PWD:/data" "$IMG" osrm-partition /data/s.osrm | tail -2; docker run --rm -v "$PWD:/data" "$IMG" osrm-customize /data/s.osrm | tail -2
+          sudo chown -R "$USER" . ; rm -f s.osm.pbf; du -sh .
+      - name: 재기
+        if: steps.n.outputs.need != '0'
+        env: { ALL: '${{ steps.n.outputs.all }}', DBG: walk_dbg.json }
+        run: |
+          docker run -d --name osrm -p 5000:5000 -v "$PWD/osm:/data" "$IMG" osrm-routed --algorithm mld --max-table-size 2000 /data/s.osrm
+          for i in $(seq 1 30); do curl -sf "http://127.0.0.1:5000/nearest/v1/foot/126.97,37.56" > /dev/null && break; sleep 2; done
+          OSM_DAY=$(cat osm/day.txt) python3 tools/walk.py run pos.json $ALL
+      - name: commit
+        if: steps.n.outputs.need != '0'
+        env: { REF: '${{ github.ref_name }}' }
+        run: |
+          git config user.name 'gonggo-bot'; git config user.email 'gonggo-bot@users.noreply.github.com'
+          git add data/walk.json; [ "$REF" = walk-src ] && git add -f walk_dbg.json pos.json osm/foot0.lua; git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -qm "data: 역까지 걷는 길 $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin "$REF" && git push -q origin "HEAD:$REF" && exit 0; git rebase --abort 2>/dev/null || true; sleep 10; done
+          exit 1
