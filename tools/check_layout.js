@@ -52,8 +52,10 @@ function rowsMiss(i) {
   const T = e => ((e || {}).textContent || '').replace(/\s+/g, ' ').trim(), s = [...d.querySelectorAll('.iw-sec')].find(x => /^단지 정보/.test(T(x.querySelector('.iw-sh')))), want = '준공·세대·건물 종류·방 구조·주차·지하철·관리비·후기', got = s ? [...s.querySelectorAll('th')].slice(0, 8).map(T).join('·') : '칸 없음', yr = e => /\d{4}년식|입주 예정/.test(T(e)), r = [], bar = d.querySelector('.det-bld'), tag = it && it.querySelector('.yr-tag');
   if (got !== want) r.push("'단지 정보' 앞 여덟 줄이 " + got);
   if (!builtInfo(p)) r.push('몇 년식인지 모름 — 자료를 찾아 BUILT_FIX 에 적을 것'); else { if (!yr(bar)) r.push('상세 맨 위 한 줄에 몇 년식 없음'); if (it && !yr(tag)) r.push('목록 줄에 몇 년식 없음'); if (s && !yr(s.querySelector('td'))) r.push("'단지 정보' 준공 줄에 몇 년식 없음"); }
-  const st = stnOf(p).L[0]; if (p.ya && st && st.ln && !st.g && st.ln > st.d + 400) r.push('지도 위치가 서울시 글과 안 맞음(역까지 글 ' + st.d + 'm · 지도 ' + Math.round(st.ln) + 'm) — 주소로 좌표를 확인해 data/ya_fix.json ll 에');
+  const w0 = stnOf(p).w0; if (p.ya && w0 && w0.ln > w0.d + 400) r.push('지도 위치가 서울시 글과 안 맞음(' + w0.n + '역까지 글 ' + w0.d + 'm · 지도 ' + Math.round(w0.ln) + 'm) — 주소로 좌표를 확인해 data/ya_fix.json ll 에');
   if (!stnOf(p).L.length) r.push('역까지 거리 모름'); else { if (!/역[^·]* \d/.test(T(bar))) r.push('상세 맨 위 한 줄에 역 없음'); if (it && !/역[^·]* \d/.test(T(it))) r.push('목록 줄에 역 없음'); }
+  const bi = burdInfo(p), h2 = T(d.querySelector('.det-hero .dh-2')); if (bi && d.querySelector('.det-hero') && !/^내 돈.*월부담/.test(h2)) r.push("상세 맨 위 금액 칸에 '내 돈'과 '월부담'이 나란히 없음"); if (bi && it && it.dataset.pr && !/내 돈 /.test(T(it.querySelector('.num')))) r.push("목록 줄 금액에 '내 돈'이 없음");   // 2027-01-02 '내돈 7천이나 필요한데 월부담이 뭔 의미냐'
+  if (!Object.keys(WALK).length) r.push('걷는 길 자료(data/walk.json)가 비어 있음 — update-walk 를 볼 것'); else if (stnOf(p).L[0] && !stnOf(p).L[0].k && /걸어/.test(T(bar))) r.push('걷는 길을 안 잰 곳인데 걸어서 몇 분이라고 적음');
   const r3 = d.querySelector('.iw-strip.r3'); if (r3 && !/실제 모습 아님/.test(T(r3.closest('.iw-sec')))) r.push("상상도 칸에 '실제 모습 아님'이 없음");   // 상상도는 사진으로 안 셈(아래 A)
   const im = [...d.querySelectorAll('.iw-strip:not(.r3) a')], inn = im.filter(x => !x.classList.contains('pl') && !/평면|도면|배치|층 전체|입체|위치|조감|투시|전경|겉모습|외관|건물|단지/.test(x.title || T(x))).length;   // inn = 실제 실내 사진
   if (!r3 && !inn && im.some(x => /plan_easy\//.test(x.getAttribute('href')))) r.push('쉬운 평면도는 있는데 실내 사진도 상상도도 없음 — data/plan_easy.json 그 집에 r3(가구·설비)를 적고 깃허브 room3d → tools/room3d_sheet.py');   // 2026-12-31 디딤하우스 방배
@@ -94,6 +96,14 @@ function exTry() {
   return r;
 }
 function exDone() { const g = document.querySelector('#nm-selnote button[data-k]'), a = document.getElementById('ex-all'); if (!a) return ["'전부 다시 넣기'가 없음"]; if (g) g.click(); document.getElementById('ex-all').click(); const k = Object.keys(PREF.mget('ex')); k.forEach(x => exPut(x, 0)); if (k.length) __applyFilter(); return k.length || exOn() || document.querySelector('[data-own="ex"] b').textContent !== '0' ? ['다 다시 넣어도 보통 지도로 안 돌아옴'] : []; }
+// 내 돈(2027-01-02 '내돈 7천이나 필요한데 월부담이 뭔 의미냐'): 내 돈이 정한 것보다 많이 드는 집이 '맞음'으로 안 나오는지, 제한을 풀면 다시 나오는지, 칩·걸린 까닭에 보이는지
+function ownTry() {   // 형이 여럿이면 내 돈이 덜 드는 형으로 바꿔 세므로(burdInfo), 제한을 건 뒤의 값으로 견줌
+  const r = [], vis = () => nmMarkers.filter(m => m.__vis), b0 = Object.assign({}, BURD), over = m => ownOf(m.__p) > 4e7 + 5000; if (b0.own !== 4000) r.push('내 돈을 고른 적 없을 때 4천만 이하가 아님(' + b0.own + ')');
+  __burdSet(0, 0, true, 0); const all = vis(); if (!all.some(over)) return r.concat('내 돈 4천만 넘는 단지가 하나도 없음(시험 못 함)'); if (all.some(m => mapWhyOf(m.__p).some(x => /^내 돈/.test(x)))) r.push('제한이 없는데 내 돈에 걸림');
+  __burdSet(0, 0, true, 4000); const now = vis(), out = all.filter(m => !m.__vis); if (now.some(over)) r.push('내 돈 4천만 이하인데 넘는 단지가 나옴: ' + now.find(over).__p.name); if (!out.length) r.push('내 돈 제한이 안 먹음'); const ok = out.find(m => !over(m)); if (ok) r.push('내 돈 4천만 이하인데 빠짐: ' + ok.__p.name);
+  if (!/내 돈 ~4천만/.test(document.getElementById('qf-burd').textContent)) r.push('지도 위 칩에 내 돈이 안 보임'); const no = out.find(m => !mapWhyOf(m.__p).some(x => /^내 돈 [\d억,. ]+만?\(4천만 이하\)$/.test(x))); if (no) r.push('걸린 까닭에 내 돈이 없음: ' + no.__p.name + ' — ' + mapWhyOf(no.__p).join(' · '));
+  __burdSet(b0.min, b0.max, b0.unk, b0.own); return r;
+}
 // 공고 카드 안 '단지별 안 맞는 조건'(2026-12-30): 묶음 숫자의 합이 그 공고 단지 수와 같은지, 누르면 단지가 나오는지 — 이어서 단지를 누르면 지도에 뜨고, 돌아오면 펼친 그대로인지(cxGo·cxBack)
 function cxTry() {
   const r = [], C = [...document.querySelectorAll('#alerts-list .n2-cx')]; if (!C.length) return ['묶음이 있는 공고가 하나도 없음'];
@@ -161,7 +171,7 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
     // 목록·공고·자격·내 조건 화면
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); add('지도 목록', '폰 ' + w, await p.evaluate(scan, '#nm-list')); }
     await p.setViewportSize({ width: 440, height: 894 }); (await p.evaluate(tapTry, '.mapchips,.lg-sum,.ls-bar')).forEach(x => bad.push('누르는 자리 — 지도 목록 머리: ' + x)); (await p.evaluate(txtTry, '#mapchips,#side,.bnav,#nmap')).forEach(x => bad.push('글자 — 지도: ' + x));
-    for (const [b, q, n] of [['qf-more', '#lg-body', '상세 필터'], ['qf-burd', '.burd-pop', '월부담 창'], ['qf-gu', '.gu-pop', '구 고르기 창']]) { await p.evaluate(b => document.getElementById(b).click(), b); await p.waitForTimeout(900); (await p.evaluate(tapTry, q)).forEach(x => bad.push('누르는 자리 — ' + n + ': ' + x)); (await p.evaluate(txtTry, q)).forEach(x => bad.push('글자 — ' + n + ': ' + x)); await p.evaluate(b => { const a = document.querySelector('.lg-apply button'); if (b === 'qf-more' && a && a.getClientRects().length) a.click(); else document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }, b); await p.waitForTimeout(600); }
+    for (const [b, q, n] of [['qf-more', '#lg-body', '상세 필터'], ['qf-burd', '.burd-pop', '내 돈·월부담 창'], ['qf-gu', '.gu-pop', '구 고르기 창']]) { await p.evaluate(b => document.getElementById(b).click(), b); await p.waitForTimeout(900); (await p.evaluate(tapTry, q)).forEach(x => bad.push('누르는 자리 — ' + n + ': ' + x)); (await p.evaluate(txtTry, q)).forEach(x => bad.push('글자 — ' + n + ': ' + x)); await p.evaluate(b => { const a = document.querySelector('.lg-apply button'); if (b === 'qf-more' && a && a.getClientRects().length) a.click(); else document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }, b); await p.waitForTimeout(600); }
     for (const nm of await p.evaluate(() => { const o = {}; nmMarkers.forEach((m, i) => { const k = (m.__p.kind || m.__p.cat || '').slice(0, 6); if (!(k in o)) o[k] = i; }); return Object.values(o); })) { const t = await p.evaluate(i => { nmFocusMarker(nmMarkers[i]); document.querySelectorAll('#nm-detail details').forEach(d => { d.open = true; }); return nmMarkers[i].__p.name; }, nm); await p.waitForTimeout(500); (await p.evaluate(tapTry, '.detail-bar,.det-nav,#nm-detail')).forEach(x => bad.push('누르는 자리 — ' + t + ' 상세: ' + x)); (await p.evaluate(txtTry, '.detail-bar,.det-nav,#nm-detail')).forEach(x => bad.push('글자 — ' + t + ' 상세: ' + x)); } await p.evaluate(() => hideDetail());
     (await p.evaluate(favTry)).forEach(x => bad.push('즐겨찾기 — ' + x));
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('★ 즐겨찾기', '폰 ' + w, await p.evaluate(scan, q)); }
@@ -169,6 +179,7 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
     (await p.evaluate(exTry)).forEach(x => bad.push('제외 — ' + x));
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('제외한 단지', '폰 ' + w, await p.evaluate(scan, q)); }
     (await p.evaluate(exDone)).forEach(x => bad.push('제외 — ' + x));
+    (await p.evaluate(ownTry)).forEach(x => bad.push('내 돈 — ' + x));
     { const hh = v => p.evaluate(v => { const s = document.getElementById('nm-hh'); s.value = v; s.dispatchEvent(new Event('change')); }, v), go = h => p.evaluate(h => { location.hash = h; }, h);   // 필터가 없으면 다 맞아서 묶음이 안 생김 → 50세대 이상으로
       await hh('50'); await go('#calendar'); await p.waitForTimeout(2000); (await p.evaluate(vwTry)).forEach(x => bad.push('공고 보기 — ' + x));
       for (const v of [['by', 'h'], ['lim', 99], ['ord', 'burd'], ['by', 'n']]) { await p.evaluate(v => { vwSet(v[0], v[1]); vwOpen(v[0] === 'ord' ? 'py' : ''); }, v); for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(400); add('공고 보기 ' + v[1], '폰 ' + w, await p.evaluate(scan, '#alerts-list')); } } await p.evaluate(() => { vwOpen(''); vwSet('lim', 1); vwSet('ord', 'end'); });

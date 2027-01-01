@@ -524,7 +524,17 @@ def page(bad, OK):   # 설명 화면(자격·순위, 보증금·대출)에 적�
     return len(F)
 
 
-ALL = dict(page=page, kook=kook, steps=steps, terms=terms, spec=spec, conv=conv, past=past, pick=pick, yafix=yafix, old=old, note=note, date=date, unit=unit, plan=plan, py=py, built=built, room=room)
+def loan(bad, OK):   # '내 돈까지 빌리면'의 금리·한도(index.html OWN_R·OWN_CAP·OWN_SRC) ↔ 금융감독원 보도자료 사본
+    h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(); t = open(os.path.join(ROOT, 'data/notice_docs/base/fss-215974.txt'), encoding='utf-8').read()
+    m = re.search(r"var OWN_R = ([\d.]+), OWN_CAP = (\d+), OWN_SRC = '새희망홀씨 (20\d\d)년 신규 평균 금리 · 한도 최대 ([\d,]+)만\(한 건 평균 ([\d,]+)만\)", h)
+    if not m: bad.append(('loan', 'OWN_R', 'index.html 에서 금리·한도 줄을 못 찾음')); return 0
+    n = lambda x: float(x.replace(',', '')); r = re.search(r"평균 금리\(%\)[^\n]*\('" + m[3][2:] + r"\) ([\d.]+)", t); c = re.search(r'최대 (\d+)천(\d)백만원 이내', t); a = re.search(r'건당 ([\d.]+)백만원', t); cap = (int(c[1]) * 1000 + int(c[2]) * 100) if c else 0
+    for what, mine, src in (('금리', n(m[1]), float(r[1]) if r else None), ('한도', int(m[2]) / 1e4, cap), ('글 속 한도', n(m[4]), cap), ('한 건 평균', n(m[5]), float(a[1]) * 100 if a else None)):
+        if src is None or abs(mine - src) > 1e-6: bad.append(('loan', '내 돈까지 빌리면 — ' + what, f'화면 {mine:g} · 금융감독원 {src}'))
+    return 4
+
+
+ALL = dict(loan=loan, page=page, kook=kook, steps=steps, terms=terms, spec=spec, conv=conv, past=past, pick=pick, yafix=yafix, old=old, note=note, date=date, unit=unit, plan=plan, py=py, built=built, room=room)
 
 
 def run(which=None):
