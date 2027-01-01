@@ -1,26 +1,50 @@
 [
  {
-  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795164",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978630",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html;charset=UTF-8",
-  "bytes": 149486,
+  "bytes": 170078,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_korea_kr_briefing_pressReleaseView_do_newsId_156795164_5e05a8.html",
+  "file": "www_korea_kr_news_policyNewsView_do_newsId_148978630_2d0ad3.html",
   "resp_headers": {}
  },
  {
-  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979056",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978501",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html;charset=UTF-8",
-  "bytes": 175158,
+  "bytes": 166980,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_korea_kr_news_policyNewsView_do_newsId_148979056_0d10b5.html",
+  "file": "www_korea_kr_news_policyNewsView_do_newsId_148978501_d47416.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979025",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 179602,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_news_policyNewsView_do_newsId_148979025_cb3da2.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978482",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 175970,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_news_policyNewsView_do_newsId_148978482_90e195.html",
   "resp_headers": {}
  }
 ]
