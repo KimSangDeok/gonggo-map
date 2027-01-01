@@ -1,54 +1,58 @@
 [
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198617380&tblKey=GMN",
+  "url": "https://www.korea.kr/common/download.do?fileId=198616354&tblKey=GMN",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "application/x-download",
-  "bytes": 250025,
-  "head": "255044462d312e360d25ffff",
+  "bytes": 6698378,
+  "head": "255044462d312e340a25aaab",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198617380_tblKey_GMN_22d897.pdf",
+  "file": "www_korea_kr_common_download_do_fileId_198616354_tblKey_GMN_59bed3.pdf",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261224(ì¡°ê°)_ê³µì¤_ê³µì ìëì£¼í__ìì£¼ê¸°ì¤_ìíí´_ë¬´ì£¼íììê²_ì ìí_ê³µê¸_ì¶ì§(ì£¼ê±°ë³µì§ì§ìê³¼).pdf\";"
+   "Content-Disposition": "attachment;filename=\"(ë³ì²¨1) 3ë ë¯¼ì íë¡ì í¸ ì¶ì§ë°©ìâ.pdf\";"
   }
  },
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198617379&tblKey=GMN",
+  "url": "https://www.korea.kr/common/download.do?fileId=198616355&tblKey=GMN",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "application/x-download",
-  "bytes": 408787,
+  "bytes": 6629758,
   "head": "504b03041400000000000000",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198617379_tblKey_GMN_190cd5.html",
+  "file": "www_korea_kr_common_download_do_fileId_198616355_tblKey_GMN_f942fa.html",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261224(ì¡°ê°)_ê³µì¤_ê³µì ìëì£¼í__ìì£¼ê¸°ì¤_ìíí´_ë¬´ì£¼íììê²_ì ìí_ê³µê¸_ì¶ì§(ì£¼ê±°ë³µì§ì§ìê³¼).hwpx\";"
+   "Content-Disposition": "attachment;filename=\"261222 (ë³´ëìë£) 3ë ë¯¼ì íë¡ì í¸ ì¶ì§ë°©ìâ.hwpx\";"
   }
  },
  {
-  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794940",
+  "url": "https://www.korea.kr/common/download.do?fileId=198616356&tblKey=GMN",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 150739,
-  "head": "3c21444f4354595045206874",
+  "type": "application/x-download",
+  "bytes": 320941,
+  "head": "255044462d312e370d0a25b5",
   "image": false,
-  "file": "www_korea_kr_briefing_pressReleaseView_do_newsId_156794940_9b8baf.html",
-  "resp_headers": {}
+  "file": "www_korea_kr_common_download_do_fileId_198616356_tblKey_GMN_d0d584.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment;filename=\"(ë³ì²¨2) 3ë ë¯¼ì íë¡ì í¸ ì£¼ì ë´ì©â.pdf\";"
+  }
  },
  {
-  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794896",
+  "url": "https://www.korea.kr/common/download.do?fileId=198616357&tblKey=GMN",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 150503,
-  "head": "3c21444f4354595045206874",
+  "type": "application/x-download",
+  "bytes": 692648,
+  "head": "255044462d312e340a25aaab",
   "image": false,
-  "file": "www_korea_kr_briefing_pressReleaseView_do_newsId_156794896_fbdd9f.html",
-  "resp_headers": {}
+  "file": "www_korea_kr_common_download_do_fileId_198616357_tblKey_GMN_74c3a2.pdf",
+  "resp_headers": {
+   "Content-Disposition": "attachment;filename=\"261222 (ë³´ëìë£) 3ë ë¯¼ì íë¡ì í¸ ì¶ì§ë°©ìâ.pdf\";"
+  }
  }
 ]
