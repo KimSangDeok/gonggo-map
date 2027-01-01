@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ko"><head><meta charSet="utf-8" data-next-head=""/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3, minimum-scale=1, user-scalable=no, viewport-fit=cover" data-next-head=""/><title data-next-head="">뱅크샐러드</title><script type="application/ld+json">{"@context":"http://schema.org","@type":"Organization","name":"뱅크샐러드","url":"https://www.banksalad.com/","sameAs":["https://apps.apple.com/kr/app/%EB%B1%85%ED%81%AC%EC%83%90%EB%9F%AC%EB%93%9C/id1195804784","https://play.google.com/store/apps/details?id=com.rainist.banksalad2","https://corp.banksalad.com/","https://www.instagram.com/banksalad/","https://www.youtube.com/@banksalad","https://post.naver.com/banksalad","https://blog.naver.com/banksalad"]}</script><script>
+// global scope 오염을 방지하기 위해 IIFE로 작성
+(function () {
+  /**
+   * 쿠기를 얻는 함수
+   */
+  function getCookie(name) {
+    let matches = document.cookie.match(
+      new RegExp(
+        "(?:^|; )" + name.replace(/([.$?*|{}()[]\/+^])/g, "\$1") + "=([^;]*)",
+      ),
+    );
+    return matches ? decodeURIComponent(matches[1]) : undefined;
+  }
+  /**
+   * 초기 다크모드 여부를 결정하는 함수
+   * @returns {boolean} 다크모드 적용 여부
+  */
+  function shouldInitializeAsDarkMode(){
+    const appName = getCookie('banksalad-application-name');
+    const isValidAppName = typeof appName === 'string' && appName.length > 0;
+    const isDarkMode = window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return isValidAppName && isDarkMode;
+  }
+  /**
+   * 다크모드 초기화 및 시스템 테마 변경 감지 함수
+   */
+  function initializeDarkMode() {
+    // 초기 다크모드 설정
+    if (shouldInitializeAsDarkMode()) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // 시스템 테마 변경 감지
+    const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    darkModeMediaQuery.addEventListener('change', (e) => {
+      const appName = getCookie('banksalad-application-name');
+      const isValidAppName = typeof appName === 'string' && appName.length > 0;
+
+      if (!isValidAppName) return;
+
+      // 다크모드 변경시에만 클래스 토글
+      if (e.matches) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    });
+  }
+  initializeDarkMode();
+})();</script><script>
+// global scope 오염을 방지하기 위해 IIFE로 작성
+(function () {
+  function getCookie(name) {
+    let matches = document.cookie.match(
+      new RegExp(
+        "(?:^|; )" + name.replace(/([.$?*|{}()[]\/+^])/g, "\$1") + "=([^;]*)",
+      ),
+    );
+    return matches ? decodeURIComponent(matches[1]) : undefined;
+  }
+  function getSafeAreaInset() {
+    const statusBarHeight = getCookie("banksalad-status-bar-height");
+    const navigationBarHeight = getCookie(
+      "banksalad-top-navigation-bar-height",
+    );
+    const safeInsetTop = getCookie("banksalad-safe-area-inset-top");
+    const safeInsetBottom = getCookie("banksalad-safe-area-inset-bottom");
+    const safeInsetLeft = getCookie("banksalad-safe-area-inset-left");
+    const safeInsetRight = getCookie("banksalad-safe-area-inset-right");
+    return {
+      statusBar: statusBarHeight ? parseInt(statusBarHeight) : null,
+      navigationBar: navigationBarHeight ? parseInt(navigationBarHeight) : null,
+      top: safeInsetTop ? parseInt(safeInsetTop) : null,
+      bottom: safeInsetBottom ? parseInt(safeInsetBottom) : null,
+      left: safeInsetLeft ? parseInt(safeInsetLeft) : null,
+      right: safeInsetRight ? parseInt(safeInsetRight) : null,
+    };
+  }
+  function getNavigationBarHeight() {
+    const navigationBarHeight = getCookie(
+      "banksalad-top-navigation-bar-height",
+    );
+    return {
+      navigationBar: navigationBarHeight ? parseInt(navigationBarHeight) : null,
+    };
+  }
+  const { statusBar, top, bottom, left, right } = getSafeAreaInset();
+  const { navigationBar } = getNavigationBarHeight();
+  const root = document.documentElement;
+  typeof statusBar === "number" &&
+    root.style.setProperty("--banksalad-status-bar-height", statusBar + "px");
+  typeof navigationBar === "number" &&
+    root.style.setProperty(
+      "--banksalad-top-navigation-bar-height",
+      navigationBar + "px",
+    );
+  typeof top === "number" &&
+    root.style.setProperty("--banksalad-safe-area-inset-top", top + "px");
+  typeof bottom === "number" &&
+    root.style.setProperty("--banksalad-safe-area-inset-bottom", bottom + "px");
+  typeof left === "number" &&
+    root.style.setProperty("--banksalad-safe-area-inset-left", left + "px");
+  typeof right === "number" &&
+    root.style.setProperty("--banksalad-safe-area-inset-right", right + "px");
+})();</script><meta charSet="UTF-8"/><meta name="apple-mobile-web-app-title" content="Banksalad"/><meta name="google-site-verification" content="EZ3Ngy-eg4XxWQFF8Y7PwPX2cJYbPi4-h6gcis0S0iA"/><link rel="icon" type="image/x-icon" href="https://cdn.banksalad.com/app/meta/introduce-a/favicon.ico"/><link rel="preconnect" href="https://cdn.banksalad.com"/><link rel="preload" as="style" href="https://cdn.banksalad.com/resources/font/pretendard.css"/><link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://cdn.banksalad.com/resources/font/pretendard/Pretendard-ExtraBold.subset.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://cdn.banksalad.com/resources/font/pretendard/Pretendard-Bold.subset.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://cdn.banksalad.com/resources/font/pretendard/Pretendard-Medium.subset.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://cdn.banksalad.com/resources/font/pretendard/Pretendard-Regular.subset.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://cdn.banksalad.com/resources/font/pretendard/Pretendard-SemiBold.subset.woff2"/><link rel="stylesheet" type="text/css" href="https://cdn.banksalad.com/resources/font/pretendard.css"/><link rel="preload" href="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0i8oopvrgsbll.css" as="style"/><link rel="stylesheet" href="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0i8oopvrgsbll.css" data-n-g=""/><link rel="preload" href="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0rauckclc2ad8.css" as="style"/><link rel="stylesheet" href="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0rauckclc2ad8.css" data-n-g=""/><noscript data-n-css=""></noscript><script>(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/2q5vrfkphcnrb.js","static/chunks/17oz0mf05hj74.js","static/chunks/451ngl1jx96z6.js","static/chunks/147wyle1yodev.js","static/chunks/0ik38ygrx9wl7.js","static/chunks/0vksnpf1s01p2.js","static/chunks/1lh-ka5r-a8nh.js","static/chunks/2ojszcq9qmq88.js","static/chunks/1cbjf_7l8z4s3.js","static/chunks/0wy763jg807_9.js","static/chunks/17p2h3oy6uxfq.js","static/chunks/410jd00y9o-vq.js","static/chunks/0wc-g_s9f43_7.js","static/chunks/3vq58ogceerxk.js","static/chunks/22ldq7afsdro8.js","static/chunks/15mal-xwqsjob.js","static/chunks/1ac3vu6ekbdjx.js","static/chunks/37pw25kk7ia5f.js","static/chunks/0hia8a-kr26yn.js","static/chunks/29znqyoa1d8zq.js","static/chunks/0i79_6wtz2-7d.js","static/chunks/01ruabbdb6ghw.js","static/chunks/0i8oopvrgsbll.css","static/chunks/0rauckclc2ad8.css"],"runtimeModuleIds":[906293,741644]});
+(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0oa8vdziomh9o.js"],"runtimeModuleIds":[906293,808569]});</script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/2q5vrfkphcnrb.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/17oz0mf05hj74.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/451ngl1jx96z6.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/147wyle1yodev.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0ik38ygrx9wl7.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0vksnpf1s01p2.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/1lh-ka5r-a8nh.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/2ojszcq9qmq88.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/1cbjf_7l8z4s3.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0wy763jg807_9.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/17p2h3oy6uxfq.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/410jd00y9o-vq.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0wc-g_s9f43_7.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/3vq58ogceerxk.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/22ldq7afsdro8.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/15mal-xwqsjob.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/1ac3vu6ekbdjx.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/37pw25kk7ia5f.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0hia8a-kr26yn.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/29znqyoa1d8zq.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0i79_6wtz2-7d.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/01ruabbdb6ghw.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/turbopack-1v4ncdotfn8d6.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/chunks/0oa8vdziomh9o.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/AFqAbax7BDL0kr14JPFCU/_buildManifest.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/AFqAbax7BDL0kr14JPFCU/_ssgManifest.js" defer=""></script><script src="https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7/_next/static/AFqAbax7BDL0kr14JPFCU/_clientMiddlewareManifest.js" defer=""></script><style id="__jsx-b60c7cf6371d087d">input{color:rgb(var(--color-black-000))}</style><style id="__jsx-1295039949">*{user-select:auto}</style></head><body class="bg-white-900"><style id="__jsx-b60c7cf6371d087d">input{color:rgb(var(--color-black-000))}</style><style id="__jsx-1295039949">*{user-select:auto}</style><div id="__next"><script id="naver-ad" type="text/javascript" src="//wcs.naver.net/wcslog.js"></script><script type="text/javascript">
+    if(!wcs_add) var wcs_add = {};
+    wcs_add["wa"] = "s_1b6a9ff22e37";
+    if (!_nasa) var _nasa={};
+    if (window.wcs) {
+      wcs.inflow("www.banksalad.com");
+      wcs_do(_nasa);
+    }
+    </script></div><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{}},"page":"/404","query":{},"buildId":"AFqAbax7BDL0kr14JPFCU","assetPrefix":"https://webview-cdn.banksalad.com/banksaladv2/5a2358ccd7","nextExport":true,"autoExport":true,"isFallback":false,"scriptLoader":[]}</script></body></html>

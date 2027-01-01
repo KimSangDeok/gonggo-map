@@ -1,131 +1,37 @@
 [
  {
-  "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+  "url": "https://www.kinfa.or.kr/financialProduct/newHopeSpore.do",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.kinfa.or.kr', port=443): Max retries exceeded with url: /financialProduct/newHopeSpore.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kinfa.or.kr', port=443) at 0x7fab2af959d0>, 'Connection to www.kinfa.or.kr timed out. (connect timeout=90)'))\"))"
+ },
+ {
+  "url": "https://www.banksalad.com/articles/%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8",
   "post": "",
   "referer": null,
-  "status": 200,
+  "status": 404,
   "type": "text/html; charset=utf-8",
-  "bytes": 66201,
+  "bytes": 12327,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_w3_org_WAI_WCAG22_Understanding_target_size_minimum_html_24d562.html",
+  "file": "www_banksalad_com_articles_EC_83_88_ED_9D_AC_EB_A7_9D_ED_99_80_EC_94_A8_c6bed4.html",
   "resp_headers": {
-   "Cache-Control": "public, s-maxage=2592001",
-   "content-security-policy": "frame-ancestors 'self' https://cms.w3.org/ https://cms-dev.w3.org/; upgrade-insecure-requests"
+   "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
   }
  },
  {
-  "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+  "url": "https://m.search.naver.com/search.naver?query=%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8+%ED%95%9C%EB%8F%84+3500%EB%A7%8C%EC%9B%90+%ED%8F%89%EA%B7%A0%EA%B8%88%EB%A6%AC+%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EC%9B%90",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 49251,
-  "head": "3c21444f4354595045206874",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 520318,
+  "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "www_w3_org_WAI_WCAG22_Understanding_target_size_enhanced_html_d4db93.html",
+  "file": "m_search_naver_com_search_naver_query_EC_83_88_ED_9D_AC_EB_A7_9D_ED_99_80_EC_94__f898ad.html",
   "resp_headers": {
-   "Cache-Control": "public, s-maxage=2592001",
-   "content-security-policy": "frame-ancestors 'self' https://cms.w3.org/ https://cms-dev.w3.org/; upgrade-insecure-requests"
-  }
- },
- {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/layout.json",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 84939,
-  "head": "7b226162737472616374223a",
-  "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_layout_json_86ee09.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=300, public"
-  }
- },
- {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/sheets.json",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 56812,
-  "head": "7b226162737472616374223a",
-  "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_sheets_json_e6ef17.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=300, public"
-  }
- },
- {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/maps.json",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 67382,
-  "head": "7b226162737472616374223a",
-  "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_maps_json_78d8f0.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=300, public"
-  }
- },
- {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/color.json",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 182037,
-  "head": "7b226162737472616374223a",
-  "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_color_json_d520d9.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=300, public"
-  }
- },
- {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/menus.json",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 48890,
-  "head": "7b226162737472616374223a",
-  "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_menus_json_ab0b4a.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=300, public"
-  }
- },
- {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/undo-and-redo.json",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/json",
-  "bytes": 17228,
-  "head": "7b226162737472616374223a",
-  "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_undo_and_re_3f8616.json",
-  "resp_headers": {
-   "Cache-Control": "max-age=300, public"
-  }
- },
- {
-  "url": "https://fluent2.microsoft.design/accessibility",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html",
-  "bytes": 166098,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "fluent2_microsoft_design_accessibility_286021.html",
-  "resp_headers": {
-   "Cache-Control": "no-store, private",
-   "Content-Security-Policy": "default-src 'self'; script-src 'nonce-286+R2OiEhB2vBAPpBXLgw==' 'sha256-IsHXTbphmPR2+PJDMmClZQ6Ee2irRwsNGTO35jcpwek=' 'sha256-0xt0lyaaT9kvrWNT3+dx80uw3dpKi3HJccyg/bAbPmk=' 'sha256-QzWFZi+FLIx23tnm9SBU4aEgx4x8DsuASP07mfqol/c=' 'sha256-U7a72oKuFFz8D7GUHLA1NZ0ciymHmDOc9T9aVDg2rWU=' 'sha256-/g1mn83vw7GbhPmwk1PiwcLKx35VeciJp8IKZCeI78k=' 'sha256-WfEEaqakiTtDQtjLezdeSCFfQKJp1K27AtDjo82J5pY=' 'sha256-mp6bh9Z6tadKH99uSUj5WYZGCTkknWBHVXzOGDmcD54=' 'sha256-Kwb4QhPGw0pYcBCEYdpI9RuqO8COHlh8JyBNAjeKeLQ=' 'sha256-+Q+nu9JW7LWdlDUaWTnkjhsRcLr8tMalMl8qCig3lyk=' 'sha256-o27lfVCRhRztwsotCX8IGTBBTH2z80al/f9yL34OUFk=' 'sha256-daPSdBnViqIfBdiMdB9VSXhMCn/ZpPg44+jOGUlbosU=' 'sha256-JGSIvOzl8JF8qH7KPjt1n3JacYF59dTp1wE4X4Rnb7g=' 'sha256-PK+4aaDUL+uFjO1aKz7iMFh+MwZxoijeUZVLfXGttOE=' 'sha256-XrqRo4ZEiaLltOf3l+XjakiUJd2BHnXs9sSud2JjcNA=' 'sha256-AbhHL1YZhi2fZ07mO2C0FcAmjUISIv6uZQfFDYs2Bm0=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fluent2websitecdn.azureedge.net; img-src 'self' data: https://fluent2websitecdn.azureedge.net https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/ https://res-1.cdn.office.net/ https://fabricweb.azureedge.net/; font-src 'self' data: https://c.s-microsoft.com/static/fonts/segoe-ui/ https://fonts.gstatic.com https://fluent2websitecdn.azureedge.net; media-src 'self' https://fluent2websitecdn.azureedge.net; connect-src 'self' https://*.in.applicationinsights.azure.com https://dc.services.visualstudio.com https://39afhjxatb-dsn.algolia.net https://39afhjxatb.algolia.net https://*.algolianet.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types dompurify default; report-uri https://cspv2.core.microsoft/report/af1ec8c8-960d-4396-a1e5-77c767743477/Fluent2Website-PROD; report-to csp"
+   "x-frame-options": "DENY",
+   "cache-control": "no-cache, must-revalidate, max-age=0",
+   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
   }
  }
 ]
