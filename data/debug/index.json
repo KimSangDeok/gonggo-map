@@ -1,62 +1,117 @@
 [
  {
-  "url": "https://www.nngroup.com/articles/filters-vs-facets/",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines.json",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 192842,
-  "head": "0a0a0a0a0a0a3c21444f4354",
+  "type": "application/json",
+  "bytes": 25726,
+  "head": "7b226162737472616374223a",
   "image": false,
-  "file": "www_nngroup_com_articles_filters_vs_facets__cc8b9b.html",
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_json_0cd2b5.json",
   "resp_headers": {
-   "Cache-Control": "max-age=691200",
-   "x-frame-options": "SAMEORIGIN"
+   "Cache-Control": "max-age=300, public"
   }
  },
  {
-  "url": "https://www.nngroup.com/articles/applying-filters/",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/buttons.json",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 201906,
-  "head": "0a0a0a0a0a0a3c21444f4354",
+  "type": "application/json",
+  "bytes": 70324,
+  "head": "7b226162737472616374223a",
   "image": false,
-  "file": "www_nngroup_com_articles_applying_filters__a1f1ce.html",
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_buttons_jso_48c353.json",
   "resp_headers": {
-   "Cache-Control": "max-age=691200",
-   "x-frame-options": "SAMEORIGIN"
+   "Cache-Control": "max-age=300, public"
   }
  },
  {
-  "url": "https://baymard.com/blog/how-to-design-applied-filters",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/segmented-controls.json",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "application/json",
+  "bytes": 30736,
+  "head": "7b226162737472616374223a",
+  "image": false,
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_segmented_c_70451d.json",
+  "resp_headers": {
+   "Cache-Control": "max-age=300, public"
+  }
+ },
+ {
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/accessibility.json",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "application/json",
+  "bytes": 85010,
+  "head": "7b226162737472616374223a",
+  "image": false,
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_accessibili_ea4e1a.json",
+  "resp_headers": {
+   "Cache-Control": "max-age=300, public"
+  }
+ },
+ {
+  "url": "https://m3.material.io/",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 549401,
+  "bytes": 63617,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "baymard_com_blog_how_to_design_applied_filters_00a304.html",
+  "file": "m3_material_io__66a38f.html",
   "resp_headers": {
-   "Cache-Control": "public, max-age=0, must-revalidate",
-   "content-security-policy": "frame-ancestors 'self'; object-src 'none';"
+   "cache-control": "no-cache, no-store, must-revalidate",
+   "content-security-policy": "feedback-pa.clients6.google.com scone-pa.clients6.google.com"
   }
  },
  {
-  "url": "https://www.nngroup.com/articles/common-region/",
+  "url": "https://fluent2.microsoft.design/",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html",
+  "bytes": 142975,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "fluent2_microsoft_design__98da7b.html",
+  "resp_headers": {
+   "Cache-Control": "no-store, private",
+   "Content-Security-Policy": "default-src 'self'; script-src 'nonce-xKCbqMJJtAJI3huRs/T6vQ==' 'sha256-IsHXTbphmPR2+PJDMmClZQ6Ee2irRwsNGTO35jcpwek=' 'sha256-0xt0lyaaT9kvrWNT3+dx80uw3dpKi3HJccyg/bAbPmk=' 'sha256-QzWFZi+FLIx23tnm9SBU4aEgx4x8DsuASP07mfqol/c=' 'sha256-U7a72oKuFFz8D7GUHLA1NZ0ciymHmDOc9T9aVDg2rWU=' 'sha256-/g1mn83vw7GbhPmwk1PiwcLKx35VeciJp8IKZCeI78k=' 'sha256-WfEEaqakiTtDQtjLezdeSCFfQKJp1K27AtDjo82J5pY=' 'sha256-mp6bh9Z6tadKH99uSUj5WYZGCTkknWBHVXzOGDmcD54=' 'sha256-Kwb4QhPGw0pYcBCEYdpI9RuqO8COHlh8JyBNAjeKeLQ=' 'sha256-+Q+nu9JW7LWdlDUaWTnkjhsRcLr8tMalMl8qCig3lyk=' 'sha256-JGSIvOzl8JF8qH7KPjt1n3JacYF59dTp1wE4X4Rnb7g=' 'sha256-PK+4aaDUL+uFjO1aKz7iMFh+MwZxoijeUZVLfXGttOE=' 'sha256-XrqRo4ZEiaLltOf3l+XjakiUJd2BHnXs9sSud2JjcNA=' 'sha256-AbhHL1YZhi2fZ07mO2C0FcAmjUISIv6uZQfFDYs2Bm0=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fluent2websitecdn.azureedge.net; img-src 'self' data: https://fluent2websitecdn.azureedge.net https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/ https://res-1.cdn.office.net/ https://fabricweb.azureedge.net/; font-src 'self' data: https://c.s-microsoft.com/static/fonts/segoe-ui/ https://fonts.gstatic.com https://fluent2websitecdn.azureedge.net; media-src 'self' https://fluent2websitecdn.azureedge.net; connect-src 'self' https://*.in.applicationinsights.azure.com https://dc.services.visualstudio.com https://39afhjxatb-dsn.algolia.net https://39afhjxatb.algolia.net https://*.algolianet.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types dompurify default; report-uri https://cspv2.core.microsoft/report/af1ec8c8-960d-4396-a1e5-77c767743477/Fluent2Website-PROD; report-to csp"
+  }
+ },
+ {
+  "url": "https://carbondesignsystem.com/patterns/filtering/",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 205058,
-  "head": "0a0a0a0a0a0a3c21444f4354",
+  "bytes": 234766,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_nngroup_com_articles_common_region__4148ca.html",
+  "file": "carbondesignsystem_com_patterns_filtering__250fcf.html",
   "resp_headers": {
-   "Cache-Control": "max-age=691200",
-   "x-frame-options": "SAMEORIGIN"
+   "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+  }
+ },
+ {
+  "url": "https://www.krds.go.kr/html/site/index.html",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html",
+  "bytes": 62552,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_krds_go_kr_html_site_index_html_3868ee.html",
+  "resp_headers": {
+   "Access-Control-Allow-Origin": "*",
+   "Cache-control": "private"
   }
  }
 ]
