@@ -1,47 +1,82 @@
 [
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/version.json",
+  "url": "https://search.naver.com/search.naver?query=%EB%B3%B4%ED%8E%B8%ED%98%95+%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80+%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8+%EA%B0%9C%EC%A0%95+2026%EB%85%84+12%EC%9B%94+%EA%B8%88%EB%A6%AC+%EA%B1%B0%EC%A3%BC%EA%B8%B0%EA%B0%84+%EC%B2%AD%EB%85%84",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 25,
-  "head": "7b226275696c64223a202237",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 149000,
+  "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "kimsangdeok_github_io_gonggo_map_version_json_fcea65.json",
+  "file": "search_naver_com_search_naver_query_EB_B3_B4_ED_8E_B8_ED_98_95_EC_A0_84_EC_84_B8_373ddf.html",
   "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-Control": "max-age=600"
+   "x-frame-options": "DENY",
+   "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
   }
  },
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/data/claude_notes.json",
+  "url": "https://m.search.naver.com/search.naver?query=%EB%B3%B4%ED%8E%B8%ED%98%95+%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80+2027%EB%85%84+1%EC%9B%94+%EA%B3%B5%EA%B3%A0+LH+%EC%B2%AD%EB%85%84+%EC%8B%9C%ED%96%89",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 66552,
-  "head": "7b0a20227570646174656422",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 442309,
+  "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "kimsangdeok_github_io_gonggo_map_data_claude_notes_json_0eceb6.json",
+  "file": "m_search_naver_com_search_naver_query_EB_B3_B4_ED_8E_B8_ED_98_95_EC_A0_84_EC_84__8213c6.html",
   "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-Control": "max-age=600"
+   "x-frame-options": "DENY",
+   "cache-control": "no-cache, must-revalidate, max-age=0",
+   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
   }
  },
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/data/layout.json",
+  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?search=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 100,
-  "head": "7b0a2022646179223a202232",
+  "type": "text/html; charset=utf-8",
+  "bytes": 54041,
+  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
   "image": false,
-  "file": "kimsangdeok_github_io_gonggo_map_data_layout_json_e538ba.json",
-  "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-Control": "max-age=600"
-  }
+  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_search_EC_A0_84_EC_84_B8_EC_9E_84_EB_8C_80_86a3f9.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.molit.go.kr/USR/I0204/m_45/lst.jsp?search=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 53027,
+  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "image": false,
+  "file": "www_molit_go_kr_USR_I0204_m_45_lst_jsp_search_EC_A0_84_EC_84_B8_EC_9E_84_EB_8C_8_36d832.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 162029,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EC_A0_84_EC_84_B8_EC_9E_84_EB_8777ba.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.law.go.kr/LSW/admRulSc.do?menuId=5&subMenuId=41&tabMenuId=183&query=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80+%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 137558,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_law_go_kr_LSW_admRulSc_do_menuId_5_subMenuId_41_tabMenuId_183_query_EC_A0_84_35aa39.html",
+  "resp_headers": {}
  }
 ]
