@@ -1,59 +1,33 @@
 [
  {
-  "url": "https://m.search.naver.com/search.naver?where=m_news&query=%EA%B8%88%EA%B0%90%EC%9B%90+%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8+2025%EB%85%84+%EA%B3%B5%EA%B8%89%EC%8B%A4%EC%A0%81+%ED%8F%89%EA%B7%A0%EA%B8%88%EB%A6%AC+6.7%25",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 290312,
-  "head": "3c21646f6374797065206874",
-  "image": false,
-  "file": "m_search_naver_com_search_naver_where_m_news_query_EA_B8_88_EA_B0_90_EC_9B_90_EC_e9b886.html",
-  "resp_headers": {
-   "x-frame-options": "DENY",
-   "cache-control": "no-cache, must-revalidate, max-age=0",
-   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
-  }
- },
- {
-  "url": "https://portal.kfb.or.kr/compare/loan_household_new.php",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=euc-kr",
-  "bytes": 66493,
-  "head": "0d0a0d0a3c21444f43545950",
-  "image": false,
-  "file": "portal_kfb_or_kr_compare_loan_household_new_php_5dc2ed.html",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate"
-  }
- },
- {
-  "url": "https://portal.kfb.or.kr/compare/new_hope.php",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html",
-  "bytes": 2099,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "portal_kfb_or_kr_compare_new_hope_php_cfcd68.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218&searchCnd=1&searchWrd=%EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=215974&menuNo=200218",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 678056,
+  "bytes": 656036,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_fss_or_kr_fss_bbs_B0000188_list_do_menuNo_200218_searchCnd_1_searchWrd_EC_83_88b9d1.html",
+  "file": "www_fss_or_kr_fss_bbs_B0000188_view_do_nttId_215974_menuNo_200218_426fc3.html",
   "resp_headers": {
    "X-Frame-Options": "SAMEORIGIN",
    "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate"
+  }
+ },
+ {
+  "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=501ff73fed30478282f410f7d6ed4a40&fileSn=2&bbsId=",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "application/octet-stream;charset=UTF-8",
+  "bytes": 549409,
+  "head": "255044462d312e360d25ffff",
+  "image": false,
+  "file": "www_fss_or_kr_fss_cmmn_file_fileDown_do_menuNo_200218_atchFileId_501ff73fed30478_77c07e.pdf",
+  "resp_headers": {
+   "X-Frame-Options": "SAMEORIGIN",
+   "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+   "Content-Disposition": "attachment; filename=\"260323_(%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C) %EC%84%9C%EB%AF%BC, %EC%B7%A8%EC%95%BD%EA%B3%84%EC%B8%B5%EC%9D%98 %EA%B8%88%EC%9C%B5%EC%95%A0%EB%A1%9C %ED%95%B4%EC%86%8C%EB%A5%BC %EC%9C%84%ED%95%B4 %EC%83%88%ED%9D%AC%EB%A7%9D%ED%99%80%EC%94%A8 %EA%B3%B5%EA%B8%89 %ED%99%95%EB%8C%80%EB%A5%BC %EC%A0%81%EA%B7%B9 %EC%A7%80%EC%9B%90%ED%95%98%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4..pdf\""
   }
  }
 ]
