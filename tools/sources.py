@@ -838,7 +838,7 @@ def ya_complexes(details=True):
 # 2026-12-22~23 국토부 발표(빈 공공임대를 소득·자산 안 보고 모집 · 버팀목 대상 집 4억 · 보편형 임대)를 열흘 늦게 앎 — 공고 게시판만 봤기 때문.
 # 모집공고가 아니라 '읽을 글'로만 올림: data/etc.json 'watch' → alerts.json k='gov'(알림·화면에는 안 나옴) → 매일 요약 때 Claude 가 읽고 data/claude_notes.json 'read' 에 넣음(안 읽으면 check_gap.py 가 잡음)
 GOV_LIST = 'https://www.korea.kr/briefing/pressReleaseList.do'
-GOV_WORDS = ('전세임대', '공공임대', '공적임대', '든든전세', '버팀목')
+GOV_WORDS = ('전세임대', '공공임대', '공적임대', '임대주택', '든든전세', '버팀목', '주거 안심', '민생 프로젝트', '경제정책방향')   # 뒤 셋: 12.22 발표는 제목·요약에 '임대'가 없어 앞의 낱말로는 안 걸렸음
 GOV_BY = re.compile(r'국토교통부|금융위원회|재정경제부|국무조정실|기획예산처')
 GOV_T = re.compile(r'임대|전세|월세|버팀목|행복주택|주거|주택 ?공급|청년.{0,14}(?:지원|정책|예산)|민생 ?프로젝트|경제정책방향|달라지')
 LAW_LIST = (('https://www.molit.go.kr/USR/I0204/m_45/lst.jsp', 'https://www.molit.go.kr/USR/I0204/m_45/', '국토부 행정규칙'), ('https://www.molit.go.kr/USR/law/m_46/lst.jsp', 'https://www.molit.go.kr/USR/law/m_46/', '국토부 입법·행정예고'))
