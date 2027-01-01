@@ -1,14 +1,14 @@
 [
  {
-  "url": "https://search.naver.com/search.naver?query=%EB%B3%B4%ED%8E%B8%ED%98%95+%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80+%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8+%EA%B0%9C%EC%A0%95+2026%EB%85%84+12%EC%9B%94+%EA%B8%88%EB%A6%AC+%EA%B1%B0%EC%A3%BC%EA%B8%B0%EA%B0%84+%EC%B2%AD%EB%85%84",
+  "url": "https://search.naver.com/search.naver?query=%EC%B2%AD%EB%85%84+%EB%B2%84%ED%8C%80%EB%AA%A9+%EC%A0%84%EC%84%B8%EB%8C%80%EC%B6%9C+%EB%B3%B4%EC%A6%9D%EA%B8%88+4%EC%96%B5+%ED%99%95%EB%8C%80+2027%EB%85%84+%EC%8B%9C%ED%96%89+%EB%8C%80%EC%B6%9C%ED%95%9C%EB%8F%84+3%EB%8C%80+%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8+%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 149000,
+  "bytes": 210905,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "search_naver_com_search_naver_query_EB_B3_B4_ED_8E_B8_ED_98_95_EC_A0_84_EC_84_B8_373ddf.html",
+  "file": "search_naver_com_search_naver_query_EC_B2_AD_EB_85_84_EB_B2_84_ED_8C_80_EB_AA_A9_08de47.html",
   "resp_headers": {
    "x-frame-options": "DENY",
    "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
@@ -16,15 +16,15 @@
   }
  },
  {
-  "url": "https://m.search.naver.com/search.naver?query=%EB%B3%B4%ED%8E%B8%ED%98%95+%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80+2027%EB%85%84+1%EC%9B%94+%EA%B3%B5%EA%B3%A0+LH+%EC%B2%AD%EB%85%84+%EC%8B%9C%ED%96%89",
+  "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EB%85%84+%EB%B2%84%ED%8C%80%EB%AA%A9+%EC%A0%84%EC%84%B8%EB%8C%80%EC%B6%9C+2027%EB%85%84+1%EC%9B%94+%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94+%EC%A0%90+%EB%8C%80%EC%83%81%EC%A3%BC%ED%83%9D+%EB%B3%B4%EC%A6%9D%EA%B8%88+3%EC%96%B5+4%EC%96%B5+%ED%95%9C%EB%8F%84+1.5%EC%96%B5",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=UTF-8",
-  "bytes": 442309,
+  "bytes": 107990,
   "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "m_search_naver_com_search_naver_query_EB_B3_B4_ED_8E_B8_ED_98_95_EC_A0_84_EC_84__8213c6.html",
+  "file": "m_search_naver_com_search_naver_query_EC_B2_AD_EB_85_84_EB_B2_84_ED_8C_80_EB_AA__ca4c95.html",
   "resp_headers": {
    "x-frame-options": "DENY",
    "cache-control": "no-cache, must-revalidate, max-age=0",
@@ -32,51 +32,38 @@
   }
  },
  {
-  "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp?search=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80",
+  "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp",
   "post": "",
   "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 54041,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_NEWS_m_71_lst_jsp_search_EC_A0_84_EC_84_B8_EC_9E_84_EB_8C_80_86a3f9.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.molit.go.kr/USR/I0204/m_45/lst.jsp?search=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 53027,
-  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
-  "image": false,
-  "file": "www_molit_go_kr_USR_I0204_m_45_lst_jsp_search_EC_A0_84_EC_84_B8_EC_9E_84_EB_8C_8_36d832.html",
-  "resp_headers": {}
- },
- {
-  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 162029,
+  "status": 406,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 1370,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EC_A0_84_EC_84_B8_EC_9E_84_EB_8777ba.html",
-  "resp_headers": {}
+  "file": "nhuf_molit_go_kr_FP_FP05_FP0502_FP05020301_jsp_45aaaa.html",
+  "resp_headers": {
+   "Cache-Control": "no-store, no-cache, must-revalidate"
+  }
  },
  {
-  "url": "https://www.law.go.kr/LSW/admRulSc.do?menuId=5&subMenuId=41&tabMenuId=183&query=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80+%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8",
+  "url": "https://www.hankyung.com/article/2026122388341",
   "post": "",
   "referer": null,
-  "status": 200,
-  "type": "text/html;charset=UTF-8",
-  "bytes": 137558,
+  "status": 403,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5371,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_law_go_kr_LSW_admRulSc_do_menuId_5_subMenuId_41_tabMenuId_183_query_EC_A0_84_35aa39.html",
-  "resp_headers": {}
+  "file": "www_hankyung_com_article_2026122388341_28ecbc.html",
+  "resp_headers": {
+   "Content-Security-Policy": "default-src 'none'; script-src 'nonce-rVsfCgfLgs5C8NAA7OcMOz' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'",
+   "Cross-Origin-Resource-Policy": "same-origin",
+   "X-Frame-Options": "SAMEORIGIN"
+  }
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=3%EB%8C%80+%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8",
+  "post": "",
+  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.korea.kr', port=443): Max retries exceeded with url: /briefing/pressReleaseList.do?srchWord=3%EB%8C%80+%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.korea.kr', port=443) at 0x7f507c871160>, 'Connection to www.korea.kr timed out. (connect timeout=90)'))\"))"
  }
 ]
