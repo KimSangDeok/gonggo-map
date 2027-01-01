@@ -14,11 +14,14 @@ def load():
     try: return json.load(open(OUT, encoding='utf-8'))
     except Exception: return {'items': {}}
 
-def lua(src, dst):
+def lua(src, dst, svc=.5, foot=.7, path=.5, steps=.7):
     s = open(src, encoding='utf-8').read(); n = 0
-    for k, f in (('path', .6), ('track', .5), ('steps', .7)):
-        s, c = re.subn(r'(\n\s*%s\s*=\s*)walking_speed(\s*,)' % k, r'\g<1>walking_speed*%s\2' % f, s); n += c; print(k, c)
-    if n < 3: sys.exit('foot.lua 모양이 바뀜 — 못 고침')
+    for k, f in (('path', path), ('track', path), ('steps', steps)):
+        s, c = re.subn(r'(\n\s*%s\s*=\s*)walking_speed(\s*,)' % k, r'\g<1>walking_speed*%s\2' % f, s); n += c
+    m = re.search(r'\n(\s*)WayHandlers\.run\(profile, way, result, data, handlers\)\n', s)
+    if n < 3 or not m: sys.exit('foot.lua 모양이 바뀜 — 못 고침')
+    add = '\n  local hw, fw, k = way:get_value_by_key("highway"), way:get_value_by_key("footway"), 1\n  if hw == "service" then k = %s elseif hw == "footway" and fw ~= "sidewalk" and fw ~= "crossing" and fw ~= "traffic_island" then k = %s end\n  if k ~= 1 then\n    if result.forward_speed and result.forward_speed > 0 then result.forward_speed = result.forward_speed * k end\n    if result.backward_speed and result.backward_speed > 0 then result.backward_speed = result.backward_speed * k end\n  end\n' % (svc, foot)
+    s = s[:m.end()] + add + s[m.end():]
     open(dst, 'w', encoding='utf-8').write(s)
 
 def stations():
@@ -33,6 +36,10 @@ def stations():
         if hit is None: far += 1; continue
         m = re.search(r'\d+(-\d+)?', str(t.get('ref') or '') or name); st[hit]['e'].append((la, lo, m.group(0) if m else ''))
     print('역', len(st), '· 출구 있는 역', sum(1 for s in st if s['e']), '· 출구', sum(len(s['e']) for s in st), '· 역을 못 찾은 출구', far); return st
+
+def stations_q():
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()): return stations()
 
 def table(la, lo, pts):
     u = API + '/table/v1/foot/' + ';'.join(['%.6f,%.6f' % (lo, la)] + ['%.6f,%.6f' % (b, a) for a, b in pts]) + '?sources=0&destinations=' + ';'.join(str(i + 1) for i in range(len(pts))) + '&annotations=distance,duration'
@@ -70,7 +77,15 @@ def run(pos, every):
 
 def main():
     a = sys.argv[1:]
-    if a[0] == 'lua': return lua(a[1], a[2])
+    if a[0] == 'lua': return lua(a[1], a[2], *[float(x) for x in a[3:7]])
+    if a[0] == 'route':
+        st = stations_q(); out = []
+        for k, la, lo, nm in json.load(open(a[1], encoding='utf-8')):
+            if not any(nm.startswith(x) for x in a[2:]): continue
+            L, snap = near(la, lo, st); m, i, ex = L[0]; e = min((x for x in st[i]['e'] or [(st[i]['la'], st[i]['lo'], '')] if x[2] == ex), key=lambda x: table(la, lo, [x[:2]])[0][0] or 9e9)
+            j = json.load(urllib.request.urlopen(API + '/route/v1/foot/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson&steps=true' % (lo, la, e[1], e[0]), timeout=60))['routes'][0]
+            out.append({'nm': nm, 'st': st[i]['n'], 'ex': ex, 'm': round(m), 'steps': [[x['name'], round(x['distance'])] for x in j['legs'][0]['steps']], 'line': j['geometry']['coordinates']})
+        return print(json.dumps(out, ensure_ascii=False))
     pos = json.load(open(a[1], encoding='utf-8'))
     if a[0] == 'need':
         o = load(); n = sum(1 for p in pos if p[0] not in (o.get('items') or {})); now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m')
