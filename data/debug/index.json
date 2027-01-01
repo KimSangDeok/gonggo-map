@@ -1,117 +1,117 @@
 [
  {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines.json",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/typography.json",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "application/json",
-  "bytes": 25726,
+  "bytes": 281141,
   "head": "7b226162737472616374223a",
   "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_json_0cd2b5.json",
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_typography__0168ed.json",
   "resp_headers": {
    "Cache-Control": "max-age=300, public"
   }
  },
  {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/buttons.json",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/pop-up-buttons.json",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "application/json",
-  "bytes": 70324,
+  "bytes": 19029,
   "head": "7b226162737472616374223a",
   "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_buttons_jso_48c353.json",
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_pop_up_butt_c55c3e.json",
   "resp_headers": {
    "Cache-Control": "max-age=300, public"
   }
  },
  {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/segmented-controls.json",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/tab-bars.json",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "application/json",
-  "bytes": 30736,
+  "bytes": 53333,
   "head": "7b226162737472616374223a",
   "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_segmented_c_70451d.json",
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_tab_bars_js_b0a3ac.json",
   "resp_headers": {
    "Cache-Control": "max-age=300, public"
   }
  },
  {
-  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/accessibility.json",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/searching.json",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "application/json",
-  "bytes": 85010,
+  "bytes": 23154,
   "head": "7b226162737472616374223a",
   "image": false,
-  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_accessibili_ea4e1a.json",
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_searching_j_fe7ce8.json",
   "resp_headers": {
    "Cache-Control": "max-age=300, public"
   }
  },
  {
-  "url": "https://m3.material.io/",
+  "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/lists-and-tables.json",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "text/html; charset=utf-8",
-  "bytes": 63617,
-  "head": "3c21444f4354595045206874",
+  "type": "application/json",
+  "bytes": 33074,
+  "head": "7b226162737472616374223a",
   "image": false,
-  "file": "m3_material_io__66a38f.html",
+  "file": "developer_apple_com_tutorials_data_design_human_interface_guidelines_lists_and_t_217650.json",
   "resp_headers": {
-   "cache-control": "no-cache, no-store, must-revalidate",
-   "content-security-policy": "feedback-pa.clients6.google.com scone-pa.clients6.google.com"
+   "Cache-Control": "max-age=300, public"
   }
  },
  {
-  "url": "https://fluent2.microsoft.design/",
+  "url": "https://support.google.com/accessibility/android/answer/7101858?hl=en",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 1628477,
+  "head": "3c21646f6374797065206874",
+  "image": false,
+  "file": "support_google_com_accessibility_android_answer_7101858_hl_en_7102ec.html",
+  "resp_headers": {
+   "Cache-Control": "private, max-age=0",
+   "X-Frame-Options": "SAMEORIGIN"
+  }
+ },
+ {
+  "url": "https://fluent2.microsoft.design/layout",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html",
-  "bytes": 142975,
+  "bytes": 157894,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "fluent2_microsoft_design__98da7b.html",
+  "file": "fluent2_microsoft_design_layout_abcd4a.html",
   "resp_headers": {
    "Cache-Control": "no-store, private",
-   "Content-Security-Policy": "default-src 'self'; script-src 'nonce-xKCbqMJJtAJI3huRs/T6vQ==' 'sha256-IsHXTbphmPR2+PJDMmClZQ6Ee2irRwsNGTO35jcpwek=' 'sha256-0xt0lyaaT9kvrWNT3+dx80uw3dpKi3HJccyg/bAbPmk=' 'sha256-QzWFZi+FLIx23tnm9SBU4aEgx4x8DsuASP07mfqol/c=' 'sha256-U7a72oKuFFz8D7GUHLA1NZ0ciymHmDOc9T9aVDg2rWU=' 'sha256-/g1mn83vw7GbhPmwk1PiwcLKx35VeciJp8IKZCeI78k=' 'sha256-WfEEaqakiTtDQtjLezdeSCFfQKJp1K27AtDjo82J5pY=' 'sha256-mp6bh9Z6tadKH99uSUj5WYZGCTkknWBHVXzOGDmcD54=' 'sha256-Kwb4QhPGw0pYcBCEYdpI9RuqO8COHlh8JyBNAjeKeLQ=' 'sha256-+Q+nu9JW7LWdlDUaWTnkjhsRcLr8tMalMl8qCig3lyk=' 'sha256-JGSIvOzl8JF8qH7KPjt1n3JacYF59dTp1wE4X4Rnb7g=' 'sha256-PK+4aaDUL+uFjO1aKz7iMFh+MwZxoijeUZVLfXGttOE=' 'sha256-XrqRo4ZEiaLltOf3l+XjakiUJd2BHnXs9sSud2JjcNA=' 'sha256-AbhHL1YZhi2fZ07mO2C0FcAmjUISIv6uZQfFDYs2Bm0=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fluent2websitecdn.azureedge.net; img-src 'self' data: https://fluent2websitecdn.azureedge.net https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/ https://res-1.cdn.office.net/ https://fabricweb.azureedge.net/; font-src 'self' data: https://c.s-microsoft.com/static/fonts/segoe-ui/ https://fonts.gstatic.com https://fluent2websitecdn.azureedge.net; media-src 'self' https://fluent2websitecdn.azureedge.net; connect-src 'self' https://*.in.applicationinsights.azure.com https://dc.services.visualstudio.com https://39afhjxatb-dsn.algolia.net https://39afhjxatb.algolia.net https://*.algolianet.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types dompurify default; report-uri https://cspv2.core.microsoft/report/af1ec8c8-960d-4396-a1e5-77c767743477/Fluent2Website-PROD; report-to csp"
+   "Content-Security-Policy": "default-src 'self'; script-src 'nonce-zHHrdaWJWN2KLrwZRQz/hQ==' 'sha256-IsHXTbphmPR2+PJDMmClZQ6Ee2irRwsNGTO35jcpwek=' 'sha256-0xt0lyaaT9kvrWNT3+dx80uw3dpKi3HJccyg/bAbPmk=' 'sha256-QzWFZi+FLIx23tnm9SBU4aEgx4x8DsuASP07mfqol/c=' 'sha256-U7a72oKuFFz8D7GUHLA1NZ0ciymHmDOc9T9aVDg2rWU=' 'sha256-/g1mn83vw7GbhPmwk1PiwcLKx35VeciJp8IKZCeI78k=' 'sha256-WfEEaqakiTtDQtjLezdeSCFfQKJp1K27AtDjo82J5pY=' 'sha256-mp6bh9Z6tadKH99uSUj5WYZGCTkknWBHVXzOGDmcD54=' 'sha256-Kwb4QhPGw0pYcBCEYdpI9RuqO8COHlh8JyBNAjeKeLQ=' 'sha256-+Q+nu9JW7LWdlDUaWTnkjhsRcLr8tMalMl8qCig3lyk=' 'sha256-daPSdBnViqIfBdiMdB9VSXhMCn/ZpPg44+jOGUlbosU=' 'sha256-JGSIvOzl8JF8qH7KPjt1n3JacYF59dTp1wE4X4Rnb7g=' 'sha256-PK+4aaDUL+uFjO1aKz7iMFh+MwZxoijeUZVLfXGttOE=' 'sha256-XrqRo4ZEiaLltOf3l+XjakiUJd2BHnXs9sSud2JjcNA=' 'sha256-AbhHL1YZhi2fZ07mO2C0FcAmjUISIv6uZQfFDYs2Bm0=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fluent2websitecdn.azureedge.net; img-src 'self' data: https://fluent2websitecdn.azureedge.net https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/ https://res-1.cdn.office.net/ https://fabricweb.azureedge.net/; font-src 'self' data: https://c.s-microsoft.com/static/fonts/segoe-ui/ https://fonts.gstatic.com https://fluent2websitecdn.azureedge.net; media-src 'self' https://fluent2websitecdn.azureedge.net; connect-src 'self' https://*.in.applicationinsights.azure.com https://dc.services.visualstudio.com https://39afhjxatb-dsn.algolia.net https://39afhjxatb.algolia.net https://*.algolianet.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types dompurify default; report-uri https://cspv2.core.microsoft/report/af1ec8c8-960d-4396-a1e5-77c767743477/Fluent2Website-PROD; report-to csp"
   }
  },
  {
-  "url": "https://carbondesignsystem.com/patterns/filtering/",
+  "url": "https://developer.android.com/develop/ui/compose/components/chip",
   "post": "",
   "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 234766,
-  "head": "3c21444f4354595045206874",
+  "bytes": 416878,
+  "head": "0a0a0a0a0a0a0a0a0a3c2164",
   "image": false,
-  "file": "carbondesignsystem_com_patterns_filtering__250fcf.html",
+  "file": "developer_android_com_develop_ui_compose_components_chip_385d3b.html",
   "resp_headers": {
-   "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
-  }
- },
- {
-  "url": "https://www.krds.go.kr/html/site/index.html",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html",
-  "bytes": 62552,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "www_krds_go_kr_html_site_index_html_3868ee.html",
-  "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-control": "private"
+   "content-security-policy": "base-uri 'self'; object-src 'none'; script-src 'strict-dynamic' 'unsafe-inline' https: http: 'nonce-6nI64vf6oXT5jMOb7ERES35Z4co91N' 'unsafe-eval'; frame-ancestors 'self' https://developers.google.com/_d/analytics-iframe; report-uri https://csp.withgoogle.com/csp/devsite/v2",
+   "cache-control": "no-cache, must-revalidate"
   }
  }
 ]
