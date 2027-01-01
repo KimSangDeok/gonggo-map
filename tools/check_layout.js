@@ -180,6 +180,7 @@ const unfold = sel => { const v = document.querySelector(sel); if (!v) return; v
     for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(500); for (const q of ['#nm-focus', '#nm-selnote', '#nm-list', '#fv-toast']) add('제외한 단지', '폰 ' + w, await p.evaluate(scan, q)); }
     (await p.evaluate(exDone)).forEach(x => bad.push('제외 — ' + x));
     (await p.evaluate(ownTry)).forEach(x => bad.push('내 돈 — ' + x));
+    { const no = await p.evaluate(() => nmMarkers.map(m => m.__p).filter(q => { const x = stnOf(q).L[0]; return posOf(q) && !(x && x.k); }).map(q => q.name)); if (no.length > 20) bad.push('걷는 길을 안 잰 단지 ' + no.length + '곳(update-walk 가 날마다 두 번 새 집을 잼 — 안 돌았는지 볼 것): ' + no.slice(0, 5).join(' · ')); }
     { const hh = v => p.evaluate(v => { const s = document.getElementById('nm-hh'); s.value = v; s.dispatchEvent(new Event('change')); }, v), go = h => p.evaluate(h => { location.hash = h; }, h);   // 필터가 없으면 다 맞아서 묶음이 안 생김 → 50세대 이상으로
       await hh('50'); await go('#calendar'); await p.waitForTimeout(2000); (await p.evaluate(vwTry)).forEach(x => bad.push('공고 보기 — ' + x));
       for (const v of [['by', 'h'], ['lim', 99], ['ord', 'burd'], ['by', 'n']]) { await p.evaluate(v => { vwSet(v[0], v[1]); vwOpen(v[0] === 'ord' ? 'py' : ''); }, v); for (const w of [440, 375]) { await p.setViewportSize({ width: w, height: 894 }); await p.waitForTimeout(400); add('공고 보기 ' + v[1], '폰 ' + w, await p.evaluate(scan, '#alerts-list')); } } await p.evaluate(() => { vwOpen(''); vwSet('lim', 1); vwSet('ord', 'end'); });
