@@ -3,173 +3,146 @@
 
 
 
-
 <!DOCTYPE html>
 <html lang="ko">
-	<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta property="og:type" content="website">
-		<meta property="og:title" content="LH청약플러스">
-		<meta property="og:description" content="LH청약플러스">
-		<meta property="og:url" content="https://apply.lh.or.kr">
-		<meta property="og:image" content="/00_common/images/layout/logo.png">
-		<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
-		<title>
-			
-				
-				
-				
-				LH청약플러스
-			
-		</title>
-        <meta name="keywords" content="LH청약플러스">
-        <meta name="description" content="청약, 사전청약, 부동산맵 등 한국토지주택공사 청약 및 고객 서비스를 한곳에서 제공합니다.">
-
-		<!-- favicon -->
-		<link rel="icon" type="image/png" href="/00_common/images/favicon.ico">
-
-		<link rel="stylesheet" href="/css/web/main/main.css?v=6.67" media="all">
-		<link rel="stylesheet" href="/00_common/css/swiper.min.css" media="all">
-
-		<script src="/00_common/js/jquery.min.js"></script>
-		<script src="/00_common/js/modernizr-2.6.2.min.js"></script>
-		<script src="/00_common/js/layout.js?v=4.5"></script>
-		<script src="/00_common/js/slick.min.js"></script>
-		<!-- 접근성 : 통합메인 제외-->
-		
-		
-
-		<link rel="stylesheet" href="/css/co/lo/common.css" media="all"><!-- 위젯 -->
-
-		<!-- 위젯 002  -->
-		<script src="https://apply.lh.or.kr/netfunnel-statics/agents/client/javascript/netfunnel-javascript-agent.js"
-		 data-nf-server-url="https://wait.lh.or.kr"
-		 data-nf-setting-url="https://wait.lh.or.kr/assets/nf-setting/1/nf-setting.json"
-		 data-nf-vwr-page-url="https://apply.lh.or.kr/netfunnel-statics/assets/vwr-page/1/index.html"
-		 data-nf-error-page-url="https://apply.lh.or.kr/netfunnel-statics/assets/vwr-page/error/errorPage.html"
-		 data-nf-retry-count="0"
-		 data-nf-network-timeout="3000"
-		></script>
-		<script type="text/javascript" src="/js/common.js?v=1.0"></script> <!-- 팝업  -->
-		<link rel="stylesheet" href="/css/com/jquery/jquery-ui.min.css"/> <!-- 팝업  -->
-		<script type="text/javascript" src="/js/jquery-ui.min.js"></script> <!-- 팝업  -->
-		<script type="text/javascript" src="/js/jquery.form.min.js"></script><!-- ajaxSubmit function 사용-->
-		<script type="text/javascript" src="/js/jquery.bpopup.min.js"></script><!-- .bPopup({}) function 사용 -->
-		<!-- //위젯 002  -->
-		<!-- //개발자 추가 -->
-		<!-- 2026.09.10 ACNS 점자스크립트 추가 -->
-		<script type="text/javascript" src="/sw/docubraille/js/docubraille-env-1.5.js?ver=1.0"></script>
-		<script type="text/javascript" src="/sw/docubraille/js/docubraille-1.5.min.js?ver=1.0"></script>
-		<script type="text/javascript" src="/sw/docubraille/js/docubraille-1.5-lh.js?ver=1.0"></script>
-		<!-- ACNS END -->
-	</head>
-
-    <body >
-    	<!-- 바로가기 -->
-        <div id="skipArea">
-            <a href="#container">본문으로 바로가기</a>
-            
-        </div>
-        <!-- //바로가기 -->
-
-		<!-- 공통 로딩바 -->
-		<div class="cmmloading" style="display:none;"><p><object type="image/svg+xml" data="/00_common/images/layout/LH_loading.svg"></object></p></div>
-
-		
-			<!-- 일반팝업 -->
-			
-
-	<!-- 일반팝업  -->
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="LH청약플러스">
+	<meta property="og:description" content="LH청약플러스">
+	<meta property="og:url" content="https://apply.lh.or.kr">
+	<meta property="og:image" content="/00_common/images/layout/logo.png">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
+	<!-- 230628 웹와치 수정 - 타이틀 영역에 메뉴 경로 출력 -->
+	<!-- 250922 웹접근성 타이틀 역순으로 처리-->
+	<!-- 261029 웹접근성 타이틀 수정 -->
 	
-	<!-- //일반팝업 -->
-
-<script>
-	var returnTarget = '';
-	$(document).ready(function(){
-
-		//화면 진입 시 일반팝업 오늘 열지 않기 확인
-		var gnrlPopToday = getCookie("normalPopToday");
-		if(gnrlPopToday == "Y") {
-			$("#gnrlPop").hide();
-		}else{
-			$("#gnrlPop").show();
-		}
-
-		$('#popHeader').on('init', function(event, slick) {
-			$('#gnrlPop .page strong').text(slick.currentSlide + 1);
-			$('#gnrlPop .page span').text(slick.slideCount);
-		}).slick({
-			slider: '.obj',
-			infinite: true,
-			autoplay: true,
-			//slidesToShow: 2,
-			//autoplaySpeed: 500,
-			speed: 400,
-			prevArrow: '#popHeaderPrev',
-			nextArrow: '#popHeaderNext',
-			responsive : [
-				{ breakpoint : 560, settings: { slidesToShow: 1}}
-			]
-		}).on('beforeChange', function (event, slick, currentSlide, nextSlide) {
-			$('#gnrlPop .page strong').text(nextSlide + 1);
-		});
-		$('#gnrlPop .page > a').click(function(e){
-			console.log(1);
-			slickControl($(this), '#popHeader', '#popHeaderStop', '#popHeaderPlay');
-			e.preventDefault();
-		});
-
-		$('#gnrlPopClose').click(function(e) {
-			$("#gnrlPop").hide();
-		});
-
-		$('#gnrlPopTodayClose').click(function(e) {
-			setCookie("normalPopToday", "Y");
-			$("#gnrlPop").hide();
-		});
-
-		//닫기버튼 키보드 접근시에만 웹접근성처리
-		$('#gnrlPopClose').keydown(function(e){
-			if(e.keyCode == 9 && !e.shiftKey){
-				$("#gnrlPop").hide();
-			}
-		});		
-		setTimeout(() => {
-			$("#popHeader").slick('slickPlay');
-	    }, 1500);
-	});
-
-	// slider Control
-	function slickControl($this, slick, stop, play){
-		$slick = $(slick); //slider wrap
-		$stop = $(stop); //Stop Button
-		$play = $(play); //Play Button
-		var display = $this.css("display"); // button's display
-
-		if($this.is(stop)){
-			$stop.css('display','none');
-			$play.delay(100).css('display', display).delay(100).focus();
-			$slick.slick('slickPause');
-		}
-		if($this.is(play)){
-			$play.css('display','none');
-			$stop.delay(100).css('display', display).delay(100).focus();
-			$slick.slick('slickPlay');
-		}
-	}
-
-</script>
-			<!-- //일반팝업 -->
 		
-
-
-
-        <div id="wrap">
-			<!-- header -->
-			
+		
+		
+			<title>
 				
-			
+					공지사항 &lt; 
+				
+				
+					알려드려요 &lt; 
+				
+				
+				청약 &lt; 
+				LH청약플러스
+			</title>
+		
+	
+
+	<!-- favicon -->
+	<link rel="icon" type="image/png" href="/00_common/images/favicon.ico">
+
+	<meta name="keywords" content="LH청약플러스">
+	<meta name="description" content="청약, 사전청약, 부동산맵 등 한국토지주택공사 청약 및 고객 서비스를 한곳에서 제공합니다.">
+	
+	<link rel="stylesheet" href="/css/web/lhapply/sub.css?ver=1.6" media="all">
+	<link rel="stylesheet" href="/css/co/lo/common.css?v=1.1" media="all">
+	<link rel="stylesheet" href="/00_common/css/board.css?v=1.4" media="all">
+	
+	
+	<script src="/00_common/js/jquery.min.js"></script>
+	<script src="/00_common/js/jquery-ui.min.js"></script>
+	<script src="/00_common/js/layout.js?v=5.3"></script>
+	<script src="/00_common/js/modernizr-2.6.2.min.js"></script>
+	<script src="/00_common/js/slick.js"></script>
+	<script src="/00_common/js/con_com.js?v=0.9"></script>
+	<script src="/js/web/lhapply/sub.js?ver=3.8"></script>
+	<!-- <script src="/js/calendar.js"></script> -->
+	<!-- <link href="/css/co/na/ntt.css" rel="stylesheet"> -->
+	<script type="text/javascript" src="/js/jquery.showLoading.js"></script>
+	<script src="https://apply.lh.or.kr/netfunnel-statics/agents/client/javascript/netfunnel-javascript-agent.js"
+	 data-nf-server-url="https://wait.lh.or.kr"
+	 data-nf-setting-url="https://wait.lh.or.kr/assets/nf-setting/1/nf-setting.json"
+	 data-nf-vwr-page-url="https://apply.lh.or.kr/netfunnel-statics/assets/vwr-page/1/index.html"
+	 data-nf-error-page-url="https://apply.lh.or.kr/netfunnel-statics/assets/vwr-page/error/errorPage.html"
+	 data-nf-retry-count="0"
+	 data-nf-network-timeout="3000"
+	></script>
+	<script type="text/javascript" src="/js/common.js?v=2.9"></script> <!-- 팝업 -->
+ 	<!-- 디지털서비스개방시 당겨서새로고침 방어 -->
+	
+
+	
+	
+		
+		
+			<script type="text/javascript" src="/js/sbsc-util.js?v=1.6"></script> <!-- asis 함수 -->
+		
+	
+	
+
+	<link rel="stylesheet" href="/css/com/jquery/jquery-ui.min.css"/> <!-- 팝업  -->
+	<script type="text/javascript" src="/js/jquery-ui.min.js"></script> <!-- 팝업  -->
+	<script type="text/javascript" src="/js/jquery.form.min.js"></script><!-- ajaxSubmit function 사용-->
+	<script type="text/javascript" src="/js/jquery.bpopup.min.js"></script><!-- .bPopup({}) function 사용 -->
+
+	<!-- 운영용 카카오 API KEY (공고문 상세화면에서 지도 보기 시 필요)-->
+<!-- 	<script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=4a7ff4a19a944ff102ed7d4e7e16fc9b&libraries=services"></script> -->
+	<!-- 운영용 네이버 API KEY (공고문 상세화면에서 지도 보기 시 필요)-->
+	
+		
+			<!-- <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?govClientId=kc8w13tx5k&submodules=panorama,geocoder"></script> -->
+			<script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=qxwn5hc1g0&submodules=panorama,geocoder"></script>
+		
+	
+	<!-- START 전자점자 버튼 제어 -->
+	
+	
+		
+	
+	<!-- END 전자점자 버튼 제어 -->
+	
+	
+	
+
+	<!-- 1097 : 청약신청내역 및 결과조회 / 1246 : 청약신청 내역조회 / 1199 : 공동인증서 복사 / 1032 : 청약신청내역 / 1290 : 세대원본인인증 / 1111 : 사전청약당첨포기 / 1287 : 온라인 서류제출(판매) / 1201942:사전청약 당첨자 주택형 배정 결과 조회 /1202122 : 인지세 환급신청 / 1202085 : 최소보장제 셀프검증 / 1202103 : 최소지원금 신청 / 1202104 : 최소지원금 진행내역(취소) / 1289 : 온라인서류제출 갱신계약(주거복지)-->
+	
+	<!-- 2026.08.11 ACNS 점자스크립트 추가 -->
+	<script type="text/javascript" src="/sw/docubraille/js/docubraille-env-1.5.js?ver=1.0"></script>
+	<script type="text/javascript" src="/sw/docubraille/js/docubraille-1.5.min.js?ver=1.0"></script>
+	<script type="text/javascript" src="/sw/docubraille/js/docubraille-1.5-lh.js?ver=1.0"></script>
+</head>
+<body >
+	<!-- 공통 로딩바 -->
+	<div class="cmmloading" style="display:none;z-index:9999;"><p><object type="image/svg+xml" data="/00_common/images/layout/LH_loading.svg"></object></p></div>
+
+<!-- 간편인증 layer -->
+<div class="lyPop" id="simpleLayer" name="simpleLayer" style="z-index:9999;">
+	<div style="position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%);">
+		<iframe id="simpleSign" title="간편인증 전자서명"></iframe>
+	</div>
+</div>
+
+<!-- 간편인증 공공마이데이터용 layer -->
+<div class="lyPop" id="simpleMyLayer" name="simpleMyLayer" style="z-index:9997;">
+	<div style="position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%);">
+		<iframe id="simpleMySign"></iframe>
+	</div>
+</div>
+
+<!-- 팝업 layer -->
+<div class="lyPop agrPop" id="addrLayer" name="addrLayer" style="z-index:9998;">
+	<div id="addrLayerinner" style="position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%);">
+		<a href="javascript:;" style="top:0.45rem" class="agrClose"><span class="hid">닫기</span></a>
+		<iframe id="addrIframe" name="addrIframe" title="주소"></iframe>
+	</div>
+</div>
+
+<!-- 바로가기 -->
+<div id="skipArea">
+	<a href="#subCntBody">본문으로 바로가기</a>
+	<a href="#gnb">메인메뉴 바로가기</a>
+</div>
+<!-- //바로가기 -->
+<div id="wrap" class="sub_wrap">
+	
+	
 
 
 
@@ -448,7 +421,7 @@
 	<header id="header">
 		<div class="container">
 			<h1 class="logo"><a href="/lhapply/main.do" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h1>
-			<input type="hidden" name="csrfToken" value="a2e0dd1a-14eb-43f8-b196-dfdd68fe2987" />
+			<input type="hidden" name="csrfToken" value="981b18a3-0c91-4f4b-9192-87b765b42ef7" />
 
 			<div class="mobHeader">
 				<a href="javascript:history.back();"><i class="xi-arrow-left" aria-hidden="true"></i><span class="hid">뒤로가기</span></a>
@@ -1958,13 +1931,14 @@
 	} */
 	</script>
 
-			<!-- //header  -->
+	
 
-			<!-- 모바일 NAV -->
-			<div id="mNav">
-				<ul>
-					<li class="mn0"><a href="/lhapply/main.do"><p class="ico home">
-						<svg id="appNavHome" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	
+	<!-- 모바일 NAV -->
+	<div id="mNav">
+		<ul>
+			<li><a href="/lhapply/main.do"><p class="ico home">
+				<svg id="appNavHome" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
 <polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
 	12.418,27.793 37.329,14.497 61.918,27.793 "/>
@@ -1972,9 +1946,10 @@
 	18.086,31.939 18.086,59.861 31.918,59.861 31.918,44.261 43.521,44.261 43.521,59.861 56.25,59.861 56.25,31.382 "/>
 </svg>
 
-					</p><span>홈</span></a></li>
-					<li class="mn1"><a href="/lhapply/apply/main.do?mi=1021"><p class="ico apply">
-						<svg id="appNavApply" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+				<!-- <object type="image/svg+xml" data="/00_common/images/layout/app_nav_home.svg"></object> -->
+			</p><span>홈</span></a></li>
+			<li><a href="/lhapply/apply/main.do?mi=1021"><p class="ico apply">
+				<svg id="appNavApply" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
 <g>	
 		<polygon fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
@@ -1990,9 +1965,10 @@
 </g>
 </svg>
 
-					</p><span>청약</span></a></li>
-					<li class="mn2"><a href="/lhapply/pre/main.do?mi=1022"><p class="ico pre">
-						<svg id="appNavPre" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+				<!-- <object type="image/svg+xml" data="/00_common/images/layout/app_nav_apply.svg"></object> -->
+			</p><span>청약</span></a></li>
+			<li><a href="/lhapply/pre/main.do?mi=1022"><p class="ico pre">
+				<svg id="appNavPre" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
 <path fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
 	M33.398,15.021c0,0-13.65-0.45-13.65,12.846c0,11.154,0,14.658,0,14.658l-7.157,11.55h43.802L50.38,43.297"/>
@@ -2002,9 +1978,10 @@
 <polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
 	54.953,30.268 48.996,30.268 48.996,24.086 "/>
 </svg>
-					</p><span>사전청약</span></a></li>
-					<li class="mn3"><a href="/lhapply/land/main.do?mi=1041"><p class="ico lad">
-						<svg id="appNavLad" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+				<!-- <object type="image/svg+xml" data="/00_common/images/layout/app_nav_pre.svg"></object> -->
+			</p><span>사전청약</span></a></li>
+			<li><a href="/lhapply/land/main.do?mi=1041"><p class="ico lad">
+				<svg id="appNavLad" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
 <polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
 	17.786,58.479 17.786,37.597 30.75,30.686 43.082,37.811 43.082,58.479 58.222,58.479 58.222,15.546 23.796,15.546 23.796,28.511 
@@ -2018,56 +1995,1765 @@
 	26.357,58.479 26.357,50.25 34.479,50.25 34.479,58.479 "/>
 </svg>
 
-					</p><span>부동산맵</span></a></li>
-					<li class="mn4"><a href="/lhapply/csvc/myPage.do?mi=1363"><p class="ico my">
-						<svg id="appNavMy" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+				<!-- <object type="image/svg+xml" data="/00_common/images/layout/app_nav_lad.svg"></object> -->
+			</p><span>부동산맵</span></a></li>
+			<li><a href="/lhapply/csvc/myPage.do?mi=1363"><p class="ico my">
+				<svg id="appNavMy" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
 	 y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
 <circle fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="38.004" cy="25.693" r="10.082"/>
 <path fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
 	M16.671,58.414c0-9.718,9.546-17.604,21.333-17.604c11.785,0,21.332,7.886,21.332,17.604H16.671z"/>
 </svg>
 
-					</p><span>MY</span></a></li>
+				<!-- <object type="image/svg+xml" data="/00_common/images/layout/app_nav_my.svg"></object> -->
+			</p><span>MY</span></a></li>
+		</ul>
+	</div>
+	
+	<!-- 컨테이너 -->
+	<div id="container" class="sub_container">
+		
+		
+
+
+
+
+<nav id="lnb">
+<!--START-->
+	
+		<h2>청약</h2>
+			<ul class="lnb_dep1">
+				<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" ><span>임대주택</span></a>
+					<ul class="lnb_dep2">
+						<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" ><span>공고문</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1201583&cntntsId=1201331" ><span>임대가이드</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1302&cntntsId=1230" ><span>청약연습하기</span></a></li>
+						<li ><a href="/lhapply/apply/rtho/rtho01.do?mi=1204" ><span>청약신청</span></a></li>
+						<li ><a href="/lhapply/csvc/lshs-sch/inq.do?mi=1353" ><span>임대주택검색</span></a></li>
+					</ul>
+				</li>
+				<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" ><span>분양주택</span></a>
+					<ul class="lnb_dep2">
+						<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" ><span>공고문</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1178&cntntsId=1048" ><span>분양가이드</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1385&cntntsId=1250" ><span>청약연습하기</span></a></li>
+						<li ><a href="/lhapply/apply/silh/silh01.do?mi=1060" ><span>청약신청</span></a></li>
+						<li ><a href="/lhapply/apply/pr/przwin/selectPzwrBfhPwiAbaList.do?mi=1201942" ><span>사전청약 당첨자 주택형 배정 결과 조회</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=201547&cntntsId=201290" ><span>청약자격확인</span></a></li>
+					</ul>
+				</li>
+				<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" ><span>토지</span></a>
+					<ul class="lnb_dep2">
+						<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" ><span>공고문</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1186&cntntsId=1054" ><span>분양/임대가이드</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=71381&cntntsId=111249" ><span>청약연습하기</span></a></li>
+						<li ><a href="/lhapply/apply/lad/lad01.do?mi=1066" ><span>청약신청</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1321&cntntsId=1062" ><span>대표자선임계</span></a></li>
+						<li ><a href="/lhapply/apply/gurt/bfhVrfList.do?mi=201422" ><span>보증서 유효성 사전검증</span></a></li>
+					</ul>
+				</li>
+				<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" ><span>상가</span></a>
+					<ul class="lnb_dep2">
+						<li ><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" ><span>공고문</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1193&cntntsId=1063" ><span>분양/임대가이드</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=101381&cntntsId=131249" ><span>청약연습하기</span></a></li>
+						<li ><a href="/lhapply/apply/sps/spsPage.do?mi=1073" ><span>청약신청</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1323&cntntsId=1062" ><span>대표자선임계</span></a></li>
+					</ul>
+				</li>
+				<li ><a href="/lhapply/apply/pch/list.do?mi=1076" ><span>주택매도</span></a>
+					<ul class="lnb_dep2">
+						<li ><a href="/lhapply/apply/pch/list.do?mi=1076" ><span>주택매입공고</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1296&cntntsId=1031" ><span>주택매입절차</span></a></li>
+						<li ><a href="/lhapply/cm/cntnts/cntntsView.do?mi=111381&cntntsId=1047" ><span>주택매도연습하기</span></a></li>
+						<li ><a href="/lhapply/apply/pch/pch01.do?mi=1078" ><span>주택매도신청</span></a></li>
+						<li ><a href="/lhapply/apply/pch/rqsList.do?mi=1347" ><span>주택매도신청내역</span></a></li>
+						<li ><a href="/lhapply/apply/pchPgrsStt/listView.do?mi=1201822" ><span>주택매도진행상태(기축)</span></a></li>
+						<li ><a href="/lhapply/apply/pchPgrsStt/hsSllPgrsSsNewArcList.do?mi=1201923" ><span>주택매도진행상태(신축)</span></a></li>
+					</ul>
+				</li>
+				<li ><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1246" ><span>청약결과 확인</span></a>
+					<ul class="lnb_dep2">
+						<li ><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1246" ><span>청약신청 내역조회</span></a></li>
+						<li ><a href="/lhapply/apply/pr/przwin/selectPrzwinRdList.do?mi=1110" ><span>당첨/낙찰 결과조회</span></a></li>
+						<li ><a href="/lhapply/apply/csvc/ppr/selectPanPprSbmList.do?mi=1249" ><span>서류제출대상자 명단</span></a></li>
+						<li ><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248" ><span>당첨/낙찰자 명단</span></a></li>
+					</ul>
+				</li>
+				<li  class="active"><a href="#?mi=1036" ><span>알려드려요</span></a>
+					<ul class="lnb_dep2">
+						<li  class="active"><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079" ><span>공지사항</span></a></li>
+						<li ><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=05&mi=1330" ><span>입주안내</span></a></li>
+						<li ><a href="/lhapply/apply/noti/mp/list.do?mi=1331" ><span>입주계획</span></a></li>
+						<li ><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=02&mi=1080" ><span>자료실</span></a></li>
+						<li ><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=01&mi=1081" ><span>FAQ</span></a></li>
+						<li ><a href="/lhapply/apply/sc/list.do?mi=1312" ><span>청약캘린더</span></a></li>
+						</ul>
+					</li>
+                    <!-- 최소보장(전세피해) 추가 START-->
+                    <li ><a href="#?mi=1202083"><span>최소보장(전세피해)</span></a>
+                        <ul class="lnb_dep2">
+                            <li ><a href="/lhapply/apply/lohScamDmg/list.do?mi=1202084"><span>최소보장 공고</span></a></li>
+                            <li ><a href="/lhapply/apply/lohScamDmg/selfVrfWtcs.do?mi=1202085"><span>(신청 전)셀프 검증하기(대상 및 신청방법 확인)</span></a></li>
+                            <li ><a href="/lhapply/apply/lohScamDmg/vicPy01.do?mi=1202103"><span>최소지원금/선지급금 신청하기</span></a></li>
+                            <li ><a href="/lhapply/apply/lohScamDmg/selectRqsDtlsList.do?mi=1202104"><span>최소지원금/선지급금 신청내역 조회</span></a></li>
+                        </ul>
+                    </li>
+                    <!-- 최소보장(전세피해) 추가 END-->
+				</ul>
+	
+	
+	
+	
+<!--END-->
+
+	<!-- 하자보수처리 게시판 추가
+	
+	 -->
+</nav>
+
+		
+		<div id="subCntBody" class="subCntBody">
+			
+			
+
+
+
+
+
+<div class="subHeader">
+	<h2 id="pageTit">공지사항</h2>
+</div>
+
+<div class="subLocation">
+	<ol>
+		<li>
+			<a href="/lhapply/main.do">
+				<i class="xi-home" aria-hidden="true"></i><em class="hid">HOME</em>
+			</a>
+		</li>
+		<li>
+			
+				<!-- 청약 -->
+					<a href="/lhapply/apply/main.do?mi=1021" >청약</a>
+				
+				
+				
+				
+			
+			
+		</li>
+
+
+<!-- 		3메뉴가 2단계 까지 있을 경우 1079--1036-11-lhapply-22- -->
+		
+
+<!-- 	MENU==LINKsadad 3 	1036메뉴가 3단계 까지 있을 경우 1036===1036-->
+		
+			<li>
+			
+					
+					
+					
+						<a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079" >알려드려요</a>
+					
+					
+			
+
+			</li>
+			<li>
+			
+				
+					
+					
+					
+						<a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079" ><strong>공지사항</strong></a>
+					
+					
+				
+			
+			
+			
+			</li>
+		
+	</ol>
+	
+	
+		
+	<script src="//developers.kakao.com/sdk/js/kakao.min.js"></script>
+		
+	
+	<!-- 2026.08.20 ACNS 점자버튼 추가  -->
+	<div class="braill">
+		<button class="braille_viwer" type="button" title="새창열림" onclick="javascript:showDocuBrailleBrfViewer()"><img src="/00_common/images/common/bra_viewer.png" alt=""><em>점자뷰어</em></button>
+		<button class="braille_sound" type="button" title="새창열림" onclick="javascript:showDocuContentViewer()"><img src="/00_common/images/common/bra_sound.png" alt=""><em>점자음성</em></button>
+	</div>
+	<!-- ACNS END -->
+	<!-- sns -->
+	<div class="snsBox">
+		<a href="javascript:void(0);" onclick="goSns('app');" class="btnShare mobCnt" aria-label="모바일 APP 안에서만 기능제공 앱공유"><i class="xi-share-alt" aria-hidden="true"></i><em class="hid">앱공유</em></a> <!-- 앱공유 -->
+		<a href="#snsMore" class="btnShare hashToggle mobHid" title="닫힘"><i class="xi-share-alt" aria-hidden="true"></i><em class="hid">SNS 공유</em></a><!-- PC SNS공유 -->
+		<div class="sns_more" id="snsMore">
+			<a href="javascript:void(0);" onclick="goSns('fbook');" class="snsF" title="새창"><i class="xi-facebook" aria-hidden="true"></i><em class="hid">페이스북 공유</em></a>
+			<a href="javascript:void(0);" onclick="goSns('twt');" class="snsT" title="새창"><i class="xi-twitter" aria-hidden="true"></i><em class="hid">트위터 공유</em></a>
+			<a href="javascript:void(0);" onclick="goSns('blog');" class="snsN" title="새창"><i class="xi-naver" aria-hidden="true"></i><em class="hid">네이버 공유</em></a>
+			<a href="javascript:void(0);" onclick="goSns('kkot');" class="snsK" title="새창"><i class="xi-kakaotalk" aria-hidden="true"></i><em class="hid">카카오톡 공유</em></a>
+<!-- 			<a href="javascript:void(0);" onclick="goSns('twt');" class="snsIn" title="새창"><i class="xi-instagram" aria-hidden="true"></i><em class="hid">인스타그램 공유</em></a> -->
+<!-- 			<a href="#snsMore" class="snsClose hashClose"><i class="xi-close" aria-hidden="true"></i><em class="hid">SNS공유영역 닫기</em></a> -->
+		</div>
+		<button class="btnPrint" type="button" title="인쇄"><i class="xi-print" aria-hidden="true"></i><em class="hid">인쇄</em></button>
+	</div>
+	<!-- //sns -->
+</div>
+
+<script>
+
+var KakaoInitYN = 'N';
+
+//게시물 공유
+function goSns(shareTy){
+	var htmlTitle = 'LH청약플러스';
+	var title = ''; // 메뉴타이틀의 경우 스크립트 추가되어 오류  ;
+	var menuTitle = '공지사항';
+	var mi = '1079';
+	var _br2 = encodeURIComponent('\n');
+	var linkUrl = location.href;
+
+	//공고 상세
+	if (linkUrl.indexOf('wrtanc/selectWrtancInfo.do') > -1 || linkUrl.indexOf('bfh/slpa/slpaInfo.do') > -1) {
+		//post 방식일때만 적용
+		if (linkUrl.indexOf('ccrCnntSysDsCd') == -1 ) {
+			linkUrl = linkUrl + '?ccrCnntSysDsCd=' + '' + '&panId=' + '' + '&aisTpCd=' + '' +
+					'&uppAisTpCd=' + '' + '&mi=' + '1079' +
+					'&panKdCd=' + '' + '&otxtPanId=' + '';
+		}
+	}
+
+	//공사진행현황 상세
+	if (linkUrl.indexOf('land/cwsttInfo.do') > -1 ) {
+		//post 방식일때만 적용
+		if (linkUrl.indexOf('bzdtCd') == -1 ) {
+			linkUrl = linkUrl + '?bzdtCd=' + '' + '&hcBlkCd=' + '' + '&seBzdtNm=' + '' +
+					'&cnpNm=' + '' + '&mi=' + '' + '&bnm=' + '';
+		}
+	}
+
+	//주택매입공고
+	if (linkUrl.indexOf('pch/view.do') > -1 ) {
+		//post 방식일때만 적용
+		if (linkUrl.indexOf('pchPanSn') == -1 ) {
+			linkUrl = linkUrl + '?pchPanSn=' + '' + '&mi=' + '1079';
+		}
+	}
+
+	//알려드려요
+	if (linkUrl.indexOf('an/view.do') > -1 ) {
+		//post 방식일때만 적용
+		if (linkUrl.indexOf('bbsSn') == -1 ) {
+			linkUrl = linkUrl + '?bbsSn=' + '' + '&ccrCnntSysDsCd=' + '' + '&mi=' + '1079';
+		}
+	}
+
+	console.log(linkUrl);
+
+	if(menuTitle != '메뉴명없음') {
+		title = htmlTitle + ' : ' + menuTitle;
+	} else {
+		title = htmlTitle;
+	}
+
+	title = encodeURIComponent(title);
+
+ 	if(linkUrl.indexOf('#none') > -1){
+ 		linkUrl = linkUrl.replace('#none','');
+ 	}
+
+	if(linkUrl.indexOf('?') > -1) {
+		if(linkUrl.indexOf('mi=') < 0) {
+			linkUrl = linkUrl + '&mi=' +mi;
+		}
+	} else {
+		if(linkUrl.indexOf('mi=') < 0) {
+			linkUrl = linkUrl + '?mi=' +mi;
+		}
+	}
+
+	if(linkUrl.includes('selectNttInfo')){
+		if(linkUrl.indexOf("bbsId=") < 0){
+			linkUrl = linkUrl + "&bbsId=" + document.nttViewForm.bbsId.value;
+		}
+		if(linkUrl.indexOf("nttSn=") < 0){
+			linkUrl = linkUrl + "&nttSn=" + document.nttViewForm.nttSn.value;
+		}
+
+		title = $("#nttViewForm h3:eq(0)").text();
+
+		if(title == "") {
+			title = document.title;
+		}
+	}
+
+	if(linkUrl.includes('insert') || linkUrl.includes('update')){
+		alert("공유가 불가능한 페이지입니다.");
+		return false;
+	}
+
+	linkUrl = encodeURIComponent(linkUrl);
+	var linkUrlBase64 = btoa(linkUrl); //base64로 인코딩
+
+	if(shareTy == "fbook") {
+		window.open('https://www.facebook.com/sharer/sharer.php?u='+ linkUrl, 'facebook', 'width=626,height=436');
+	} else if(shareTy == "twt") {
+		window.open('https://twitter.com/intent/tweet?url='+ linkUrl + '&text=' + title, 'twitter', 'width=626,height=436');
+	} else if(shareTy == "kkot") {
+
+			if(KakaoInitYN == 'N'){
+				/*kakao developer에 어플리케이션 등록 후 키 변경  필요*/
+				Kakao.init('4a7ff4a19a944ff102ed7d4e7e16fc9b'); //운영
+// 				Kakao.init('8ee797c4e7483812fe78d2d476487fb2'); //개발
+ 				KakaoInitYN = 'Y';
+			}
+
+			var description = '#LH청약플러스 #'+ 'LH청약플러스';
+
+			linkUrl = decodeURIComponent(linkUrl);
+
+			if(!linkUrl.includes('selectNttInfo')){
+				title = decodeURIComponent(title);
+			}
+
+			Kakao.Share.sendDefault({
+				objectType: 'feed',
+				content: {
+					title: title, //제목
+					description: description, // 로고 title 값(sysNM), 설명
+					imageUrl: location.origin+'/00_common/images/common/logo.png', //이미지URL
+					link: {
+						mobileWebUrl: linkUrl, //공유할 URL
+						webUrl: linkUrl //공유할 URL
+					}
+				},
+				buttons: [
+				  	{
+				  		title: '자세히보기',
+				  		link: {
+				  			mobileWebUrl: linkUrl,
+				  			webUrl: linkUrl
+				  		}
+				  	}
+				 ]
+		    });
+
+	} else if(shareTy == "kkots") {
+		window.open('https://story.kakao.com/s/share?url='+ linkUrl + '&text=' + title, 'kakaostory', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=400,width=600');
+	} else if(shareTy == "band") {
+		window.open('http://band.us/plugin/share?body='+ title + _br2 + linkUrl + '&route=' + linkUrl, 'band', 'width=410, height=540, resizable=no');
+	} else if(shareTy == "blog") {
+		linEncode = encodeURI(linkUrl);
+		titEncode = encodeURI(decodeURIComponent(title));
+		window.open('https://share.naver.com/web/shareView?url='+ linEncode + '&title='+titEncode, 'blog', 'width=410, height=540, resizable=no');
+	} else if(shareTy == "app") {
+		location.href = "lhapply://share?title="+title+"&content=&link="+linkUrlBase64;
+	}
+}
+</script>
+			
+			
+			<div id="sub_container">
+			<!-- 서브컨텐츠 -->
+				
+					
+				
+				
+
+
+
+
+<!-- popover 사용 -->
+<script src="/js/ap/hc/bootstrap.min.js"></script>
+<!-- popover 사용 -->
+
+
+
+
+	<form name="srchForm" id="srchForm" method="post">
+	<input type="hidden" name="bbsSn" value="" id="bbsSn"/>
+	<input type="hidden" name="ccrCnntSysDsCd" value="" id="ccrCnntSysDsCd"/>
+	<input type="hidden" name="prevListCo" value="15"  id="prevListCo"/>
+	<input type="hidden" name="mi" value="1079"/>
+	<input type="hidden" name="currPage" value="1"/>
+	<input type="hidden" name="dateType" id="dateType" value=""/>
+	<input type="hidden" name="slBbsKdCd" id="slBbsKdCd" value="03"/>
+	<input type="hidden" name="srchRes" id="srchRes" value="" />
+	<input type="hidden" name="indVal" id="indVal" value="" />
+
+	<!-- 모바일 검색필터 펼침 여부 -->
+	<input type="hidden" name="srchFilter" id="srchFilter" value="">
+
+		<section>
+
+			<!-- 공지사항 탭 -->
+			
+			<div class="tab_st01_1">
+				<ul>
+					<li class='on'><a href="/lhapply/apply/noti/an/list.do?mi=1079&slBbsKdCd=03" class="select" title="선택된 페이지">공지사항</a></li>
+					<li  ><a href="/lhapply/apply/noti/an/list.do?mi=1330&slBbsKdCd=05" >입주안내</a></li>
+					<li><a href="/lhapply/apply/noti/mp/list.do?mi=1331">입주계획</a></li>
 				</ul>
 			</div>
-
 			
-				
-				
-					 
 
-
-
-
-
-
-
-<header id="totalHeader" class="totalHeader" style="display: flex;justify-content: space-between;">
-	<!-- <h1 class="logo"><a href=""><img src="/00_common/images/layout/lh_logo.png" alt="LH 청약+"></a></h1> -->
-	<h1 class="logo"><a href="" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h1>
-	<div class="topcall" style="display: flex;align-items: center;">
-		<!-- 2026.09.10 ACNS 수정 -->
-		
+			<!-- 머리글 -->
 			
-				<a href='javascript:showDocuBrailleBrfViewer()' title="새창열림"><h3 style="position: relative;font-size: .9rem;font-weight: 700;color: #000;padding-right: 1rem;">점자뷰어</h3></a>
-				<a href='javascript:showDocuContentViewer()' title="새창열림"><h3 style="position: relative;font-size: .9rem;font-weight: 700;color: #000;padding-right: 1rem;">점자음성</h3></a>
-			
-		
+			<!-- //머리글 -->
 
-		<h3 style="position: relative;font-size: .9rem;font-weight: 700;color: #000;padding-right: 1rem;">콜센터 <strong data-id="callCenterTelNo" style="color: #a2182f;">1600-1004</strong></h3>
-		<p style="text-align: left;font-size: 12px;line-height: 1.2;">
-			<span style="display: block;color: #777;">평일 09:00~18:00</span>
-			<span style="display: block;color: #777;">점심시간 12:00~13:00</span>
-			<span style="display: block;color: #777;">토, 일, 공휴일 휴무</span></p>
-	</div>
-	<!-- <p class="util"><a href="https://www.lh.or.kr" target="_blank" title="새창"><img src="/00_common/images/layout/total_logo.png" alt="LH"><i class="xi-external-link"></i></a></p> -->
-</header>
+			<!-- 게시판 검색 -->
+			<div class="bbs_srch mobFilter">
+				<div class="form">
+					<ul>
+						
+						<li class="dateForm dateUtil auto"><strong>기간</strong>
+							<div class="date" id="txtSubpAplyPd">
+								<input type="date" name="startDt" id="startDt" value="2026-12-01" lmttAt="Y"><label for="startDt" class="sr-only">기간 시작일</label><span>~</span>
+								<input type="date" name="endDt" id="endDt" value="2027-01-01"><label for="endDt" class="sr-only">기간 종료일</label>
+								<p class="util">
+									<button id="dateBtnToday" type="button" class="btn_blL mini" onClick="javascript:setDate('today')">당일</button>
+									<button id="dateBtnWeek" type="button" class="btn_blL mini"  onClick="javascript:setDate('week')">1주일</button>
+									<button id="dateBtn1Month" type="button" class="btn_blL mini"  onClick="javascript:setDate('1month')">1개월</button>
+									<button id="dateBtn3Month" type="button" class="btn_blL mini"  onClick="javascript:setDate('3month')">3개월</button>
+									<select title="월별로보기 선택" name="selDate" id="selDate" onChange="javascript:setDate('sel')">
+										<option value="" >월별로 보기</option>
+										<option value="202701"  >2027년 01월</option>
+										<option value="202612"  >2026년 12월</option>
+										<option value="202611"  >2026년 11월</option>
+										<option value="202610"  >2026년 10월</option>
+										<option value="202609"  >2026년 09월</option>
+										<option value="202608"  >2026년 08월</option>
+									</select>
+								</p>
+							</div>
+						</li>
+						
+						<li><strong>유형</strong>
+							<select id="uppAisTpCd" name="uppAisTpCd" title="유형 선택" onchange="slctUppAisTpCd();">
+								<option value="" selected>전체</option>
+								<option value="01" >토지</option>
+								<option value="05" >분양주택</option>
+								<option value="54" >이익공유형 분양주택</option>
+								<option value="55" >공공분양(지분적립형)</option>
+								<!-- <option value="06" >임대주택</option> -->
+								<option value="06" >건설임대</option>
+								<option value="39" >신혼희망타운</option>
+								<option value="13" >매입임대/전세임대</option>
+								<option value="22" >상가</option>
+								<option value="99" >기타</option>
+							</select>
+						</li>
+						<li id="aisTpCd_li"><strong>상세유형</strong>
+							<select id="aisTpCd_slct" title="상세유형 선택" onchange="slctAisTpCd();"></select>
+							<input type="hidden" id="aisTpCd" name="aisTpCd">
+							<input type="hidden" id="aisTpCdInt" name="aisTpCdInt">
+							<input type="hidden" id="aisTpCdInt2" name="aisTpCdInt2">
+							<input type="hidden" id="aisTpCdInt3" name="aisTpCdInt3">
+						</li>
+						
+						<li class="srchForm auto">
+							<strong>검색어</strong>
+							<select name="srchTy" id="srchTy" title="검색옵션 선택">
+							    <option value="0" >제목+내용</option>
+								<option value="1" >제목</option>
+								<option value="2" >내용</option>
+							</select>
+							<input type="text" name="srchNm" id="searchValue" class="pc_bl" value='' title="검색단어 입력">
+							<button type="button" id="btnSrchFilter">상세</button>
+							<button id="btnSah" onClick="javascript:doSearch()" class="btn_bl1"> 검색 <i class="xi-search"></i></button>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<!-- //게시판 검색 -->
+		</section>
 
-<!-- 컨테이너 -->
-<div id="container">
+		<!-- 게시판 리스트 -->
+		<section>
+			<div class="bbs_info">
+				<p class="bbs_total">전체 <strong>203 </strong>건 &nbsp;<strong>1</strong> / 14페이지</p>
+				<p class="bbs_page">
+					<select name="listCo" title="한페이지당 게시물 갯수" id="listNoti" onchange="selPagInd();">
+						<option value="15" selected>15건</option>
+						<option value="30" >30건</option>
+						<option value="50" >50건</option>
+						<option value="100" >100건</option>
+					</select>
+				</p>
+			</div>
+				<div class="bbs_ListA">
+					<table>
+						<caption>
+							공지사항 : 
+							
+							
+							번호, 
+							유형, 제목,
+							담당부서, 
+							첨부,
+							게시일, 
+							조회수에 대한 정보 제공
+						</caption>
+							<colgroup>
+								
+								
+								<col style="width:8%;">
+								
+								
+								<col style="width:8%;">
+								
+								<col style="width:14%;">
+								<col style="width:32%;">
+								
+								<col style="width:12%;">
+								
+								<col style="width:8%;">
+								
+								<col style="width:12%;">
+								
+								<col style="width:6%;">
+							</colgroup>
+							<thead>
+								<tr>
+									
+									
+									<th>번호</th>
+									
+									
+									<th>구분</th>
+									
+									<th>유형</th>
+									<th>제목</th>
+									
+									<th>담당부서</th>
+									
+									<th>첨부</th>
+									
+									<th>게시일</th>
+									
+									<th>조회수</th>
+								</tr>
+							</thead>
+							<tbody>
+								
+								
+								
 
-	<div class="total_Quick">
-	<!-- Quick menu -->
+									<tr>
+										
+										
+										<td>203</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">행복주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432763" data-id2="02" class="slpaInfoBtn"><span>양산사송 A-8BL 행복주택 추가모집 접수결과 게시 ('26.12.18. 공고)</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경남지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432763" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.31</td>
+										
+										<td>546</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>202</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">매입임대</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432760" data-id2="02" class="slpaInfoBtn"><span>구미시, 김천시 지자체 예비입주자모집 당첨자 발표(공고26.08.18)</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													대구경북지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432760" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.31</td>
+										
+										<td>271</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>201</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">행복주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102835676" data-id2="03" class="slpaInfoBtn"><span>[신청현황게시] 과천주암 C2블록 신혼희망타운 행복주택 청약접수결과('26.12.16 공고)</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경기남부지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102835676" data-id2="03">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.31</td>
+										
+										<td>1,451</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>200</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">분양ㆍ임대상가(입찰)</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="810085574" data-id2="04" class="slpaInfoBtn"><span>수원당수 A5블록 단지내상가 선착순 수의계약 공고 일정 변경 안내</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경기남부지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+										</td>
+										
+										<td>2026.12.31</td>
+										
+										<td>545</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>199</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">기타용지</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="7000020023" data-id2="01" class="slpaInfoBtn"><span>고양덕은 종교용지 개찰결과 게시</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경기북부지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+										</td>
+										
+										<td>2026.12.31</td>
+										
+										<td>288</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>198</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">공공분양(신혼희망)</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432747" data-id2="02" class="slpaInfoBtn"><span>인천가정2 A2블록 신혼희망타운(공공분양) 예비자 계약체결 안내</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													인천지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432747" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.31</td>
+										
+										<td>333</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>197</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">매입임대</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432757" data-id2="02" class="slpaInfoBtn"><span>[강원지역본부] 2026년 2차 일반 매입임대주택 2순위 당첨자 및 예비자 발표</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													강원지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432757" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.31</td>
+										
+										<td>317</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>196</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">기타</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432756" data-id2="02" class="slpaInfoBtn"><span>양주옥정, 양주덕정, 양주회천, 하남감일 희망상가(공공지원형) 추첨결과 및 계약체결 안내</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경기북부지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432756" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.30</td>
+										
+										<td>515</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>195</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">행복주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432761" data-id2="02" class="slpaInfoBtn"><span>광주첨단H-1BL 행복주택 예비입주자 모집(2026.12.15.공고) 접수결과 게시</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													광주전남지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432761" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.30</td>
+										
+										<td>360</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>194</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">행복주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432762" data-id2="02" class="slpaInfoBtn"><span>장성삼계 행복주택 예비입주자 모집(2026.12.15.공고) 접수결과 게시</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													광주전남지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432762" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.30</td>
+										
+										<td>311</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>193</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">분양주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432759" data-id2="02" class="slpaInfoBtn"><span>수원당수 B-3블록 공공분양주택 일반공급 청약접수 결과 게시</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경기남부지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432759" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.30</td>
+										
+										<td>2,540</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>192</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">국민임대</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432755" data-id2="02" class="slpaInfoBtn"><span>[당첨자발표]김포시 국민임대주택 예비입주자 모집(2026.9.7.공고)</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경기북부지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+										</td>
+										
+										<td>2026.12.30</td>
+										
+										<td>578</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>191</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">행복주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432751" data-id2="02" class="slpaInfoBtn"><span>광주선운2 A-1BL 행복주택 예비입주자모집(2026.12.15.) 최종 접수현황</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													광주전남지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432751" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.29</td>
+										
+										<td>543</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>190</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">행복주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432752" data-id2="02" class="slpaInfoBtn"><span>광주하남.우산.영광단주 행복주택 예비입주자모집(2026.12.15.) 최종 접수현황</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													광주전남지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432752" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.29</td>
+										
+										<td>515</td>
+									</tr>
+								
+
+								
+
+									<tr>
+										
+										
+										<td>189</td>
+										
+										
+										<td  class="mVw cate col1">LH</td>
+										
+
+										
+										
+											
+												<td class="mVw cate col2">행복주택</td>
+											
+											
+										
+
+										<td class="mVw bbs_tit"><a href="javascript:" data-id1="9102432750" data-id2="02" class="slpaInfoBtn"><span>[신청현황게시]양산시 행복주택 예비입주자 모집(2026.12.15. 공고)</span></a></td>
+
+										
+										
+											
+											
+											<td  class="mVw cate col3">
+												
+													
+													
+													경남지역본부
+													
+												
+											</td>
+											
+											
+										
+										
+
+										<td class="mVw">
+											
+												<a href="javascript:" class="listFileDown tbl_web2" data-id1="9102432750" data-id2="02">
+													<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+												</a>
+												<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+											
+										</td>
+										
+										<td>2026.12.29</td>
+										
+										<td>577</td>
+									</tr>
+								
+
+								
+								
+							</tbody>
+					</table>
+				</div>
+		</section>
+	<!-- //게시판 리스트 -->
+	</form>
+
+	<!-- 페이징 -->
+	<form name="pagingForm" action="/lhapply/apply/noti/an/list.do" method="post">
+<input type="hidden" name="currPage" value="1" />
+<input type="hidden" name="prevListCo" value="15" />
+<input type="hidden" name="panSs" value="" />
+<input type="hidden" name="currDateVal5" value="202608" />
+<input type="hidden" name="endDt" value="20270101" />
+<input type="hidden" name="bbsDtlCts" value="" />
+<input type="hidden" name="currDateVal1" value="202612" />
+<input type="hidden" name="currDateVal2" value="202611" />
+<input type="hidden" name="currDateVal3" value="202610" />
+<input type="hidden" name="currDateVal4" value="202609" />
+<input type="hidden" name="currDateVal0" value="202701" />
+<input type="hidden" name="bbsTl" value="" />
+<input type="hidden" name="mi" value="1079" />
+<input type="hidden" name="srchY" value="N" />
+<input type="hidden" name="slBbsKdCd" value="03" />
+<input type="hidden" name="xssChk" value="N" />
+<input type="hidden" name="listCo" value="15" />
+<input type="hidden" name="currDate3" value="2026년 10월" />
+<input type="hidden" name="currDate2" value="2026년 11월" />
+<input type="hidden" name="currDate1" value="2026년 12월" />
+<input type="hidden" name="currDate0" value="2027년 01월" />
+<input type="hidden" name="currDate5" value="2026년 08월" />
+<input type="hidden" name="currDate4" value="2026년 09월" />
+<input type="hidden" name="maxSn" value="15" />
+<input type="hidden" name="startDt" value="20261201" />
+<input type="hidden" name="bbsCts" value="" />
+<input type="hidden" name="minSn" value="0" />
+<div class="bbs_pagerA">
+<a href="javascript:" class="bbs_arr pgeL2">첫 페이지</a>
+<strong class="bbs_pge_num" title="현재페이지">1</strong>
+<a href="javascript:" onclick="goPaging(2)" class="bbs_pge_num" >2</a>
+<a href="javascript:" onclick="goPaging(3)" class="bbs_pge_num" >3</a>
+<a href="javascript:" onclick="goPaging(4)" class="bbs_pge_num" >4</a>
+<a href="javascript:" onclick="goPaging(5)" class="bbs_pge_num" >5</a>
+<a href="javascript:" onclick="goPaging(6)" class="bbs_pge_num" >6</a>
+<a href="javascript:" onclick="goPaging(7)" class="bbs_pge_num" >7</a>
+<a href="javascript:" onclick="goPaging(8)" class="bbs_pge_num" >8</a>
+<a href="javascript:" onclick="goPaging(9)" class="bbs_pge_num" >9</a>
+<a href="javascript:" onclick="goPaging(10)" class="bbs_pge_num" >10</a>
+<a href="javascript:" onclick="goPaging(11)" class="bbs_arr pgeR1">다음 페이지</a>
+<a href="javascript:" onclick="goPaging(14)" class="bbs_arr pgeR2" >끝 페이지</a>
+</div>
+</form>
+<script>function goPaging(pageSn){var evt = window.event;var target = evt ? (evt.target || evt.srcElement) : null;var form = target ? target.closest('form') : document.forms['pagingForm'];if(form&&form.querySelector('input[name="currPage"]')) {form.querySelector('input[name="currPage"]').value=pageSn;form.submit();}}</script>
+	<!-- //페이징 -->
+
+<script type="text/javascript">
+
+	//시작일자보다 종료일자가 크지 않도록 처리 date 폼의 시작, 종료 아이디를 셋팅
+	setDateId("startDt", "endDt");
+
+	$(document).ready(function(){
+		if($("#srchRes").val() == "Y"){
+			$("#btnSah").focus();
+		}
+
+		if($("#indVal").val() == "Y"){
+			$("#listNoti").focus();
+		}
+
+		//모바일 검색필터 active 여부
+		if($('#srchFilter').val() == 'Y'){
+			$(".bbs_srch.mobFilter").addClass('open');
+		}
+	});
+
+	$(function(){
+		// 검색 ( 엔터 )
+		$('#searchValue').keypress(function(event){
+		    if ( event.which == 13 ) {
+				$("#indVal").val("N");
+				$("#srchRes").val("Y");
+		    	doSearch();
+		         return false;
+		    }
+		});
+
+		// 게시물 보기
+		$(".slpaInfoBtn").click(function() {
+			var bbsSn = $(this).attr('data-id1');
+			var ccrCnntSysDsCd = $(this).attr('data-id2');
+
+			$("#bbsSn").val(bbsSn);
+			$("#ccrCnntSysDsCd").val(ccrCnntSysDsCd);
+			$("#srchForm").attr('action', "/lhapply/apply/noti/an/view.do").submit();
+		});
+
+		slctUppAisTpCd();
+		var aisTpCd = !isEmpty('')?'':!isEmpty('')?'':!isEmpty('')?'':'';
+		$('#aisTpCd_slct').val(aisTpCd);
+	});
+
+	//페이지 셀렉트옵션 포커싱 230906
+	function selPagInd(){
+		$("#indVal").val("Y");
+		$("#srchRes").val("N");
+		searchEvent();
+	}
+
+	// 검색일 경우 1페이지로 보내기 위해 임시 처리
+	function doSearch() {
+		// 1페이지로 초기화
+		$("#indVal").val("N");
+		$("#srchRes").val("Y");
+		if($('.bbs_srch.mobFilter').hasClass('open') == true){
+			$("#srchFilter").val("Y");
+		}else{
+			$("#srchFilter").val("N");
+		}
+		searchEvent();
+	}
+
+
+	// 유형 선택시
+	function slctUppAisTpCd(){
+		var uppAisTpCd = $('#uppAisTpCd').val();
+		var slBbsKdCd = $("#slBbsKdCd").val()
+
+		$('#aisTpCd_slct').children().remove();
+		$('#aisTpCdInt').val('');
+		$('#aisTpCdInt2').val('');
+		$('#aisTpCdInt3').val('');
+		$('#aisTpCd_slct').append('<option value="" selected>전체</option>');
+
+		if(uppAisTpCd == "39" || uppAisTpCd == "05" || uppAisTpCd == "54" || uppAisTpCd == "55" || uppAisTpCd == "99" || isEmpty(uppAisTpCd)
+				|| slBbsKdCd == "02" && uppAisTpCd == "06" //자료실 이고 유형을 건설임대 선택시 상세유형 표시 안함. 250422화정현
+				){
+			$('#aisTpCd_li').hide().addClass('liHid');
+		}else{
+			$('#aisTpCd_li').removeClass('liHid').removeAttr('style');
+
+			if(uppAisTpCd == '01'){ // 토지
+				$('#aisTpCd_slct').append('<option value="02">주택용지</option>');
+				$('#aisTpCd_slct').append('<option value="03">상가용지</option>');
+				$('#aisTpCd_slct').append('<option value="04">산업시설용지</option>');
+				$('#aisTpCd_slct').append('<option value="28">기타용지</option>');
+			}else if(uppAisTpCd == '06'){ // 임대주택
+					//$('#aisTpCd_slct').append('<option value="06">임대주택</option>'); //기존 작동안함. 250422화정현
+					$('#aisTpCd_slct').append('<option value="48">통합공공임대</option>');
+					$('#aisTpCd_slct').append('<option value="07">국민임대</option>');
+					$('#aisTpCd_slct').append('<option value="08">공공임대</option>');
+					$('#aisTpCd_slct').append('<option value="09">영구임대</option>');
+					$('#aisTpCd_slct').append('<option value="10">행복주택</option>');
+					$('#aisTpCd_slct').append('<option value="11">장기전세</option>');
+					$('#aisTpCd_slct').append('<option value="27">신축다세대매입임대</option>');
+					$('#aisTpCd_slct').append('<option value="52">6년 공공임대주택</option>');
+			}else if(uppAisTpCd == '13'){ // 매입/전세
+				$('#aisTpCd_slct').append('<option value="26">매임임대</option>');
+				$('#aisTpCd_slct').append('<option value="17">전세임대</option>');
+				$('#aisTpCd_slct').append('<option value="36">집주인임대</option>');
+			}else if(uppAisTpCd == '22'){ // 상가
+				$('#aisTpCd_slct').append('<option value="22">분양&middot;(구)임대상가(입찰)</option>');
+				$('#aisTpCd_slct').append('<option value="43">임대상가(입찰)</option>');
+				$('#aisTpCd_slct').append('<option value="38">임대상가(공모&middot;심사)</option>');
+				$('#aisTpCd_slct').append('<option value="24">임대상가(추첨)</option>');
+			}
+		}
+	}
+
+
+	// 상세유형선택시
+	function slctAisTpCd(){
+		var aisTpCd = $('#aisTpCd_slct').val();
+
+		var sAisTpCd = "";
+		var sAisTpCdInt = "";
+		var sAisTpCdInt2 = "";
+		var sAisTpCdInt3 = "";
+
+		switch (aisTpCd)
+		{
+			case "02" : // 주택용지
+				sAisTpCd = aisTpCd;
+				break;
+			case "03" : // 상가용지
+				sAisTpCd = aisTpCd;
+				break;
+			case "04" : // 산업시설용지
+				sAisTpCd = aisTpCd;
+				break;
+			case "28" : // 기타용지
+				sAisTpCd = aisTpCd;
+				break;
+			case "07" : // 국민임대
+				sAisTpCd = aisTpCd;
+				break;
+			case "08" : // 공공임대
+				sAisTpCd = aisTpCd;
+				break;
+			case "09" : // 영구임대
+				sAisTpCd = aisTpCd;
+				break;
+			case "10" : // 행복주택
+				sAisTpCd = aisTpCd;
+				break;
+			case "11" : // 장기전세
+				sAisTpCd = aisTpCd;
+				break;
+			// 2023.06.08 신축다세대에서 신축다세대매입임대로 변경
+			//case "신축다세대" :
+			//	sAisTpCd = "12";
+			//	break;
+			case "27" : // 신축다세대매입임대
+				sAisTpCd = aisTpCd;
+				break;
+
+			//case "기존주택매입임대" :
+			//	sAisTpCd = "14";
+			//	break;
+			//case "재건축매입임대" :
+			//	sAisTpCd = "15";
+			//	break;
+			//case "부도매입임대" :
+			//	sAisTpCd = "16";
+			//	break;
+			case "17" : // 전세임대
+				sAisTpCdInt3 = aisTpCd;
+				break;
+			//case "소년소녀 등 전세주택지원" :
+			//	sAisTpCd = "18";
+			//	break;
+			//case "신혼부부전세임대" :
+			//	sAisTpCd = "19";
+			//	break;
+			//case "긴급주거지원" :
+			//	sAisTpCd = "20";
+			//	break;
+			//case "주거취약계층지원" :
+			//	sAisTpCd = "21";
+			//	break;
+			case "22" : // 분양ㆍ(구)임대상가(입찰)
+				sAisTpCd = aisTpCd; // 23 > 22로 변경 2016.12.19 WISE 에서 22로만 보냄
+				break;
+			case "43" : //임대상가(입찰) 추가 2020.01.23 곽혁재
+				sAisTpCd = aisTpCd;
+				break;
+			case "24" : // 임대상가(추첨)
+				sAisTpCd = aisTpCd;
+				break;
+			case "38" :  //임대상가(공모심사) 추가 2020.01.23 곽혁재
+				sAisTpCd = aisTpCd;
+				break;
+			case "26" : // 매입임대
+				sAisTpCdInt2 = aisTpCd; 			// 26 13 매입임대 		2017.08.03 곽혁재추가
+				break;
+			case "36" : // 집주인임대
+				sAisTpCdInt = aisTpCd;
+				break;
+			case "48" : // 통합공공임대 (2022.03.02 건설임대사업처 최영준차장님 요청 )
+				sAisTpCd = aisTpCd;
+				break;
+			case "52" : // 선택형(6년)공공임대주택 추가 2025.04.22 화정현
+				sAisTpCd = aisTpCd;
+				break;
+	        default:
+				break;
+		}
+
+		$('#aisTpCd').val(sAisTpCd);
+		$('#aisTpCdInt').val(sAisTpCdInt);
+		$('#aisTpCdInt2').val(sAisTpCdInt2);
+		$('#aisTpCdInt3').val(sAisTpCdInt3);
+	}
+
+	// 검색
+	function searchEvent() {
+	    $("#srchForm").attr('action', "/lhapply/apply/noti/an/list.do").submit();
+	}
+
+	$("#startDt").change(function() {
+		$("#dateBtnToday").removeClass("on");
+		$("#dateBtnWeek").removeClass("on");
+		$("#dateBtn1Month").removeClass("on");
+		$("#dateBtn3Month").removeClass("on");
+		$("#selDate").val("");
+		$("#dateType").val("");
+	});
+
+	$("#endDt").change(function() {
+		$("#dateBtnToday").removeClass("on");
+		$("#dateBtnWeek").removeClass("on");
+		$("#dateBtn1Month").removeClass("on");
+		$("#dateBtn3Month").removeClass("on");
+		$("#selDate").val("");
+		$("#dateType").val("");
+	});
+
+	// 날짜 셋팅
+	function setDate(dateType) {
+		$("#dateType").val(dateType);
+
+		$("#dateBtnToday").removeClass("on");
+		$("#dateBtnWeek").removeClass("on");
+		$("#dateBtn1Month").removeClass("on");
+		$("#dateBtn3Month").removeClass("on");
+
+		if(dateType == "today") {
+			$("#dateBtnToday").addClass("on");
+		}
+		if(dateType == "week") {
+			$("#dateBtnWeek").addClass("on");
+		}
+		if(dateType == "1month") {
+			$("#dateBtn1Month").addClass("on");
+		}
+		if(dateType == "3month") {
+			$("#dateBtn3Month").addClass("on");
+		}
+
+		if(dateType != 'sel') {
+			$("#selDate").val("");
+		}
+
+		$.ajax({
+  			type : "POST",
+  			datatype : "json",
+  			async : false,
+  			data : $('#srchForm').serialize(),
+  			url : "/lhapply/apply/noti/an/setDate.do",
+  			success : function(result){
+  				var result = JSON.parse(result);
+  				if(result.resultAt == "N"){
+  					alert(result.mssage);
+  				}else {
+  					console.log(result.startDt);
+  					$("#startDt").val(result.startDt);
+  					$("#endDt").val(result.endDt);
+  					$("#startDt").prop("max", $("#endDt").val());
+  					$("#endDt").prop("min", $("#startDt").val());
+  				}
+  			}, error : function(result){
+  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+  			}
+		});
+	}
+
+	$(function(){
+		//첨부파일 리스트
+		$('.listFileDown').click(function(){
+			var bbsSn = $(this).attr('data-id1');
+			var ccrCnntSysDsCd = $(this).attr('data-id2');
+			var obj = $(this);
+
+			$('#bbsSn').val(bbsSn);
+			$('#ccrCnntSysDsCd').val(ccrCnntSysDsCd);
+
+			chk = obj.attr('chk');
+
+			if(chk == null){
+				obj.attr('chk', '1');
+				chk = 1;
+			}
+
+			if(chk == 1){
+				//첨부파일 리스트
+				$.ajax({
+		  			type : "POST",
+		  			dataType : "json",
+		  			data : $("form[name='srchForm']").serialize(),
+		  			url : "/lhapply/noti/an/fileDownl.do",
+		  			success : function(data){
+
+					obj.popover({
+						title : '첨부파일',
+						html : true,
+						container : "body",
+						toggle : "popover",
+						trigger : "focus",
+						placement : "bottom",
+						content : function() {
+							html = "";
+
+							$.each(data, function(i, item) {
+								var extsn = item.cmnAhflNm.split('.')[1];
+								html += "<img style='cursor:pointer'";
+
+								if (extsn == "hwp") {
+									html += "src=\"/images/co/na/ico_hwp.gif\" ";
+								} else if (extsn == "img" || extsn == "png" || extsn == "jpg") {
+									html += "src=\"/images/co/na/ico_img.gif\" ";
+								} else if (extsn == "pdf") {
+									html += "src=\"/images/co/na/ico_pdf.gif\" ";
+								} else if (extsn == "ppt" || extsn == "pptx") {
+									html += "src=\"/images/co/na/ico_ppt.gif\" ";
+								} else if (extsn == "word") {
+									html += "src=\"/images/co/na/ico_word.gif\" ";
+								} else if (extsn == "xls" || extsn == "xlsx") {
+									html += "src=\"/images/co/na/ico_xls.gif\" ";
+								} else {
+									html += "src=\"/images/co/na/down_icon.gif\" ";
+								}
+
+								html += "onclick='javascript:location.href=\"/lhapply/lhFile.do?fileid="+item.cmnAhflSn+"\";' title='"+item.cmnAhflNm+"'/>&nbsp";
+								html += "<a href='/lhapply/lhFile.do?fileid="+item.cmnAhflSn+"'>"+item.cmnAhflNm+"</a><br>";
+							})
+							return html;
+						}
+					}).popover('show');
+					obj.attr('chk', '0');
+
+		  			}, error : function(result){
+		  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+		  			}
+				});
+			}else{
+				obj.popover('hide');
+				obj.attr('chk','1');
+			}
+		})
+	})
+
+</script>
+
+
+
+			<!-- //서브컨텐츠 -->
+			</div>
+		</div>
+
+		<!-- Quick menu -->
 		
 
 
@@ -2104,6 +3790,11 @@
 
 		$("#menuUl").empty();
 		
+			
+			
+				$("#menuUl").prepend("<li><a href='/lhapply/apply/noti/an/list.do?slBbsKdCd=03?mi=1079&cntntsId='>공지사항</a></li>");
+			
+		
 
 		$("#quickToggle").click(function() {
 			var isHide = "N";
@@ -2119,15 +3810,17 @@
 
 		// 퀵메뉴 활성화 시 5초후 닫힘
 		
+		if (isHide != "Y") {
+			setTimeout(function(){
+				setCookie("quickMenuStts", "Y", 1);
+				setCookie("quickMenuSttsAuto", "Y", 1);
+				$(".quickMenu").addClass("hide");
+				$("#quickToggle").text('퀵메뉴 펼치기');
+			}, 5000);
+		}
+		
 
 		// 메인화면일때 자동으로 닫힌 경우라면 초기화
-		
-			var isHideAuto = getCookie("quickMenuSttsAuto");
-			if (isHideAuto == "Y") {
-				deleteCookie("quickMenuSttsAuto");
-				deleteCookie("quickMenuStts");
-				$(".quickMenu").removeClass("hide");
-			}
 		
 	});
 
@@ -2149,554 +3842,166 @@
 	};
 </script>
 
-	<!-- //Quick menu -->
-	</div>
-
-	<!-- 모바일 내정보 영역 -->
-	
-
-	<h2 class="slogan">
-		<img src="/images/web/main/main/total_slogan01.png" alt="내 집 마련의 꿈,">
-		<img src="/images/web/main/main/ci_publichome.svg" alt="LH공공주택" class="slo_svg">
-		<img src="/images/web/main/main/total_slogan02.png" alt="으로 해결하세요">
-	</h2>
-
-	<!-- 통합검색 -->
-	<div class="mainSearch">
-		<form name="totalSrchForm" id="mainSrchForm" method="post" action="/lhapply/srch.do" class="clearfix">
-			<fieldset>
-				<legend>통합검색</legend>
-				<div class="inner">
-					<input type="hidden" name="srchType" id="mainsrchType" value="all"/>
-					<input type="search" name="totalSearch" id="mainSrch" value="" class="searchF" title="검색어 입력" placeholder="메뉴, 공고, 관심지역을 검색해보세요" style="ime-mode:active">
-					<a href="" class="searchBtn"><i class="xi-search"></i><em class="hid">통합검색버튼</em></a>
-				</div>
-
-				<!--자동완성-->
-				<div class="autoKeyWord">
-					<ul id="mainSrchUl">
-						<li><a href="">임대주택 > 분양/임대<em>공고</em>문</a></li>
-						<li><a href="">분양주택 > 분양/임대<em>공고</em>문</a></li>
-						<li><a href="">토지 > 분양/임대<em>공고</em>문</a></li>
-						<li><a href="">상가 > 분양/임대<em>공고</em>문</a></li>
-					</ul>
-				</div>
-			</fieldset>
-		</form>
-	</div>
-
-	<section class="section01 container">
-
-		<script>
-			$(function(){
-				$('.main_link > ul > li > a').on('focusin mouseenter', function(e){
-
-					$(this).parent().addClass('on').siblings().removeClass('on');
-
-					// 선착순(수의)계약 바로가기 이벤트 버블링 방지
-					if($(this).parent().hasClass('pre')){
-						setTimeout(function(){
-							$(this).parent().addClass('on').siblings().removeClass('on');
-							$('.pre .Lbtn li a').addClass('active');
-						},0);
-					};
-				});
-
-				// 선착순(수의)계약 바로가기 이벤트 버블링 방지
-				$('.pre .Lbtn a').on('click', function(e){
-					if(!$(this).hasClass('active')){
-						e.preventDefault();
-					};
-				});
-
-				$('.main_link').on('mouseleave', function(){
-					$('.main_link li').removeClass('on');
-					$('.pre .Lbtn a').removeClass('active');
-				});
-			});
-
-			$(window).on('resize',function(){
-				if($(window).width() < 768){
-					$('.main_link li').removeClass('on');
-					$('.pre .Lbtn li a').removeClass('active');
-				}else{
-					$('.main_link .pre').addClass('on');
-					$('.pre .Lbtn li a').addClass('active');
-				}
-			}).resize();
-		</script>
-
-		<div class="cont_wrap">
-			<!-- 바로가기1 -->
-			<div class="main_link">
-				<ul>
-					<li class="apply"><a href="javascript:void(0);" onClick="javascript:goApplyMain()">
-						<p><img src="/images/web/main/main/ico_link_apply.png" alt=""><strong>청약</strong></p>
-						<span><strong>청약</strong><em>바로가기</em></span>
-					</a></li>
-					<li class="pre">
-						<a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527">
-							<p><img src="/images/web/main/main/ico_link_pre.png" alt="">
-							<strong>선착순(수의)계약</strong></p>
-							<span>
-								<strong>선착순(수의)계약</strong>
-								<em>바로가기</em>
-							</span>
-						</a>
-						<ul class="Lbtn">
-							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527" aria-label="선착순(수의)계약 토지 바로가기">토지</a></li>
-							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/5/lfn_getTabChange.do?mi=1201802" aria-label="선착순(수의)계약 임대주택 바로가기">임대주택</a></li>
-							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/1/lfn_getTabChange.do?mi=201526" aria-label="선착순(수의)계약 분양주택 바로가기">분양주택</a></li>
-							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/3/lfn_getTabChange.do?mi=201528" aria-label="선착순(수의)계약 상가 바로가기">상가</a></li>
-						</ul>
-					</li>
-					<li class="land"><a href="/lhapply/land/main.do">
-						<p><img src="/images/web/main/main/ico_link_land.png" alt=""><strong>부동산맵</strong></p>
-						<span><strong>부동산맵</strong><em>바로가기</em></span>
-					</a></li>
-					<li class="mbr"><a href="/lhapply/csvc/csvcMain.do">
-						<p><img src="/images/web/main/main/ico_link_mbr.png" alt=""><strong>고객서비스</strong></p>
-						<span><strong>고객서비스</strong><em>바로가기</em></span>
-					</a></li>
-				</ul>
-			</div>
-			<!--// 바로가기 -->
-
-			<!-- 바로가기2 -->
-			<div class="sub_link">
-				<ul>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" class="rtho"><span class="ico"></span>임대주택</a></li>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" class="silh"><span class="ico"></span>분양주택</a></li>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" class="lad"><span class="ico"></span>토지</a></li>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" class="sps"><span class="ico"></span>상가</a></li>
-					<li><a href="/lhapply/apply/pch/list.do?mi=1076" class="pch"><span class="ico"></span>주택매도</a></li>
-                    <li><a href="/lhapply/apply/lohScamDmg/list.do?mi=1202084" class="vic"><span class="ico"></span><label>최소보장</br><small style="font-size:0.8em">(전세피해)</small></label></a></li><!-- 최소보장(전세사기) 추가 -->
-				</ul>
-			</div>
-			<!-- //바로가기2 -->
-		</div>
-
-		<!-- 청약일정 -->
-		<div class="apply_schle">
-			<!-- <div class="tabArea">
-				<ul>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062">토지</a></li>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069">상가</a></li>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027">분양주택</a></li>
-					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026">임대주택</a></li>
-				</ul>
-			</div> -->
-			<div class="titWrap">
-				<h3>오늘의 청약 일정</h3>
-				<a href="javascript:void(0);" onClick="javascript:goCal()" class="btn_more">전체일정보기</a>
-			</div>
-			<div class="lst">
-				<div class="inner ing">
-					<h4>접수</h4>
-					<ul>
-						<!-- <li><a href="/lhapply/apply/rtho/rtho01.do?mi=1204"><p>임대주택</p><span id="spanCnt1"></span></a></li>
-						<li><a href="/lhapply/apply/silh/silh01.do?mi=1060"><p>분양주택</p><span id="spanCnt2"></span></a></li>
-						<li><a href="/lhapply/apply/lad/lad01.do?mi=1066"><p>토지</p><span id="spanCnt3"></span></a></li>
-						<li><a href="/lhapply/apply/sps/spsPage.do?mi=1073"><p>상가</p><span id="spanCnt4"></span></a></li>
-						<li id="preLi"><a href="/lhapply/apply/bfh/bfh01.do?mi=1031"><p>사전청약</p><span id="spanCnt5"></span></a></li> -->
-
-						<!-- 해당 유형의 검색조건이 선택된 상태에서 청약캘린더로 이동하도록 조치(2023.12.12) -->
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','01')"><p>임대주택</p><span id="spanCnt1"></span></a></li>
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','02')"><p>분양주택</p><span id="spanCnt2"></span></a></li>
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','04')"><p>토지</p><span id="spanCnt3"></span></a></li>
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','03')"><p>상가</p><span id="spanCnt4"></span></a></li>
-						<li id="preLi"><a href="/lhapply/apply/bfh/slpa/list.do?mi=1349"><p>사전청약</p><span id="spanCnt5"></span></a></li>
-					</ul>
-				</div>
-				<div class="inner fin">
-					<h4>당첨/낙찰자 발표</h4>
-					<ul>
-						<!-- <li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=06"><p>임대주택</p><span id="spanPzwrCnt1"></span></a></li>
-						<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=05"><p>분양주택</p><span id="spanPzwrCnt2"></span></a></li>
-						<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=01"><p>토지</p><span id="spanPzwrCnt3"></span></a></li>
-						<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=22"><p>상가</p><span id="spanPzwrCnt4"></span></a></li>
-						<li id="preLi2"><a href="/lhapply/apply/pr/przwin/selectPrePrzwinRdList.do?mi=1313"><p>사전청약</p><span id="spanPzwrCnt5"></span></a></li> -->
-
-						<!-- 해당 유형의 검색조건이 선택된 상태에서 청약캘린더로 이동하도록 조치(2023.12.12) -->
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','01')"><p>임대주택</p><span id="spanPzwrCnt1"></span></a></li>
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','02')"><p>분양주택</p><span id="spanPzwrCnt2"></span></a></li>
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','04')"><p>토지</p><span id="spanPzwrCnt3"></span></a></li>
-						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','03')"><p>상가</p><span id="spanPzwrCnt4"></span></a></li>
-						<li id="preLi2"><a href="/lhapply/apply/pr/przwin/selectPrePrzwinRdList.do?mi=1313"><p>사전청약</p><span id="spanPzwrCnt5"></span></a></li>
-					</ul>
-				</div>
-			</div>
-
-			<div class="cldr" style="display:none">
-				<div class="control">
-					<a href="" onClick="javascript:calSrch('prev')" class="prev"><span class="hid">이전달</span></a>
-					<strong>2027.01</strong>
-					<a href="" onClick="javascript:calSrch('next')" class="next"><span class="hid">다음달</span></a>
-				</div>
-
-				<!-- 캘린더 -->
-				<div class="cldr_box">
-					<table>
-						<caption>청약일정 : 일정 확인을 위한 표로 일요일부터 토요일까지 정보를 제공</caption>
-						<thead>
-							<tr>
-								<th>일</th>
-								<th>월</th>
-								<th>화</th>
-								<th>수</th>
-								<th>목</th>
-								<th>금</th>
-								<th>토</th>
-							</tr>
-						</thead>
-						<tbody>
-							
-						</tbody>
-					</table>
-				</div>
-
-				<!-- 모바일 버튼 -->
-				<a href="" class="cldr_btn"><span class="hid">청약일정 달력 더보기</span><i class="xi-angle-down" aria-hidden="true"></i></a>
-			</div>
-
-			<!-- 일정리스트-->
-			
-		</div>
-		<!-- //청약일정 -->
-	</section>
-</div>
-<!-- // 컨테이너 -->
-
-<!-- footer -->
-<footer id="mainfooter">
-
-	<!-- height: 8rem;-->
-	<div class="hiddenfooter" style="display: flex; flex-wrap: wrap;background: #fff;padding-top: 0rem;">
-	<div style="width: 50%;padding-top: .3rem;padding-left: 0.5rem;">
-	    <img class="row2" style="height: auto;width: 110%;" src="/images/web/main/main/vision_copy_row1.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업"></div>
-		<div style="width: 50%;padding-left: 1.7rem;">
-		    <h3 style="font-size: .9rem;font-weight: 700;color: #000;">콜센터 <strong data-id="callCenterTelNo" style=" color: #a2182f;">1600-1004</strong></h3>
-			<p style="font-size: 12px;line-height: 1.2;">
-				<span style=" color: #777; display: inline-block;">평일 09:00~18:00</span>
-				<span style=" color: #777; display: inline-block;">점심시간 12:00~13:00</span>
-				<span style=" color: #777; display: inline-block;">토, 일, 공휴일 휴무</span>
-				<div style="display:inline-block;width:100%;"><a href="/lhapply/iv/indvdlView/selectIndvdlView.do?mi=1266" style="font-size:1.02rem;color:#4366c0;font-weight:700;text-decoration:underline;">개인정보 처리방침</a></div>
-		    </p>
-	    </div>
-	</div>
-
-	<div class="container">
-	<img class="wide" style="margin-bottom: 1rem; order: 1; height: 34px;" src="/images/web/main/main/vision_copy_wide.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업">
-	<img class="row1" style="height: 40px; margin-bottom: 1rem; order: 1; display: none;    flex: 1;    height: 58px;" src="/images/web/main/main/vision_copy_row1.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업">
-		<div class="ftBox">
-			<p class="logo"><img src="/00_common/images/layout/footer_logo.png" alt="한국토지주택공사"></p>
-			<div style="display:flex;align-items:center;">
-				<address style="width:fit-content;">
-					<span>52852  경상남도 진주시 충의로 19 (충무공동)</span>
-				</address>
-				<a href="/lhapply/iv/indvdlView/selectIndvdlView.do?mi=1266" style="font-size:1.02rem;margin-left:1rem;color:#4366c0;font-weight:900;text-decoration:underline;">개인정보 처리방침</a>
-			</div>
-			<p class="copyright">Copyright 2023 korea land & housing corporation all rights reserved.</p>
-		</div>
-
-		<div class="callCenter" style="display: none;">
-			<h3>콜센터 <a href="tel:1600-1004">1600-1004</a></h3>
-			<div class="time">
-				<p><span>평일 09:00~18:00</span> <span>점심시간 12:00~13:00</span></p>
-				<p><span><em>토, 일, 공휴일 휴무</em>입니다.</span></p>
-			</div>
-		</div>
-
-		<div class="total_img_mark" style="order:3 !important;">
-			<p><img src="/00_common/images/layout/img_WA_Mark.png" alt="과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2026.09.25 ~ 2027.09.24" style="width:3.5rem;margin:0 0.7rem;"><img src="/00_common/images/layout/img_ISO_mark.jpg" alt="ISO 20000 인증마크" style="width:2.5rem;"></p/
-		</div>
-	</div>
-</footer>
-<!-- //footer -->
-
-<form name="totalMainForm" id="totalMainForm" method="POST">
-	<input type="hidden" name="selectYear" id="selectYear" value="2027">
-	<input type="hidden" name="selectMonth" id="selectMonth" value="01">
-	<input type="hidden" name="selectDay" id="selectDay" value="01">
-	<input type="hidden" name="calSrchType" id="calSrchType" value="">
-	<input type="hidden" name="calSrchDay" id="calSrchDay" value="">
-	<input type="hidden" name="calNextDay" id="calNextDay" value="">
-	<input type="hidden" name="calPrevDay" id="calPrevDay" value="">
-	<input type="hidden" name="netBgn" id="netBgn" value="">
-</form>
-
-<script>
-
-	//청약일정 캘린더 이번주 체크
-	$(window).load(function(){
-        $('.cldr_box td a').each(function(){
-            if($(this).hasClass('today')==true){
-                $(this).parents('tr').addClass('on');
-            }
-        });
-    });
-
-	// 검색페이지 이동
-	function mainSrchEvent(srchType) {
-		if(gfn_isEmpty($("#mainSrch").val()) || $("#mainSrch").val().length < 2) {
-			alert("두자 이상의 검색어를 입력해주세요.");
-			return;
-		}
-		if(gfn_isEmpty(srchType)) {
-			srchType = "all";
-		}
-		$("#mainsrchType").val(srchType);
-		$("#mainSrchForm").attr('action', "/lhapply/srch.do").submit();
-	}
-
-
-	$(document).ready(function(){
-		//청약일정 캘린더 모바일 버튼
-		$('.cldr_btn').on('click', function(e){
-			$('.apply_schle').toggleClass('active');
-			e.preventDefault();
-		});
-		$('.apply_schle .cldr .control > a').on('click', function(e){
-			e.preventDefault();
-		});
-
-		// 검색
-		$('#mainSrchForm a.searchBtn').on('click', function(){
-			mainSrchEvent();
-			return false;
-		});
-
-		// 검색 ( 엔터 )
-		$("#mainSrch").keydown(function(event){
-		    if ( event.which == 13 ) {
-		    	mainSrchEvent();
-		        return false;
-		    }
-		});
-
-		$("#mainSrch").keyup(function () {
-			if(checkHangul($("#mainSrch").val())) {
-				return;
-			}
-			doSrch();
-		});
-
-		//total Search 키보드 이동
-		$('#mainSrch').keydown(function(e){
-			if(e.keyCode == 40 && $('.mainSearch .autoKeyWord').css('display') == 'block'){
-				$('#mainSrchUl li:first-child > a').focus();
-				e.preventDefault();
-			}else if(e.keyCode == 9 && e.shiftKey){
-				$(".mainSearch .autoKeyWord").hide();
-			}
-		});
-
-		$(document).on('keydown', '#mainSrchUl li a', function(e){
-			if(e.keyCode == 40 && $('.mainSearch .autoKeyWord').css('display') == 'block'){
-				$(this).parents('li').next().find('> a').focus();
-				e.preventDefault();
-			}else if(e.keyCode == 38 && $('.mainSearch .autoKeyWord').css('display') == 'block'){
-				$(this).parents('li').prev().find('> a').focus();
-				if($(this).parent().index() == 0){
-					$('#totalSearch').focus();
-					$(".mainSearch .autoKeyWord").hide();
-				}
-				e.preventDefault();
-			}else if(e.keyCode == 9 && !e.shiftKey && ($(this).parent().index() + 1) == $('#mainSrchUl li').length){
-				$(".mainSearch .autoKeyWord").hide();
-			}
-			// if(($(this).parent().index() + 1) == $('#mainSrchUl li').length){
-			// 	$('#totalSearch').focus();
-			// 	$(".mainSearch .autoKeyWord").hide();
-			// }
-		});
-
-
-		$("#mainSrch").focusin(function () {
-			//doSrch();
-		});
-
-		function doSrch() {
-
-			if($("#mainSrch").val().length < 2) {
-				return;
-			}
-
-			$.ajax({
-	  			type : "POST",
-	  			datatype : "json",
-	  			async : false,
-	  			data : $('#mainSrchForm').serialize(),
-	  			url : "/lhapply/apply/autoKeyword.do",
-	  			success : function(result){
-	  				var result = JSON.parse(result);
-	  				if(result.resultAt == "N"){
-	  					alert(result.mssage);
-	  				} else {
-	  					$("#mainSrchUl").empty();
-	  					var rsltTxt = "";
-	  					var menuUrl = "";
-	  					for(var i=0;i<result.autoMenuList.length;i++) {
-	  						if(result.autoMenuList[i].menuUrl.indexOf("?") > -1){
-	  							menuUrl = result.autoMenuList[i].menuUrl+"&mi="+result.autoMenuList[i].menuId;
-	  						}else{
-	  							menuUrl = result.autoMenuList[i].menuUrl+"?mi="+result.autoMenuList[i].menuId;
-	  						}
-
-	  						if(result.autoMenuList[i].cntntsId != undefined){
-	  							menuUrl += "&cntntsId="+result.autoMenuList[i].cntntsId;
-	  						}
-	  						rsltTxt += "<li><a href='#mainAuroSrch' onclick='javascript:autoSrch(\""+menuUrl+"\")'>"+result.autoMenuList[i].topMenu + " > " +result.autoMenuList[i].upperMenuNm + " > " + result.autoMenuList[i].menuNm+"</a></li>";
-	  					}
-	  					$("#mainSrchUl").append(rsltTxt);
-	  					if(result.autoMenuList.length > 0) {
-	  						$(".mainSearch .autoKeyWord").show();
-	  					}
-	  				}
-	  			}, error : function(result){
-	  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
-	  			}
-	  		});
-		}
-
-		calSrch();
-	});
-
-	// 청약캘린더 이동
-	function calSrch(calSrchType) {
-
-		if(calSrchType == "prev") {
-			$("#calSrchDay").val($("#calPrevDay").val());
-		}
-
-		if(calSrchType == "next") {
-			$("#calSrchDay").val($("#calNextDay").val());
-		}
-
-		$.ajax({
-  			type : "POST",
-  			datatype : "json",
-  			async : false,
-  			data : $('#totalMainForm').serialize(),
-  			//url : "/lhapply/apply/calSrch.do",
-  			url : "/lhapply/apply/selectSbscScd.do",
-  			success : function(result){
-  				var result = JSON.parse(result);
-  				if(result.resultAt == "N"){
-  					alert(result.mssage);
-  				} else {
-
-  					$("#calSrchDay").val(result.calSrchDay);
-  					$("#calNextDay").val(result.calNextDay);
-  					$("#calPrevDay").val(result.calPrevDay);
-
-  					if(result.calCnt.type05 == 0) {
-  						$("#preLi").hide();
-  					}
-
-  					if(result.pzwrCnt.type05 == 0) {
-  						$("#preLi2").hide();
-  					}
-
-  					$("#spanCnt1").text(result.calCnt.type01+"건");
-  					$("#spanCnt2").text(result.calCnt.type02+"건");
-  					$("#spanCnt3").text(result.calCnt.type03+"건");
-  					$("#spanCnt4").text(result.calCnt.type04+"건");
-  					$("#spanCnt5").text(result.calCnt.type05+"건");
-
-  					$("#spanPzwrCnt1").text(result.pzwrCnt.type01+"건");
-  					$("#spanPzwrCnt2").text(result.pzwrCnt.type02+"건");
-  					$("#spanPzwrCnt3").text(result.pzwrCnt.type03+"건");
-  					$("#spanPzwrCnt4").text(result.pzwrCnt.type04+"건");
-  					$("#spanPzwrCnt5").text(result.pzwrCnt.type05+"건");
-  				}
-  			}, error : function(result){
-  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
-  			}
-  		});
-	}
-
-	function autoSrch(val) {
-		location.href = val;
-	}
-
-	 //한글 유효성 검사
-	function checkHangul( value )
-	{
-		var re = new RegExp("[\u3130-\u318F\u1100-\u11FF]", "g");
-	    var r = value.match(re);
-	    if(r != null) { // 한글자모가 존재하는 경우
-			return true;
-	    } else {
-			return false;
-	    }
-	}
-
-	function chgCal(selectYear, selectMonth) {
-
-		$("#selectYear").val(selectYear);
-		$("#selectMonth").val(selectMonth);
-		$("#totalMainForm").attr('action', "/lhapply/main.do").submit();
-	}
-
-	function goCal(searchPanSs, searchType) {
-		let locationUrl =  '/lhapply/apply/sc/list.do?mi=1312';
-
-		if(searchPanSs != undefined && searchPanSs != '' && searchPanSs != null){
-			if(searchPanSs == 'R'){
-				searchPanSs = '접수';
-			}else if(searchPanSs == 'P'){
-				searchPanSs = '당첨자발표';
-			};
-
-			locationUrl = '/lhapply/apply/sc/list.do?mi=1312&srchPanSs='+searchPanSs+'&calSrchType='+searchType;
-		};
-
-		nfStart({
-			projectKey : "service_1",
-			segmentKey : "act_13"
-			}, function(response) {
-				if(response.status == 'Success') {
-					location.href = locationUrl;
-				}else if(response.status == 'Error'){
-				}else if(response.status == 'NetworkError'){
-				}
-		});
-	}
-
-	function goApplyMain() {
-
-		nfStart({
-			projectKey : "service_1",
-			segmentKey : "act_13"
-			}, function(response) {
-				if(response.status == 'Success') {
-					$("#netBgn").val("total");
-					$("#totalMainForm").attr('action', "/lhapply/apply/main.do?mi=1021").submit();
-				}else if(response.status == 'Error'){
-				}else if(response.status == 'NetworkError'){
-				}
-		});
-	}
-
-</script>
-				
-			
-        </div>
-
-		<!-- 위젯 001 -->
+		<!-- //Quick menu -->
+		<!-- 관심공고 알림 -->
 		
 
 
 
 
+<div class="alert" id="itrDiv" style="display: none;">
+	<div class="top_bar copy">
+		<h3>관심공고 알림</h3>
+		<p>
+			<a href="javascript:" class='b-close'><em class="hid">관심공고 알림 닫기</em><img src="/images/co/lo/cancel.png" alt=""></a>
+		</p>
+	</div>
+	<div class="login copy">
+		<!-- <p class="user_img">
+			<img src="/images/co/lo/user.png">
+		</p> -->
+		<p class="user_txt" id='itrDivNotice'></p>
+	</div>
+</div>
 
 
+<script>
+	function callItrNotice(url,message,title){
 
-		<!-- //위젯 001 -->
+			var addHtmlCnt ="<p>"+message+"</p>";
+			addHtmlCnt += "<br><a href='"+url+"' target='_blank'>"+title+" 바로가기</a>";
 
-		<div style="display:none;" data-id='datas'>
-			
+			var windowWidth = $( window ).width();
+
+				$('#itrDivNotice').html(addHtmlCnt);
+
+				$('#itrDiv').bPopup({
+					modalClose : false,
+					opacity : 0.3,
+					speed : 450,
+	  				autoClose : 2400,
+	 				followSpeed: 1500,
+					transition: 'slideDown',
+					transitionClose: 'slideBack',
+					positionStyle: 'fixed'
+				});
+				// 닫기
+				$(".b-close").click(function(){
+					$('#itrDiv').bPopup().close();
+				});
+
+	}
+</script>
+		<!-- //관심공고 알림 -->
+
+		<!-- 레이어 팝업 : 자가진단 -->
+		
+		<!-- 레이어팝업 종료 -->
+	</div>
+	<!-- //컨테이너 -->
+
+	<!-- 레이어팝업 : 청약신청 목록보기 -->
+	<div class="lyPop" id="popAplLoadLy">
+		<div class="lyPop_wrap" tabindex="0">
+			<h2>청약신청 목록보기</h2>
+			<div class="inner">
+				<div class="infoUtil">
+					<p class="info">청약신청 중 임시저장된 목록이며, 당일 임시저장된 내역만 조회됩니다.</p>
+				</div>
+				<div class="aplyLoad">
+					<ol id="aplyLoadOl">
+						<li>
+							<p class="cate">
+								<span class="stt ing">접수중</span><!--상태-->
+								<span class="col1">일반형공공분양주택</span><!--공급유형-->
+								<span class="col2">일반공급(우선)</span><!--구분-->
+							</p>
+							<ul class="list_st2 col-flex col-2">
+								<li>사업지구명 : 부천원종(B2)</li>
+								<li>저장일시 : 2023-04-17 14:23:15</li>
+							</ul>
+							<div class="btn">
+								<a href="" class="btn_blL mini">불러오기</a>
+								<a href="" class="btn_gr mini">삭제</a>
+							</div>
+						</li>
+						<li>
+							<p class="cate">
+								<span class="stt end">접수마감</span><!--상태-->
+								<span class="col1">나눔형(이익공유형) 분양주택</span><!--공급유형-->
+								<span class="col2">일반공급(우선)</span><!--구분-->
+							</p>
+							<ul class="list_st2 col-flex col-2">
+								<li>사업지구명 : 부천원종(B2) 부천원종(B2) 부천원종(B2)</li>
+								<li>저장일시 : 2023-04-17 14:23:15</li>
+							</ul>
+							<div class="btn">
+								<a href="" class="btn_blL mini">불러오기</a>
+								<a href="" class="btn_gr mini">삭제</a>
+							</div>
+						</li>
+					</ol>
+				</div>
+			</div>
+			<a href="#popAplLoadLy" class="lyPopClose hashClose"><span class="hid">닫기</span><i class="xi-close" aria-hidden="true"></i></a>
+		</div>
+	</div>
+
+	
+	<!-- footer -->
+	
+
+<!-- footer -->
+	<footer id="footer">
+		<div class="container">
+			<!-- site link -->
+			<div class="siteLink">
+				<div class="siteBtn">
+					<button type="button">관련사이트</button>
+					<div class="sitelst">
+						<ul>
+							<li><a href="http://bizmap.lh.or.kr/lhmapIntro.do" target="_blank" title="새창">LH집어디</a></li>
+							<li><a href="https://myapt.molit.go.kr/main/index.do" target="_blank" title="새창">중앙공동주택관리지원센터</a></li>
+							<li><a href="https://irts.molit.go.kr/" target="_blank" title="새창">부동산거래 전자계약시스템</a></li>
+							<li><a href="https://apply.lh.or.kr/lhlease/main.do" target="_blank" title="새창">전세플러스</a></li>
+							<li><a href="https://hanaro.lh.or.kr" target="_blank" title="새창">하나로 내집</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<img class="wide" style="height: 33px;position: absolute;top: 4rem;right: 8rem;" src="/images/web/main/main/vision_copy_wide.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업">
+			<div class="footer_img_mark"style="position: absolute;right: 1.5rem; top: 3.5rem;">
+				<img src="/00_common/images/layout/img_WA_Mark.png" alt="과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2026.09.25 ~ 2027.09.24" style="width:3.0rem;margin:0 0.3rem;">
+				<img src="/00_common/images/layout/img_ISO_mark.jpg" alt="ISO 20000 인증마크" style="width:2.5rem;">
+			</div>
+
+			<p class="line"></p>
+
+			<div class="ftBox">
+				<ul class="lst">
+					<li><a href="/lhapply/iv/indvdlView/selectIndvdlView.do?mi=1266"><strong>개인정보처리방침</strong></a></li>
+					<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1266&cntntsId=1200">이메일무단수집거부</a></li>
+					
+				</ul>
+
+				<div class="inner">
+					<p class="logo"><img src="/00_common/images/layout/footer_logo.png" alt="한국토지주택공사"></p>
+					<address>
+						<span>52852  경상남도 진주시 충의로 19 (충무공동)</span>
+						<span>대표번호 <a href="tel:1600-1004">1600-1004</a></span>
+						<p class="copyright">Copyright 2023 korea land & housing corporation all rights reserved.</p>
+					</address>
+				</div>
+			</div>
+			<button class="moveTop" id="moveTopBtn" style="display: flex;"><i class="xi-arrow-top" aria-hidden="true"></i><span class="hid">페이지상단으로 이동</span></button>
+		</div>
+	</footer>
+<!-- // footer -->
+
+	
+
+	<div style="display:none;" data-id='datas'>
+		
 
 
 
@@ -2710,56 +4015,125 @@
 	
 	<input type='hidden' data-id='gds_apxTpDtl' value='/{ctx}/lh-adaptor-cmc/gds_apxTpDtl/nfu.do' />
 
-		</div>
+	</div>
+</div>
 
-		<script type='module' src='/js/MainLoader.js'></script>
-		<script>
-			// OPENAPI를 통해 제스처 등으로 메인페이지로 온 경우 종료
-			$(function(){
-				
-			});
 
-			$(window).load(function(){
-				//gnb 현재 메인 check
-				
-					
-						var mainOn = $('#fullMenu .mn1, #mNav .mn0 > a');
-						mainOn.addClass('on').attr("title","선택됨");
-						$gnbMnCheck = mainOn;
-					
-					
-					
-					
-					
-					
-				
-				
-					//화면 진입 시 일반팝업 오늘 열지 않기 확인
-					let gnrlPopToday = getCookie("normalPopToday");
 
-					if(gnrlPopToday != 'Y'){
-						let popupLength = $('#popHeader > div > div > p > a').length;
-						if(popupLength > 0){
-// 							$('#popHeader > div > div > p > a').eq(0).focus();
-							setTimeout(() => {
-						        var pageCnt = $('#popupPage span').text();
-						        if (pageCnt == '1') {
-						        	$('#popHeader > div > div > p > a').eq(0).focus();
-						        } else {
-						        	$('#popHeader > div > div > p > a').eq(1).focus();
-						        }
-						    }, 1000);
-						}
+<script type='module' src='/js/SubLoader.js'></script>
+<script>
+	$(window).load(function(){
+
+		//gnb 현재 메인 check
+		
+			
+				//var mainOn = $('#gnb .mn1, #fullMenu .mn1, #mNav .mn1 > a');
+				//mainOn.addClass('on');
+				//$gnbMnCheck = mainOn;
+			
+			
+			
+			
+		
+
+		const originalOpen = window.open;
+		const originalSubmit = HTMLFormElement.prototype.submit;
+		const iframe = document.getElementById('addrIframe');
+
+		var isIOS = /iPhone|iPod|iPad/i.test(navigator.userAgent) ? true : false;
+		var isMobile = /iPhone|iPod|Android|iPad|Windows CE|BlackBerry|Symbian|Windows Phone|webOS|Opera Mini|OperaMobi|POLARIS|IEMobile|lgtelecom|nokia|SonyEricsson/i.test(navigator.userAgent) ? true : false;
+		var chkOs = getCookie("d");
+		if (isMobile) {
+			window.open = function (url, name, specs) {
+
+				if (url && (url.indexOf("/addrSrch_pop.do") || url.indexOf("/addCertiSignPage.do")) > -1) {
+					iframe.name = name;
+					if (url) {
+						showLoading();
+						iframe.src = url;
+					}
+					openAddrLayer();
+					return {
+						   closed : false,
+						   focus : function(){},
+						   close : function() {
+							   $('#addrLayer').hide();
+						   }
 					};
-				
+				} else if (isIOS || chkOs == "ios") {
+					iframe.name = name;
+					if (url) {
+						showLoading();
+						iframe.src = url;
+					}
 
-				
-			});
+					openAddrLayer();
+					return {
+						   closed : false,
+						   focus : function(){},
+						   close : function() {
+							   $('#addrLayer').hide();
+						   }
+					};
 
-		</script>
-    </body>
+				}
+				return originalOpen.call(window, url, name, specs);
+			};
 
+		}
+		if (isIOS || chkOs == "ios") {
+			HTMLFormElement.prototype.submit = function (){
+				const params = new URLSearchParams(new FormData(this)).toString();
 
+				if (iframe && this.target === iframe.name) {
+					showLoading();
+					iframe.src = this.action + (this.action.includes('?') ? '&' : '?') + params;
+					return;
+				}
+				return originalSubmit.call(this);
+			}
+		}
+
+		function showLoading() {
+			$(".cmmloading").show();
+
+			clearTimeout(iframe._loadingTimer);
+
+			iframe._loadingTimer = setTimeout(function () {
+				$(".cmmloading").hide();
+			}, 5000);
+		}
+
+		iframe.onload = function () {
+			iframe.contentWindow.close = function () {
+				$('#addrLayer').hide();
+			};
+			$(".cmmloading").hide();
+		};
+
+		function openAddrLayer() {
+
+			var isMobile = /iPhone|iPod|Android|iPad|Windows CE|BlackBerry|Symbian|Windows Phone|webOS|Opera Mini|OperaMobi|POLARIS|IEMobile|lgtelecom|nokia|SonyEricsson/i.test(navigator.userAgent) ? true : false;
+
+			var popupWidth = 700;
+			var popupHeight = 900;
+
+			if (isMobile) {
+				iframe.style.width = '100vw';
+				iframe.style.height = '100dvh';
+			} else {
+				iframe.style.width = '700px';
+				iframe.style.height = '900px';
+
+				$('#addrLayerinner').css('width', '700px');
+				$('#addrLayerinner').css('height', '900px');
+			}
+			iframe.style.backgroundColor = "#fff";
+
+			$('#addrLayer').show();
+		}
+	});
+</script>
+
+</body>
 </html>
-
-
