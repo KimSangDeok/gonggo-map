@@ -99,7 +99,8 @@ function cxTry() {
   const r = [], C = [...document.querySelectorAll('#alerts-list .n2-cx')]; if (!C.length) return ['묶음이 있는 공고가 하나도 없음'];
   C.forEach(c => { const S = __cxS[c.dataset.cx], n = [...c.querySelectorAll('.cx-b b')].reduce((a, b) => a + parseInt(b.textContent, 10), 0), f = c.closest('details'); if (f) f.open = true;
     if (n !== S.tot) r.push(S.s + ' — 묶음 합 ' + n + '곳인데 단지는 ' + S.tot + '곳'); const b = [...c.querySelectorAll('.cx-b')].find(x => +x.dataset.k), k = +b.dataset.k; if (b.getAttribute('aria-expanded') !== 'true') b.click();
-    const m = c.querySelectorAll('.cx-i').length; if (m < Math.min(20, S.g[k].length)) r.push(S.s + ' — ' + k + '개 묶음을 눌러도 단지가 ' + m + '곳만 나옴'); });
+    const m = c.querySelectorAll('.cx-i').length; if (m < Math.min(20, S.g[k].length)) r.push(S.s + ' — ' + k + '개 묶음을 눌러도 단지가 ' + m + '곳만 나옴');
+    let v0 = null; for (const e of c.querySelector('.cx-l').children) { const v = e.matches('.cx-i') ? (((e.querySelector('small') || {}).textContent || '').match(/월부담\s([\d.,]+)만/) || [])[1] : ''; if (v === '') v0 = null; else if (v) { const x = +v.replace(/,/g, ''); if (v0 != null && x < v0 - 0.06) { r.push(S.s + ' — 단지가 월부담 적은 순이 아님: ' + v0 + '만 다음 ' + x + '만'); break; } v0 = x; } } });   // 2026-12-30~2027-01-01: 늘어세우는 코드가 주석 뒤에 붙어 안 돌았는데 아무도 몰랐음
   return r;
 }
 const cxGo = () => { const b = document.querySelector('#alerts-list .n2-cx .cx-i'), t = b.querySelector('b').textContent.replace(/^★ | ×\d+$/g, ''); b.click(); return t; };
@@ -109,9 +110,12 @@ const cxBack = () => { const n = document.querySelectorAll('#alerts-list .n2-cx 
 function vwTry() {
   const r = [], B = '#alerts-list ', $ = q => document.querySelector(B + q), $$ = q => [...document.querySelectorAll(B + q)], ids = () => $$('> .nc.n2').map(c => c.dataset.id).concat($$('> details.vw-th').map(d => d.dataset.ok.slice(3)));
   const must = Object.keys(NREG).filter(id => nrLiveId(id) && nrMarkers(id).length), all = __vwOrgN.all, nm = l => ({ 0: '없음', 1: '1개까지', 2: '2개까지', 99: '전부' })[l], back = () => { vwSet('by', 'n'); vwSet('lim', 1); vwSet('ord', 'end'); vwSet('org', 'all'); };
+  // 2027-01-01 사용자 '지금 신청가능은 위에 필터랑 연관없는거 아니야?': 안 맞는 공고가 맞는 공고 사이에 섞이지 않는지 · 단추의 건수 = 카드 수 = 제목 옆 숫자의 합
+  const rel = w => { const K = [...$$('> *')], cd = K.filter(e => e.matches('.nc.n2')), th = K.filter(e => e.matches('details.vw-th')), H = K.filter(e => e.matches('.n2-grp')), sum = off => H.filter(e => e.classList.contains('vw-off') === off).reduce((a, e) => a + parseInt(e.querySelector('span').textContent, 10), 0), bn = parseInt($('[data-vw^="lim"][aria-pressed="true"] b').textContent, 10);
+    if (th.length && cd.length && K.indexOf(cd[cd.length - 1]) > K.indexOf(th[0])) r.push(w + ' — 안 맞는 공고가 맞는 공고 사이에 섞임'); if (bn !== cd.length || sum(false) !== cd.length || sum(true) !== th.length) r.push(w + ' — 단추 ' + bn + '건 · 제목 ' + sum(false) + '건인데 카드 ' + cd.length + '장(안 맞는 칸 ' + sum(true) + '건 · ' + th.length + '줄)'); };
   vwSet('by', 'n'); vwSet('org', 'all');
-  [0, 1, 2, 99].forEach(l => { vwSet('lim', l); const L = ids(), no = must.filter(id => L.indexOf(id) < 0); if (L.length !== all || new Set(L).size !== all) r.push(nm(l) + " 보기 — 공고 " + all + '건인데 ' + L.length + '줄'); if (no.length) r.push(nm(l) + ' 보기에서 빠진 공고: ' + no.map(id => NREG[id].name).join(', ')); });
-  vwSet('lim', 0); ['burd', 'py', 'few'].forEach(o => { vwSet('ord', o); if (ids().length !== all) r.push('순서를 바꾸면 공고 수가 달라짐: ' + o); });
+  [0, 1, 2, 99].forEach(l => { vwSet('lim', l); rel(nm(l) + ' 보기'); const L = ids(), no = must.filter(id => L.indexOf(id) < 0); if (L.length !== all || new Set(L).size !== all) r.push(nm(l) + " 보기 — 공고 " + all + '건인데 ' + L.length + '줄'); if (no.length) r.push(nm(l) + ' 보기에서 빠진 공고: ' + no.map(id => NREG[id].name).join(', ')); });
+  vwSet('lim', 0); ['burd', 'py', 'few'].forEach(o => { vwSet('ord', o); rel('순서 ' + o); if (ids().length !== all) r.push('순서를 바꾸면 공고 수가 달라짐: ' + o); });
   vwSet('by', 'h'); VWN = 9999; const T = e => e.textContent.replace(/\s+/g, ' '), num = (e, re, f) => { const a = [...T(e).matchAll(re)].map(x => +x[1].replace(/,/g, '')); return a.length ? f(...a) : null; };
   [0, 1, 2, 99].forEach(l => { vwSet('lim', l); VWN = 9999; renderNoticePanel(); const L = $$('.vw-l .cx-i'), n = L.reduce((a, e) => a + +((e.querySelector('b').textContent.match(/ ×(\d+)$/) || [0, 1])[1]), 0), k = parseInt($('[data-vw="lim:' + l + '"] b').textContent, 10); if (n !== k) r.push('집별 ' + nm(l) + ' — 단추는 ' + k + '곳인데 줄은 ' + n + '곳'); });
   [['burd', /월부담 ([\d.,]+)만/g, 1, '월부담 적은 순'], ['py', /([\d.]+)㎡/g, -1, '평수 큰 순']].forEach(([o, re, s, t]) => { vwSet('ord', o); VWN = 9999; renderNoticePanel(); const V = $$('.vw-l .cx-i').map(e => num(e.querySelector('small') || e, re, Math.max)).filter(v => v != null), i = V.findIndex((v, i) => i && (v - V[i - 1]) * s < -0.06); if (i > 0) r.push(t + '이 아님: ' + V[i - 1] + ' 다음 ' + V[i]); });

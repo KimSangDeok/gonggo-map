@@ -881,12 +881,11 @@ details.n2-near > summary small{margin-left:2px;font-weight:600;font-size:12.5px
 .vw .nf-opts label:has(input:checked){background:none;color:var(--fg)}
 .vw .nf-opts input{position:absolute;left:2px;top:7px;width:17px;height:17px;margin:0}
 .vw .nf-opts small.k{display:block;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--muted)}
-.vw-gap{height:4px}
 .vw-all{margin-left:4px;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .n2-bst{margin:0;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
 .n2-bst b{color:var(--fg);font-weight:800}
 .n2-bst small{display:block;font-size:13px;color:var(--fg);font-weight:600}
-.vw-n{margin:2px 2px 6px;font-size:14px;font-weight:700;color:var(--muted)}
+.vw-n{margin:2px 2px 6px;font-size:14px;font-weight:700;color:var(--muted);word-break:keep-all}
 .vw-l{padding:2px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .vw-l .cx-i{padding:11px 24px 11px 2px}
 .vw-l .cx-i:last-child{border-bottom:0}
@@ -1241,6 +1240,8 @@ td.k-fold.k-on > .k-tg{margin-bottom:2px}
 .nlist .n2-grp{margin:20px 0 10px;font-size:16px;font-weight:800;color:var(--fg);letter-spacing:-.01em;background:none!important;padding:0!important;position:static!important}
 .nlist .n2-grp span{color:var(--muted);font-weight:700;margin-left:2px}
 .nlist .n2-grp:first-child{margin-top:4px}
+.nlist .n2-grp.vw-off{margin-top:26px;padding-top:18px!important;border-top:1px solid var(--line);color:var(--muted);scroll-margin-top:8px}
+.nlist .vw-0{margin:0 2px 8px}
 .n2-empty{margin:0 0 8px;color:var(--muted);font-size:14px}
 .n2-cl{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--accent-ink);font-weight:600;word-break:keep-all}
 .nc.n2.v2.f-out{border-style:dashed}
@@ -2058,7 +2059,7 @@ html.pano-open,html.pano-open body{overflow:hidden}
 // 스크립트 맨 앞에서 시작해 그 뒤 모든 오류를 잡음. 이 기기(localStorage 최근 80건)에 남기고, 기기 동기화가 켜져 있으면 같은 GitHub 'prefs' 가지
 // log/<기기 id>.json 에도 올려 Claude 가 gh 로 바로 읽음(아래 기기 동기화의 logPush, 읽는 쪽 tools/read_logs.py).
 // 올리는 건 기술 정보뿐 — 금액·7~8자리 숫자·따옴표 속 긴 글·토큰·바깥 사이트 주소의 경로는 errScrub 이 지우고, '내 조건'·'보증금·대출'·동기화·알림 등록 창 안에서 누른 것은 글자를 안 적음
-var SITE_BUILD = 'ff930894bca9';
+var SITE_BUILD = 'd405ca83393c';
 var ERRK = 'kkk-errlog', ERR_SID = Math.random().toString(36).slice(2, 8), ERR_Q = {}, ERR_RES = 0, CRK = 'kkk-alive';
 var ERR_PUB = /(^|\.)(i-sh\.co\.kr|seoul\.go\.kr|lh\.or\.kr|pstatic\.net|naver\.com|navercorp\.com|github\.com|githubusercontent\.com|github\.io|jsdelivr\.net)$/;   // 경로까지 적어도 되는 공개 사이트 — 그 밖(알림 서버 등)은 사이트 이름만
 function errUrl(u){ try { var x = new URL(u, location.href), p = x.pathname; try { p = decodeURI(p); } catch(z) {}
@@ -3348,7 +3349,7 @@ function ngApply(list){
 function ngGo(id){ if (!id) { if (window.nmFocusEnd) window.nmFocusEnd(true); return; } crumb('공고별 이 공고만 ' + id); if (NREG[id]) { window.nmNoticeGo(id); return; }
   nwGoMap(id, null, false, ngName(id, null)); if (window.sheet && sheet.mobile()) { sheet.go(1); setTimeout(function(){ if (window.nmFocusFit) window.nmFocusFit(); }, 380); } }
 function ngOff(){ var v = vwGet(); if (v.by !== 'n' || v.org !== 'all') { v.by = 'n'; v.org = 'all'; PREF.set('nview', v); } if (window.sheet && sheet.mobile()) location.hash = 'calendar'; else if (window.setSideTab) setSideTab('notice'); if (window.renderNoticePanel) window.renderNoticePanel();
-  setTimeout(function(){ var d = Array.prototype.filter.call(document.querySelectorAll('details.vw-th, .nc.vw-nr'), function(x){ return x.offsetParent; })[0]; if (d) d.scrollIntoView({ block: 'center' }); }, 350); }
+  setTimeout(function(){ var d = Array.prototype.filter.call(document.querySelectorAll('.vw-off, .nc.vw-nr'), function(x){ return x.offsetParent; })[0]; if (d) d.scrollIntoView({ block: d.classList.contains('vw-off') ? 'start' : 'center' }); }, 350); }
 document.addEventListener('click', function(e){ var g = e.target.closest && e.target.closest('#nm-list .ng-go, #nm-list .ng-tail'); if (!g) return; e.stopPropagation(); if (g.classList.contains('ng-tail')) ngOff(); else ngGo(g.dataset.go); });
 PREF.onApply('ngrp', function(){ NGRP = PREF.get('ngrp', false) === true; lsApply(); });
 // ===== 즐겨찾기 넣고 빼기 · '★ 즐겨찾기'만 보기 — 저장·열쇠·까닭은 위 'var FAV' =====
@@ -4875,7 +4876,7 @@ function nwWhy(prog, ms, r){
   if (bs.length) o.src.push(['월부담 = ' + (bBasis || '월세 + 보증금 대출 이자') + ' · 청년 버팀목 KB 2026.8.31 · 관리비 뺌 — 단지 상세 \'대출 쓰면\' 표와 같은 계산', 'https://kbthink.com/loan-guide/beotimok-youth.html']);
   if (o.tone === 'low' || n <= 1) o.picks = [];
   return o; }
-// 공고 목록(공고 화면 · 지도 사이드바 '공고' 탭 같은 내용): 맨 위 '지금 할 일' → 지금 신청 가능 → 곧 접수 → 다음 공고 → 나머지는 한 곳에 접음
+// 공고 목록(공고 화면 · 지도 사이드바 '공고' 탭 같은 내용): 보기·필터 칸 → 고른 개수에 드는 공고(지금 신청 가능 → 곧 접수) → 안 맞는 공고(흐린 한 줄, 안 접음) → 예상 공고 → 나머지는 한 곳에 접음
 // 공고는 '내 조건'(청년·8평↑·복층 빼기 — 알림 tools/notify_new.py 와 같은 기준)으로 판정 — 지도 필터(평형 9·10평·월부담·구·건물 종류·주차·준공·종류)와 따로 (2026-11-05)
 function nwReclass(){ try { classifyPlaces(); } catch(e) {} (window.nmMarkers || []).forEach(function(mk){ var p = mk.__p; if (p && p.__classify) { try { p.__classify(); } catch(e) {} } }); }
 function withMyCond(fn, sel){ sel = sel || PY_ALL; var sv = { 8: PY_SEL[8], 9: PY_SEL[9], 10: PY_SEL[10] }, nd = NO_DUP; if (selSame(sv, sel) && nd) return fn(); setSel(sel); NO_DUP = true; nwReclass(); try { return fn(); } finally { setSel(sv); NO_DUP = nd; nwReclass(); } }
@@ -4949,7 +4950,8 @@ function cxInner(id){ var S = (window.__cxS || {})[id]; if (!S) return ''; var o
   var h = '<span class="cx-h">단지별 안 맞는 조건' + (S.ex ? ' <small>· 제외한 단지 ' + S.ex + '곳은 안 셈</small>' : '') + '</span><div class="cx-r">' + ks.map(function(j){ return '<button type="button" class="cx-b" data-k="' + j + '" aria-expanded="' + (j === k) + '">' + (j === 99 ? '신청 불가' : j ? j + '개' : '다 맞음') + '<b>' + sum(S.g[j]) + '곳</b></button>'; }).join('') + '</div>';
   if (S.g[1] && k !== 1) { var Q = {}; S.g[1].forEach(function(e){ var q = ftKey(e.y[0]); Q[q] = (Q[q] || 0) + e.n; }); if (Object.keys(Q).join() !== '기대 낮음') h += '<p class="cx-1">하나만 안 맞는 까닭: ' + Object.keys(Q).sort(function(a, b){ return Q[b] - Q[a]; }).map(function(q){ return hesc(q) + '만 ' + Q[q] + '곳'; }).join(' · ') + '</p>'; }
   if (k === null) return h;
-  o = o || [k, 0]; var L = S.g[k]; cxFill(L);   // S.auto = 흐린 줄을 눌러 연 카드: 가장 적게 걸린 묶음을 처음부터 펼쳐 둠(왜 안 맞는지 한 번에) L = L.slice().sort(vwGet().ord === 'py' ? function(a, b){ return b.a - a.a || cxByB(a, b); } : cxByB);   // 월부담 적은 순 · 위에서 '평수 큰 순'을 고르면 넓은 순(2026-12-30 '역 가까운 순은 필요없고')
+  o = o || [k, 0]; var L = S.g[k]; cxFill(L);   // S.auto = 흐린 줄을 눌러 연 카드: 가장 적게 걸린 묶음을 처음부터 펼쳐 둠(왜 안 맞는지 한 번에)
+  L = L.slice().sort(vwGet().ord === 'py' ? function(a, b){ return b.a - a.a || cxByB(a, b); } : cxByB);   // 월부담 적은 순 · 위에서 '평수 큰 순'을 고르면 넓은 순(2026-12-30 '역 가까운 순은 필요없고')
   var row = function(e){ var i = window.__nwPicks.push(e.m) - 1; return '<button type="button" class="cx-i" data-pk="' + i + '"><b>' + (isFav(e.m.__p) ? '★ ' : '') + hesc(e.m.__p.name) + (e.n > 1 ? ' ×' + e.n : '') + '</b>' + (e.y.length ? '<span class="cx-w">' + cxWhy(e.y) + '</span>' : '') + (e.inf ? '<small>' + e.inf + '</small>' : '') + '</button>'; }, body, more = 0;
   if (k === 1) { var K = {}; L.forEach(function(e){ var q = ftKey(e.y[0]); (K[q] = K[q] || []).push(e); }); var qs = Object.keys(K).sort(function(a, b){ return sum(K[b]) - sum(K[a]); });   // 하나만 안 맞는 곳은 어느 조건인지로 나눔 — 그 필터만 풀면 보임
     body = qs.map(function(q){ var c = K[q][0].y[0], z = c.slice(cxShort(c).length).replace(/^\(|\)$/g, ''); return '<p class="cx-s">' + hesc(q) + '만 안 맞음 ' + sum(K[q]) + '곳' + (z ? ' <small>내 필터 ' + hesc(z) + '</small>' : '') + '</p>' + K[q].map(row).join(''); }).join(''); }
@@ -4966,7 +4968,7 @@ function cxClick(e, cal){ e.stopPropagation(); var b = e.target.closest('button'
   cxSet(el, cur === k ? shut : [k, 0]); }
 // ===== 공고 탭 보기(2026-12-30 '아 공고탭 어떻게하지 내 맘대로 다양하게 보고싶은데') =====
 // 까닭: 방을 1.5룸으로 바꾸자 HUG 공고가 접힌 '목록에서 뺀 공고'로 숨어 '공고탭 어디에서도 안 나오는데'(12-30 16:23). 같은 요청이 12-15('1개 안 맞는 목록 별도로')·12-27('공고별로도 보고 싶은데')·12-30('단지별로 조건 n개')에도 있었음
-// → 접수 중·곧 접수인 공고는 필터가 뭐든 이 목록에서 안 사라짐(안 맞으면 흐린 한 줄). 묶는 방법·몇 개까지·순서·기관만 고름. 마지막에 고른 보기는 기기끼리 같이(PREF 'nview')
+// → 접수 중·곧 접수인 공고는 필터가 뭐든 이 목록에서 안 사라짐(안 맞으면 맞는 공고 아래 '안 맞는 공고' 칸에 흐린 한 줄, 2027-01-01). 묶는 방법·몇 개까지·순서·기관만 고름. 마지막에 고른 보기는 기기끼리 같이(PREF 'nview')
 var VW_BY = [['n', '공고별로'], ['h', '집별로']], VW_LIM = [[0, '없음'], [1, '1개까지'], [2, '2개까지'], [99, '전부']],
     VW_ORD = [['end', '마감 빠른 순'], ['burd', '월부담 적은 순'], ['py', '평수 큰 순'], ['few', '안 맞는 것 적은 순']],
     VW_ORG = [['all', '전체'], ['hug', 'HUG'], ['sh', 'SH'], ['lh', 'LH'], ['ya', '서울시 청년안심'], ['etc', '그 밖']], VWP = '', VWN = 30; try { VWN = +sessionStorage.getItem('kkk-vwn') || 30; } catch(e) {}   // VWP = 열린 메뉴 · VWN = 집별에서 보이는 줄 수(지도 다녀와도 그대로)
@@ -5207,17 +5209,25 @@ function noticeListHtml(){
   var when1 = function(o){ var w = String(o.when || '').split(' · ')[0]; return /^D-/.test(w) ? w + (o.st === 'open' ? ' 마감' : ' 시작') : w; };
   var byBu = cxByB, byA = function(a, b){ return b.a - a.a || cxByB(a, b); };
   // 흐린 한 줄: 고른 개수로는 안 나오는 공고 — 누르면 걸린 항목 전부
-  var thinWhy = function(o){ if (!o.hs.length) return '제외한 단지'; if (!PAUSE && cnOut(o)) return cnTxt(cnV(o)); if (o.vk >= 90) return '신청할 수 있는 집 없음'; if (o.hs.length > 1) return o.vk + '개부터 안 맞음'; var K = uqArr(o.hs[0].y.map(ftKey)); return K.length > 3 ? K.length + '개 안 맞음' : uqArr(K.map(function(k){ return k.replace('세대당 ', ''); })).join('·') + (K[K.length - 1] === '기대 낮음' ? '' : ' 안 맞음'); };   // 좁은 폰에서 안 잘리게 '세대당 주차' → '주차'(펴면 값까지)
+  var thinWhy = function(o){ if (!o.hs.length) return '제외한 단지'; if (!PAUSE && cnOut(o)) return cnTxt(cnV(o)); if (o.vk >= 90) return '신청할 수 있는 집 없음'; if (o.hs.length > 1) return o.vk + '개 이상 안 맞음'; var K = uqArr(o.hs[0].y.map(ftKey)); return K.length > 3 ? K.length + '개 안 맞음' : uqArr(K.map(function(k){ return k.replace('세대당 ', ''); })).join('·') + (K[K.length - 1] === '기대 낮음' ? '' : ' 안 맞음'); };   // 좁은 폰에서 안 잘리게 '세대당 주차' → '주차'(펴면 값까지)
   var thin = function(o){ return '<details class="vw-th" data-ok="th:' + hesc(o.id) + '"><summary><span>' + hesc(when1(o)) + '</span><b>' + hesc(shortT(o.title)) + '</b><em>' + hesc(thinWhy(o)) + '</em></summary>' + offCard(o) + '</details>'; };
   // 카드에 쓸 단지: 다 맞는 곳이 있으면 그곳만, 없으면 고른 개수까지. 금액·형은 내 평형의 형으로(평형이 안 맞는 단지가 섞였을 때만 8평↑ 형) — 옆에 적는 월부담과 같은 값(2026-12-30 '33.4만'과 '29만'이 한 카드에 나오던 것)
   var prepW = function(L){ var a = [], b = []; L.forEach(function(o){ if (o.vk && !(o.vk <= lim) && !o.fk) return; var ms = [].concat.apply([], o.hs.filter(function(e){ return e.m && (o.vk ? e.k <= lim || isFav(e.m.__p) : !e.k); }).map(function(e){ return e.ms; })); if (o.vk && !o.fk) o.near = true; if (!ms.length) { o.w = nwWhy(o.prog, o.ms, o.r); return; } o.ms = ms; (ms.some(function(m){ return m.__mwNa; }) ? b : a).push(o); });
     var run = function(o){ o.w = nwWhy(o.prog, o.ms, o.r); }; b.forEach(run); if (a.length) withMyCond(function(){ a.forEach(run); }, PAUSE ? null : window.__cxSel); };
   // 월부담·평수 순이면 그 값을 가진 집을 카드에 같이(어느 형 값인지까지) — 순서가 왜 이런지 보이게
   var bestOf = function(o){ var L = o.hs.filter(function(e){ return e.m && inE(e) && (V.ord === 'burd' ? e.b < 9e9 : e.a > 0); }).sort(V.ord === 'burd' ? byBu : byA), e = L[0]; o.sv = e ? (V.ord === 'burd' ? e.b : -e.a) : 9e9; o.best = e ? (V.ord === 'burd' ? '월부담 가장 적은 집' : '가장 넓은 집') + ' <b>' + hesc(e.m.__p.name) + '</b>' + (e.y.length ? ' <span class="cx-w">' + cxWhy(e.y) + '</span>' : '') + '<small>' + e.inf + '</small>' : ''; };
-  var card = function(o){ return o.fk || o.vk <= lim ? full(o) : thin(o); }, head = function(t, n){ return '<div class="n2-grp">' + t + ' <span>' + n + '</span></div>'; }, grp = function(t, L){ return L.length ? head(t, L.length) + L.map(card).join('') : ''; };
-  var listN = function(){ prepW(L0); if (V.ord === 'end') return grp('지금 신청 가능', opens.filter(inOrg)) + grp('곧 접수 시작', soons.filter(inOrg));
-    var L = L0.slice().sort(function(a, b){ return a.nx - b.nx; }); if (V.ord === 'few') L.sort(function(a, b){ return (a.fk ? 0 : a.vk) - (b.fk ? 0 : b.vk) || a.nx - b.nx; }); else { cxFill(E.filter(function(e){ return e.m && inE(e); })); L.forEach(bestOf); L.sort(function(a, b){ return a.sv - b.sv || a.nx - b.nx; }); }
-    return '<div class="vw-gap"></div>' + L.map(card).join(''); };
+  // 2027-01-01 '지금 신청가능은 위에 필터랑 연관없는거 아니야?': 마감 순으로만 세워 안 맞는 공고(17건 중 15건)가 맞는 공고 사이에 섞이고, 제목 옆 숫자도 필터를 안 본 수였음
+  // → 필터 바로 아래엔 고른 개수에 드는 공고만(카드 · 제목 옆 숫자도 그 수 = 고른 단추의 숫자), 나머지는 그 아래 '안 맞는 공고' 한 칸에. 필터는 기준에 안 맞는 것을 빼는 도구(nngroup.com/articles/applying-filters)
+  // 안 맞는 칸은 접지 않음 — 12-30에 접힌 칸에 넣었다가 HUG 를 '어디에서도 안 나오는데'
+  var inO = function(k){ return function(o){ return o.fk || o.vk <= k; }; }, cntO = function(k){ return L0.filter(inO(k)).length; };
+  var head = function(t, n, c){ return '<div class="n2-grp' + (c || '') + '">' + t + ' <span>' + n + '건</span></div>'; };
+  var listN = function(){ prepW(L0); var L = L0.slice(), A, Z, h;   // L0 = 접수 중(마감 빠른 순) + 곧 접수(시작 빠른 순)
+    if (V.ord !== 'end') { L.sort(function(a, b){ return a.nx - b.nx; }); if (V.ord === 'few') L.sort(function(a, b){ return (a.fk ? 0 : a.vk) - (b.fk ? 0 : b.vk) || a.nx - b.nx; }); else { cxFill(E.filter(function(e){ return e.m && inE(e); })); L.forEach(bestOf); L.sort(function(a, b){ return a.sv - b.sv || a.nx - b.nx; }); } }
+    A = L.filter(inO(lim)); Z = L.filter(function(o){ return A.indexOf(o) < 0; });
+    if (!A.length) { var up = VW_LIM.filter(function(x){ return x[0] > V.lim && cntO(x[0] === 99 ? 999 : x[0]); })[0]; h = L.length ? '<p class="vw-n vw-0">' + (lim ? '고른 개수에 드는' : '다 맞는') + ' 공고가 지금은 없음' + (up ? ' — 위에서 \'' + up[1] + '\'를 누르면 ' + cntO(up[0] === 99 ? 999 : up[0]) + '건' : '') + '</p>' : ''; }
+    else if (V.ord === 'end') h = [['open', '지금 신청 가능'], ['soon', '곧 접수 시작']].map(function(x){ var of = function(o){ return o.st === x[0]; }, a = A.filter(of); return a.length || Z.some(of) ? head(x[1], a.length) + (a.length ? a.map(full).join('') : '<p class="vw-n vw-0">맞는 공고 없음</p>') : ''; }).join('');
+    else h = head(lim === 999 ? '공고 전부' : lim ? lim + '개까지 안 맞는 공고' : '다 맞는 공고', A.length) + A.map(full).join('');
+    return h + (Z.length ? head(lim === 999 ? '제외한 단지뿐인 공고' : lim ? (lim + 1) + '개 이상 안 맞는 공고' : '안 맞는 공고', Z.length, ' vw-off') + Z.map(thin).join('') : ''); };
   // 집별: 공고 여러 개의 집을 한 줄씩 섞어서
   var bare = function(x){ return String(x || '').replace(/[^0-9A-Za-z가-힣]/g, ''); }, srcOf = function(o, nm){ var x = bare(shortT(o.title)), y = bare(nm); return x.indexOf(y) >= 0 && x.length - y.length < 4 || y.indexOf(x) >= 0 ? vwNm(VW_ORG, vwOrg(o.id)) + ' 공고' : shortT(o.title); };
   var rowH = function(e){ var o = e.o, i = e.m ? window.__nwPicks.push(e.m) - 1 : -1; return '<button type="button" class="cx-i" data-pk="' + i + '" data-id="' + hesc(o.id) + '"><b>' + (favE(e) ? '★ ' : '') + hesc(e.m ? e.m.__p.name : shortT(o.title)) + (e.n > 1 ? ' ×' + e.n : '') + '</b>' + (e.y.length ? '<span class="cx-w">' + cxWhy(e.y) + '</span>' : PAUSE ? '' : '<span class="vw-ok">다 맞음</span>') +
@@ -5226,7 +5236,7 @@ function noticeListHtml(){
     L.sort(V.ord === 'burd' ? byBu : V.ord === 'py' ? byA : V.ord === 'few' ? function(a, b){ return a.k - b.k || byBu(a, b); } : function(a, b){ return a.o.nx - b.o.nx || a.k - b.k || byBu(a, b); });
     var sumN = function(F){ return L.filter(F).reduce(function(s, e){ return s + e.n; }, 0); }, n = sumN(function(e){ return e.k <= lim; }), nf = sumN(function(e){ return e.k > lim; }), os = uqArr(L.map(function(e){ return e.o.id; })).length; if (!L.length) return '<p class="vw-n">여기 맞는 집이 지금은 없음 — 위에서 \'1개까지\'나 \'2개까지\'를 눌러 보세요</p>';
     return '<p class="vw-n">' + n + '곳' + (nf ? ' + ★ 즐겨찾기 ' + nf + '곳' : '') + ' · 공고 ' + os + '건' + (os > 1 ? ' 섞어서' : '') + '</p><div class="vw-l">' + L.slice(0, VWN).map(rowH).join('') + '</div>' + (L.length > VWN ? '<button type="button" class="vw-more">나머지 ' + (L.length - VWN) + '줄 더 보기</button>' : ''); };
-  var seg = function(k, L, cur, sub){ return '<div class="cx-r' + (k === 'by' ? ' vw-by' : '') + '" role="group">' + L.map(function(x){ return '<button type="button" class="cx-b" data-vw="' + k + ':' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + (sub ? '<b>' + cnt(x[0] === 99 ? 999 : x[0]) + '곳</b>' : '') + '</button>'; }).join('') + '</div>'; };
+  var seg = function(k, L, cur, sub){ return '<div class="cx-r' + (k === 'by' ? ' vw-by' : '') + '" role="group">' + L.map(function(x){ return '<button type="button" class="cx-b" data-vw="' + k + ':' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + (sub ? '<b>' + (V.by === 'h' ? cnt(x[0] === 99 ? 999 : x[0]) + '곳' : cntO(x[0] === 99 ? 999 : x[0]) + '건') + '</b>' : '') + '</button>'; }).join('') + '</div>'; };
   var pill = function(k, lab, v, d){ return '<button type="button" class="vw-p' + (d ? ' dim' : '') + '" data-p="' + k + '" aria-haspopup="true" aria-expanded="' + (VWP === k) + '">' + lab + ' <b>' + hesc(v) + '</b> ▾</button>'; };
   var sum = '<div class="vw">' + seg('by', VW_BY, V.by) + (OFF || !ready ? '' : '<span class="cx-h">안 맞는 조건이</span>' + seg('lim', VW_LIM, V.lim, true)) +
     '<div class="vw-c">' + pill('ord', '순서', vwNm(VW_ORD, V.ord)) + pill('org', '기관', vwNm(VW_ORG, V.org)) + pill('rm', '방', vwRmTxt(), OFF) + pill('py', '평형', vwPyTxt(OFF ? selSaved() : window.__cxSel), OFF) +
@@ -5274,7 +5284,7 @@ function noticeListHtml(){
     (restN ? '<details class="n2-more"><summary>그 밖 ' + restN + '건 <small>' + restParts.map(function(x){ return x[1]; }).join(' · ') + '</small></summary>' + restParts.map(function(x){ return '<div class="n2-sub">' + x[0] + ' <span>' + x[2].length + '</span></div>' + x[2].join(''); }).join('') + '</details>' : '') +
     (visNewN ? '<p class="nl-foot"><button type="button" class="al-all">🔔 새 알림 공고 모두 확인</button></p>' : '') +
     '<details class="n2-help"><summary>ⓘ 판단은 어떻게?</summary><p class="src">카드 굵은 한 줄 = 지난 회차의 실제 숫자(SH 경쟁률 PDF). 행복주택·국민임대는 내 조건 단지 중 <b>지난 경쟁률이 가장 낮은 곳</b>과 내가 1순위인 곳 수, \'먼저 볼 곳\' = 지난 경쟁률 낮은 순. <b>기대 낮음</b> = 지난 회차를 순위 순으로 나눠 보면 내 순위(3순위)까지 내려온 집이 0호(청년안심 공공·청년 매입임대), 또는 전부 예비자 모집. 지난 결과가 없는 새 공고·민간임대·LH는 \'자료 없음\'. 내 순위는 본인 소득·자산만 봄(부모를 보는 순위는 뺌). 카드의 \'근거\'를 누르면 공고문 쪽수·PDF 출처. </p>' +
-    '<p class="src"><b>안 맞는 조건</b> = 지도 필터(평형·방·월부담·구·건물·세대수·주차·준공)에 걸린 항목 수 + \'기대 낮음 빼기\'를 켰을 때 기대 낮음 1개. 접수 중·곧 접수인 공고는 몇 개가 안 맞든 목록에서 안 사라짐 — 고른 개수를 넘으면 흐린 한 줄(누르면 걸린 항목 전부). Claude가 공고문을 보고 조건 밖이라 한 공고와 신청 자체가 안 되는 집(신혼 전용 등)은 개수로 안 재고 \'전부\'에서만 보임. 단지가 여럿인 공고는 카드의 <b>\'단지별 안 맞는 조건\'</b>에서 다 맞음·1개·2개…를 누르면 그 단지들이 나옴(월부담 적은 순, 단지를 누르면 지도). ★ 즐겨찾기한 단지에 이번에 넣을 수 있는 집이 나온 공고는 늘 카드로 남김.</p>' +
+    '<p class="src"><b>안 맞는 조건</b> = 지도 필터(평형·방·월부담·구·건물·세대수·주차·준공)에 걸린 항목 수 + \'기대 낮음 빼기\'를 켰을 때 기대 낮음 1개. 위쪽엔 고른 개수에 드는 공고만 나오고, 넘는 공고는 그 아래 <b>\'안 맞는 공고\'</b>에 흐린 한 줄로 모음(누르면 걸린 항목 전부) — 접수 중·곧 접수인 공고는 몇 개가 안 맞든 안 사라짐. Claude가 공고문을 보고 조건 밖이라 한 공고와 신청 자체가 안 되는 집(신혼 전용 등)은 개수로 안 재고 \'전부\'에서만 보임. 단지가 여럿인 공고는 카드의 <b>\'단지별 안 맞는 조건\'</b>에서 다 맞음·1개·2개…를 누르면 그 단지들이 나옴(월부담 적은 순, 단지를 누르면 지도). ★ 즐겨찾기한 단지에 이번에 넣을 수 있는 집이 나온 공고는 늘 카드로 남김.</p>' +
     '<p class="src">목록은 SH·LH·서울시 청년안심·HUG 든든전세·청약홈의 서울 집 모집공고를 유형 안 가리고 접수 상태로 묶고, <b>필터는 지도 필터 하나</b>(평형·월부담·구·방·건물·주차·준공 — 2026-12-11 공고 필터를 합침, 공고에만 \'기대 낮음 뺌\'), 방·평형은 여기서 바꾸면 지도도 같이 바뀜. 월부담 = 월세 + 버팀목 대출 이자 셈. <b>Claude가 정리한 공고만 보임</b> — 게시판에서 자동으로 잡힌 공고는 매일 17:30 Claude가 공고문을 확인한 뒤에야 여기·지도에 나옴(알림도 그 정리 요약 하나만). <b>Claude 확인</b> 줄 = 매일 17:30 Claude가 그날 알림 간 공고의 공고문을 열어 본 것(접수 기간·대상·면적·금액 → 한 줄 판단, 개인 정보는 안 올림). 공고·먼저 볼 곳을 누르면 지도가 <b>\'공고 보기\'</b>로 바뀌어 그 공고 단지 중 지도 필터 안인 곳만 보여 줌(전부 밖이면 위치만 검은 \'필터 밖\'으로 · 위 띠의 \'보기\'로 밖인 곳도 켬 · \'× 끝\'로 끝내면 지도 필터·보던 자리로). 다음 공고(예상·공급계획) 중 내 조건 단지가 지도에 없는 것은 \'그 밖\'. \'다음 공고\'의 예상 = 지난해 같은 공고 날짜로 짐작(기관 발표 아님), 공고 전 = SH·LH가 미리 발표한 공급계획. 🔔 새 알림 = 알림을 켠 뒤 새로 올라와 알림을 보낸 공고(카드를 누르면 확인). 카드를 누르면 지도에서 그 공고 단지만(목록 위 ✕로 해제), \'먼저 볼 곳\'을 누르면 그 단지 상세.</p>' +
     (outN ? '<p class="src">내 조건 밖 공고 ' + outN + '건은 뺌 — 지도에 올라간 단지가 전부 \'해당 없음\'(청년 자격 형이 ' + belowTxt() + '뿐 등)인 공고</p>' : '') + '</details>';
 }
