@@ -1,13 +1,7 @@
 {
  "day": "2027-01-01",
- "build": "cd9d6b415c75",
+ "build": "7cabc44eb60d",
  "engine": "webkit",
  "cards": 621,
- "items": [
-  {
-   "k": "layout",
-   "what": "화면 검사",
-   "why": "누르는 자리 — 마곡엠밸리 1~15단지 상세: '근거 ▾' 58×24"
-  }
- ]
+ "items": []
 }
