@@ -1,69 +1,74 @@
 [
  {
-  "url": "https://search.naver.com/search.naver?query=%EC%B2%AD%EB%85%84+%EB%B2%84%ED%8C%80%EB%AA%A9+%EC%A0%84%EC%84%B8%EB%8C%80%EC%B6%9C+%EB%B3%B4%EC%A6%9D%EA%B8%88+4%EC%96%B5+%ED%99%95%EB%8C%80+2027%EB%85%84+%EC%8B%9C%ED%96%89+%EB%8C%80%EC%B6%9C%ED%95%9C%EB%8F%84+3%EB%8C%80+%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8+%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 210905,
-  "head": "3c21646f6374797065206874",
-  "image": false,
-  "file": "search_naver_com_search_naver_query_EC_B2_AD_EB_85_84_EB_B2_84_ED_8C_80_EB_AA_A9_08de47.html",
-  "resp_headers": {
-   "x-frame-options": "DENY",
-   "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
-   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
-  }
- },
- {
-  "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EB%85%84+%EB%B2%84%ED%8C%80%EB%AA%A9+%EC%A0%84%EC%84%B8%EB%8C%80%EC%B6%9C+2027%EB%85%84+1%EC%9B%94+%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94+%EC%A0%90+%EB%8C%80%EC%83%81%EC%A3%BC%ED%83%9D+%EB%B3%B4%EC%A6%9D%EA%B8%88+3%EC%96%B5+4%EC%96%B5+%ED%95%9C%EB%8F%84+1.5%EC%96%B5",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 107990,
-  "head": "3c21646f6374797065206874",
-  "image": false,
-  "file": "m_search_naver_com_search_naver_query_EC_B2_AD_EB_85_84_EB_B2_84_ED_8C_80_EB_AA__ca4c95.html",
-  "resp_headers": {
-   "x-frame-options": "DENY",
-   "cache-control": "no-cache, must-revalidate, max-age=0",
-   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
-  }
- },
- {
-  "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp",
-  "post": "",
-  "referer": null,
-  "status": 406,
-  "type": "text/html; charset=UTF-8",
-  "bytes": 1370,
-  "head": "3c21444f4354595045206874",
-  "image": false,
-  "file": "nhuf_molit_go_kr_FP_FP05_FP0502_FP05020301_jsp_45aaaa.html",
-  "resp_headers": {
-   "Cache-Control": "no-store, no-cache, must-revalidate"
-  }
- },
- {
-  "url": "https://www.hankyung.com/article/2026122388341",
+  "url": "https://www.xn--739ax9lnxl9ti.com/community/post/412",
   "post": "",
   "referer": null,
   "status": 403,
   "type": "text/html; charset=UTF-8",
-  "bytes": 5371,
+  "bytes": 5392,
   "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "www_hankyung_com_article_2026122388341_28ecbc.html",
+  "file": "www_xn_739ax9lnxl9ti_com_community_post_412_ab9324.html",
   "resp_headers": {
-   "Content-Security-Policy": "default-src 'none'; script-src 'nonce-rVsfCgfLgs5C8NAA7OcMOz' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'",
+   "Content-Security-Policy": "default-src 'none'; script-src 'nonce-uMYEXG8e65wcdQVuf3rn9l' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'",
    "Cross-Origin-Resource-Policy": "same-origin",
    "X-Frame-Options": "SAMEORIGIN"
   }
  },
  {
-  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=3%EB%8C%80+%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8",
+  "url": "https://m.blog.naver.com/bbtan79/224534927255",
   "post": "",
-  "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.korea.kr', port=443): Max retries exceeded with url: /briefing/pressReleaseList.do?srchWord=3%EB%8C%80+%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.korea.kr', port=443) at 0x7f507c871160>, 'Connection to www.korea.kr timed out. (connect timeout=90)'))\"))"
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 117223,
+  "head": "0a0a0a0a0a3c21646f637479",
+  "image": false,
+  "file": "m_blog_naver_com_bbtan79_224534927255_92391b.html",
+  "resp_headers": {
+   "Cache-Control": "no-cache"
+  }
+ },
+ {
+  "url": "https://m.blog.naver.com/zizizi837/224531238092",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 99330,
+  "head": "0a0a0a0a0a3c21646f637479",
+  "image": false,
+  "file": "m_blog_naver_com_zizizi837_224531238092_1b11b2.html",
+  "resp_headers": {
+   "Cache-Control": "no-cache"
+  }
+ },
+ {
+  "url": "https://m.blog.naver.com/fresh901207/224535250496",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 159380,
+  "head": "0a0a0a0a0a3c21646f637479",
+  "image": false,
+  "file": "m_blog_naver_com_fresh901207_224535250496_b26dd2.html",
+  "resp_headers": {
+   "Cache-Control": "no-cache"
+  }
+ },
+ {
+  "url": "https://m.blog.naver.com/aclass-/224528375624",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 64348,
+  "head": "0a0a0a0a0a3c21646f637479",
+  "image": false,
+  "file": "m_blog_naver_com_aclass_224528375624_cc6a05.html",
+  "resp_headers": {
+   "Cache-Control": "no-cache"
+  }
  }
 ]
