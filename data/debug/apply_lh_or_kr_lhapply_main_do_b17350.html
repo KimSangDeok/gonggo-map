@@ -1,0 +1,2765 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="LH청약플러스">
+		<meta property="og:description" content="LH청약플러스">
+		<meta property="og:url" content="https://apply.lh.or.kr">
+		<meta property="og:image" content="/00_common/images/layout/logo.png">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
+		<title>
+			
+				
+				
+				
+				LH청약플러스
+			
+		</title>
+        <meta name="keywords" content="LH청약플러스">
+        <meta name="description" content="청약, 사전청약, 부동산맵 등 한국토지주택공사 청약 및 고객 서비스를 한곳에서 제공합니다.">
+
+		<!-- favicon -->
+		<link rel="icon" type="image/png" href="/00_common/images/favicon.ico">
+
+		<link rel="stylesheet" href="/css/web/main/main.css?v=6.67" media="all">
+		<link rel="stylesheet" href="/00_common/css/swiper.min.css" media="all">
+
+		<script src="/00_common/js/jquery.min.js"></script>
+		<script src="/00_common/js/modernizr-2.6.2.min.js"></script>
+		<script src="/00_common/js/layout.js?v=4.5"></script>
+		<script src="/00_common/js/slick.min.js"></script>
+		<!-- 접근성 : 통합메인 제외-->
+		
+		
+
+		<link rel="stylesheet" href="/css/co/lo/common.css" media="all"><!-- 위젯 -->
+
+		<!-- 위젯 002  -->
+		<script src="https://apply.lh.or.kr/netfunnel-statics/agents/client/javascript/netfunnel-javascript-agent.js"
+		 data-nf-server-url="https://wait.lh.or.kr"
+		 data-nf-setting-url="https://wait.lh.or.kr/assets/nf-setting/1/nf-setting.json"
+		 data-nf-vwr-page-url="https://apply.lh.or.kr/netfunnel-statics/assets/vwr-page/1/index.html"
+		 data-nf-error-page-url="https://apply.lh.or.kr/netfunnel-statics/assets/vwr-page/error/errorPage.html"
+		 data-nf-retry-count="0"
+		 data-nf-network-timeout="3000"
+		></script>
+		<script type="text/javascript" src="/js/common.js?v=1.0"></script> <!-- 팝업  -->
+		<link rel="stylesheet" href="/css/com/jquery/jquery-ui.min.css"/> <!-- 팝업  -->
+		<script type="text/javascript" src="/js/jquery-ui.min.js"></script> <!-- 팝업  -->
+		<script type="text/javascript" src="/js/jquery.form.min.js"></script><!-- ajaxSubmit function 사용-->
+		<script type="text/javascript" src="/js/jquery.bpopup.min.js"></script><!-- .bPopup({}) function 사용 -->
+		<!-- //위젯 002  -->
+		<!-- //개발자 추가 -->
+		<!-- 2026.09.10 ACNS 점자스크립트 추가 -->
+		<script type="text/javascript" src="/sw/docubraille/js/docubraille-env-1.5.js?ver=1.0"></script>
+		<script type="text/javascript" src="/sw/docubraille/js/docubraille-1.5.min.js?ver=1.0"></script>
+		<script type="text/javascript" src="/sw/docubraille/js/docubraille-1.5-lh.js?ver=1.0"></script>
+		<!-- ACNS END -->
+	</head>
+
+    <body >
+    	<!-- 바로가기 -->
+        <div id="skipArea">
+            <a href="#container">본문으로 바로가기</a>
+            
+        </div>
+        <!-- //바로가기 -->
+
+		<!-- 공통 로딩바 -->
+		<div class="cmmloading" style="display:none;"><p><object type="image/svg+xml" data="/00_common/images/layout/LH_loading.svg"></object></p></div>
+
+		
+			<!-- 일반팝업 -->
+			
+
+	<!-- 일반팝업  -->
+	
+	<!-- //일반팝업 -->
+
+<script>
+	var returnTarget = '';
+	$(document).ready(function(){
+
+		//화면 진입 시 일반팝업 오늘 열지 않기 확인
+		var gnrlPopToday = getCookie("normalPopToday");
+		if(gnrlPopToday == "Y") {
+			$("#gnrlPop").hide();
+		}else{
+			$("#gnrlPop").show();
+		}
+
+		$('#popHeader').on('init', function(event, slick) {
+			$('#gnrlPop .page strong').text(slick.currentSlide + 1);
+			$('#gnrlPop .page span').text(slick.slideCount);
+		}).slick({
+			slider: '.obj',
+			infinite: true,
+			autoplay: true,
+			//slidesToShow: 2,
+			//autoplaySpeed: 500,
+			speed: 400,
+			prevArrow: '#popHeaderPrev',
+			nextArrow: '#popHeaderNext',
+			responsive : [
+				{ breakpoint : 560, settings: { slidesToShow: 1}}
+			]
+		}).on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+			$('#gnrlPop .page strong').text(nextSlide + 1);
+		});
+		$('#gnrlPop .page > a').click(function(e){
+			console.log(1);
+			slickControl($(this), '#popHeader', '#popHeaderStop', '#popHeaderPlay');
+			e.preventDefault();
+		});
+
+		$('#gnrlPopClose').click(function(e) {
+			$("#gnrlPop").hide();
+		});
+
+		$('#gnrlPopTodayClose').click(function(e) {
+			setCookie("normalPopToday", "Y");
+			$("#gnrlPop").hide();
+		});
+
+		//닫기버튼 키보드 접근시에만 웹접근성처리
+		$('#gnrlPopClose').keydown(function(e){
+			if(e.keyCode == 9 && !e.shiftKey){
+				$("#gnrlPop").hide();
+			}
+		});		
+		setTimeout(() => {
+			$("#popHeader").slick('slickPlay');
+	    }, 1500);
+	});
+
+	// slider Control
+	function slickControl($this, slick, stop, play){
+		$slick = $(slick); //slider wrap
+		$stop = $(stop); //Stop Button
+		$play = $(play); //Play Button
+		var display = $this.css("display"); // button's display
+
+		if($this.is(stop)){
+			$stop.css('display','none');
+			$play.delay(100).css('display', display).delay(100).focus();
+			$slick.slick('slickPause');
+		}
+		if($this.is(play)){
+			$play.css('display','none');
+			$stop.delay(100).css('display', display).delay(100).focus();
+			$slick.slick('slickPlay');
+		}
+	}
+
+</script>
+			<!-- //일반팝업 -->
+		
+
+
+
+        <div id="wrap">
+			<!-- header -->
+			
+				
+			
+
+
+
+
+
+<!-- 레이어 팝업  -->
+
+
+
+
+
+<link rel="stylesheet" href="/00_common/css/con_com.css" media="all"/>
+
+<script>
+
+	$(function(){
+		if(getCookieBigText("gWebAccYn") == "Y"){
+			$('#webAccMainY').hide();
+			$('#webAccMainN').show();
+		}else{
+			$('#webAccMainY').show();
+			$('#webAccMainN').hide();
+		}
+	});
+
+	//230731 웹접근성
+	function webAccChan_main(AccYn){
+
+		if(AccYn == "Y"){
+			fsWebAccSetCookie('gWebAccYn', '365','Y');	//웹접근성 모드 켜기 (쿠키)
+			$('#webAccMainY').hide();
+			$('#webAccMainN').show();
+		}else if(AccYn == "N"){
+			fsWebAccSetCookie('gWebAccYn', '','N');		//웹접근성 모드 끄기 (쿠키)
+			$('#webAccMainY').show();
+			$('#webAccMainN').hide();
+		}
+
+		//$('#popWebAccMain').hide();
+		$('#h_webacc').click();
+	}
+
+
+	//웹접근성 쿠키설정
+	function fsWebAccSetCookie(name, expiredays, webAccYn) {
+
+		if(webAccYn == "Y"){
+			setCookieBigText(name, "Y" , expiredays);
+		}else{
+			delCookieBigText(name);
+		}
+	}
+
+
+</script>
+
+
+
+	<!-- 웹접근성 안내 -->
+	<div class="lyPop" id="popWebAccMain" style="z-index:1000">
+		<div class="lyPop_wrap" >
+			<h2>웹접근성모드 안내</h2>
+			<div class="inner">
+				<h3 class="tit1">웹접근성 및 표준 준수 지침</h3>
+				<ul class="list_st1">
+					<li>국가표준(KICS)인 <span class="font_Fm">“한국형 웹 콘텐츠 지침 2.1(KICS.0T-10.0003/R2)"</span>을 준수하여 구축&middot;운영 하고 있습니다.</li>
+				</ul>
+
+				<h3 class="tit1">웹접근성 준수</h3>
+				<ul class="list_st1">
+					<li><span class="font_Fm">“과학기술정보통신부"</span> 웹접근성 품질마크 인증 기준에 맞게 구축</li>
+					<li>정보화진흥원 웹접근성 연구소<a href="https://www.wa.or.kr/" target="_blank" class="bu_link" title="새창">(https://www.wa.or.kr/)</a>의 웹콘텐츠 제작기법 참고</li>
+				</ul>
+
+				<h3 class="tit1">웹표준 및 웹 호환성 준수</h3>
+				<ul class="list_st1">
+					<li>웹표준 문법을 준수하여 구축하여야 함
+						<ul class="list_st2">
+							<li>W3C Markup Validation <a href="http://validator.w3.org" target="_blank" class="bu_link" title="새창">(http://validator.w3.org/)</a> 문법검사 통과</li>
+							<li>W3C CSS Validation <a href="https://jigsaw.w3.org/css-validator/" target="_blank" class="bu_link" title="새창">(https://jigsaw.w3.org/css-validator/)</a> 문법검사 통과</li>
+							<li>문자(한글)부호화 준수, 제어 기능의 표준 준수, 비표준 기술제거</li>
+						</ul>
+					</li>
+					<li>웹호환성 확보로 크로스브라우징을 지원하여야 함
+						<ul class="list_st2">
+						<li>기능 호환성 확보 여부, 화면표시 호환성 확보 여부(4종 브라우저)</li>
+						<li class="bu_atte">4종 브라우저(Edge, Chrome, Whale, Firefox)</li>
+						</ul>
+					</li>
+				</ul>
+
+				<!-- 202408 추가 -->
+				<h3 class="tit1">웹접근성모드 활성화 안내</h3>
+				<ul class="list_st1">
+					<li>디지털취약계층을 위한 웹접근성 모드 기능입니다.</li>
+					<li>스크린리더 사용 시 웹접근성 모드를 활성화하시면, 청약 신청 등 일부 서비스에서 추가 음성 안내, 기능 등이 제공되어 LH청약플러스를 더욱 편리하게 이용하실 수 있습니다.</li>
+					<li>웹접근성모드 활성화 여부에 상관없이 LH청약플러스의 모든 서비스를 이용하실 수 있습니다. (활성화 여부에 따른 불이익이 없습니다.)</li>
+				</ul>
+
+
+				<h3 class="tit1">센스리더 설정 안내</h3>
+				<ul class="list_st1">
+					<li>윈도우 운영 프로그램에서 스크린리더(센스리더 제품)를 사용하시는 분들에게 LH청약플러스 이용에 보다 편리한 사용환경을 제공하기 위한 설정방법을 알려드립니다.</li>
+					<li>센스리더 프로그램에서 다음과 같이 환경설정을 하셔야 서비스의 내용을 제대로 이해하고 사용할 수 있습니다.</li>
+				</ul>
+				<h4 class="tit2">센스리더 설정 방법</h4>
+				<div class="box_st4">
+					<div class="inner">
+					<h5 class="tit3">가상커서 설정</h5>
+					<ol class="list_ol1">
+						<li><span class="num">1</span>가상커서 환경설정(ctrl + shift + F9)을 호출하여 숨긴 내용 읽기를 해제합니다.</li>
+						<li><span class="num">2</span>가상커서 설정에서 새 페이지 자동 읽기를 '읽지 않기' 또는 '간략하게 읽기'로 설정합니다.</li>
+						<li><span class="num">3</span>가상커서 설정에서 셀 주소 읽기를 뒤에 읽기로 설정합니다. 이렇게 하면 테이블 탐색시에 병합된 셀 파악이 가능합니다.</li>
+						<li><span class="num">4</span>Internet Explorer메뉴 &gt; 도구 &gt; 인터넷 옵션 &gt; 보안 탭에서 '인터넷 보호모드'사용을 해제하면 센스리더에서 제공하는 가상커서의 임시 해제(ctrl + 아래쪽화살표)를 사용할 수 있습니다.</li>
+					</ol>
+					<h5 class="tit3">구두점 읽기 설정</h5>
+					<ol class="list_ol1">
+						<li><span class="num">1</span>키보드의 [ Ctrl + \ ] 키를 눌러 센스리더 프로그램을 엽니다.</li>
+						<li><span class="num">2</span>음성설정 [ Alt + S ] ▶ 세부설정 [ D ] 메뉴를 선택합니다.</li>
+						<li><span class="num">3</span>구두점 읽기 목록 중 '문장+수학기호읽기'항목을 선택 후 [ 확인 ] 버튼을 선택하여 저장합니다.</li>
+					</ol>
+					<h5 class="tit3">음성출력 속도 조절하기</h5>
+					<ol class="list_ol1">
+						<li><span class="num">1</span>윈도우 하단의 [ 작업표시줄 ]에 있는 센스리더 아이콘()을 클릭합니다.</li>
+						<li><span class="num">2</span>센스리더 프로그램의 [ 파일 ] ▶ [ 환경 열기 ] 를 클릭합니다.</li>
+						<li><span class="num">3</span>XVSRD항목을 선택하고 [ 확인 ]을 클릭합니다.</li>
+					</ol>
+					</div>
+				</div>
+
+				<h4 class="tit2">센스리더 단축키 안내</h4>
+
+				<ul class="list_st1">
+					<li>센스리더 사용시 LH청약플러스의 키보드 이용 안내 및 이용 시 참고사항입니다.</li>
+				</ul>
+				<div class="box_st4">
+					<div class="inner">
+						<h4 class="tit2">↑ <span class="hid">위쪽 화살표</span><span class="fs16 pc_gray">or</span> ↓<span class="hid">아래쪽 화살표</span></h4>
+						<ul class="list_st2">
+							<li>가상커서의 이전 줄 또는 다음 줄 전체를 읽어줍니다.</li>
+						</ul>
+						<h4 class="tit2">← <span class="hid">왼쪽 화살표</span><span class="fs16 pc_gray">or</span> →<span class="hid">오른쪽 화살표</span></h4>
+						<ul class="list_st2">
+							<li>현재줄의 이전 또는 다음 글자를 읽어줍니다.</li>
+						</ul>
+
+						<h4 class="tit2">Ctrl + ← <span class="hid">왼쪽 화살표</span><span class="fs16 pc_gray">or</span> →<span class="hid">오른쪽 화살표</span></h4>
+						<ul class="list_st2">
+							<li>현재줄의 이전 또는 다음 단어를 읽어줍니다.</li>
+						</ul>
+						<h4 class="tit2">PGUP / PGDN</h4>
+						<ul class="list_st2">
+							<li>25줄 전/후로 이동합니다.</li>
+						</ul>
+						<h4 class="tit2">F11</h4>
+						<ul class="list_st2">
+							<li>현재 줄부터 문서 끝까지 자동으로 문서 내용을 읽어줍니다. 연속 읽기를 중단하려면 ESC 키를 누릅니다.</li>
+						</ul>
+						<h4 class="tit2">Tab <span class="fs16 pc_gray">or</span> Shift + Tab</h4>
+						<ul class="list_st2">
+							<li>링크를 포함한 다음 폼 콘트롤 또는 이전 폼 콘트롤로 이동합니다.</li>
+						</ul>
+						<h4 class="tit2">Enter</h4>
+						<ul class="list_st2">
+							<li>현재 위치한 링크나 버튼을 클릭합니다.</li>
+						</ul>
+						<h4 class="tit2">Ctrl + Shift + F11</h4>
+						<ul class="list_st2">
+							<li>가상커서를 켤 수 있습니다.</li>
+						</ul>
+						<h4 class="tit2">Ctrl + Shift + F12</h4>
+						<ul class="list_st2">
+							<li>가상커서를 끌 수 있습니다.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="btns ac">
+				<a href="javascript:webAccChan_main('Y');" class="btn_grL" style="display:none;" id="webAccMainY">웹접근성 활성화 전환 <i class="xi-angle-right" aria-hidden="true"></i></a>
+				<a href="javascript:webAccChan_main('N');" class="btn_grL" style="display:none;" id="webAccMainN">웹접근성 비활성화 전환 <i class="xi-angle-right" aria-hidden="true"></i></a>
+			</div>
+
+			<a id="h_webacc" href="#popWebAccMain" class="lyPopClose hashClose"><span class="hid">닫기</span><i class="xi-close" aria-hidden="true"></i></a>
+		</div>
+	</div>
+
+
+
+
+
+
+
+	<script>
+	var timer = null;
+
+		$(function(){
+			var loginYn = 'false';
+
+			if(loginYn == 'true'){ // 로그인 세션이 존재할경우만 실행
+				setTimer();
+			}
+		});
+
+		// 시간출력
+		function setTimeLabel(setTime){
+			min = parseInt((setTime/60)) < 10 ? "0"+parseInt((setTime/60)) : parseInt((setTime/60));
+			sec = setTime%60 < 10 ? "0"+setTime%60 : setTime%60;
+
+			if(setTime <= 300){
+				$("#loginTime_Confirm .time").html("남은시간 <span><em>"+min+"</em>분 <em>"+sec+"</em>초</span>");
+			}
+
+			$('.timerLabel').text(min+":"+sec);
+		}
+
+		// 시간 체크
+		function setTimer(setTime2){
+			var setTime = 3600; // 총 세션유지 시간(초)
+
+			setTimeLabel(setTime); // setInterVal이 실행되기 전에 1초간 공백이 출력되어 함수 실행 전 출력시켜줌.
+
+			if(setTime2 != ""){
+				$("#loginTime_Confirm").hide();
+				clearInterval(timer);
+			}
+
+			timer = setInterval(function(){
+				setTime--;
+
+				if(setTime == 300){
+					setTimeLabel(setTime);
+					$("#loginTime_Confirm").show();
+				}else if (setTime <= 0){
+					clearInterval(timer);
+					logout("sessionTimeOut");
+				}
+
+				setTimeLabel(setTime);
+
+			}, 1000);
+		}
+
+		function logout(type){
+
+			var openApiYn = "false";
+			$.ajax({
+				type : "post",
+				url : "/lhapply/lo/login/imsilogout.do",
+				success : function(data) {
+					var result = JSON.parse(data);
+					// OPENAPI 면 세션삭제후 window.close
+					if (openApiYn == 'true') {
+						alert("세션이 종료되었습니다.");
+						window.close();
+					}
+					
+						
+						
+							if(type == "sessionTimeOut"){
+								alert("세션이 종료되었습니다.");
+								location.reload();
+							}else{
+								location.href = "/lhapply/main.do?openlhapplyplus="+result.openlhapplyplus;
+							}
+						
+					
+				}
+			});
+
+		}
+	</script>
+
+
+	<!-- header-->
+	<header id="header">
+		<div class="container">
+			<h1 class="logo"><a href="/lhapply/main.do" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h1>
+			<input type="hidden" name="csrfToken" value="a2e0dd1a-14eb-43f8-b196-dfdd68fe2987" />
+
+			<div class="mobHeader">
+				<a href="javascript:history.back();"><i class="xi-arrow-left" aria-hidden="true"></i><span class="hid">뒤로가기</span></a>
+			</div>
+
+			<!-- gnb -->
+			<div id="nav">
+				<div id="gnb">
+					<div class="depth1">
+						<ul>
+						<!--START-->
+						<li><a href="/lhapply/apply/main.do?mi=1021"><span>청약</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" ><span>임대주택</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1201583&cntntsId=1201331" ><span>임대가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1302&cntntsId=1230" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/rtho/rtho01.do?mi=1204" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/csvc/lshs-sch/inq.do?mi=1353" ><span>임대주택검색</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPzwrBfhPwiAbaList.do?mi=1202002" ><span>사전청약 당첨자 주택형 배정 결과 조회</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" ><span>분양주택</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1178&cntntsId=1048" ><span>분양가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1385&cntntsId=1250" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/silh/silh01.do?mi=1060" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPzwrBfhPwiAbaList.do?mi=1201942" ><span>사전청약 당첨자 주택형 배정 결과 조회</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=201547&cntntsId=201290" ><span>청약자격확인</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" ><span>토지</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1186&cntntsId=1054" ><span>분양/임대가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=71381&cntntsId=111249" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/lad/lad01.do?mi=1066" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1321&cntntsId=1062" ><span>대표자선임계</span></a></li>
+												<li><a href="/lhapply/apply/gurt/bfhVrfList.do?mi=201422" ><span>보증서 유효성 사전검증</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" ><span>상가</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1193&cntntsId=1063" ><span>분양/임대가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=101381&cntntsId=131249" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/sps/spsPage.do?mi=1073" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1323&cntntsId=1062" ><span>대표자선임계</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/pch/list.do?mi=1076" ><span>주택매도</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/pch/list.do?mi=1076" ><span>주택매입공고</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1296&cntntsId=1031" ><span>주택매입절차</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=111381&cntntsId=1047" ><span>주택매도연습하기</span></a></li>
+												<li><a href="/lhapply/apply/pch/pch01.do?mi=1078" ><span>주택매도신청</span></a></li>
+												<li><a href="/lhapply/apply/pch/rqsList.do?mi=1347" ><span>주택매도신청내역</span></a></li>
+												<li><a href="/lhapply/apply/pchPgrsStt/listView.do?mi=1201822" ><span>주택매도진행상태(기축)</span></a></li>
+												<li><a href="/lhapply/apply/pchPgrsStt/hsSllPgrsSsNewArcList.do?mi=1201923" ><span>주택매도진행상태(신축)</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1246" ><span>청약결과 확인</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1246" ><span>청약신청 내역조회</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrzwinRdList.do?mi=1110" ><span>당첨/낙찰 결과조회</span></a></li>
+												<li><a href="/lhapply/apply/csvc/ppr/selectPanPprSbmList.do?mi=1249" ><span>서류제출대상자 명단</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248" ><span>당첨/낙찰자 명단</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#?mi=1036" ><span>알려드려요</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079" ><span>공지사항</span></a></li>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=05&mi=1330" ><span>입주안내</span></a></li>
+												<li><a href="/lhapply/apply/noti/mp/list.do?mi=1331" ><span>입주계획</span></a></li>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=02&mi=1080" ><span>자료실</span></a></li>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=01&mi=1081" ><span>FAQ</span></a></li>
+												<li><a href="/lhapply/apply/sc/list.do?mi=1312" ><span>청약캘린더</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<!-- 최소보장(전세피해) 추가 START -->
+                                    <li><a href="#?mi=1202083" ><span>최소보장(전세피해)</span></a>
+                                        <div class="depth3">
+                                            <ul>
+                                                <li><a href="/lhapply/apply/lohScamDmg/list.do?mi=1202084" ><span>최소보장 공고</span></a></li>
+                                                <li><a href="/lhapply/apply/lohScamDmg/selfVrfWtcs.do?mi=1202085" ><span>(신청 전)셀프 검증하기(대상 및 신청방법 확인)</span></a></li>
+                                                <li><a href="/lhapply/apply/lohScamDmg/vicPy01.do?mi=1202103" ><span>최소지원금/선지급금 신청하기</span></a></li>
+                                                <li><a href="/lhapply/apply/lohScamDmg/selectRqsDtlsList.do?mi=1202104" ><span>최소지원금/선지급금 신청내역 조회</span></a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+									<!-- 최소보장(전세피해) 추가 END -->
+								</ul>
+							</div>
+						</li>
+						<li><a href="/lhapply/pre/main.do?mi=1022"><span>사전청약</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/apply/bfh/slpa/list.do?mi=1349" ><span>모집공고문</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/bfh/slpa/list.do?mi=1349" ><span>모집공고문</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1388&cntntsId=1190" ><span>인터넷 청약</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/bfh/sbscRqsList.do?mi=1032" ><span>청약신청내역</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#?mi=1275" ><span>당첨자 서비스</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrePrzwinRdList.do?mi=1313" ><span>당첨 조회</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrzwinInfoChgList.do?mi=1314" ><span>당첨자 연락처 변경</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPzwrPwiAba.do?mi=1111" ><span>당첨 포기 신청</span></a></li>
+												<li><a href="/lhapply/apply/bfh/qe/qeStnr.do?mi=1315" ><span>선호도 조사</span></a></li>
+												<li><a href="/lhapply/apply/sa/bfh/ps/crdc_issInq.do?mi=1317" ><span>증명서 발급</span></a></li>
+												<li><a href="/lhapply/apply/bfh/ci/crdcIss.do?mi=1318" ><span>증명서 진위확인</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPreEpzPplsXpnList.do?mi=201624" ><span>본청약 일정(변경) 안내문</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/noti/bfh/list.do?slBbsKdCd=03&mi=1276" ><span>공지사항</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/noti/bfh/list.do?slBbsKdCd=03&mi=1277" ><span>공지사항</span></a></li>
+												<li><a href="/lhapply/apply/noti/bfh/list.do?slBbsKdCd=01&mi=1278" ><span>FAQ</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="/lhapply/land/main.do?mi=1040"><span>부동산맵</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/land/main.do?mi=1041" ><span>부동산맵</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/land/main.do?mi=1041" ><span>임대주택</span></a></li>
+												<li><a href="/lhapply/land/main.do?mi=1043" ><span>분양주택</span></a></li>
+												<li><a href="/lhapply/land/main.do?mi=1044" ><span>토지</span></a></li>
+												<li><a href="/lhapply/land/main.do?mi=1088" ><span>상가</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=06&mi=1042" ><span>공급계획</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=06&mi=1042" ><span>임대주택</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=05&mi=201523" ><span>분양주택</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=01&hyCd=99&mi=201524" ><span>토지</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=22&mi=201525" ><span>상가</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527" ><span>선착순(수의)계약</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527" ><span>토지</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/5/lfn_getTabChange.do?mi=1201802" ><span>임대주택</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/1/lfn_getTabChange.do?mi=201526" ><span>분양주택</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/2/lfn_getTabChange.do?mi=201529" ><span>분양전환임대주택</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/3/lfn_getTabChange.do?mi=201528" ><span>상가</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/4/lfn_getTabChange.do?mi=31381" ><span>임대상가</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/land/cwsttList.do?mi=1352" ><span>공사진행현황</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/land/cwsttList.do?mi=1352" ><span>공사진행현황</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="/lhapply/csvc/csvcMain.do?mi=1045"><span>고객서비스</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/csvc/myPage.do?mi=1363" ><span>나의 정보</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/csvc/myPage.do?mi=1363" ><span>마이페이지</span></a></li>
+												<li><a href="/lhapply/co/lo/itr/updateMberPage.do?mi=1291" ><span>관심공고 알리미</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1097" ><span>청약신청내역 및 결과조회</span></a></li>
+												<li><a href="/lhapply/csvc/selectCtrtList.do?mi=1098" ><span>계약정보조회</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/indv-inf-chg/selectDivCstMrFormAction.do?mi=1096" ><span>개인정보변경</span></a></li>
+												<li><a href="/lhapply/apply/csvc/qup/rnkList.do?mi=1113" ><span>예비입주자 순위</span></a></li>
+												<li><a href="/lhapply/apply/com/prgsSs.do?mi=1201722" ><span>전세임대 지원 진행내역</span></a></li>
+												<li><a href="/lhapply/apply/ytSt/prgsSs.do?mi=1201862" ><span>유스타트 지원 진행내역</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/csvc/sbscRqsList.do?mi=1287" ><span>온라인 신청</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/csvc/sbscRqsList.do?mi=1287" ><span>온라인서류제출</span></a></li>
+												<li><a href="/lhapply/apply/csvc/onlLoansList.do?mi=1104" ><span>대출추천서 신청</span></a></li>
+												<li><a href="/lhapply/apply/csvc/onlDepoList.do?mi=1105" ><span>전환보증금 신청</span></a></li>
+												<li><a href="/lhapply/csvc/selectListHsCtctrAotf.do?mi=1099" ><span>임대료 자동이체 신청/해지</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/rfe-bil-ntc-fmla-chg/selectListHsCtrtEmlBil.do?mi=1100" ><span>임대료 청구서 고지방식 변경</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/rqst-resident-guide/selectListLhResidentGuideInfo.do?mi=1201902" ><span>LH입주민안내서비스 신청</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/onl-cnct-rqs/rthoCnctRqsPage.do?mi=1102" ><span>임대주택 해약신청</span></a></li>
+												<li><a href="/lhapply/apply/csvc/la/selectRcpRfnmAcnRgs.do?mi=1201682" ><span>환불계좌 등록 및 조회</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/spce-optn--and--chc-lar-dcs/selectPzwrOptnChgList.do?mi=1101" ><span>공간옵션 및 선택품목 결정</span></a></li>
+												<li><a href="/lhapply/apply/csvc/qup/rgstList.do?mi=1114" ><span>예비입주자 동호수 추첨신청</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/stmd_tno_ope/selectStmdTnoOpeList.do?mi=1202122" ><span>인지세 환급신청</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/srvy/step01_SlBrand.do?mi=1402" ><span>설문조사</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/srvy/step01_SlBrand.do?mi=1402" ><span>주택브랜드</span></a></li>
+												<li><a href="/lhapply/srvy/step01_HsSrvy.do?mi=1399" ><span>국공립어린이집</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/csvc/selectCtrtList.do?mi=1117" ><span>증명서 관리</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/csvc/selectCtrtList.do?mi=1117" ><span>증명서 발급</span></a></li>
+												<li><a href="/lhapply/csvc/crdc-adm/iss-dtls-inq/inq.do?mi=1118" ><span>증명서 발급내역조회</span></a></li>
+												<li><a href="/lhapply/csvc/crdc--adm/crdc--athn-cfm/inq.do?mi=1119" ><span>증명서 진위확인</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1198&cntntsId=1068" ><span>공동인증센터</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1198&cntntsId=1068" ><span>공동인증서발급 안내</span></a></li>
+												<li><a href="/lhapply/apply/ctf/cptnCtfCenterCopy.do?mi=1199" ><span>공동인증서 복사</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<!--END-->
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="util_wrap">
+				<div class="topUtil">
+					<ul class="my">
+						
+							
+							
+							<li class="login"><a href="/lhapply/apply/lo/login/inLoginPage.do">로그인</a></li>
+						
+						
+					</ul>
+					<ul class="myLink">
+
+						
+						<li><a href='/lhapply/co/lo/itr/updateMberPage.do?mi=1291'><i class="xi-bell" aria-hidden="true"></i> 관심공고 알리미</a></li>
+						<li class="supSrv"><a href="https://help.lh.or.kr:18443/apply" target="_blank" title="새창"><i class="xi-desktop" aria-hidden="true"></i> 원격지원 서비스</a></li>
+						<li ><a href="#popWebAccMain" class="hash">웹접근성 안내 </a></li>
+						<li class="login"><a href="http://www.lh.or.kr" target="_blank" title="새창">LH홈페이지</a></li>
+						<!-- 2026.09.10 ACNS 추가 -->
+						
+							
+								<li class="login"><a href="javascript:showDocuBrailleBrfViewer()" title="새창열림">점자뷰어</a></li>
+								<li class="login"><a href="javascript:showDocuContentViewer()" title="새창열림">점자음성</a></li>
+							
+						
+						<!-- ACNS END -->
+					</ul>
+				</div>
+
+				<div class="util">
+					<div class="totalSearch">
+						<form name="totalSrchForm" id="totalSrchForm" method="post" action="/lhapply/srch.do" class="clearfix">
+							<fieldset>
+								<legend>통합검색</legend>
+								<div class="inner">
+									<!-- <select>
+										<option>통합검색</option>
+										<option>메뉴</option>
+										<option>내용</option>
+									</select> -->
+									<input type="hidden" name="srchType" id="srchType" value=""/>
+									<input type="search" name="totalSearch" id="totalSearch" value="" class="searchF" title="검색어 입력" placeholder="메뉴, 공고, 관심지역을 검색해보세요" style="ime-mode:active">
+									<a href="" class="searchBtn"><i class="xi-search"></i><em class="hid">통합검색버튼</em></a>
+								</div>
+
+								<!--자동완성-->
+								<div class="autoKeyWord">
+									<ul id="srchUl">
+										<li><a href="">임대주택 > 분양/임대<em>공고</em>문</a></li>
+										<li><a href="">분양주택 > 분양/임대<em>공고</em>문</a></li>
+										<li><a href="">토지 > 분양/임대<em>공고</em>문</a></li>
+										<li><a href="">상가 > 분양/임대<em>공고</em>문</a></li>
+									</ul>
+								</div>
+							</fieldset>
+						</form>
+					</div>
+
+					<div class="callCenter">
+						<img class="row2" style="height: 40px;position: absolute;left: .5rem;" src="/images/web/main/main/vision_copy_row1.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업">
+						<h3>콜센터 <strong data-id="callCenterTelNo">1600-1004</strong></h3>
+						<p><span>평일 09:00~18:00</span> <span>점심시간 12:00~13:00</span> <span>토, 일, 공휴일 휴무</span></p>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="header_btns">
+			<a href="" class="searchBtn mBtn"><em class="hid">통합검색 열기</em><i class="xi-search" aria-hidden="true"></i></a>
+			<a href="" class="sitemap" id="fullmenuOpen"><em class="hid">사이트맵 바로가기</em><span></span></a>
+		</div>
+	</header>
+	<!-- //header -->
+
+	<!-- fullMenu -->
+	<div id="fullMenuBox">
+		<div id="fullMenu">
+			<!-- <h2 class="logo"><a href="/lhapply/main.do"><img src="/00_common/images/layout/lh_logo.png" alt="LH 청약+"></a></h2> -->
+
+			<div class="topArea">
+				<h2 class="logo"><a href="/lhapply/main.do" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h2>
+				
+				<!-- 모바일 : 글자 확대/리셋 : 메인만 표출-->
+				<p class="fs_ctrl">
+					<!-- <a href="javascript:" id="mobZoomIn">가 <i class="xi-plus"></i><em class="hid">글자 확대</em></a>
+					<a href="javascript:" id="mobZoomReset">가 <i class="xi-refresh"></i><em class="hid">글자 기본보기</em></a> -->
+					<input type="checkbox" id="fsToggle" name="fsToggle" onclick="javascript:fsToggleSetCookie('fsToggle', 365);" hidden />
+					<label for="fsToggle" class="fsToggle">큰글씨 <span></span></label>
+				</p>
+				
+			</div>
+			<div class="snb"></div>
+			<div class="nav">
+				<div class="depth1">
+					<ul>
+						<!--START-->
+						<li><a href="/lhapply/apply/main.do?mi=1021"><span>청약</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" ><span>임대주택</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1201583&cntntsId=1201331" ><span>임대가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1302&cntntsId=1230" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/rtho/rtho01.do?mi=1204" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/csvc/lshs-sch/inq.do?mi=1353" ><span>임대주택검색</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPzwrBfhPwiAbaList.do?mi=1202002" ><span>사전청약 당첨자 주택형 배정 결과 조회</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" ><span>분양주택</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1178&cntntsId=1048" ><span>분양가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1385&cntntsId=1250" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/silh/silh01.do?mi=1060" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPzwrBfhPwiAbaList.do?mi=1201942" ><span>사전청약 당첨자 주택형 배정 결과 조회</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=201547&cntntsId=201290" ><span>청약자격확인</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" ><span>토지</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1186&cntntsId=1054" ><span>분양/임대가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=71381&cntntsId=111249" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/lad/lad01.do?mi=1066" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1321&cntntsId=1062" ><span>대표자선임계</span></a></li>
+												<li><a href="/lhapply/apply/gurt/bfhVrfList.do?mi=201422" ><span>보증서 유효성 사전검증</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" ><span>상가</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" ><span>공고문</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1193&cntntsId=1063" ><span>분양/임대가이드</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=101381&cntntsId=131249" ><span>청약연습하기</span></a></li>
+												<li><a href="/lhapply/apply/sps/spsPage.do?mi=1073" ><span>청약신청</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1323&cntntsId=1062" ><span>대표자선임계</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/pch/list.do?mi=1076" ><span>주택매도</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/pch/list.do?mi=1076" ><span>주택매입공고</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1296&cntntsId=1031" ><span>주택매입절차</span></a></li>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=111381&cntntsId=1047" ><span>주택매도연습하기</span></a></li>
+												<li><a href="/lhapply/apply/pch/pch01.do?mi=1078" ><span>주택매도신청</span></a></li>
+												<li><a href="/lhapply/apply/pch/rqsList.do?mi=1347" ><span>주택매도신청내역</span></a></li>
+												<li><a href="/lhapply/apply/pchPgrsStt/listView.do?mi=1201822" ><span>주택매도진행상태(기축)</span></a></li>
+												<li><a href="/lhapply/apply/pchPgrsStt/hsSllPgrsSsNewArcList.do?mi=1201923" ><span>주택매도진행상태(신축)</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1246" ><span>청약결과 확인</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1246" ><span>청약신청 내역조회</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrzwinRdList.do?mi=1110" ><span>당첨/낙찰 결과조회</span></a></li>
+												<li><a href="/lhapply/apply/csvc/ppr/selectPanPprSbmList.do?mi=1249" ><span>서류제출대상자 명단</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248" ><span>당첨/낙찰자 명단</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#?mi=1036" ><span>알려드려요</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079" ><span>공지사항</span></a></li>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=05&mi=1330" ><span>입주안내</span></a></li>
+												<li><a href="/lhapply/apply/noti/mp/list.do?mi=1331" ><span>입주계획</span></a></li>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=02&mi=1080" ><span>자료실</span></a></li>
+												<li><a href="/lhapply/apply/noti/an/list.do?slBbsKdCd=01&mi=1081" ><span>FAQ</span></a></li>
+												<li><a href="/lhapply/apply/sc/list.do?mi=1312" ><span>청약캘린더</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<!-- 최소보장(전세피해) 추가 START -->
+                                    <li><a href="#?mi=1202083" ><span>최소보장(전세피해)</span></a>
+                                        <div class="depth3">
+                                            <ul>
+                                                <li><a href="/lhapply/apply/lohScamDmg/list.do?mi=1202084" ><span>최소보장 공고</span></a></li>
+                                                <li><a href="/lhapply/apply/lohScamDmg/selfVrfWtcs.do?mi=1202085" ><span>(신청 전)셀프 검증하기(대상 및 신청방법 확인)</span></a></li>
+                                                <li><a href="/lhapply/apply/lohScamDmg/vicPy01.do?mi=1202103" ><span>최소지원금/선지급금 신청하기</span></a></li>
+                                                <li><a href="/lhapply/apply/lohScamDmg/selectRqsDtlsList.do?mi=1202104" ><span>최소지원금/선지급금 신청내역 조회</span></a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+									<!-- 최소보장(전세피해) 추가 END -->
+								</ul>
+							</div>
+						</li>
+						<li><a href="/lhapply/pre/main.do?mi=1022"><span>사전청약</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/apply/bfh/slpa/list.do?mi=1349" ><span>모집공고문</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/bfh/slpa/list.do?mi=1349" ><span>모집공고문</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1388&cntntsId=1190" ><span>인터넷 청약</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/bfh/sbscRqsList.do?mi=1032" ><span>청약신청내역</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#?mi=1275" ><span>당첨자 서비스</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrePrzwinRdList.do?mi=1313" ><span>당첨 조회</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPrzwinInfoChgList.do?mi=1314" ><span>당첨자 연락처 변경</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPzwrPwiAba.do?mi=1111" ><span>당첨 포기 신청</span></a></li>
+												<li><a href="/lhapply/apply/bfh/qe/qeStnr.do?mi=1315" ><span>선호도 조사</span></a></li>
+												<li><a href="/lhapply/apply/sa/bfh/ps/crdc_issInq.do?mi=1317" ><span>증명서 발급</span></a></li>
+												<li><a href="/lhapply/apply/bfh/ci/crdcIss.do?mi=1318" ><span>증명서 진위확인</span></a></li>
+												<li><a href="/lhapply/apply/pr/przwin/selectPreEpzPplsXpnList.do?mi=201624" ><span>본청약 일정(변경) 안내문</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/noti/bfh/list.do?slBbsKdCd=03&mi=1276" ><span>공지사항</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/noti/bfh/list.do?slBbsKdCd=03&mi=1277" ><span>공지사항</span></a></li>
+												<li><a href="/lhapply/apply/noti/bfh/list.do?slBbsKdCd=01&mi=1278" ><span>FAQ</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="/lhapply/land/main.do?mi=1040"><span>부동산맵</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/land/main.do?mi=1041" ><span>부동산맵</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/land/main.do?mi=1041" ><span>임대주택</span></a></li>
+												<li><a href="/lhapply/land/main.do?mi=1043" ><span>분양주택</span></a></li>
+												<li><a href="/lhapply/land/main.do?mi=1044" ><span>토지</span></a></li>
+												<li><a href="/lhapply/land/main.do?mi=1088" ><span>상가</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=06&mi=1042" ><span>공급계획</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=06&mi=1042" ><span>임대주택</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=05&mi=201523" ><span>분양주택</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=01&hyCd=99&mi=201524" ><span>토지</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=22&mi=201525" ><span>상가</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527" ><span>선착순(수의)계약</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527" ><span>토지</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/5/lfn_getTabChange.do?mi=1201802" ><span>임대주택</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/1/lfn_getTabChange.do?mi=201526" ><span>분양주택</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/2/lfn_getTabChange.do?mi=201529" ><span>분양전환임대주택</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/3/lfn_getTabChange.do?mi=201528" ><span>상가</span></a></li>
+												<li><a href="/lhapply/apply/bor_ctrt_psb_dst/4/lfn_getTabChange.do?mi=31381" ><span>임대상가</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/land/cwsttList.do?mi=1352" ><span>공사진행현황</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/land/cwsttList.do?mi=1352" ><span>공사진행현황</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="/lhapply/csvc/csvcMain.do?mi=1045"><span>고객서비스</span></a>
+							<div class="depth2">
+								<ul>
+									<li><a href="/lhapply/csvc/myPage.do?mi=1363" ><span>나의 정보</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/csvc/myPage.do?mi=1363" ><span>마이페이지</span></a></li>
+												<li><a href="/lhapply/co/lo/itr/updateMberPage.do?mi=1291" ><span>관심공고 알리미</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/sbsc-rqs-dtls--and--rsl-inq/sbsc-rqs-dtls/inq.do?mi=1097" ><span>청약신청내역 및 결과조회</span></a></li>
+												<li><a href="/lhapply/csvc/selectCtrtList.do?mi=1098" ><span>계약정보조회</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/indv-inf-chg/selectDivCstMrFormAction.do?mi=1096" ><span>개인정보변경</span></a></li>
+												<li><a href="/lhapply/apply/csvc/qup/rnkList.do?mi=1113" ><span>예비입주자 순위</span></a></li>
+												<li><a href="/lhapply/apply/com/prgsSs.do?mi=1201722" ><span>전세임대 지원 진행내역</span></a></li>
+												<li><a href="/lhapply/apply/ytSt/prgsSs.do?mi=1201862" ><span>유스타트 지원 진행내역</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/apply/csvc/sbscRqsList.do?mi=1287" ><span>온라인 신청</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/apply/csvc/sbscRqsList.do?mi=1287" ><span>온라인서류제출</span></a></li>
+												<li><a href="/lhapply/apply/csvc/onlLoansList.do?mi=1104" ><span>대출추천서 신청</span></a></li>
+												<li><a href="/lhapply/apply/csvc/onlDepoList.do?mi=1105" ><span>전환보증금 신청</span></a></li>
+												<li><a href="/lhapply/csvc/selectListHsCtctrAotf.do?mi=1099" ><span>임대료 자동이체 신청/해지</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/rfe-bil-ntc-fmla-chg/selectListHsCtrtEmlBil.do?mi=1100" ><span>임대료 청구서 고지방식 변경</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/rqst-resident-guide/selectListLhResidentGuideInfo.do?mi=1201902" ><span>LH입주민안내서비스 신청</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/onl-cnct-rqs/rthoCnctRqsPage.do?mi=1102" ><span>임대주택 해약신청</span></a></li>
+												<li><a href="/lhapply/apply/csvc/la/selectRcpRfnmAcnRgs.do?mi=1201682" ><span>환불계좌 등록 및 조회</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/spce-optn--and--chc-lar-dcs/selectPzwrOptnChgList.do?mi=1101" ><span>공간옵션 및 선택품목 결정</span></a></li>
+												<li><a href="/lhapply/apply/csvc/qup/rgstList.do?mi=1114" ><span>예비입주자 동호수 추첨신청</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/stmd_tno_ope/selectStmdTnoOpeList.do?mi=1202122" ><span>인지세 환급신청</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/srvy/step01_SlBrand.do?mi=1402" ><span>설문조사</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/srvy/step01_SlBrand.do?mi=1402" ><span>주택브랜드</span></a></li>
+												<li><a href="/lhapply/srvy/step01_HsSrvy.do?mi=1399" ><span>국공립어린이집</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/csvc/selectCtrtList.do?mi=1117" ><span>증명서 관리</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/csvc/selectCtrtList.do?mi=1117" ><span>증명서 발급</span></a></li>
+												<li><a href="/lhapply/csvc/crdc-adm/iss-dtls-inq/inq.do?mi=1118" ><span>증명서 발급내역조회</span></a></li>
+												<li><a href="/lhapply/csvc/crdc--adm/crdc--athn-cfm/inq.do?mi=1119" ><span>증명서 진위확인</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1198&cntntsId=1068" ><span>공동인증센터</span></a>
+										<div class="depth3">
+											<ul>
+												<li><a href="/lhapply/cm/cntnts/cntntsView.do?mi=1198&cntntsId=1068" ><span>공동인증서발급 안내</span></a></li>
+												<li><a href="/lhapply/apply/ctf/cptnCtfCenterCopy.do?mi=1199" ><span>공동인증서 복사</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<!--END-->
+					</ul>
+				</div>
+			</div>
+
+			<div class="hiddenfooter" style="display: flex; height: 6rem; flex-wrap: wrap;background: #fff;padding-top: 1rem;">
+				<div style="width: 50%;padding-top: .3rem;padding-left: 0.5rem;">
+				    <img class="row2" style="height: auto;width: 110%;" src="/images/web/main/main/vision_copy_row1.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업"></div>
+				<div style="width: 50%;padding-left: 1.7rem;">
+					<h3 style="font-size: .9rem;font-weight: 700;color: #000;">콜센터 <strong data-id="callCenterTelNo" style=" color: #a2182f;">1600-1004</strong></h3>
+					<p style="font-size: 12px;line-height: 1.2;">
+						<span style=" color: #777; display: inline-block;">평일 09:00~18:00</span>
+						<span style=" color: #777; display: inline-block;">점심시간 12:00~13:00</span>
+						<span style=" color: #777; display: inline-block;">토, 일, 공휴일 휴무</span>
+				    </p>
+				</div>
+			</div>
+
+			<a href="#fullMenuBox" class="hashSlide bodyFixClsoe" id="fullmenuClose" aria-label="닫기"><i class="xi-close" aria-label="닫기"></i></a>
+
+			<div class="ico_wa">
+				<img src="/00_common/images/layout/img_WA_Mark_Mob.gif" alt="모바일 접근성 인증마크 한국장애인단체총연합회 한국웹접근성인증평가원">
+				<span>모바일 앱 접근성 인증</span>
+			</div>
+		</div>
+	</div>
+	<!-- //fullMenu -->
+
+	<div class="lyPop" id="loginTime_Confirm">
+		<div class="lyPop_wrap loginTime">
+			<h2>자동로그아웃안내</h2>
+			<div class="inner ac">
+				<div class="time">
+					남은시간 <span><em>00</em>분 <em>00</em>초</span>
+				</div>
+
+				<div class="txt">
+					<p>고객님의 안전한 개인정보를 위해 자동로그아웃을 합니다.</p>
+					<p>로그인 시간을 연장하시겠습니까?</p>
+				</div>
+
+				<p class="btns">
+					<a href="javascript:setTimer(3600);" class="btn_bl1">연장하기 <i class="xi-clock-o" aria-hidden="true"></i></a>
+					<a href="javascript:logout();" class="btn_bl1">로그아웃 <i class="xi-log-out" aria-hidden="true"></i></a>
+				</p>
+			</div>
+			<a href="#loginTime_Confirm" class="lyPopClose hashClose"><span class="hid">닫기</span><i class="xi-close" aria-hidden="true"></i></a>
+		</div>
+	</div>
+
+
+	<script type='module' src='/js/nfu/la/lhapply/header.js'></script>
+
+	<script>
+
+	//*** 웹접근성 안내 팝업
+	function popWebAccYn() {
+
+		$('#popWebAccMain').show();
+		$('#popWebAccMain').css("z-index", 1000);//모바일버젼에서 화면 앞으로 처리
+		//document.getElementById("popWebAccMain").style.zIndex = 1000;
+
+		//alert(getCookieBigText("gWebAccYn"));
+
+		if(getCookieBigText("gWebAccYn") == "Y"){
+			$('#webAccMainY').hide();
+			$('#webAccMainN').show();
+		}else{
+			$('#webAccMainY').show();
+			$('#webAccMainN').hide();
+		}
+
+	}
+
+	// 불러오기 유형에 따라 파라미터 활용
+	// type : 사전청약 bfh
+	// listSql : 임시저장 목록 쿼리
+	// delSql : 임시저장 삭제 쿼리
+	// url : 불러오기 클릭시 이동할 url
+	// 사전청약(type bhf)은 임시저장 정보의 키값으로 sbscRqsNo를 사용하며 sql를 통해 불러온 쿼리에서 val1으로 가져온다.
+	 function gfn_popAplLoad(type, url, listSql, delSql) {
+		 var usrSsnDs = "";
+		 if(usrSsnDs=="OSD" || usrSsnDs=="APR") {
+			 alert("인증서 로그인 하신 후에 이용하시기 바랍니다.");
+			 return false;
+		 }
+
+	 		$.ajax({
+	 			type : "POST",
+	 			datatype : "json",
+	 			async : false,
+	 			data : {sql : listSql},
+	 			url : "/lhapply/apply/selectTmpSbscRqsList.do",
+	 			success : function(result){
+	 				var result = JSON.parse(result);
+	 				if(result.resultAt == "N"){
+	 					alert(result.mssage);
+	 				}else {
+	 					$("#aplyLoadOl").empty();
+	 					// 레이어폼에 그리기 시작
+	 					for(var i=0;i<result.selectTmpSbscRqsList.length;i++) {
+	 						var child = "<li>"
+							+ "<p class='cate'>"
+							+ "	<span class='stt ing'>"+result.selectTmpSbscRqsList[i].panSs+"</span>"
+							+ "	<span class='col1'>"+result.selectTmpSbscRqsList[i].aisTpCdNm+"</span>";
+							if(result.selectTmpSbscRqsList[i].ccrCnntSysDsCd == '03'){
+								var sVal3 = result.selectTmpSbscRqsList[i].val3;
+								var sApxTpDtlCd = result.selectTmpSbscRqsList[i].apxTpDtlCd;
+								var sGbnNm = result.selectTmpSbscRqsList[i].gbnNm;
+								var sHhGbnNm = result.selectTmpSbscRqsList[i].hhGbnNm;
+								if(sGbnNm != undefined){
+									var sBgnNmArry = sGbnNm.split("-");
+								}
+								if(sVal3 != undefined){
+									var sLsPrslDsCd = sVal3.substring(1,3);
+								}
+
+								// 전세형건설임대 추가 20.12.08 김소연
+								var sArrVal = result.selectTmpSbscRqsList[i].val1;
+								sArrVal = sArrVal.split("-");
+								var sLtrmNleLohSplYn = sArrVal[6];	// LTRM_NLE_LOH_SPL_YN 장기미임대전세공급여부
+
+								// 귀농귀촌 추가 21.07.15 김소연
+								var sVal1 = result.selectTmpSbscRqsList[i].val3;
+								var arrPk = "";
+								if(sVal1 != undefined ){
+									arrPk = sVal1.split("-");
+								}
+								var sPelsPrslTpCd = "";
+								if(arrPk.length == 7 || arrPk.length > 7) {
+									sPelsPrslTpCd = arrPk[7]; 		// 국민임대우선공급유형코드
+								}
+								var sRcrDsCd = "";
+								if(arrPk.length == 8 || arrPk.length > 8) {
+									sRcrDsCd = arrPk[8]; // 모집구분코드
+								}
+
+								var sPelsShtYn = result.selectTmpSbscRqsList[i].pelsShtYn;
+								// 국민임대고령자복지주택 추가 21.11.08 김소연
+								var sLsLtrFmlaCd = result.selectTmpSbscRqsList[i].lsLtrFmlaCd;
+								if (!isNull(sVal3)) {
+									var sRnk = sVal3.substr(1,2);
+									if (sRnk == "AC") {
+										sGbnNm = "1순위";
+									} else if (sRnk == "AD") {
+										sGbnNm = "2순위";
+									} else if (sRnk == "AE") {
+										sGbnNm = "3순위";
+									}
+								}
+
+								if(sLsLtrFmlaCd == "34" || sLsLtrFmlaCd == "35"){ //통합공공임대
+
+								}else if (sLtrmNleLohSplYn == "Y") {	// 전세형건설임대 추가 20.12.08 김소연
+									sGbnNm =  "전세형";
+								} else if (sPelsPrslTpCd == "01" && sRcrDsCd != "02") {	// 귀농귀촌 추가 21.07.15 김소연
+									sGbnNm =  "귀농귀촌-일반공급";
+								} else if (sPelsPrslTpCd == "02" && sLsLtrFmlaCd == "33") {	// 국민임대고령자복지주택 추가 21.11.08 김소연
+									//this.dsTmpSbscList.setColumn(i , "GBN_NM" , sGbnNm);
+								} else {
+									// 기존 GBN_NM처리
+									if(!isNull(sLsPrslDsCd) && !isNull(sApxTpDtlCd)) {
+										//2018개정 2018.03.09 곽혁재 추가 ... lfn_getApxTpData2018
+										sGbnNm = sHhGbnNm + $("input[class=dsApxTpDtl][data-lsPrslDsCd='"+sLsPrslDsCd+"'][data-apxTpDtlCd='"+sApxTpDtlCd+"']").attr("data-apxTpDtlCdNm");
+									}
+								}
+
+								if(sGbnNm != undefined){
+									child += "	<span class='col2'>"+sGbnNm+"</span>";
+								}
+							} else {
+								if(result.selectTmpSbscRqsList[i].gbnNm != undefined){
+									child += "	<span class='col2'>"+result.selectTmpSbscRqsList[i].gbnNm+"</span>";
+								}
+							}
+							child += "</p>"
+							+ "<ul class='list_st2 col-flex col-2'>"
+							+ "	<li>"+result.selectTmpSbscRqsList[i].bzdtNm+"</li>"
+							+ "	<li>저장일시 : "+result.selectTmpSbscRqsList[i].updDttm+"</li>"
+							+ "</ul>";
+
+							child += "<div class='btn'>";
+
+							//모바일/웹 삭제/불러오기 순서 변경
+							
+								
+
+
+
+
+										//웹 일경우
+
+
+									if(result.selectTmpSbscRqsList[0].nwhtYn == "Y" && $("#ccrCnntSysDsCd").val() == "03"){
+										child += "	<a href='#load' onClick='javascript:gfn_load(\""+type+"\", \""+url+"\", \""+result.selectTmpSbscRqsList[i].val1+"-Y"+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+result.selectTmpSbscRqsList[i].prslYn+"\",\""+result.selectTmpSbscRqsList[i].ltstAdmNo+"\",\""+result.selectTmpSbscRqsList[i].lsLtrFmlaCd+"\",\""+result.selectTmpSbscRqsList[i].apxTpDtlCd+"\",\""+result.selectTmpSbscRqsList[i].pelsShtYn+"\")' class='btn_blL mini'>불러오기</a>"
+										+ "	<a href='#del' onClick='javascript:gfn_delTmp(\""+type+"\", \""+url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+listSql+"\", \""+delSql+"\")' class='btn_gr mini'>삭제</a>";
+									}else if(result.selectTmpSbscRqsList[i].ccrCnntSysDsCd == "03" && result.selectTmpSbscRqsList[i].aisTpCd == "05"){
+
+										//해당값 고정
+										var s_type = "rtho";
+										var s_url = "/apply/slcv/slcv04.do";
+										var s_listSql = "sa_silh.selectTmpSbscRqsList";
+										var s_delSql = "sa_rtho.deleteTmpLsSbscInfo";
+
+										child += "	<a href='#load' onClick='javascript:gfn_load(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+result.selectTmpSbscRqsList[i].prslYn+"\",\""+result.selectTmpSbscRqsList[i].ltstAdmNo+"\",\""+result.selectTmpSbscRqsList[i].lsLtrFmlaCd+"\",\""+result.selectTmpSbscRqsList[i].apxTpDtlCd+"\",\""+result.selectTmpSbscRqsList[i].pelsShtYn+"\")' class='btn_blL mini'>불러오기</a>"
+										+ "	<a href='#del' onClick='javascript:gfn_delTmp(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+s_listSql+"\", \""+s_delSql+"\")' class='btn_gr mini'>삭제</a>";
+
+									}else{
+
+
+										if(		result.selectTmpSbscRqsList[i].ccrCnntSysDsCd == "02" 			// 02 : 판매주택
+											 && result.selectTmpSbscRqsList[i].aisTpCd == "06" 					// 06 : 임대주택 - 매물유형코드 (값을가져올때 상위매물유형코드가져옴)
+											 ){
+
+											//해당값 고정
+											var s_type = "silh";
+											var s_url = "/apply/silh/silh04.do";
+											var s_listSql = "sa_rtho.selectTmpSbscRqsList";		//삭제 후 reload 시 쿼리
+											var s_delSql = "sa_silh.deleteTmpSbscRqsM";			//삭제 쿼리
+
+
+											child += "	<a href='#load' onClick='javascript:gfn_load(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+result.selectTmpSbscRqsList[i].prslYn+"\",\""+result.selectTmpSbscRqsList[i].ltstAdmNo+"\",\""+result.selectTmpSbscRqsList[i].lsLtrFmlaCd+"\",\""+result.selectTmpSbscRqsList[i].apxTpDtlCd+"\",\""+result.selectTmpSbscRqsList[i].pelsShtYn+"\")' class='btn_blL mini'>불러오기</a>"
+											+ "	<a href='#del' onClick='javascript:gfn_delTmp(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+s_listSql+"\", \""+s_delSql+"\")' class='btn_gr mini'>삭제</a>";
+
+										}else if(		result.selectTmpSbscRqsList[i].ccrCnntSysDsCd == "02" 			// 02 : 판매주택
+											 && (result.selectTmpSbscRqsList[i].aisTpCd == "54" || result.selectTmpSbscRqsList[i].aisTpCd == "55") 					// 06 : 임대주택 - 매물유형코드 (값을가져올때 상위매물유형코드가져옴)
+										 ){
+
+											//해당값 고정
+											var s_type = "shar";
+											var s_url = "/apply/shar/shar04.do";
+											var s_listSql = "sa_shar.selectTmpSbscRqsList";		//삭제 후 reload 시 쿼리
+											var s_delSql = "sa_shar.deleteTmpSbscRqsM";			//삭제 쿼리
+
+
+											child += "	<a href='#load' onClick='javascript:gfn_load(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+result.selectTmpSbscRqsList[i].prslYn+"\",\""+result.selectTmpSbscRqsList[i].ltstAdmNo+"\",\""+result.selectTmpSbscRqsList[i].lsLtrFmlaCd+"\",\""+result.selectTmpSbscRqsList[i].apxTpDtlCd+"\",\""+result.selectTmpSbscRqsList[i].pelsShtYn+"\")' class='btn_blL mini'>불러오기</a>"
+											+ "	<a href='#del' onClick='javascript:gfn_delTmp(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+s_listSql+"\", \""+s_delSql+"\")' class='btn_gr mini'>삭제</a>";
+
+										}else if(		result.selectTmpSbscRqsList[i].ccrCnntSysDsCd == "02" 			// 02 : 판매주택
+											 && result.selectTmpSbscRqsList[i].aisTpCd == "05" 					// 06 : 임대주택 - 매물유형코드 (값을가져올때 상위매물유형코드가져옴)
+										 ){
+
+											//해당값 고정
+											var s_type = "silh";
+											var s_url = "/apply/silh/silh04.do";
+											var s_listSql = "sa_silh.selectTmpSbscRqsList";		//삭제 후 reload 시 쿼리
+											var s_delSql = "sa_silh.deleteTmpSbscRqsM";			//삭제 쿼리
+
+											child += "	<a href='#load' onClick='javascript:gfn_load(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+result.selectTmpSbscRqsList[i].prslYn+"\",\""+result.selectTmpSbscRqsList[i].ltstAdmNo+"\",\""+result.selectTmpSbscRqsList[i].lsLtrFmlaCd+"\",\""+result.selectTmpSbscRqsList[i].apxTpDtlCd+"\",\""+result.selectTmpSbscRqsList[i].pelsShtYn+"\")' class='btn_blL mini'>불러오기</a>"
+											+ "	<a href='#del' onClick='javascript:gfn_delTmp(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+s_listSql+"\", \""+s_delSql+"\")' class='btn_gr mini'>삭제</a>";
+
+										}else{
+
+											child += "	<a href='#load' onClick='javascript:gfn_load(\""+type+"\", \""+url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+result.selectTmpSbscRqsList[i].prslYn+"\",\""+result.selectTmpSbscRqsList[i].ltstAdmNo+"\",\""+result.selectTmpSbscRqsList[i].lsLtrFmlaCd+"\",\""+result.selectTmpSbscRqsList[i].apxTpDtlCd+"\",\""+result.selectTmpSbscRqsList[i].pelsShtYn+"\")' class='btn_blL mini'>불러오기</a>"
+											+ "	<a href='#del' onClick='javascript:gfn_delTmp(\""+type+"\", \""+url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+listSql+"\", \""+delSql+"\")' class='btn_gr mini'>삭제</a>";
+
+										}
+
+
+									}
+
+
+								
+							
+
+							child += "</div>"
+								  + "</li>";
+
+							$("#aplyLoadOl").append(child);
+
+	 					}
+	 					$("#popAplLoadLy").show().find('.lyPop_wrap').focus();
+	 				}
+	 			}, error : function(result){
+	 				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+	 			}
+	 		});
+
+ 	}
+
+	// 불러오기 링크 이동
+	function gfn_load(type, url, val1, val3, prslYn, ltstAdmNo, lsLtrFmlaCd, apxTpDtlCd, pelsShtYn) {
+		if(confirm("선택한 임시저장 정보를 불러오시겠습니까?")) {
+			var array = val1.split("-");
+			var chkStr = "Y";
+
+			if(array.length > 3) {
+				if(array[3] == "07" || array[3] == "09" || array[3] == "10" || array[3] == "11" || array[3] == "27") { //국민임대,영구임대,행복주택,장기전세,신축다세대 일때
+					$.ajax({
+			 			type : "POST",
+			 			datatype : "json",
+			 			async : false,
+			 			data : {ltrUntNo : array[0], ltrNot : array[1], acpNo : array[2]},
+			 			url : "/lhapply/apply/selectTmpSbscRqsListChk.do",
+			 			success : function(result){
+			 				var result = JSON.parse(result);
+			 				if(result.chkSize > 0) {
+			 					alert("이미 신청한 공고 또는 잘못된 접근입니다.");
+			 					chkStr = "N";
+			 					return false;
+			 				}
+			 			},
+			 			error : function(result) {
+			 				alert("오류가 발생했습니다. 관리자에게 문의해주세요.");
+			 				chkStr = "N";
+			 				return false;
+			 			}
+					});
+				}
+			}
+			if(chkStr == "N"){
+				$(".popAplLoadLyCls").click();
+				return false;
+			}
+
+
+			// 사전청약의 sbscRqsNo는 val1으로 쿼리해옴 유형에 맞게 변경
+			if(type == "silh" || type == "shar") {
+
+				/*
+				    판매 공공임대 - 임대에서 호출 시 rthoFrame.jsp 참조
+					아래 값이 없음으로 없을때 element 생성 후
+					해당 값 셋팅
+				*/
+				if(document.getElementById("sbscRqsNo") == null){
+
+					var frameForm = document.getElementById('frameForm');
+
+					var f_modify = document.createElement('input');
+					f_modify.type = "hidden";
+					f_modify.name = "modify";
+					f_modify.id = "modify";
+					frameForm.appendChild(f_modify);
+
+					var f_sbscRqsNo = document.createElement('input');
+					f_sbscRqsNo.type = "hidden";
+					f_sbscRqsNo.name = "sbscRqsNo";
+					f_sbscRqsNo.id = "sbscRqsNo";
+					frameForm.appendChild(f_sbscRqsNo);
+
+					var f_hsSbscAcpTrgCd = document.createElement('input');
+					f_hsSbscAcpTrgCd.type = "hidden";
+					f_hsSbscAcpTrgCd.name = "hsSbscAcpTrgCd";
+					f_hsSbscAcpTrgCd.id = "hsSbscAcpTrgCd";
+					frameForm.appendChild(f_hsSbscAcpTrgCd);
+
+					/* 판매 임대 고정
+					  -- silhFrame.jsp 에서 aisTpCd의 값으로 확인함
+					  -- (aisTpCd을 가져오긴하나 uppAisTpCd를 변환해서 가져오게 되어 있어서 해당값으로 고정 처리)
+					*/
+					$("#aisTpCdRf").val("08");		// name:aisTpCd 값으로 셋팅되어 있음
+				}
+
+				//필요 parameter
+				$("#sbscRqsNo").val(val1);
+				$("#hsSbscAcpTrgCd").val(val3);
+				$("#modify").val("T");
+
+			}else if(type == "bfh") {
+				$("#sbscRqsNo").val(val1);
+			}else if(type == "lad"){
+
+				$("#stepGubun").val("Y");
+
+				if(val3 == "01" || val3 == "02"){
+					$("#bidRqsAdmNo").val(val1);
+					$("#bltrRqsDsCd").val(val3);
+				}else {
+					$("#ltrRqsAdmNo").val(val1);
+					$("#bltrRqsDsCd").val(val3);
+				}
+			}else if(type == "sps"){
+
+				$("#stepGubun").val("Y");
+				$("#bidRqsAdmNo").val(val1);
+				$("#bltrRqsDsCd").val(val3);
+			}else if(type == "rtho"){
+
+
+					if (val1.indexOf("-") < 0){
+
+					}
+					var arrPk = val1.split("-");
+					var sLtrUntNo = arrPk[0];	//추첨단위번호
+					var sLtrNot = arrPk[1]; 	//추첨횟수
+					var sAcpNo = arrPk[2];		//접수번호
+					var sSplTpCd = arrPk[3];	//신청형구분코드
+					var sVal3Gbn = val3.substr(0, 1);
+					var sVal3Val = val3.substr(1, val3.length);
+					var sHhTpCd	  = arrPk[4]    //(HH_TP_CD 행복주택유형코드) 2017.07.11 곽혁재추가
+					var sHhSplDsCd = arrPk[5];	// HH_SPL_DS_CD 행복주택공급구분코드 20.10.22 김소연추가
+					var sLtrmNleLohSplYn = arrPk[6];	// LTRM_NLE_LOH_SPL_YN 장기미임대전세공급여부 20.12.08 김소연추가
+					var sPelsPrslTpCd = arrPk[7]; 		// PELS_PRSL_TP_CD 국민임대우선공급유형코드 21.07.15 김소연추가
+					var sRcrDsCd = arrPk[8];			// RCR_DS_CD  모집구분코드 21.11.22 김소연추가
+					var nwhtYn = arrPk[9];
+
+					$("#ltrUntNoRf").val(sLtrUntNo);
+					$("#ltrNotRf").val(sLtrNot);
+					$("#acpNoRf").val(sAcpNo);
+					$("#hhTpCdRf").val(sHhTpCd);
+					$("#hhSplDsCdRf").val(sHhSplDsCd);
+					$("#lsPrslDsCdRf").val(sVal3Val);
+					$("#apxTpDtlCdRf").val(apxTpDtlCd);
+					$("#ltrmNleLohSplYnRf").val(sLtrmNleLohSplYn);
+					$("#pelsPrslTpCdRf").val(sPelsPrslTpCd);
+					$("#rcrDsCdRf").val(sRcrDsCd);
+					$("#aisTpCdRf").val(sSplTpCd);
+					$("#prslYnRf").val(prslYn);
+					$("#pelsShtYnRf").val(pelsShtYn); //국민임대 간소화
+
+					if("48" == sSplTpCd){
+						$("#ltstAdmNoRf").val(ltstAdmNo);
+						$("#lsLtrFmlaCdRf").val(lsLtrFmlaCd);
+					} else if("09" == sSplTpCd){
+						$("#aisTpCd").val(sSplTpCd);
+						$("#ltstAdmNo").val(ltstAdmNo);
+						$("#prslYn").val(prslYn);
+						$("#lsLtrFmlaCd").val(lsLtrFmlaCd);
+						if(lsLtrFmlaCd == '32'){
+							url = '/apply/rtho/rthoRqfrmPclsAgd.do';
+						} else {
+							url = '/apply/rtho/rthoRqfrmPcls.do';
+						}
+
+						if(sLtrmNleLohSplYn == "Y"){//전세형건설임대
+	 						var frameForm = document.getElementById('frameForm');
+							var modify = document.createElement('input');
+
+							// modify가 Y일 경우 4단계 화면에 데이터를 세팅함.
+							modify.type = "hidden";
+							modify.name = "modifyY";
+							modify.value = "Y";
+
+							frameForm.appendChild(modify);
+							url = '/apply/rtho/rthoCruLes04_1.do';
+						}
+					} else if(("07" == sSplTpCd || "11" == sSplTpCd || "27" == sSplTpCd) && nwhtYn != "Y"){
+						$("#lsLtrFmlaCdRf").val(lsLtrFmlaCd); //국민임대 주거약자
+						url = '/apply/rtho/rthoLs04.do';
+
+						if(sLtrmNleLohSplYn == "Y"){//전세형건설임대
+							url = '/apply/rtho/rthoCruLes04_1.do';
+						}
+
+						$("#lsLtrFmlaCdRf").val(lsLtrFmlaCd);
+						if(lsLtrFmlaCd == '22'){
+							//국민임대 - 도시재생
+							url = '/apply/rtho/rthoCr04.do';
+						}
+
+ 						var frameForm = document.getElementById('frameForm');
+						var modify = document.createElement('input');
+
+						// modify가 Y일 경우 4단계 화면에 데이터를 세팅함.
+						modify.type = "hidden";
+						modify.name = "modifyY";
+						modify.value = "Y";
+
+						frameForm.appendChild(modify);
+					}else if("08" == sSplTpCd){ //공공임대 50년
+						url = '/apply/rtho/rthoPule04.do';
+					}else if("10" == sSplTpCd){ // 행복주택
+						if("10" == apxTpDtlCd){
+							url = '/apply/rtho/rthoRqfrmUstGnrSuy.do';	//대학생
+						} else if("11" == apxTpDtlCd) {
+							url = '/apply/rtho/rthoRqfrmEmpyPrpa.do';	//취업준비생
+						}else if (sHhTpCd == "17" && sHhSplDsCd == "03" && (apxTpDtlCd == "22" || sVal3Val == "53" || apxTpDtlCd == "80")) {	// 청년,신혼부부계층,장기근속자
+							url = "/apply/rtho/rthoHpho04_2900.do";
+						}else if(sVal3Val == "55") {	//고령자
+							if(lsLtrFmlaCd == "33"){
+								url = "/apply/rtho/rthoHpho04_2450.do";
+							}else{
+								url = "/apply/rtho/rthoHpho04_2400.do";
+							}
+// 							url = "/apply/rtho/rthoHpho04_2400.do";
+						}else if("22" == apxTpDtlCd) {
+							url = '/apply/rtho/rthoHpho04_2200.do';	//청년
+						}else if("20" == apxTpDtlCd) {
+							url = '/apply/rtho/rthoHpho04_2250.do';	//사회초년생
+						}else if("40" == apxTpDtlCd) {
+							url = '/apply/rtho/rthoHpho04_2500.do';	//주거급여수급자
+						}else if("60" == apxTpDtlCd) {
+							url = '/apply/rtho/rthoHpho04_2600.do';	//산업단지근로자
+						}else if("50" == sVal3Val || "36" == sVal3Val) {
+							url = '/apply/rtho/rthoRqfrmLegaRsidntn.do';	//기존거주자, 임시사용자
+						}else if("66" == apxTpDtlCd) {
+							url = '/apply/rtho/rthoHpho04_2800.do';	//일반
+						}else if(apxTpDtlCd == "36"){ // 한부모가족 2018.11.01 곽혁재 추가 ... apxTpDtlCd 미정의
+							var frameForm = document.getElementById('frameForm');
+							var modify = document.createElement('input');
+
+							// modify가 Y일 경우 4단계 화면에 데이터를 세팅함.
+							modify.type = "hidden";
+							modify.name = "modifyY";
+							modify.value = "Y";
+
+							frameForm.appendChild(modify);
+							url = '/apply/rtho/rthoHpho04_2350.do';
+	 					}else if(apxTpDtlCd == "36" || apxTpDtlCd == "32" || apxTpDtlCd == "30"){ // 신혼부부
+	 						var frameForm = document.getElementById('frameForm');
+							var modify = document.createElement('input');
+
+							// modify가 Y일 경우 4단계 화면에 데이터를 세팅함.
+							modify.type = "hidden";
+							modify.name = "modifyY";
+							modify.value = "Y";
+
+							frameForm.appendChild(modify);
+	 						url = '/apply/rtho/rthoHpho04_2300.do';
+	 					}else if("57" == sVal3Val || "60" == sVal3Val) {// 1인창조기업 '창업인' 계층,'지역전략산업 종사자' 계층
+	 						var frameForm = document.getElementById('frameForm');
+							var modify = document.createElement('input');
+
+							// modify가 Y일 경우 4단계 화면에 데이터를 세팅함.
+							modify.type = "hidden";
+							modify.name = "modifyY";
+							modify.value = "Y";
+
+							frameForm.appendChild(modify);
+							url = '/apply/rtho/rthoHpho04_2650.do';
+						}
+
+						if(sLtrmNleLohSplYn == "Y"){//전세형건설임대
+	 						var frameForm = document.getElementById('frameForm');
+							var modify = document.createElement('input');
+
+							// modify가 Y일 경우 4단계 화면에 데이터를 세팅함.
+							modify.type = "hidden";
+							modify.name = "modifyY";
+							modify.value = "Y";
+
+							frameForm.appendChild(modify);
+							url = '/apply/rtho/rthoCruLes04_1.do';
+						}
+					}else if(nwhtYn == "Y"){//임대주택 신희타
+						url = '/apply/rtho/rthoNwht04.do';
+
+// 						if(sLtrmNleLohSplYn == "Y"){//전세형건설임대
+// 	 						var frameForm = document.getElementById('frameForm');
+// 							var modify = document.createElement('input');
+
+// 							// modify가 Y일 경우 4단계 화면에 데이터를 세팅함.
+// 							modify.type = "hidden";
+// 							modify.name = "modifyY";
+// 							modify.value = "Y";
+
+// 							frameForm.appendChild(modify);
+// 							url = '/apply/rtho/rthoCruLes04_1.do';
+// 						}
+					}
+			}else if(type == "nwht"){
+				var nwht = "";
+				if("33" == val3){nwht = "Newl";}
+				else if("32" == val3){nwht = "PreNewl";}
+				else if("34" == val3){nwht = "Spa";}
+				else if("36" == val3){nwht = "Nork";}
+				else if("37" == val3){nwht = "Rklt";}
+				else if("38" == val3){nwht = "BffPzw";}
+				url = "/apply/nwht/nwhtRqfrm" + nwht +".do";
+				$("#sbscRqsNo").val(val1);
+			}
+
+
+			$("#frameForm").attr('action', "/lhapply"+url).submit();
+		}
+ 	}
+
+	// 임시저장 삭제
+	// 불러오기 유형에 따라 파라미터 활용
+	// type : 사전청약 bfh
+	// listSql : 삭제후 리로드하기 위해 호출할 임시저장 목록 쿼리
+	// delSql : 삭제쿼리
+	// 사전청약(type bhf)은 임시저장 정보의 키값으로 sbscRqsNo를 사용하며 sql를 통해 불러온 쿼리에서 val1으로 가져온다.
+	function gfn_delTmp(type, url, val1, val3, listSql, delSql) {
+		if(confirm("선택하신 임시청약내역을 삭제하시겠습니까?")) {
+
+			// 현재 진행중인 신청건은 삭제할 수 없음
+			if("bfh" == type) {
+				if($("#sbscRqsNo").val() == val1) {
+					alert("현재 작성중인 임시저장 신청서는 삭제할 수 없습니다.");
+					return;
+				}
+			}
+
+			if ("rtho" == type){
+
+				var aisTpCd = "06";
+				// 50년공공임대외 공공임대는 분양주택 삭제프로세스
+				if(val1.indexOf("-") < 0){
+					aisTpCd = "05";
+				}
+
+				var arrPk =val1.split("-");
+				var sLtrUntNo = arrPk[0];	//추첨단위번호
+				var sLtrNot = arrPk[1]; 	//추첨횟수
+				var sAcpNo = arrPk[2];		//접수번호
+
+				$.ajax({
+		 			type : "POST",
+		 			datatype : "json",
+		 			async : false,
+		 			data : {sql : delSql,
+		 					ltrUntNo : sLtrUntNo,
+		 					ltrNot : sLtrNot,
+		 					acpNo : sAcpNo,
+		 					sbscRqsNo : val1,
+		 					aisTpCd : aisTpCd,
+		 					val3 : val3
+		 				},
+		 			url : "/lhapply/apply/deleteTmpBfhSbscRqs.do",
+		 			success : function(result){
+		 				var result = JSON.parse(result);
+		 				if(result.resultAt == "N"){
+		 					alert(result.mssage);
+		 				}else {
+		 					alert("정상적으로 삭제되었습니다.");
+		 					gfn_popAplLoad(type, url, listSql, delSql)
+		 				}
+		 			}, error : function(result){
+		 				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+		 			}
+		 		});
+			}else{
+				$.ajax({
+		 			type : "POST",
+		 			datatype : "json",
+		 			async : false,
+		 			data : {sql : delSql,
+		 					sbscRqsNo : val1,
+		 					val3 : val3
+		 				},
+		 			url : "/lhapply/apply/deleteTmpBfhSbscRqs.do",
+		 			success : function(result){
+		 				var result = JSON.parse(result);
+		 				if(result.resultAt == "N"){
+		 					alert(result.mssage);
+		 				}else {
+		 					alert("정상적으로 삭제되었습니다.");
+		 					gfn_popAplLoad(type, url, listSql, delSql)
+		 				}
+		 			}, error : function(result){
+		 				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+		 			}
+		 		});
+			}
+		}
+ 	}
+
+	// 관심공고 등록
+	function saveItrPan() {
+		$.ajax({
+  			type : "POST",
+  			datatype : "json",
+  			async : false,
+  			data : $('#wrtancViewForm').serialize(),
+  			url : "/lhapply/apply/wt/wrtanc/itrPan.do",
+  			success : function(result){
+  				var result = JSON.parse(result);
+  				if(result.resultAt == "N"){
+  					alert(result.mssage);
+  				} else if(result.resultAt == "L") {
+  					if(confirm(result.message)) {
+  						if($("#panId").val()) {
+	  						var todayDate = new Date();
+	 					    todayDate.setTime(todayDate.getTime() + (10*60*1000)); //현재에서 10분
+	  						document.cookie = "itrPanId=" + $("#panId").val() + "; path=/; expires=" + todayDate.toUTCString() + ";"
+	  						document.cookie = "itrPanCcr=" + $("#ccrCnntSysDsCd").val() + "; path=/; expires=" + todayDate.toUTCString() + ";"
+  						}
+  						location.href = "/lhapply/apply/lo/login/inLoginPage.do?itrShwAt=Y";
+  					}
+  				} else if(result.resultAt == "J") {
+  					if(result.message) {
+  						alert(result.message);
+  					} else {
+  						location.href = "/lhapply/apply/lo/login/itrMberLoginPage.do";
+  					}
+  				} else {
+  					alert("관심공고로 등록되었습니다.");
+  				}
+  			}, error : function(result){
+  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+  			}
+  		});
+	}
+
+	// 검색페이지 이동
+	function totalSrchEvent(srchType, srchBtnYn) {
+		if(srchType!="pan" && (gfn_isEmpty($("#totalSearch").val()) || $("#totalSearch").val().length < 2)) {
+			alert("두자 이상의 검색어를 입력해주세요.");
+			return;
+		}
+		if(gfn_isEmpty(srchType)) {
+			srchType = "all";
+		}
+		$("#srchType").val(srchType);
+
+		var startD = $("#srchStartDt").val();
+		if (gfn_isEmpty(startD)) {
+			startD = $("#startDt").val();
+		}
+		var endD = $("#srchEndDt").val();
+		if (gfn_isEmpty(endD)) {
+			endD = $("#endDt").val();
+		}
+
+		var srchR = $("#srchEnterRadio").val();
+		if (gfn_isEmpty(srchR)) {
+			srchR = $("input[type='radio'][name='srchRadio']:checked").val();
+		}
+
+		if(srchType == "pan") {
+			$("#totalSrchForm").attr('action', "/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026&viewType=srch&panNm="+$("#totalSearch").val()+"&startDt="+startD+"&endDt="+endD).submit();
+		} else if  (srchType == "pch") {
+			$("#totalSrchForm").attr('action', "/lhapply/apply/pch/list.do?mi=1076&viewType=srch&panNm="+$("#totalSearch").val()+"&startDt="+startD+"&endDt="+endD).submit();
+		} else {
+			var srchInFormData = $("form[name='srchInForm']");
+
+			if (srchInFormData.length > 0) {
+				$.each(srchInFormData.serializeArray(), function(i, field) {
+					$("<input>").attr("type", "hidden").attr("name", field.name).attr("value", field.value).appendTo("#totalSrchForm");
+				});
+				if (srchBtnYn != "Y") {
+					$("form[name='totalSrchForm'] input[name='startDt']").val(startD);
+					$("form[name='totalSrchForm'] input[name='endDt']").val(endD);
+					$("form[name='totalSrchForm'] input[name='srchRadio']").val(srchR);
+				}
+			}
+
+			$("#totalSrchForm").attr('action', "/lhapply/srch.do").submit();
+		}
+	}
+
+	//큰글씨 쿠키설정
+	function fsToggleSetCookie(name, expiredays) {
+		var ceckAt = $("#fsToggle").prop("checked");
+
+		if(ceckAt == true){
+			setCookieBigText(name, "done" , expiredays);
+		}else{
+			delCookieBigText(name);
+		}
+	}
+
+
+	$(document).ready(function(){
+		//모바일 1차메뉴 사전청약 클릭 시 대표콜센터 번호 변경 처리
+		$(document).on('click', '#fullMenu .depth1 > ul > li > a', function(e){
+			var menuNm = $(e.target).text();
+
+			//if(menuNm == "사전청약"){
+			//	$("[data-id=callCenterTelNo]").text("1670-4007");
+			//}else{
+				$("[data-id=callCenterTelNo]").text("1600-1004");
+			//}
+		});
+
+		// 검색
+		$('#totalSrchForm a.searchBtn').on('click', function(){
+			totalSrchEvent();
+			return false;
+		});
+
+		// 검색 ( 엔터 )
+		$("#totalSearch").keydown(function(event){
+		    if ( event.which == 13 ) {
+		    	totalSrchEvent();
+		        return false;
+		    }
+		});
+
+		$("#totalSearch").keyup(function () {
+			if(checkHangul($("#totalSearch").val())) {
+				return;
+			}
+			doSrch();
+		});
+
+		// $("#totalSearch").blur(function () {
+		// 	$(".autoKeyWord").hide();
+		// });
+
+
+		$("#totalSearch").focusin(function () {
+			doSrch();
+		});
+
+		//큰글씨 설정 여부 확인
+		var fsToggleAt = getCookieBigText("fsToggle");
+
+		if(fsToggleAt) {
+			var ceckAt = $("#fsToggle").prop("checked");
+
+			if(ceckAt != true){
+				$("#fsToggle").click();
+			}
+		}
+
+		function doSrch() {
+			var keyword = $("#totalSearch").val();
+
+			if(keyword.length < 2) {
+				return;
+			}
+
+			$.ajax({
+	  			type : "POST",
+	  			datatype : "json",
+	  			async : false,
+	  			data : $('#totalSrchForm').serialize(),
+	  			url : "/lhapply/apply/autoKeyword.do",
+	  			success : function(result){
+	  				var result = JSON.parse(result);
+	  				if(result.resultAt == "N"){
+	  					alert(result.mssage);
+	  				} else {
+	  					$("#srchUl").empty();
+	  					var rsltTxt = "";
+	  					var menuUrl = "";
+
+	  					for(var i=0;i<result.autoMenuList.length;i++) {
+	  						if(result.autoMenuList[i].menuUrl.indexOf("?") > -1){
+	  							menuUrl = result.autoMenuList[i].menuUrl+"&mi="+result.autoMenuList[i].menuId;
+	  						}else{
+	  							menuUrl = result.autoMenuList[i].menuUrl+"?mi="+result.autoMenuList[i].menuId;
+	  						}
+
+	  						if(result.autoMenuList[i].cntntsId != undefined){
+	  							menuUrl += "&cntntsId="+result.autoMenuList[i].cntntsId;
+	  						}
+
+	  						var menuNm = result.autoMenuList[i].menuNm;
+	  						var upperMenuNm = result.autoMenuList[i].upperMenuNm;
+	  						var topMenu = result.autoMenuList[i].topMenu;
+
+	  						rsltTxt += "<li><a href='#auroSrch' onclick='javascript:autoSrch(\""+menuUrl+"\")'>"+topMenu+" > "+upperMenuNm+" > "+menuNm+"</a></li>";
+	  					}
+	  					$("#srchUl").append(rsltTxt);
+	  					if(result.autoMenuList.length > 0) {
+	  						$(".autoKeyWord").show();
+	  					}
+	  				}
+	  			}, error : function(result){
+	  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+	  			}
+	  		});
+		}
+	});
+
+	function autoSrch(val) {
+		location.href = val;
+	}
+
+	 //한글 유효성 검사
+	function checkHangul( value )
+	{
+		var re = new RegExp("[\u3130-\u318F\u1100-\u11FF]", "g");
+	    var r = value.match(re);
+	    if(r != null) { // 한글자모가 존재하는 경우
+			return true;
+	    } else {
+			return false;
+	    }
+	}
+
+	/*
+	function checkKey(sId,aId,ret){
+		  $.ajax({
+				type : "POST",
+				url : "/lhapply/apply/bfh/checkBfhKey.do",
+				data : {
+					key : ret,
+					serviceId : sId,
+	                actionId : aId,
+	                bfhServiceId : bfhServiceId
+				},
+				async : false,
+				success : function(result) {
+					NetFunnel_Complete({});
+					var result = JSON.parse(result);
+					if(result.resultAt != "Y"){
+	                    if(result.redirect != "Y"){
+	                        alert(result.msg);
+	                        rtnCheckKey = "N";
+	                    }else{
+	                        alert(result.msg);
+	                        location.href="/lhapply/main.do";
+	                    }
+	                }else{
+	                	rtnCheckKey = "Y";
+	                }
+				},
+				error : function(result) {
+					NetFunnel_Complete({});
+					alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+				}
+			});
+
+	} */
+	</script>
+
+			<!-- //header  -->
+
+			<!-- 모바일 NAV -->
+			<div id="mNav">
+				<ul>
+					<li class="mn0"><a href="/lhapply/main.do"><p class="ico home">
+						<svg id="appNavHome" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
+<polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+	12.418,27.793 37.329,14.497 61.918,27.793 "/>
+<polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+	18.086,31.939 18.086,59.861 31.918,59.861 31.918,44.261 43.521,44.261 43.521,59.861 56.25,59.861 56.25,31.382 "/>
+</svg>
+
+					</p><span>홈</span></a></li>
+					<li class="mn1"><a href="/lhapply/apply/main.do?mi=1021"><p class="ico apply">
+						<svg id="appNavApply" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
+<g>	
+		<polygon fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+		18.514,13.425 18.514,60.814 57.504,60.814 57.504,21.75 50.035,13.222 	"/>
+	
+		<polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+		57.504,21.75 49.617,21.75 49.617,13.222 	"/>
+</g>
+<g>	
+		<line fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="27.675" y1="30.396" x2="48.343" y2="30.396"/>
+		<line fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="27.675" y1="39.021" x2="48.343" y2="39.021"/>
+		<line fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="27.675" y1="47.646" x2="48.343" y2="47.646"/>
+</g>
+</svg>
+
+					</p><span>청약</span></a></li>
+					<li class="mn2"><a href="/lhapply/pre/main.do?mi=1022"><p class="ico pre">
+						<svg id="appNavPre" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
+<path fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+	M33.398,15.021c0,0-13.65-0.45-13.65,12.846c0,11.154,0,14.658,0,14.658l-7.157,11.55h43.802L50.38,43.297"/>
+<path fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+	M40.716,54.928c0,3.439-2.785,6.227-6.224,6.227s-6.226-2.786-6.226-6.227"/>
+<circle fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="49.789" cy="28.917" r="13.264"/>
+<polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+	54.953,30.268 48.996,30.268 48.996,24.086 "/>
+</svg>
+					</p><span>사전청약</span></a></li>
+					<li class="mn3"><a href="/lhapply/land/main.do?mi=1041"><p class="ico lad">
+						<svg id="appNavLad" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
+<polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+	17.786,58.479 17.786,37.597 30.75,30.686 43.082,37.811 43.082,58.479 58.222,58.479 58.222,15.546 23.796,15.546 23.796,28.511 
+	"/>
+<rect x="31.211" y="22.028" fill="#231815" width="6.546" height="2.454"/>
+<rect x="43.907" y="22.028" fill="#231815" width="6.546" height="2.454"/>
+<rect x="43.907" y="31.028" fill="#231815" width="6.546" height="2.454"/>
+<rect x="43.907" y="40.028" fill="#231815" width="6.546" height="2.454"/>
+<rect x="43.907" y="49.028" fill="#231815" width="6.546" height="2.454"/>
+<polyline fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+	26.357,58.479 26.357,50.25 34.479,50.25 34.479,58.479 "/>
+</svg>
+
+					</p><span>부동산맵</span></a></li>
+					<li class="mn4"><a href="/lhapply/csvc/myPage.do?mi=1363"><p class="ico my">
+						<svg id="appNavMy" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" width="75px" height="75px" viewBox="0 0 75 75" enable-background="new 0 0 75 75" xml:space="preserve">
+<circle fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="38.004" cy="25.693" r="10.082"/>
+<path fill="none" stroke="#231815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+	M16.671,58.414c0-9.718,9.546-17.604,21.333-17.604c11.785,0,21.332,7.886,21.332,17.604H16.671z"/>
+</svg>
+
+					</p><span>MY</span></a></li>
+				</ul>
+			</div>
+
+			
+				
+				
+					 
+
+
+
+
+
+
+
+<header id="totalHeader" class="totalHeader" style="display: flex;justify-content: space-between;">
+	<!-- <h1 class="logo"><a href=""><img src="/00_common/images/layout/lh_logo.png" alt="LH 청약+"></a></h1> -->
+	<h1 class="logo"><a href="" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h1>
+	<div class="topcall" style="display: flex;align-items: center;">
+		<!-- 2026.09.10 ACNS 수정 -->
+		
+			
+				<a href='javascript:showDocuBrailleBrfViewer()' title="새창열림"><h3 style="position: relative;font-size: .9rem;font-weight: 700;color: #000;padding-right: 1rem;">점자뷰어</h3></a>
+				<a href='javascript:showDocuContentViewer()' title="새창열림"><h3 style="position: relative;font-size: .9rem;font-weight: 700;color: #000;padding-right: 1rem;">점자음성</h3></a>
+			
+		
+
+		<h3 style="position: relative;font-size: .9rem;font-weight: 700;color: #000;padding-right: 1rem;">콜센터 <strong data-id="callCenterTelNo" style="color: #a2182f;">1600-1004</strong></h3>
+		<p style="text-align: left;font-size: 12px;line-height: 1.2;">
+			<span style="display: block;color: #777;">평일 09:00~18:00</span>
+			<span style="display: block;color: #777;">점심시간 12:00~13:00</span>
+			<span style="display: block;color: #777;">토, 일, 공휴일 휴무</span></p>
+	</div>
+	<!-- <p class="util"><a href="https://www.lh.or.kr" target="_blank" title="새창"><img src="/00_common/images/layout/total_logo.png" alt="LH"><i class="xi-external-link"></i></a></p> -->
+</header>
+
+<!-- 컨테이너 -->
+<div id="container">
+
+	<div class="total_Quick">
+	<!-- Quick menu -->
+		
+
+
+
+<div class="quickMenu hide">
+	<a href="" class="toggle" id="quickToggle">퀵메뉴 접기/펼치기</a>
+	<ul class="lst">
+		
+			<li><a href="/lhapply/apply/lo/login/inLoginPage.do" class="quick_Login"><i class="xi-user" aria-hidden="true"></i>로그인</a></li>
+		
+		
+		<li><a href="/lhapply/csvc/selectCtrtList.do?mi=1117"><i class="xi-file-text-o" aria-hidden="true"></i>증명서발급</a></li>
+		<li><a href="/lhapply/apply/csvc/qup/rnkList.do?mi=1113"><i class="xi-list-number" aria-hidden="true"></i>예비입주자 <br>순위 조회</a></li>
+		<li><a href="/lhapply/pre/main.do?mi=1022"><i class="xi-list-number" aria-hidden="true"></i>사전청약</a></li>
+		<li><i class="xi-apps" aria-hidden="true"></i>방문한메뉴
+			<ul class="vis" id="menuUl">
+
+			</ul>
+		</li>
+	</ul>
+</div>
+
+<script>
+	$(document).ready(function(){
+
+		var isHide = getCookie("quickMenuStts");
+		if(isHide == "Y") {
+			$(".quickMenu").addClass("hide");
+			$("#quickToggle").text('퀵메뉴 펼치기');
+		} else {
+			$(".quickMenu").removeClass("hide");
+			$("#quickToggle").text('퀵메뉴 접기');
+		}
+
+		$("#menuUl").empty();
+		
+
+		$("#quickToggle").click(function() {
+			var isHide = "N";
+			if(!$(".quickMenu").hasClass("hide")) {
+				isHide = "Y";
+				$("#quickToggle").text('퀵메뉴 펼치기');
+			} else {
+				$("#quickToggle").text('퀵메뉴 접기');
+			}
+
+			setCookie("quickMenuStts", isHide, 1);
+		})
+
+		// 퀵메뉴 활성화 시 5초후 닫힘
+		
+
+		// 메인화면일때 자동으로 닫힌 경우라면 초기화
+		
+			var isHideAuto = getCookie("quickMenuSttsAuto");
+			if (isHideAuto == "Y") {
+				deleteCookie("quickMenuSttsAuto");
+				deleteCookie("quickMenuStts");
+				$(".quickMenu").removeClass("hide");
+			}
+		
+	});
+
+	var setCookie = function(name, value, exp) {
+		exp = typeof exp !== 'undefined' ? exp : 1;
+		var date = new Date();
+// 		date.setTime(date.getTime() + exp*24*60*60*1000); //현재에서 24시간
+// 		date.setHours(0,0,1,0); //다음 날 자정
+		date = new Date(parseInt(date.getTime() / 86400000) * 86400000 + 54000000);
+		if (date > new Date()) exp -= 1;
+		date.setDate(date.getDate() + exp); //다음날 자정
+
+		document.cookie = name + '=' + value + ';expires=' + date.toUTCString() + ';path=/';
+	};
+
+	var getCookie = function(name) {
+		var value = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+		return value? value[2] : "";
+	};
+</script>
+
+	<!-- //Quick menu -->
+	</div>
+
+	<!-- 모바일 내정보 영역 -->
+	
+
+	<h2 class="slogan">
+		<img src="/images/web/main/main/total_slogan01.png" alt="내 집 마련의 꿈,">
+		<img src="/images/web/main/main/ci_publichome.svg" alt="LH공공주택" class="slo_svg">
+		<img src="/images/web/main/main/total_slogan02.png" alt="으로 해결하세요">
+	</h2>
+
+	<!-- 통합검색 -->
+	<div class="mainSearch">
+		<form name="totalSrchForm" id="mainSrchForm" method="post" action="/lhapply/srch.do" class="clearfix">
+			<fieldset>
+				<legend>통합검색</legend>
+				<div class="inner">
+					<input type="hidden" name="srchType" id="mainsrchType" value="all"/>
+					<input type="search" name="totalSearch" id="mainSrch" value="" class="searchF" title="검색어 입력" placeholder="메뉴, 공고, 관심지역을 검색해보세요" style="ime-mode:active">
+					<a href="" class="searchBtn"><i class="xi-search"></i><em class="hid">통합검색버튼</em></a>
+				</div>
+
+				<!--자동완성-->
+				<div class="autoKeyWord">
+					<ul id="mainSrchUl">
+						<li><a href="">임대주택 > 분양/임대<em>공고</em>문</a></li>
+						<li><a href="">분양주택 > 분양/임대<em>공고</em>문</a></li>
+						<li><a href="">토지 > 분양/임대<em>공고</em>문</a></li>
+						<li><a href="">상가 > 분양/임대<em>공고</em>문</a></li>
+					</ul>
+				</div>
+			</fieldset>
+		</form>
+	</div>
+
+	<section class="section01 container">
+
+		<script>
+			$(function(){
+				$('.main_link > ul > li > a').on('focusin mouseenter', function(e){
+
+					$(this).parent().addClass('on').siblings().removeClass('on');
+
+					// 선착순(수의)계약 바로가기 이벤트 버블링 방지
+					if($(this).parent().hasClass('pre')){
+						setTimeout(function(){
+							$(this).parent().addClass('on').siblings().removeClass('on');
+							$('.pre .Lbtn li a').addClass('active');
+						},0);
+					};
+				});
+
+				// 선착순(수의)계약 바로가기 이벤트 버블링 방지
+				$('.pre .Lbtn a').on('click', function(e){
+					if(!$(this).hasClass('active')){
+						e.preventDefault();
+					};
+				});
+
+				$('.main_link').on('mouseleave', function(){
+					$('.main_link li').removeClass('on');
+					$('.pre .Lbtn a').removeClass('active');
+				});
+			});
+
+			$(window).on('resize',function(){
+				if($(window).width() < 768){
+					$('.main_link li').removeClass('on');
+					$('.pre .Lbtn li a').removeClass('active');
+				}else{
+					$('.main_link .pre').addClass('on');
+					$('.pre .Lbtn li a').addClass('active');
+				}
+			}).resize();
+		</script>
+
+		<div class="cont_wrap">
+			<!-- 바로가기1 -->
+			<div class="main_link">
+				<ul>
+					<li class="apply"><a href="javascript:void(0);" onClick="javascript:goApplyMain()">
+						<p><img src="/images/web/main/main/ico_link_apply.png" alt=""><strong>청약</strong></p>
+						<span><strong>청약</strong><em>바로가기</em></span>
+					</a></li>
+					<li class="pre">
+						<a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527">
+							<p><img src="/images/web/main/main/ico_link_pre.png" alt="">
+							<strong>선착순(수의)계약</strong></p>
+							<span>
+								<strong>선착순(수의)계약</strong>
+								<em>바로가기</em>
+							</span>
+						</a>
+						<ul class="Lbtn">
+							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/0/lfn_getTabChange.do?mi=201527" aria-label="선착순(수의)계약 토지 바로가기">토지</a></li>
+							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/5/lfn_getTabChange.do?mi=1201802" aria-label="선착순(수의)계약 임대주택 바로가기">임대주택</a></li>
+							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/1/lfn_getTabChange.do?mi=201526" aria-label="선착순(수의)계약 분양주택 바로가기">분양주택</a></li>
+							<li><a href="/lhapply/apply/bor_ctrt_psb_dst/3/lfn_getTabChange.do?mi=201528" aria-label="선착순(수의)계약 상가 바로가기">상가</a></li>
+						</ul>
+					</li>
+					<li class="land"><a href="/lhapply/land/main.do">
+						<p><img src="/images/web/main/main/ico_link_land.png" alt=""><strong>부동산맵</strong></p>
+						<span><strong>부동산맵</strong><em>바로가기</em></span>
+					</a></li>
+					<li class="mbr"><a href="/lhapply/csvc/csvcMain.do">
+						<p><img src="/images/web/main/main/ico_link_mbr.png" alt=""><strong>고객서비스</strong></p>
+						<span><strong>고객서비스</strong><em>바로가기</em></span>
+					</a></li>
+				</ul>
+			</div>
+			<!--// 바로가기 -->
+
+			<!-- 바로가기2 -->
+			<div class="sub_link">
+				<ul>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" class="rtho"><span class="ico"></span>임대주택</a></li>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027" class="silh"><span class="ico"></span>분양주택</a></li>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062" class="lad"><span class="ico"></span>토지</a></li>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069" class="sps"><span class="ico"></span>상가</a></li>
+					<li><a href="/lhapply/apply/pch/list.do?mi=1076" class="pch"><span class="ico"></span>주택매도</a></li>
+                    <li><a href="/lhapply/apply/lohScamDmg/list.do?mi=1202084" class="vic"><span class="ico"></span><label>최소보장</br><small style="font-size:0.8em">(전세피해)</small></label></a></li><!-- 최소보장(전세사기) 추가 -->
+				</ul>
+			</div>
+			<!-- //바로가기2 -->
+		</div>
+
+		<!-- 청약일정 -->
+		<div class="apply_schle">
+			<!-- <div class="tabArea">
+				<ul>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1062">토지</a></li>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069">상가</a></li>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1027">분양주택</a></li>
+					<li><a href="/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026">임대주택</a></li>
+				</ul>
+			</div> -->
+			<div class="titWrap">
+				<h3>오늘의 청약 일정</h3>
+				<a href="javascript:void(0);" onClick="javascript:goCal()" class="btn_more">전체일정보기</a>
+			</div>
+			<div class="lst">
+				<div class="inner ing">
+					<h4>접수</h4>
+					<ul>
+						<!-- <li><a href="/lhapply/apply/rtho/rtho01.do?mi=1204"><p>임대주택</p><span id="spanCnt1"></span></a></li>
+						<li><a href="/lhapply/apply/silh/silh01.do?mi=1060"><p>분양주택</p><span id="spanCnt2"></span></a></li>
+						<li><a href="/lhapply/apply/lad/lad01.do?mi=1066"><p>토지</p><span id="spanCnt3"></span></a></li>
+						<li><a href="/lhapply/apply/sps/spsPage.do?mi=1073"><p>상가</p><span id="spanCnt4"></span></a></li>
+						<li id="preLi"><a href="/lhapply/apply/bfh/bfh01.do?mi=1031"><p>사전청약</p><span id="spanCnt5"></span></a></li> -->
+
+						<!-- 해당 유형의 검색조건이 선택된 상태에서 청약캘린더로 이동하도록 조치(2023.12.12) -->
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','01')"><p>임대주택</p><span id="spanCnt1"></span></a></li>
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','02')"><p>분양주택</p><span id="spanCnt2"></span></a></li>
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','04')"><p>토지</p><span id="spanCnt3"></span></a></li>
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('R','03')"><p>상가</p><span id="spanCnt4"></span></a></li>
+						<li id="preLi"><a href="/lhapply/apply/bfh/slpa/list.do?mi=1349"><p>사전청약</p><span id="spanCnt5"></span></a></li>
+					</ul>
+				</div>
+				<div class="inner fin">
+					<h4>당첨/낙찰자 발표</h4>
+					<ul>
+						<!-- <li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=06"><p>임대주택</p><span id="spanPzwrCnt1"></span></a></li>
+						<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=05"><p>분양주택</p><span id="spanPzwrCnt2"></span></a></li>
+						<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=01"><p>토지</p><span id="spanPzwrCnt3"></span></a></li>
+						<li><a href="/lhapply/apply/pr/przwin/selectPrzwinAnnoRdList.do?mi=1248&srchUppAisTpCd=22"><p>상가</p><span id="spanPzwrCnt4"></span></a></li>
+						<li id="preLi2"><a href="/lhapply/apply/pr/przwin/selectPrePrzwinRdList.do?mi=1313"><p>사전청약</p><span id="spanPzwrCnt5"></span></a></li> -->
+
+						<!-- 해당 유형의 검색조건이 선택된 상태에서 청약캘린더로 이동하도록 조치(2023.12.12) -->
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','01')"><p>임대주택</p><span id="spanPzwrCnt1"></span></a></li>
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','02')"><p>분양주택</p><span id="spanPzwrCnt2"></span></a></li>
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','04')"><p>토지</p><span id="spanPzwrCnt3"></span></a></li>
+						<li><a href="javascript:void(0)" onClick="javascript:goCal('P','03')"><p>상가</p><span id="spanPzwrCnt4"></span></a></li>
+						<li id="preLi2"><a href="/lhapply/apply/pr/przwin/selectPrePrzwinRdList.do?mi=1313"><p>사전청약</p><span id="spanPzwrCnt5"></span></a></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="cldr" style="display:none">
+				<div class="control">
+					<a href="" onClick="javascript:calSrch('prev')" class="prev"><span class="hid">이전달</span></a>
+					<strong>2027.01</strong>
+					<a href="" onClick="javascript:calSrch('next')" class="next"><span class="hid">다음달</span></a>
+				</div>
+
+				<!-- 캘린더 -->
+				<div class="cldr_box">
+					<table>
+						<caption>청약일정 : 일정 확인을 위한 표로 일요일부터 토요일까지 정보를 제공</caption>
+						<thead>
+							<tr>
+								<th>일</th>
+								<th>월</th>
+								<th>화</th>
+								<th>수</th>
+								<th>목</th>
+								<th>금</th>
+								<th>토</th>
+							</tr>
+						</thead>
+						<tbody>
+							
+						</tbody>
+					</table>
+				</div>
+
+				<!-- 모바일 버튼 -->
+				<a href="" class="cldr_btn"><span class="hid">청약일정 달력 더보기</span><i class="xi-angle-down" aria-hidden="true"></i></a>
+			</div>
+
+			<!-- 일정리스트-->
+			
+		</div>
+		<!-- //청약일정 -->
+	</section>
+</div>
+<!-- // 컨테이너 -->
+
+<!-- footer -->
+<footer id="mainfooter">
+
+	<!-- height: 8rem;-->
+	<div class="hiddenfooter" style="display: flex; flex-wrap: wrap;background: #fff;padding-top: 0rem;">
+	<div style="width: 50%;padding-top: .3rem;padding-left: 0.5rem;">
+	    <img class="row2" style="height: auto;width: 110%;" src="/images/web/main/main/vision_copy_row1.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업"></div>
+		<div style="width: 50%;padding-left: 1.7rem;">
+		    <h3 style="font-size: .9rem;font-weight: 700;color: #000;">콜센터 <strong data-id="callCenterTelNo" style=" color: #a2182f;">1600-1004</strong></h3>
+			<p style="font-size: 12px;line-height: 1.2;">
+				<span style=" color: #777; display: inline-block;">평일 09:00~18:00</span>
+				<span style=" color: #777; display: inline-block;">점심시간 12:00~13:00</span>
+				<span style=" color: #777; display: inline-block;">토, 일, 공휴일 휴무</span>
+				<div style="display:inline-block;width:100%;"><a href="/lhapply/iv/indvdlView/selectIndvdlView.do?mi=1266" style="font-size:1.02rem;color:#4366c0;font-weight:700;text-decoration:underline;">개인정보 처리방침</a></div>
+		    </p>
+	    </div>
+	</div>
+
+	<div class="container">
+	<img class="wide" style="margin-bottom: 1rem; order: 1; height: 34px;" src="/images/web/main/main/vision_copy_wide.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업">
+	<img class="row1" style="height: 40px; margin-bottom: 1rem; order: 1; display: none;    flex: 1;    height: 58px;" src="/images/web/main/main/vision_copy_row1.png" alt="슬로건:살고싶은집과 도시로 국민의 희망을 가꾸는 기업">
+		<div class="ftBox">
+			<p class="logo"><img src="/00_common/images/layout/footer_logo.png" alt="한국토지주택공사"></p>
+			<div style="display:flex;align-items:center;">
+				<address style="width:fit-content;">
+					<span>52852  경상남도 진주시 충의로 19 (충무공동)</span>
+				</address>
+				<a href="/lhapply/iv/indvdlView/selectIndvdlView.do?mi=1266" style="font-size:1.02rem;margin-left:1rem;color:#4366c0;font-weight:900;text-decoration:underline;">개인정보 처리방침</a>
+			</div>
+			<p class="copyright">Copyright 2023 korea land & housing corporation all rights reserved.</p>
+		</div>
+
+		<div class="callCenter" style="display: none;">
+			<h3>콜센터 <a href="tel:1600-1004">1600-1004</a></h3>
+			<div class="time">
+				<p><span>평일 09:00~18:00</span> <span>점심시간 12:00~13:00</span></p>
+				<p><span><em>토, 일, 공휴일 휴무</em>입니다.</span></p>
+			</div>
+		</div>
+
+		<div class="total_img_mark" style="order:3 !important;">
+			<p><img src="/00_common/images/layout/img_WA_Mark.png" alt="과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2026.09.25 ~ 2027.09.24" style="width:3.5rem;margin:0 0.7rem;"><img src="/00_common/images/layout/img_ISO_mark.jpg" alt="ISO 20000 인증마크" style="width:2.5rem;"></p/
+		</div>
+	</div>
+</footer>
+<!-- //footer -->
+
+<form name="totalMainForm" id="totalMainForm" method="POST">
+	<input type="hidden" name="selectYear" id="selectYear" value="2027">
+	<input type="hidden" name="selectMonth" id="selectMonth" value="01">
+	<input type="hidden" name="selectDay" id="selectDay" value="01">
+	<input type="hidden" name="calSrchType" id="calSrchType" value="">
+	<input type="hidden" name="calSrchDay" id="calSrchDay" value="">
+	<input type="hidden" name="calNextDay" id="calNextDay" value="">
+	<input type="hidden" name="calPrevDay" id="calPrevDay" value="">
+	<input type="hidden" name="netBgn" id="netBgn" value="">
+</form>
+
+<script>
+
+	//청약일정 캘린더 이번주 체크
+	$(window).load(function(){
+        $('.cldr_box td a').each(function(){
+            if($(this).hasClass('today')==true){
+                $(this).parents('tr').addClass('on');
+            }
+        });
+    });
+
+	// 검색페이지 이동
+	function mainSrchEvent(srchType) {
+		if(gfn_isEmpty($("#mainSrch").val()) || $("#mainSrch").val().length < 2) {
+			alert("두자 이상의 검색어를 입력해주세요.");
+			return;
+		}
+		if(gfn_isEmpty(srchType)) {
+			srchType = "all";
+		}
+		$("#mainsrchType").val(srchType);
+		$("#mainSrchForm").attr('action', "/lhapply/srch.do").submit();
+	}
+
+
+	$(document).ready(function(){
+		//청약일정 캘린더 모바일 버튼
+		$('.cldr_btn').on('click', function(e){
+			$('.apply_schle').toggleClass('active');
+			e.preventDefault();
+		});
+		$('.apply_schle .cldr .control > a').on('click', function(e){
+			e.preventDefault();
+		});
+
+		// 검색
+		$('#mainSrchForm a.searchBtn').on('click', function(){
+			mainSrchEvent();
+			return false;
+		});
+
+		// 검색 ( 엔터 )
+		$("#mainSrch").keydown(function(event){
+		    if ( event.which == 13 ) {
+		    	mainSrchEvent();
+		        return false;
+		    }
+		});
+
+		$("#mainSrch").keyup(function () {
+			if(checkHangul($("#mainSrch").val())) {
+				return;
+			}
+			doSrch();
+		});
+
+		//total Search 키보드 이동
+		$('#mainSrch').keydown(function(e){
+			if(e.keyCode == 40 && $('.mainSearch .autoKeyWord').css('display') == 'block'){
+				$('#mainSrchUl li:first-child > a').focus();
+				e.preventDefault();
+			}else if(e.keyCode == 9 && e.shiftKey){
+				$(".mainSearch .autoKeyWord").hide();
+			}
+		});
+
+		$(document).on('keydown', '#mainSrchUl li a', function(e){
+			if(e.keyCode == 40 && $('.mainSearch .autoKeyWord').css('display') == 'block'){
+				$(this).parents('li').next().find('> a').focus();
+				e.preventDefault();
+			}else if(e.keyCode == 38 && $('.mainSearch .autoKeyWord').css('display') == 'block'){
+				$(this).parents('li').prev().find('> a').focus();
+				if($(this).parent().index() == 0){
+					$('#totalSearch').focus();
+					$(".mainSearch .autoKeyWord").hide();
+				}
+				e.preventDefault();
+			}else if(e.keyCode == 9 && !e.shiftKey && ($(this).parent().index() + 1) == $('#mainSrchUl li').length){
+				$(".mainSearch .autoKeyWord").hide();
+			}
+			// if(($(this).parent().index() + 1) == $('#mainSrchUl li').length){
+			// 	$('#totalSearch').focus();
+			// 	$(".mainSearch .autoKeyWord").hide();
+			// }
+		});
+
+
+		$("#mainSrch").focusin(function () {
+			//doSrch();
+		});
+
+		function doSrch() {
+
+			if($("#mainSrch").val().length < 2) {
+				return;
+			}
+
+			$.ajax({
+	  			type : "POST",
+	  			datatype : "json",
+	  			async : false,
+	  			data : $('#mainSrchForm').serialize(),
+	  			url : "/lhapply/apply/autoKeyword.do",
+	  			success : function(result){
+	  				var result = JSON.parse(result);
+	  				if(result.resultAt == "N"){
+	  					alert(result.mssage);
+	  				} else {
+	  					$("#mainSrchUl").empty();
+	  					var rsltTxt = "";
+	  					var menuUrl = "";
+	  					for(var i=0;i<result.autoMenuList.length;i++) {
+	  						if(result.autoMenuList[i].menuUrl.indexOf("?") > -1){
+	  							menuUrl = result.autoMenuList[i].menuUrl+"&mi="+result.autoMenuList[i].menuId;
+	  						}else{
+	  							menuUrl = result.autoMenuList[i].menuUrl+"?mi="+result.autoMenuList[i].menuId;
+	  						}
+
+	  						if(result.autoMenuList[i].cntntsId != undefined){
+	  							menuUrl += "&cntntsId="+result.autoMenuList[i].cntntsId;
+	  						}
+	  						rsltTxt += "<li><a href='#mainAuroSrch' onclick='javascript:autoSrch(\""+menuUrl+"\")'>"+result.autoMenuList[i].topMenu + " > " +result.autoMenuList[i].upperMenuNm + " > " + result.autoMenuList[i].menuNm+"</a></li>";
+	  					}
+	  					$("#mainSrchUl").append(rsltTxt);
+	  					if(result.autoMenuList.length > 0) {
+	  						$(".mainSearch .autoKeyWord").show();
+	  					}
+	  				}
+	  			}, error : function(result){
+	  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+	  			}
+	  		});
+		}
+
+		calSrch();
+	});
+
+	// 청약캘린더 이동
+	function calSrch(calSrchType) {
+
+		if(calSrchType == "prev") {
+			$("#calSrchDay").val($("#calPrevDay").val());
+		}
+
+		if(calSrchType == "next") {
+			$("#calSrchDay").val($("#calNextDay").val());
+		}
+
+		$.ajax({
+  			type : "POST",
+  			datatype : "json",
+  			async : false,
+  			data : $('#totalMainForm').serialize(),
+  			//url : "/lhapply/apply/calSrch.do",
+  			url : "/lhapply/apply/selectSbscScd.do",
+  			success : function(result){
+  				var result = JSON.parse(result);
+  				if(result.resultAt == "N"){
+  					alert(result.mssage);
+  				} else {
+
+  					$("#calSrchDay").val(result.calSrchDay);
+  					$("#calNextDay").val(result.calNextDay);
+  					$("#calPrevDay").val(result.calPrevDay);
+
+  					if(result.calCnt.type05 == 0) {
+  						$("#preLi").hide();
+  					}
+
+  					if(result.pzwrCnt.type05 == 0) {
+  						$("#preLi2").hide();
+  					}
+
+  					$("#spanCnt1").text(result.calCnt.type01+"건");
+  					$("#spanCnt2").text(result.calCnt.type02+"건");
+  					$("#spanCnt3").text(result.calCnt.type03+"건");
+  					$("#spanCnt4").text(result.calCnt.type04+"건");
+  					$("#spanCnt5").text(result.calCnt.type05+"건");
+
+  					$("#spanPzwrCnt1").text(result.pzwrCnt.type01+"건");
+  					$("#spanPzwrCnt2").text(result.pzwrCnt.type02+"건");
+  					$("#spanPzwrCnt3").text(result.pzwrCnt.type03+"건");
+  					$("#spanPzwrCnt4").text(result.pzwrCnt.type04+"건");
+  					$("#spanPzwrCnt5").text(result.pzwrCnt.type05+"건");
+  				}
+  			}, error : function(result){
+  				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+  			}
+  		});
+	}
+
+	function autoSrch(val) {
+		location.href = val;
+	}
+
+	 //한글 유효성 검사
+	function checkHangul( value )
+	{
+		var re = new RegExp("[\u3130-\u318F\u1100-\u11FF]", "g");
+	    var r = value.match(re);
+	    if(r != null) { // 한글자모가 존재하는 경우
+			return true;
+	    } else {
+			return false;
+	    }
+	}
+
+	function chgCal(selectYear, selectMonth) {
+
+		$("#selectYear").val(selectYear);
+		$("#selectMonth").val(selectMonth);
+		$("#totalMainForm").attr('action', "/lhapply/main.do").submit();
+	}
+
+	function goCal(searchPanSs, searchType) {
+		let locationUrl =  '/lhapply/apply/sc/list.do?mi=1312';
+
+		if(searchPanSs != undefined && searchPanSs != '' && searchPanSs != null){
+			if(searchPanSs == 'R'){
+				searchPanSs = '접수';
+			}else if(searchPanSs == 'P'){
+				searchPanSs = '당첨자발표';
+			};
+
+			locationUrl = '/lhapply/apply/sc/list.do?mi=1312&srchPanSs='+searchPanSs+'&calSrchType='+searchType;
+		};
+
+		nfStart({
+			projectKey : "service_1",
+			segmentKey : "act_13"
+			}, function(response) {
+				if(response.status == 'Success') {
+					location.href = locationUrl;
+				}else if(response.status == 'Error'){
+				}else if(response.status == 'NetworkError'){
+				}
+		});
+	}
+
+	function goApplyMain() {
+
+		nfStart({
+			projectKey : "service_1",
+			segmentKey : "act_13"
+			}, function(response) {
+				if(response.status == 'Success') {
+					$("#netBgn").val("total");
+					$("#totalMainForm").attr('action', "/lhapply/apply/main.do?mi=1021").submit();
+				}else if(response.status == 'Error'){
+				}else if(response.status == 'NetworkError'){
+				}
+		});
+	}
+
+</script>
+				
+			
+        </div>
+
+		<!-- 위젯 001 -->
+		
+
+
+
+
+
+
+
+		<!-- //위젯 001 -->
+
+		<div style="display:none;" data-id='datas'>
+			
+
+
+
+<input type='hidden' data-id='dsServiceJson'
+	value='{}' />
+<input type='hidden' data-id='gdsCertServiceJson'
+	value='{}' />
+<input type='hidden' data-id='ctx' value='lhapply' />
+
+
+	
+	<input type='hidden' data-id='gds_apxTpDtl' value='/{ctx}/lh-adaptor-cmc/gds_apxTpDtl/nfu.do' />
+
+		</div>
+
+		<script type='module' src='/js/MainLoader.js'></script>
+		<script>
+			// OPENAPI를 통해 제스처 등으로 메인페이지로 온 경우 종료
+			$(function(){
+				
+			});
+
+			$(window).load(function(){
+				//gnb 현재 메인 check
+				
+					
+						var mainOn = $('#fullMenu .mn1, #mNav .mn0 > a');
+						mainOn.addClass('on').attr("title","선택됨");
+						$gnbMnCheck = mainOn;
+					
+					
+					
+					
+					
+					
+				
+				
+					//화면 진입 시 일반팝업 오늘 열지 않기 확인
+					let gnrlPopToday = getCookie("normalPopToday");
+
+					if(gnrlPopToday != 'Y'){
+						let popupLength = $('#popHeader > div > div > p > a').length;
+						if(popupLength > 0){
+// 							$('#popHeader > div > div > p > a').eq(0).focus();
+							setTimeout(() => {
+						        var pageCnt = $('#popupPage span').text();
+						        if (pageCnt == '1') {
+						        	$('#popHeader > div > div > p > a').eq(0).focus();
+						        } else {
+						        	$('#popHeader > div > div > p > a').eq(1).focus();
+						        }
+						    }, 1000);
+						}
+					};
+				
+
+				
+			});
+
+		</script>
+    </body>
+
+
+</html>
+
+

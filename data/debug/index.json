@@ -1,58 +1,45 @@
 [
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198616354&tblKey=GMN",
+  "url": "https://apply.lh.or.kr/lhapply/main.do",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/x-download",
-  "bytes": 6698378,
-  "head": "255044462d312e340a25aaab",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 122619,
+  "head": "0d0a0d0a0d0a0d0a0d0a0d0a",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198616354_tblKey_GMN_59bed3.pdf",
+  "file": "apply_lh_or_kr_lhapply_main_do_b17350.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://search.naver.com/search.naver?query=LH+3%EA%B0%9C%EC%9B%94+%EC%9D%B4%EC%83%81+%EA%B3%B5%EC%8B%A4+%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D+%EC%84%9C%EC%9A%B8+1300%ED%98%B8+%EC%86%8C%EB%93%9D+%EC%9E%90%EC%82%B0+%EA%B8%B0%EC%A4%80+%ED%8F%90%EC%A7%80+1%EC%9B%94+%EC%A4%91%EC%88%9C+%EB%AA%A8%EC%A7%91+%EA%B5%AD%ED%86%A0%EB%B6%80",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 480625,
+  "head": "3c21646f6374797065206874",
+  "image": false,
+  "file": "search_naver_com_search_naver_query_LH_3_EA_B0_9C_EC_9B_94_EC_9D_B4_EC_83_81_EA__a58bff.html",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"(ë³ì²¨1) 3ë ë¯¼ì íë¡ì í¸ ì¶ì§ë°©ìâ.pdf\";"
+   "x-frame-options": "DENY",
+   "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+   "content-security-policy": "frame-ancestors 'none'; report-uri /p/er/post/csp"
   }
  },
  {
-  "url": "https://www.korea.kr/common/download.do?fileId=198616355&tblKey=GMN",
+  "url": "https://m.search.naver.com/search.naver?query=LH+%EA%B3%B5%EC%8B%A4+%EA%B3%B5%EA%B3%B5%EC%9E%84%EB%8C%80+%EB%AA%A8%EC%A7%91+%EC%98%88%EC%A0%95%EB%8B%A8%EC%A7%80+%EA%B3%B5%EA%B0%9C+%EC%84%9C%EC%9A%B8+%ED%8F%89%ED%98%95+%EC%9E%84%EB%8C%80%EB%A3%8C+%EC%8B%9C%EC%84%B8+1%EC%9B%94",
   "post": "",
   "referer": null,
-  "status": 200,
-  "type": "application/x-download",
-  "bytes": 6629758,
-  "head": "504b03041400000000000000",
+  "status": 403,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 24714,
+  "head": "3c21646f6374797065206874",
   "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198616355_tblKey_GMN_f942fa.html",
+  "file": "m_search_naver_com_search_naver_query_LH_EA_B3_B5_EC_8B_A4_EA_B3_B5_EA_B3_B5_EC__b61092.html",
   "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261222 (ë³´ëìë£) 3ë ë¯¼ì íë¡ì í¸ ì¶ì§ë°©ìâ.hwpx\";"
-  }
- },
- {
-  "url": "https://www.korea.kr/common/download.do?fileId=198616356&tblKey=GMN",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/x-download",
-  "bytes": 320941,
-  "head": "255044462d312e370d0a25b5",
-  "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198616356_tblKey_GMN_d0d584.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"(ë³ì²¨2) 3ë ë¯¼ì íë¡ì í¸ ì£¼ì ë´ì©â.pdf\";"
-  }
- },
- {
-  "url": "https://www.korea.kr/common/download.do?fileId=198616357&tblKey=GMN",
-  "post": "",
-  "referer": null,
-  "status": 200,
-  "type": "application/x-download",
-  "bytes": 692648,
-  "head": "255044462d312e340a25aaab",
-  "image": false,
-  "file": "www_korea_kr_common_download_do_fileId_198616357_tblKey_GMN_74c3a2.pdf",
-  "resp_headers": {
-   "Content-Disposition": "attachment;filename=\"261222 (ë³´ëìë£) 3ë ë¯¼ì íë¡ì í¸ ì¶ì§ë°©ìâ.pdf\";"
+   "x-frame-options": "DENY",
+   "cache-control": "no-cache, no-store, must-revalidate, max-age=0"
   }
  }
 ]
