@@ -863,22 +863,32 @@ def lhnoti_parse(html):   # LH 청약플러스 공지사항(예정단지 공개 
         a = tr.select_one('a[data-id1]'); d = re.search(r'20\d\d\.\d\d\.\d\d', tr.get_text(' ')); tds = [td.get_text(' ', strip=True) for td in tr.find_all('td')]
         if a: out.append({'key': 'lhn:' + a['data-id1'], 'src': 'LH 공지 ' + (tds[4] if len(tds) > 4 else ''), 'title': ' '.join(a.get_text(' ', strip=True).split()), 'url': LH_NOTI, 'posted': d.group(0).replace('.', '-') if d else ''})
     return out
-def gov_watch(days=21):
-    cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat(); got, ok, seen = [], 0, set()
-    for w in GOV_WORDS:
-        try:
-            r = S.get(GOV_LIST, params={'srchWord': w}, timeout=40); r.raise_for_status(); L = gov_parse(r.text); ok += bool(L)
-            got += [x for x in L if GOV_BY.search(x['src']) and GOV_T.search(x['title'])]; time.sleep(0.6)
-        except Exception as e: log('정책브리핑', w, repr(e)[:120])
-    for url, base, src in LAW_LIST:
-        try: r = S.get(url, timeout=40); r.raise_for_status(); L = law_parse(r.text, base, src); ok += bool(L); got += [x for x in L if LAW_T.search(x['title'])]
-        except Exception as e: log(src, repr(e)[:120])
-    try: r = S.get(LH_NOTI, timeout=40); r.raise_for_status(); L = lhnoti_parse(r.text); ok += bool(L); got += [x for x in L if LH_NOTI_T.search(x['title']) and not OTHER_REGION.search(x['title'] + x['src'])]
-    except Exception as e: log('LH 공지', repr(e)[:120])
-    if not ok: raise RuntimeError('정책브리핑·국토부·LH 공지를 하나도 못 읽음')
+GOV_KEY = {'gov:': 'gov', 'law:': 'law', 'lhn:': 'lhn'}   # 글 번호 앞머리 → 읽은 곳(정책브리핑 · 국토부 행정규칙·예고 · LH 공지)
+def gov_watch(prev=(), days=21):
+    """→ (글 목록, 다 읽은 곳 {'gov','law','lhn'}). 못 읽은 곳은 지난 목록(prev)을 그대로 두고 '읽음'에 안 넣음 — 2027-01-02 깃허브 기계가 korea.kr·molit.go.kr 에 못 붙어 40초씩 11번을 버린 뒤,
+    LH 공지 한 곳만 읽고도 '다 읽음'으로 적으면서 목록을 비웠음(check_gap 도 '빠진 것 0')"""
+    cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat(); got, done, seen = [], set(), set()
+    def page(url, params=None): r = S.get(url, params=params, timeout=(12, 40)); r.raise_for_status(); return r.text
+    jobs = {'gov': [(w, lambda w=w: [x for x in must(gov_parse(page(GOV_LIST, {'srchWord': w})), None) if GOV_BY.search(x['src']) and GOV_T.search(x['title'])]) for w in GOV_WORDS],
+            'law': [(src, lambda u=url, b=base, s=src: [x for x in must(law_parse(page(u), b, s), s) if LAW_T.search(x['title'])]) for url, base, src in LAW_LIST],
+            'lhn': [('LH 공지', lambda: [x for x in must(lhnoti_parse(page(LH_NOTI)), 'LH 공지') if LH_NOTI_T.search(x['title']) and not OTHER_REGION.search(x['title'] + x['src'])])]}
+    n = {}
+    def must(L, name):   # 표가 늘 있는 목록(국토부·LH)이 비면 못 읽은 것. 정책브리핑 낱말 검색은 0건일 수 있어 낱말을 다 합쳐 봄
+        n['row'] = n.get('row', 0) + len(L)
+        if name and not L: raise RuntimeError('목록이 비어 있음')
+        return L
+    for k, J in jobs.items():
+        bad = 0; row = n.get('row', 0)
+        for name, f in J:
+            try: got += f(); time.sleep(0.6)
+            except Exception as e:
+                bad += 1; log('제도 글', k, name, repr(e)[:120])
+                if bad >= 2: break   # 두 번 안 열리면 그 사이트는 이번엔 그만
+        if not bad and n.get('row', 0) > row: done.add(k)
+    got += [x for x in prev if GOV_KEY.get(x['key'][:4]) not in done]
     out = []
     for x in sorted(got, key=lambda x: x['posted'], reverse=True):
         nt = re.sub(r'[^0-9A-Za-z가-힣]', '', x['title'])
         if x['posted'] and x['posted'] < cut or nt in seen: continue
         seen.add(nt); out.append(x)
-    log('제도 글:', len(out), '· 읽은 곳', ok); return out
+    log('제도 글:', len(out), '· 다 읽은 곳', sorted(done)); return out, done

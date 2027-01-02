@@ -54,7 +54,7 @@ try:
 except Exception as e:
     src.log('서울주거포털 failed:', repr(e)); etc['portal'] = PREV_E.get('portal') or []
 try:
-    etc['watch'] = src.gov_watch(); OK['gov'] = True   # 제도가 바뀌는 글(정책브리핑·국토부 행정규칙·LH 공지) — 모집공고가 아니라 Claude 가 읽을 글(2027-01-01)
+    etc['watch'], read_ = src.gov_watch(PREV_E.get('watch') or []); OK.update({k: True for k in read_})   # 다 읽은 곳만(gov 정책브리핑 · law 국토부 · lhn LH 공지). 제도가 바뀌는 글(정책브리핑·국토부 행정규칙·LH 공지) — 모집공고가 아니라 Claude 가 읽을 글(2027-01-01)
 except Exception as e:
     src.log('제도 글 failed:', repr(e)); etc['watch'] = PREV_E.get('watch') or []
 etc['ok'] = dict(PREV_E.get('ok') or {}, **{k: now for k in OK})   # 곳마다 마지막으로 읽은 시각 — 하루 넘게 못 읽으면 check_gap.py 가 알림

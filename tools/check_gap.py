@@ -52,7 +52,7 @@ def notices(out, now):
         if e['key'].startswith('ya:') and e['key'] in notes and not notes[e['key']].get('u') and end and end >= today and '확인 필요' not in str(notes[e['key']].get('verdict')): out.append({'k': 'unit', 'what': e.get('title') or '', 'why': e['key'] + ' 이번에 나온 집(u 칸: 평형·보증금·월세)을 안 적음(접수 ~' + end + ')'})
         if e.get('k') == 'gov' and e['key'] not in read: out.append({'k': 'gov', 'what': e.get('title') or '', 'why': e['key'] + ' ' + (e.get('src') or '') + ' ' + (e.get('posted') or '') + ' 제도 글 — 아직 안 읽음(읽고 data/claude_notes.json read 에) ' + (e.get('url') or '')})
         if e.get('k') == 'ask' and e['key'] not in notes and e['key'] not in read: out.append({'k': 'ask', 'what': e.get('title') or '', 'why': e['key'] + ' 처음 보는 종류의 글 — 아직 안 읽음'})
-    name = {'sh': 'SH 게시판', 'lh': 'LH 청약플러스', 'ya': '서울시 청년안심 게시판', 'hug': 'HUG 든든전세', 'ah': '청약홈 민간임대', 'portal': '서울주거포털', 'gov': '제도 글(정책브리핑·국토부·LH 공지)'}
+    name = {'sh': 'SH 게시판', 'lh': 'LH 청약플러스', 'ya': '서울시 청년안심 게시판', 'hug': 'HUG 든든전세', 'ah': '청약홈 민간임대', 'portal': '서울주거포털', 'gov': '제도 글 — 정책브리핑', 'law': '제도 글 — 국토부 행정규칙·예고', 'lhn': '제도 글 — LH 공지'}
     for k, n in name.items():
         t = (etc.get('ok') or {}).get(k)
         if etc and (not t or (now - datetime.datetime.strptime(t[:16], '%Y-%m-%d %H:%M')).total_seconds() > 86400): out.append({'k': 'src', 'what': n, 'why': '하루 넘게 못 읽음 — 마지막 ' + (t or '없음')})
