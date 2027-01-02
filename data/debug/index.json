@@ -1,45 +1,146 @@
 [
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/version.json",
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EC%A0%84%EC%84%B8%EC%9E%84%EB%8C%80",
   "post": "",
   "referer": null,
   "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 25,
-  "head": "7b226275696c64223a202235",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 161517,
+  "head": "3c21444f4354595045206874",
   "image": false,
-  "file": "kimsangdeok_github_io_gonggo_map_version_json_fcea65.json",
-  "resp_headers": {
-   "Access-Control-Allow-Origin": "*",
-   "Cache-Control": "max-age=600"
-  }
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EC_A0_84_EC_84_B8_EC_9E_84_EB_8777ba.html",
+  "resp_headers": {}
  },
  {
-  "url": "https://kimsangdeok.github.io/gonggo-map/index.html",
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EA%B3%B5%EA%B3%B5%EC%9E%84%EB%8C%80",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 162260,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EA_B3_B5_EA_B3_B5_EC_9E_84_EB_77bdea.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EA%B3%B5%EC%A0%81%EC%9E%84%EB%8C%80",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 158366,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EA_B3_B5_EC_A0_81_EC_9E_84_EB_6c502e.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 161861,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EC_9E_84_EB_8C_80_EC_A3_BC_ED_27d187.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EB%93%A0%EB%93%A0%EC%A0%84%EC%84%B8",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 138501,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EB_93_A0_EB_93_A0_EC_A0_84_EC_9f492a.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EB%B2%84%ED%8C%80%EB%AA%A9",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 161102,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EB_B2_84_ED_8C_80_EB_AA_A9_2528c6.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EC%A3%BC%EA%B1%B0%20%EC%95%88%EC%8B%AC",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 161205,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EC_A3_BC_EA_B1_B0_20_EC_95_88_7f73de.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EB%AF%BC%EC%83%9D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 161422,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EB_AF_BC_EC_83_9D_20_ED_94_84_586221.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "bytes": 163722,
+  "head": "3c21444f4354595045206874",
+  "image": false,
+  "file": "www_korea_kr_briefing_pressReleaseList_do_srchWord_EA_B2_BD_EC_A0_9C_EC_A0_95_EC_97811d.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://www.molit.go.kr/USR/I0204/m_45/lst.jsp",
+  "post": "",
+  "referer": null,
   "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 1415343,
-  "chars": 28768,
-  "hits": []
+  "bytes": 64119,
+  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "image": false,
+  "file": "www_molit_go_kr_USR_I0204_m_45_lst_jsp_c06d3b.html",
+  "resp_headers": {}
  },
  {
-  "url": "=",
+  "url": "https://www.molit.go.kr/USR/law/m_46/lst.jsp",
   "post": "",
-  "error": "MissingSchema(\"Invalid URL '=': No scheme supplied. Perhaps you meant https://=?\")"
- },
- {
-  "url": "'[0-9a-f]+'",
-  "post": "",
-  "error": "InvalidURL('Failed to parse: \"\\'[0-9a-f]+\\'\" is not a valid host or port')"
- },
- {
-  "url": "https://kimsangdeok.github.io/gonggo-map/data/walk.json",
+  "referer": null,
   "status": 200,
-  "type": "application/json; charset=utf-8",
-  "bytes": 56491,
-  "chars": 43258,
-  "hits": [
-   "{\"updated\":\"2027-01-02\",\"osm\":\"2026-12-31\",\"source\":\"오픈스트리트맵(ODbL) 길 자료 · OSRM 걷기 길찾기 — 역 출구까지\",\"items\":{\"37.44929,126.90156\":[[\"금천구청\",1220,\"1\",[\"1호선\"]]]"
-  ]
+  "type": "text/html; charset=utf-8",
+  "bytes": 60233,
+  "head": "0a0a0a0a0a0a0a0a0a0a3c21",
+  "image": false,
+  "file": "www_molit_go_kr_USR_law_m_46_lst_jsp_729926.html",
+  "resp_headers": {}
+ },
+ {
+  "url": "https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?slBbsKdCd=03&mi=1079",
+  "post": "",
+  "referer": null,
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "bytes": 161671,
+  "head": "0d0a0d0a0d0a0d0a0d0a3c21",
+  "image": false,
+  "file": "apply_lh_or_kr_lhapply_apply_noti_an_list_do_slBbsKdCd_03_mi_1079_82b6a4.html",
+  "resp_headers": {}
  }
 ]
